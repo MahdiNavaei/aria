@@ -1,6 +1,7 @@
 import io
 
 import pytest
+from types import SimpleNamespace
 from PIL import Image
 
 from aria.core.eye.screenshot import ScreenshotService
@@ -39,7 +40,10 @@ async def test_capture_desktop(tmp_path, monkeypatch) -> None:
     def fake_screenshot(region=None):
         return Image.new("RGB", (320, 200), color="blue")
 
-    monkeypatch.setattr("aria.core.eye.screenshot.pyautogui.screenshot", fake_screenshot)
+    monkeypatch.setattr(
+        "aria.core.eye.screenshot._get_pyautogui",
+        lambda: SimpleNamespace(screenshot=fake_screenshot),
+    )
 
     service = ScreenshotService(storage_dir=tmp_path)
     screenshot = await service.capture_desktop()
