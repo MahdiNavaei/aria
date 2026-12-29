@@ -93,3 +93,40 @@ def test_automation_requires_configured_allowlist_and_ignores_caller_approval(
         approved_domains=["evil.example.com"],
     )
     assert decision.decision == PolicyDecision.ASK_USER
+
+def test_trusted_session_scope_only_narrows_server_allowlist(monkeypatch, tmp_path: Path) -> None:
+    store = PolicyWallDomainOverrideStore(tmp_path / "domains.json")
+    monkeypatch.setattr(
+        "aria.core.policy_wall.engine.get_policy_wall_domain_override_store",
+        lambda: store,
+    )
+    engine = _engine(["linkedin.com", "example.com"])
+    allowed = _evaluate(
+        engine,
+        "https://jobs.linkedin.com/",
+        approved_domains=["linkedin.com"],
+        domain_scope_source="user_goal",
+    )
+    denied = _evaluate(
+        engine,
+        "https://evil.example.com/",
+        approved_domains=["linkedin.com"],
+        domain_scope_source="user_goal",
+    )
+    assert allowed.decision == PolicyDecision.ALLOW
+    assert denied.decision == PolicyDecision.ASK_USER
+
+
+def test_untrusted_session_scope_cannot_widen_global_allowlist(monkeypatch, tmp_path: Path) -> None:
+    store = PolicyWallDomainOverrideStore(tmp_path / "domains.json")
+    monkeypatch.setattr(
+        "aria.core.policy_wall.engine.get_policy_wall_domain_override_store",
+        lambda: store,
+    )
+    decision = _evaluate(
+        _engine(["linkedin.com"]),
+        "https://example.com/",
+        approved_domains=["example.com"],
+        domain_scope_source="user_goal",
+    )
+    assert decision.decision == PolicyDecision.ASK_USER
