@@ -183,7 +183,7 @@ class DesktopAdapter(CapabilityAdapter):
     async def _type(self, params: dict[str, Any]) -> CapabilityResult:
         text = params.get("text", "")
         interval = params.get("interval", 0.05)
-        # Check if text is ASCII-only (_get_pyautogui().typewrite only handles ASCII)
+        # Check if text is ASCII-only (PyAutoGUI.typewrite only handles ASCII)
         if text.isascii():
             _get_pyautogui().typewrite(text, interval=interval)
         else:
@@ -304,7 +304,9 @@ class DesktopAdapter(CapabilityAdapter):
             try:
                 self._active_window.wait("exists enabled visible ready", timeout=timeout)
             except Exception as exc:  # noqa: BLE001
-                logger.debug("Window readiness wait failed", title=title, class_name=class_name, error=str(exc))
+                logger.debug(
+                    "Window readiness wait failed", title=title, class_name=class_name, error=str(exc),
+                )
             return CapabilityResult.ok(
                 {
                     "window_title": self._active_window.window_text(),
@@ -331,7 +333,9 @@ class DesktopAdapter(CapabilityAdapter):
             try:
                 self._active_window.wait("exists enabled visible ready", timeout=timeout)
             except Exception as exc:  # noqa: BLE001
-                logger.debug("Focus readiness wait failed", title=params.get("title"), error=str(exc))
+                logger.debug(
+                    "Focus readiness wait failed", title=params.get("title"), error=str(exc),
+                )
             self._active_window.set_focus()
             return CapabilityResult.ok({"focused": self._active_window.window_text()})
         except Exception as exc:  # noqa: BLE001
@@ -459,7 +463,9 @@ class DesktopAdapter(CapabilityAdapter):
         if not self._active_window:
             return CapabilityResult.fail("No active window. Call window.find first.")
 
-        def element_to_dict(element: UIAWrapper, depth: int = 0, max_depth: int = 3) -> dict[str, Any] | None:
+        def element_to_dict(
+            element: UIAWrapper, depth: int = 0, max_depth: int = 3,
+        ) -> dict[str, Any] | None:
             if depth > max_depth:
                 return None
             children = []
