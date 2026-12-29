@@ -44,6 +44,8 @@ from scripts.e2e.run_resume_germany_apply_scenario import (  # noqa: E402
     run_scenario,
 )
 
+from aria.utils.qa_report import public_resume_scenario_report  # noqa: E402
+
 LOGGER = logging.getLogger("phase7_s01_indeed")
 
 
@@ -177,8 +179,8 @@ async def _run(args: argparse.Namespace) -> int:
     if not resume_path.exists():
         payload = {
             "ok": False,
-            "error": f"resume_not_found:{resume_path}",
-            "runtime_dir": str(runtime_dir),
+            "error": "resume_not_found",
+            "runtime_dir": "[withheld: local path]",
         }
         (runtime_dir / "scenario1_manifest.json").write_text(
             json.dumps(payload, indent=2, ensure_ascii=False),
@@ -188,7 +190,7 @@ async def _run(args: argparse.Namespace) -> int:
         return 2
 
     start = datetime.now(UTC)
-    LOGGER.info("Phase7 Scenario1 starting", extra={"resume_path": str(resume_path)})
+    LOGGER.info("Phase7 Scenario1 starting; input resume path withheld")
 
     report = await run_scenario(
         resume_path=resume_path,
@@ -198,7 +200,7 @@ async def _run(args: argparse.Namespace) -> int:
 
     end = datetime.now(UTC)
 
-    report_json = asdict(report)
+    report_json = public_resume_scenario_report(asdict(report))
     report_path = runtime_dir / "resume_germany_apply_scenario_report.json"
     report_path.write_text(json.dumps(report_json, indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -217,16 +219,17 @@ async def _run(args: argparse.Namespace) -> int:
         "started_at": start.isoformat(),
         "finished_at": end.isoformat(),
         "duration_seconds": round((end - start).total_seconds(), 3),
-        "repo_root": str(REPO_ROOT),
-        "runtime_dir": str(runtime_dir),
-        "resume_path": str(resume_path),
-        "desktop_jobs_excel": str(jobs_excel_path),
-        "jobs_excel_meta": jobs_excel_meta,
-        "screenshot_meta": screenshot_meta,
-        "aria_report_path": str(report_path),
+        "repo_root": "[withheld: local path]",
+        "runtime_dir": "[withheld: local path]",
+        "resume_path": "[withheld: local path]",
+        "desktop_jobs_excel": "[withheld: local path]",
+        "jobs_excel_meta": {key: jobs_excel_meta[key] for key in ("rows_written", "columns")},
+        "screenshot_meta": {"copied": bool(screenshot_meta.get("copied")),
+                            "reason": "[withheld: diagnostic text]" if screenshot_meta.get("reason") else None},
+        "aria_report_path": "[withheld: local path]",
         "aria_report_summary": {
             "passed": bool(report.passed),
-            "error": report.error,
+            "error": "[withheld: diagnostic text]" if report.error else None,
             "parse_quality_ok": bool(
                 isinstance(report.parse, dict)
                 and isinstance(report.parse.get("checks"), dict)
@@ -241,8 +244,6 @@ async def _run(args: argparse.Namespace) -> int:
         "env_snapshot": {
             "BROWSER_HEADLESS": os.getenv("BROWSER_HEADLESS"),
             "BROWSER_SLOW_MO": os.getenv("BROWSER_SLOW_MO"),
-            "POLICY_WALL_ALLOWLIST_TOOLS": os.getenv("POLICY_WALL_ALLOWLIST_TOOLS"),
-            "POLICY_WALL_ALLOWLIST_DOMAINS": os.getenv("POLICY_WALL_ALLOWLIST_DOMAINS"),
         },
     }
     manifest_path = runtime_dir / "scenario1_manifest.json"
@@ -266,17 +267,16 @@ async def _run(args: argparse.Namespace) -> int:
 
 
 def _parse_args() -> argparse.Namespace:
-    desktop_dir = _desktop()
     parser = argparse.ArgumentParser(description="Run Phase-07 Scenario-01 (Indeed) via ARIA.")
     parser.add_argument(
         "--resume-path",
-        default=str(desktop_dir / "Mahdi_Navaei_Resume (Out).pdf"),
+        required=True,
         help="Absolute path to the resume PDF required by the scenario.",
     )
     parser.add_argument(
         "--runtime-dir",
-        default=str(REPO_ROOT / "Docs" / "Persian" / "QA" / "report" / "Phase-07-RealWorld" / "artifacts" / "scenario-01-indeed" / "runtime"),
-        help="Directory for raw ARIA runtime logs and manifests.",
+        default=str(REPO_ROOT / "docs" / "Persian" / "QA" / "report" / "Phase-07-RealWorld" / "artifacts" / "scenario-01-indeed" / "runtime"),
+        help="Local directory for raw runtime logs; never publish raw logs or screenshots.",
     )
     parser.add_argument(
         "--user-id",

@@ -62,7 +62,7 @@ class TestSectionParsing:
 
     def test_parse_sections_detects_professional_experience(self, builder):
         text = (
-            "Mahdi Navaei\n"
+            "Alex Morgan\n"
             "Senior AI Engineer\n"
             "Professional Experience\n"
             "Senior AI Engineer | Example Co - Feb 2025 – Dec 2025\n"

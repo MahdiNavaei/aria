@@ -36,7 +36,7 @@ Because Phase 6 proved the backend state-machine is flawless, Phase 7 focuses en
 ### Scenario 1: The Job Hunter (Indeed.com) + Chaos Injection
 **Goal:** Parse a local resume, search dynamically, and survive a simulated browser crash during the application process.
 **ARIA Execution Steps:**
-1. Pick up the resume from `C:\Users\paran\Desktop\Mahdi_Navaei_Resume (Out).pdf` and extract skills.
+1. Pick up the resume from `<private-resume.pdf>` and extract skills.
 2. Navigate via UI to `https://de.indeed.com/` (or equivalent local Indeed). Search for jobs matching the profile.
 3. Extract exactly 10 matching jobs. Create `C:\Users\paran\Desktop\Jobs.xlsx` (Columns: `Job Title`, `JD`, `Company Name`, `Apply Link`).
 4. **Chaos Injection Point:** Right before clicking the final "Apply" button on a selected job, Codex will forcefully close the active Playwright tab. *ARIA must recover the tab and resume the flow.*
