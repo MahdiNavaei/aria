@@ -9,7 +9,9 @@ from starlette.requests import Request
 
 import aria.api.routes.jobs as jobs_routes
 import aria.core.brain.nodes.hitl as hitl_module
+import aria.api.routes.tasks as tasks_routes
 from aria.api.routes.jobs import ApplicationDraftDecisionRequest
+from aria.api.routes.tasks import HITLResponse
 
 
 class _DraftStore:
@@ -137,6 +139,7 @@ async def test_application_draft_is_owner_bound_durable_and_one_time(monkeypatch
     monkeypatch.setattr(jobs_routes, "_load_core_profile", _profile)
     monkeypatch.setattr(jobs_routes, "get_state_store", _store)
     monkeypatch.setattr(hitl_module, "get_state_store", _store)
+    monkeypatch.setattr(tasks_routes, "_safe_state_store", _store)
 
     first = await jobs_routes.prepare_application_draft(job.job_id, _request("alice"))
     retry = await jobs_routes.prepare_application_draft(job.job_id, _request("alice"))
@@ -184,6 +187,13 @@ async def test_application_draft_is_owner_bound_durable_and_one_time(monkeypatch
         )
     assert wrong_fingerprint.value.status_code == 409
 
+    with pytest.raises(HTTPException) as generic_bypass:
+        await tasks_routes.submit_hitl(
+            first["task_id"],
+            HITLResponse(action="approve", request_id=first["request_id"]),
+        )
+    assert generic_bypass.value.status_code == 409
+    assert store.sessions[f"hitl:{first['task_id']}"]["status"] == "pending"
     approved = await jobs_routes.decide_application_draft(
         job.job_id,
         first["task_id"],
@@ -217,7 +227,7 @@ async def test_application_draft_expires_and_recovers_after_store_recreation(mon
     job = jobs_routes.Job(job_id="job-2", url="https://jobs.example.test/2", title="Engineer", company="Example")
     monkeypatch.setattr(jobs_routes, "_load_job", lambda job_id, user_id: job if job_id == job.job_id else None)
     async def _profile(_user_id: str):
-        return _profile()
+        return _sample_profile()
     async def _store():
         return store
     monkeypatch.setattr(jobs_routes, "_load_core_profile", _profile)
@@ -250,3 +260,44 @@ async def test_application_draft_expires_and_recovers_after_store_recreation(mon
     recovered = await jobs_routes.get_application_draft(job.job_id, _request("alice"))
     assert recovered["task_id"] == prepared["task_id"]
     assert recovered["status"] == "expired"
+
+
+@pytest.mark.asyncio
+async def test_superseded_application_draft_cannot_be_approved(monkeypatch: pytest.MonkeyPatch) -> None:
+    store = _DraftStore()
+    job = jobs_routes.Job(job_id="job-3", url="https://jobs.example.test/3", title="Engineer", company="Example")
+    profile = _sample_profile()
+    monkeypatch.setattr(jobs_routes, "_load_job", lambda job_id, user_id: job if job_id == job.job_id else None)
+
+    async def _profile(_user_id: str):
+        return profile
+
+    async def _store():
+        return store
+
+    monkeypatch.setattr(jobs_routes, "_load_core_profile", _profile)
+    monkeypatch.setattr(jobs_routes, "get_state_store", _store)
+    monkeypatch.setattr(hitl_module, "get_state_store", _store)
+
+    prior = await jobs_routes.prepare_application_draft(job.job_id, _request("alice"))
+    profile.headline = "Updated engineer"
+    current = await jobs_routes.prepare_application_draft(job.job_id, _request("alice"))
+    assert prior["task_id"] != current["task_id"]
+    assert store.sessions[f"hitl:{prior['task_id']}"]["status"] == "expired"
+
+    with pytest.raises(HTTPException) as superseded:
+        await jobs_routes.decide_application_draft(
+            job.job_id,
+            prior["task_id"],
+            ApplicationDraftDecisionRequest(
+                request_id=prior["request_id"],
+                fingerprint=prior["fingerprint"],
+                action="approve",
+            ),
+            _request("alice"),
+        )
+    assert superseded.value.status_code == 409
+    assert store.sessions[f"hitl:{current['task_id']}"]["status"] == "pending"
+    recovered = await jobs_routes.get_application_draft(job.job_id, _request("alice"))
+    assert recovered["task_id"] == current["task_id"]
+    assert recovered["status"] == "pending"
