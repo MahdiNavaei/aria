@@ -1,0 +1,45 @@
+name: Phase8 Observability Ops Readiness Gates
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  ops_readiness_gates:
+    name: phase8/ops_readiness_gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+      - name: Run Phase8 ops gates
+        run: python scripts/ci/check_phase8_ops_gates.py --repo-root .
+      - name: Upload Phase8 evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase8-ops-evidence
+          path: |
+            observability/evidence/phase8/*
+            observability/alerts/phase8_alerts.yml
+            observability/dashboards/*.json
+
+  ops_tests:
+    name: phase8/ops_tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+      - name: Run Phase8 unit+integration slices
+        run: |
+          python -m pytest tests/unit/scripts/test_phase8_ops_gate_scripts.py tests/unit/core/reliability/test_phase8_metrics.py tests/integration/test_phase8_trace_context_kafka_boundary.py tests/integration/test_phase8_metric_emission_sanity.py -q

@@ -1,0 +1,12 @@
+{
+  "script": "scripts/kafka_backlog_probe.py",
+  "mode": "simulated",
+  "seed": 5050,
+  "duration_seconds": 240.0,
+  "step_seconds": 0.2,
+  "pause_start_seconds": 40.0,
+  "pause_duration_seconds": 45.0,
+  "producer_rate_eps": 150.0,
+  "consumer_rate_eps": 130.0,
+  "drain_rate_eps": 240.0
+}

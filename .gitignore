@@ -1,0 +1,109 @@
+# ============================================================
+# ARIA .gitignore
+# Keep the repository limited to source, tests, docs and evals.
+# Generated, machine-specific and third-party content stays local.
+# ============================================================
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.pytest-tmp/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+
+# ---------- Virtual environments ----------
+venv/
+.venv/
+/env/
+
+# ---------- IDEs and editors ----------
+.vscode/
+.idea/
+*.swp
+
+# ---------- Environment files and secrets ----------
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+credentials.json
+
+# ---------- Build artifacts and dependencies ----------
+build/
+dist/
+node_modules/
+
+# ---------- Logs and runtime output ----------
+*.log
+/logs/
+/reports/
+/output/
+/.tmp/
+
+# ---------- Data and local databases ----------
+/data/
+*.db
+*.sqlite
+*.sqlite3
+
+# ---------- Archives ----------
+*.rar
+*.7z
+
+# ---------- Browser automation scratch ----------
+/.playwright-cli/
+/.playwright-mcp/
+
+# ---------- Local research clones (not part of runtime) ----------
+.research/
+
+# ---------- Local LLM models (too large for Git) ----------
+*.gguf
+*.safetensors
+*.onnx
+*.h5
+*.ckpt
+*.pt
+*.pth
+/models/
+/.ollama/
+
+# ---------- Vendored third-party repositories ----------
+# Third-party clones are fetched locally with scripts/vendor-clone.sh and are
+# never committed. Only ARIA-owned extension packages inside
+# vendor/<project>/aria_extensions/ are tracked.
+/vendor/*
+!/vendor/README.md
+!/vendor/*/
+/vendor/*/*
+!/vendor/*/aria_extensions/
+
+# Clones that ship their own .git and must never appear as gitlinks
+/vendor/UI-TARS/
+/vendor/UI-TARS-desktop/
+/vendor/WinAppDriver/
+/vendor/Windows-MCP/
+/vendor/agentql/
+/vendor/browser-use-web-ui/
+/vendor/crawl4ai/
+/vendor/mcp-playwright/
+/vendor/notte/
+/vendor/open-operator-evals/
+/vendor/playwright-mcp/
+/vendor/promptfoo/
+/vendor/python-sdk/
+/vendor/pywinauto/
+/vendor/rpaframework/
+/vendor/servers/
+
+# ---------- OS files ----------
+.DS_Store
+Thumbs.db

@@ -1,0 +1,99 @@
+{
+  "trajectory": {
+    "horizon": 2,
+    "initial_state_signature": "s0",
+    "predicted_states": [
+      {
+        "domain": "web",
+        "predicted_state_signature": "s1",
+        "confidence": 0.5,
+        "latent_key": "1a27eede4d5f76d0c47654f5"
+      },
+      {
+        "domain": "web",
+        "predicted_state_signature": "s1",
+        "confidence": 0.0,
+        "latent_key": "661364e7b05e95aadbd2666f"
+      }
+    ],
+    "predicted_diffs": [
+      {
+        "diff_type": "web",
+        "failure_risk": 0.0,
+        "structural_drift_risk": 0.0,
+        "effect_score": 1.0
+      },
+      {
+        "diff_type": "generic",
+        "failure_risk": 0.5,
+        "structural_drift_risk": 0.5,
+        "effect_score": 0.5
+      }
+    ],
+    "predicted_semantic_success_likelihood": 0.75,
+    "predicted_failure_risk": 0.25,
+    "predicted_effect_score": 0.75,
+    "trajectory_fingerprint": "76104ba1d89e66ad8068d720"
+  },
+  "score": {
+    "action_sequence": [
+      {
+        "kind": "capability",
+        "capability": "web.agent",
+        "parameters": {
+          "instruction": "search and open product"
+        }
+      },
+      {
+        "kind": "capability",
+        "capability": "web.extract",
+        "parameters": {
+          "instruction": "extract offers"
+        }
+      }
+    ],
+    "horizon": 2,
+    "score": 0.725,
+    "semantic_success_likelihood": 0.75,
+    "unified_failure_risk": 0.25,
+    "structural_drift_risk": 0.25,
+    "environment_effect_score": 0.75,
+    "predicted_trajectory": {
+      "horizon": 2,
+      "initial_state_signature": "s0",
+      "predicted_states": [
+        {
+          "domain": "web",
+          "predicted_state_signature": "s1",
+          "confidence": 0.5,
+          "latent_key": "1a27eede4d5f76d0c47654f5"
+        },
+        {
+          "domain": "web",
+          "predicted_state_signature": "s1",
+          "confidence": 0.0,
+          "latent_key": "661364e7b05e95aadbd2666f"
+        }
+      ],
+      "predicted_diffs": [
+        {
+          "diff_type": "web",
+          "failure_risk": 0.0,
+          "structural_drift_risk": 0.0,
+          "effect_score": 1.0
+        },
+        {
+          "diff_type": "generic",
+          "failure_risk": 0.5,
+          "structural_drift_risk": 0.5,
+          "effect_score": 0.5
+        }
+      ],
+      "predicted_semantic_success_likelihood": 0.75,
+      "predicted_failure_risk": 0.25,
+      "predicted_effect_score": 0.75,
+      "trajectory_fingerprint": "76104ba1d89e66ad8068d720"
+    },
+    "rationale": "semantic=0.750, failure_risk=0.250, drift_risk=0.250, effect=0.750"
+  }
+}

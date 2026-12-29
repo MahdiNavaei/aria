@@ -1,0 +1,88 @@
+id: scenario-04
+name: Mixed HITL Automation
+description: Enforce hitl.pending -> approve -> resume flow with no bypass.
+module: scenario04_hitl_mixed
+preconditions:
+  tenant_id: tenant-default
+steps:
+  - action: start.automation
+  - action: hitl.pending
+  - action: hitl.approve
+  - action: resume.automation
+validators:
+  artifact:
+    required_files:
+      - runtime_output/hitl_decision.json
+      - runtime_output/automation_resume_result.json
+    min_size_bytes:
+      runtime_output/hitl_decision.json: 120
+      runtime_output/automation_resume_result.json: 120
+    required_json_fields:
+      runtime_output/hitl_decision.json:
+        - request_id
+        - requested_action
+        - decision
+        - approved_by
+        - approved_at
+        - idempotency_key
+      runtime_output/automation_resume_result.json:
+        - step
+        - status
+        - resumed_after_hitl
+        - completed_at
+  kafka:
+    ordered: true
+    required_envelope_fields:
+      - event_type
+      - run_id
+      - correlation_id
+      - tenant_id
+      - idempotency_key
+      - timestamp
+    required_event_types:
+      - session.started
+      - hitl.pending
+      - human.feedback.received
+      - automation.resumed
+      - session.ended
+    unique_event_types:
+      - session.started
+      - session.ended
+  ws:
+    ordered: true
+    required_event_types:
+      - session.started
+      - hitl.pending
+      - human.feedback.received
+      - assistant.message
+      - session.ended
+    unique_event_types:
+      - session.ended
+    must_appear_before_terminal:
+      - human.feedback.received
+      - assistant.message
+  db:
+    required_fields:
+      - run_id
+      - tenant_id
+      - status
+      - terminal_reason
+      - artifacts
+      - updated_at
+      - hitl_request_id
+      - hitl_decision
+    allowed_terminal_statuses:
+      - completed
+    enforce_terminal_alignment: true
+    expected_artifact_count: 2
+timeouts:
+  scenario_seconds: 90
+retry:
+  max_retries: 2
+  stop_on_repeated_failure: true
+evidence:
+  capture_layers:
+    - artifact
+    - kafka
+    - ws
+    - db

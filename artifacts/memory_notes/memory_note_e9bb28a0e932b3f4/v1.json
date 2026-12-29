@@ -1,0 +1,39 @@
+{
+  "artifact_id": "memory_note_e9bb28a0e932b3f4",
+  "artifact_type": "memory_note",
+  "version": 1,
+  "semver": "1.0.0",
+  "created_at": "2026-02-27T10:45:21.489622Z",
+  "created_by": "brain_executor",
+  "source_run_id": "286c81cc-9d64-4fd1-a8e7-bcc6a581738e",
+  "source_step_ids": [
+    "step_4"
+  ],
+  "teacher_critique_ref": "",
+  "judge_verdict_ref": "",
+  "judge_accept": null,
+  "judge_score": null,
+  "risk_level": "low",
+  "scope": "global",
+  "expiry": null,
+  "payload": {
+    "when_to_use": "similar trigger detected",
+    "what_happened": "runtime_teacher_trigger",
+    "what_to_do_instead": "Follow teacher critique and apply safer deterministic action.",
+    "tags": [
+      "teacher",
+      "judge"
+    ],
+    "ttl": 86400
+  },
+  "digest": "bf43c0d1591077af58b8656e93750d203ee951412e0f90ba4ad2af44b843261d",
+  "provenance": {
+    "created_at": "2026-02-27T10:45:21.489605Z",
+    "commit_sha": "unknown",
+    "ci_run_id": "local",
+    "environment": "development",
+    "builder_id": "aria.phase6.local"
+  },
+  "signature": null,
+  "metadata": {}
+}

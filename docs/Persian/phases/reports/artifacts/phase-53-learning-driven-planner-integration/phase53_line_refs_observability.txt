@@ -1,0 +1,56 @@
+src/aria/core/brain/learning_driven_planner_phase53.py:90:    def compact_summary_for_payload(self, summary: dict[str, Any] | None) -> dict[str, Any] | None:
+src/aria/core/brain/learning_driven_planner_phase53.py:138:        compact["summary_compaction"] = {
+src/aria/core/brain/learning_driven_planner_phase53.py:160:        return verbose, self.compact_summary_for_payload(verbose)
+src/aria/core/brain/learning_driven_planner_phase53.py:183:            disabled_compact = self.compact_summary_for_payload(disabled)
+src/aria/core/brain/learning_driven_planner_phase53.py:189:                "learning_driven_planning_summary_compact": self.compact_summary_for_payload({**disabled, "decision": {"selected_action": "legacy_plan", "decision_changed": False}}),
+src/aria/core/brain/learning_driven_planner_phase53.py:191:                "policy_application_summary_compact": self.compact_summary_for_payload({**disabled, "decision": {"applied": False, "reason": "phase53_disabled"}}),
+src/aria/core/brain/learning_driven_planner_phase53.py:193:                "skill_influence_summary_compact": self.compact_summary_for_payload({**disabled, "decision": {"skill_selected": False, "reason": "phase53_disabled", "can_bypass_gates": False}}),
+src/aria/core/brain/learning_driven_planner_phase53.py:195:                "world_model_influence_summary_compact": self.compact_summary_for_payload({**disabled, "decision": {"used": False, "reason": "phase53_disabled"}}),
+src/aria/core/brain/learning_driven_planner_phase53.py:196:                "go_no_go_readiness_summary_verbose": {**disabled, "decision": {"go_no_go": "go", "reason": "phase53_disabled"}, "checks": {"gate_bypass_detected": False, "payload_budget_ok": True}},
+src/aria/core/brain/learning_driven_planner_phase53.py:197:                "go_no_go_readiness_summary_compact": self.compact_summary_for_payload({**disabled, "decision": {"go_no_go": "go", "reason": "phase53_disabled"}, "checks": {"gate_bypass_detected": False, "payload_budget_ok": True}}),
+src/aria/core/brain/learning_driven_planner_phase53.py:198:                "decision_justification_record_verbose": {"levels": {"high": [], "mid": [], "low": []}, "gating": {"reason": "phase53_disabled"}},
+src/aria/core/brain/learning_driven_planner_phase53.py:199:                "decision_justification_record_compact": {"levels": {"high": [], "mid": [], "low": []}, "gating": {"reason": "phase53_disabled"}},
+src/aria/core/brain/learning_driven_planner_phase53.py:200:                "shadow_mode_divergence_report_verbose": {"enabled": bool(self.config.shadow_mode_ab), "diverged": False, "reason": "phase53_disabled"},
+src/aria/core/brain/learning_driven_planner_phase53.py:201:                "shadow_mode_divergence_report_compact": {"enabled": bool(self.config.shadow_mode_ab), "diverged": False, "reason": "phase53_disabled"},
+src/aria/core/brain/learning_driven_planner_phase53.py:292:        decision_justification_record_verbose = {
+src/aria/core/brain/learning_driven_planner_phase53.py:303:        decision_justification_record_verbose["summary_fingerprint"] = _fp(decision_justification_record_verbose)
+src/aria/core/brain/learning_driven_planner_phase53.py:304:        decision_justification_record_compact = self.compact_summary_for_payload(decision_justification_record_verbose) or decision_justification_record_verbose
+src/aria/core/brain/learning_driven_planner_phase53.py:306:        shadow_mode_divergence_report_verbose = {
+src/aria/core/brain/learning_driven_planner_phase53.py:316:        shadow_mode_divergence_report_verbose["summary_fingerprint"] = _fp(shadow_mode_divergence_report_verbose)
+src/aria/core/brain/learning_driven_planner_phase53.py:317:        shadow_mode_divergence_report_compact = self.compact_summary_for_payload(shadow_mode_divergence_report_verbose) or shadow_mode_divergence_report_verbose
+src/aria/core/brain/learning_driven_planner_phase53.py:320:            name="go_no_go_readiness_summary",
+src/aria/core/brain/learning_driven_planner_phase53.py:325:                    int((_as_dict(s).get("summary_compaction") or {}).get("serialized_bytes") or 0) <= int(self.config.thresholds.payload_summary_max_bytes)
+src/aria/core/brain/learning_driven_planner_phase53.py:345:            "go_no_go_readiness_summary_verbose": self.sanitize_summary(gongo_verbose) or gongo_verbose,
+src/aria/core/brain/learning_driven_planner_phase53.py:346:            "go_no_go_readiness_summary_compact": self.sanitize_summary(gongo_compact) or gongo_compact,
+src/aria/core/brain/learning_driven_planner_phase53.py:347:            "decision_justification_record_verbose": self.sanitize_summary(decision_justification_record_verbose) or decision_justification_record_verbose,
+src/aria/core/brain/learning_driven_planner_phase53.py:348:            "decision_justification_record_compact": self.sanitize_summary(decision_justification_record_compact) or decision_justification_record_compact,
+src/aria/core/brain/learning_driven_planner_phase53.py:349:            "shadow_mode_divergence_report_verbose": self.sanitize_summary(shadow_mode_divergence_report_verbose) or shadow_mode_divergence_report_verbose,
+src/aria/core/brain/learning_driven_planner_phase53.py:350:            "shadow_mode_divergence_report_compact": self.sanitize_summary(shadow_mode_divergence_report_compact) or shadow_mode_divergence_report_compact,
+src/aria/core/brain/learning_driven_planner_phase53.py:369:            name="go_no_go_readiness_summary",
+src/aria/core/brain/learning_driven_planner_phase53.py:376:            "learning_signal_fusion_summary_compact": self.fusion.compact_summary_for_payload(fused_v) if fused_v else None,
+src/aria/core/brain/learning_driven_planner_phase53.py:380:            "policy_application_summary_compact": self.compact_summary_for_payload(policy_v) if policy_v else None,
+src/aria/core/brain/learning_driven_planner_phase53.py:382:            "skill_influence_summary_compact": self.compact_summary_for_payload(skill_v) if skill_v else None,
+src/aria/core/brain/learning_driven_planner_phase53.py:384:            "world_model_influence_summary_compact": self.compact_summary_for_payload(world_v) if world_v else None,
+src/aria/core/brain/learning_driven_planner_phase53.py:385:            "go_no_go_readiness_summary_verbose": gongo_verbose,
+src/aria/core/brain/learning_driven_planner_phase53.py:386:            "go_no_go_readiness_summary_compact": gongo_compact,
+src/aria/core/brain/nodes/executor.py:986:            result.data = self._merge_semantic_fields_into_payload(
+src/aria/core/brain/nodes/executor.py:1517:                result_data = self._merge_semantic_fields_into_payload(
+src/aria/core/brain/nodes/executor.py:2969:    def _sanitize_phase53_summary(
+src/aria/core/brain/nodes/executor.py:2984:        go_no_go_readiness_summary: dict[str, Any] | None = None,
+src/aria/core/brain/nodes/executor.py:2994:            ("go_no_go_readiness_summary", go_no_go_readiness_summary),
+src/aria/core/brain/nodes/executor.py:3033:                "go_no_go_readiness_summary_verbose",
+src/aria/core/brain/nodes/executor.py:3068:                phase53.get("go_no_go_readiness_summary_verbose")
+src/aria/core/brain/nodes/executor.py:3069:                if isinstance(phase53.get("go_no_go_readiness_summary_verbose"), dict)
+src/aria/core/brain/nodes/executor.py:3076:                learning_signal_fusion_summary=cls._sanitize_phase53_summary(phase53.get("learning_signal_fusion_summary_compact")),
+src/aria/core/brain/nodes/executor.py:3077:                learning_driven_planning_summary=cls._sanitize_phase53_summary(phase53.get("learning_driven_planning_summary_compact")),
+src/aria/core/brain/nodes/executor.py:3078:                policy_application_summary=cls._sanitize_phase53_summary(phase53.get("policy_application_summary_compact")),
+src/aria/core/brain/nodes/executor.py:3079:                skill_influence_summary=cls._sanitize_phase53_summary(phase53.get("skill_influence_summary_compact")),
+src/aria/core/brain/nodes/executor.py:3080:                world_model_influence_summary=cls._sanitize_phase53_summary(phase53.get("world_model_influence_summary_compact")),
+src/aria/core/brain/nodes/executor.py:3081:                go_no_go_readiness_summary=cls._sanitize_phase53_summary(phase53.get("go_no_go_readiness_summary_compact")),
+src/aria/core/brain/nodes/executor.py:3112:            compact_summary = engine.compact_summary_for_payload(updated if isinstance(updated, dict) else None)
+src/aria/core/brain/nodes/executor.py:4024:            "go_no_go_readiness_summary",
+src/aria/core/brain/nodes/executor.py:4026:            sanitized = ExecutorNode._sanitize_phase53_summary(payload.get(field_name))
+src/aria/core/brain/nodes/executor.py:4071:    def _merge_semantic_fields_into_payload(
+src/aria/core/brain/nodes/executor.py:4185:            "go_no_go_readiness_summary",
+src/aria/core/brain/nodes/executor.py:4187:            data[field_name] = ExecutorNode._sanitize_phase53_summary(getattr(execution_result, field_name, None))
+src/aria/core/brain/nodes/executor.py:4352:                        (((result_payload or {}).get("go_no_go_readiness_summary") or {}).get("decision") or {}).get("go_no_go")

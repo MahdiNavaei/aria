@@ -1,0 +1,47 @@
+{
+  "audit": {
+    "generated_at": "2026-02-23T19:32:15.939373+00:00",
+    "judge_approved_count": 3,
+    "judge_reviewed_count": 3,
+    "records": [
+      {
+        "judge_decision": "not_required",
+        "judge_reviewed": false,
+        "teacher_invoked": false,
+        "turn": 1,
+        "uncertainty_score": 0.22
+      },
+      {
+        "judge_decision": "approved",
+        "judge_reviewed": true,
+        "teacher_invoked": true,
+        "turn": 2,
+        "uncertainty_score": 0.71
+      },
+      {
+        "judge_decision": "approved",
+        "judge_reviewed": true,
+        "teacher_invoked": true,
+        "turn": 3,
+        "uncertainty_score": 0.83
+      },
+      {
+        "judge_decision": "not_required",
+        "judge_reviewed": false,
+        "teacher_invoked": false,
+        "turn": 4,
+        "uncertainty_score": 0.31
+      },
+      {
+        "judge_decision": "approved",
+        "judge_reviewed": true,
+        "teacher_invoked": true,
+        "turn": 5,
+        "uncertainty_score": 0.78
+      }
+    ],
+    "run_id": "scenario-06-baseline-01",
+    "teacher_invoked_count": 3,
+    "threshold": 0.65
+  }
+}

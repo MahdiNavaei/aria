@@ -1,0 +1,88 @@
+{
+  "divergence_report": {
+    "prediction_valid": true,
+    "prediction_confidence": 0.871,
+    "divergence_score": 1.0,
+    "divergence_severity": "critical",
+    "divergence_reasons": [
+      "semantic_mismatch",
+      "failure_risk_mismatch",
+      "effect_mismatch",
+      "drift_mismatch"
+    ],
+    "predicted_top_path_id": "candidate_seq_6",
+    "predicted_top_hierarchical_rank": 1,
+    "actual_observation": {
+      "semantic_success": false,
+      "unified_failure_type": "external_block",
+      "observable_effect_occurred": false,
+      "observable_state_diff_significance": 0.85
+    },
+    "delta_components": {
+      "semantic": 0.92,
+      "failure": 0.9,
+      "effect": 0.85,
+      "drift": 0.7
+    },
+    "world_model_similarity": 0.88,
+    "hierarchical_context_present": true,
+    "hierarchical_mode": "active",
+    "hierarchical_best_path": {
+      "path_id": "candidate_seq_6",
+      "hierarchical_rank": 1,
+      "hierarchical_composite_score": 0.64,
+      "high_level_refs": [
+        "high_0"
+      ],
+      "mid_level_refs": [
+        "mid_0"
+      ],
+      "low_level_refs": [
+        "low_0",
+        "low_1",
+        "low_2",
+        "low_3",
+        "low_4"
+      ]
+    }
+  },
+  "recovery_strategy": {
+    "enabled": true,
+    "enforcement_mode": "active",
+    "selected_recovery_action": "abort_task",
+    "triggered_thresholds": [
+      "abort_divergence"
+    ],
+    "prediction_valid": true,
+    "prediction_confidence": 0.871,
+    "divergence_score": 1.0,
+    "advisory_only": false,
+    "reasons": [
+      "selected:abort_task"
+    ]
+  },
+  "incremental_world_model_update_loop": {
+    "first": {
+      "update_count": 1,
+      "last_transition_count": 12,
+      "mean_prediction_similarity": 0.88,
+      "recent_prediction_similarity": 0.8,
+      "last_divergence_score": 1.0,
+      "divergence_streak": 1,
+      "max_divergence": 1.0,
+      "mean_divergence": 1.0,
+      "total_divergence": 1.0
+    },
+    "second": {
+      "update_count": 2,
+      "last_transition_count": 13,
+      "mean_prediction_similarity": 0.81,
+      "recent_prediction_similarity": 0.6,
+      "last_divergence_score": 0.33,
+      "divergence_streak": 0,
+      "max_divergence": 1.0,
+      "mean_divergence": 0.665,
+      "total_divergence": 1.33
+    }
+  }
+}

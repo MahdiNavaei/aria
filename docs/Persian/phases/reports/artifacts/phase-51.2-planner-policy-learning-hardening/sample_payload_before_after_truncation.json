@@ -1,0 +1,75 @@
+{
+  "after_compact": {
+    "config_fingerprint": "33206deb94d9487ece562f70",
+    "diagnostics_mode": "verbose",
+    "enabled": true,
+    "engine_version": "phase51.policy_learning_engine.v1",
+    "executor_td_update": null,
+    "mode": "active",
+    "policy_fingerprint": "sample-policy-fp",
+    "rollout_mode": "planner_and_executor_feedback_loop",
+    "strict_mode": false,
+    "summary_compaction": {
+      "fingerprint": "52e7ba7a790abd54f5d5e68b",
+      "max_bytes": 1200,
+      "mode": "compact",
+      "serialized_bytes": 567,
+      "truncated": true,
+      "truncated_fields": [
+        "size_budget_hard_cap"
+      ]
+    },
+    "summary_schema_version": "phase51.2.summary.v1",
+    "td_update": null,
+    "update_applied": null
+  },
+  "after_compact_serialized_bytes": 605,
+  "after_executor_sanitize": {
+    "config_fingerprint": "33206deb94d9487ece562f70",
+    "diagnostics_mode": "verbose",
+    "enabled": true,
+    "engine_version": "phase51.policy_learning_engine.v1",
+    "executor_td_update": null,
+    "mode": "active",
+    "policy_fingerprint": "sample-policy-fp",
+    "rollout_mode": "planner_and_executor_feedback_loop",
+    "strict_mode": false,
+    "summary_compaction": {
+      "fingerprint": "52e7ba7a790abd54f5d5e68b",
+      "max_bytes": 1200,
+      "mode": "compact",
+      "serialized_bytes": 567,
+      "truncated": true,
+      "truncated_fields": [
+        "size_budget_hard_cap"
+      ]
+    },
+    "summary_schema_version": "phase51.2.summary.v1",
+    "td_update": null,
+    "update_applied": null
+  },
+  "after_executor_sanitize_serialized_bytes": 605,
+  "before_excerpt": {
+    "keys": [
+      "adaptive_weight_overrides",
+      "config_fingerprint",
+      "diagnostics_mode",
+      "enabled",
+      "engine_version",
+      "mode",
+      "policy_fingerprint",
+      "policy_ranked_paths",
+      "policy_score_logs",
+      "policy_state",
+      "rollout_mode",
+      "signal_quality_summary",
+      "strict_mode",
+      "summary_schema_version",
+      "summary_views",
+      "teacher_feedback_summary"
+    ],
+    "policy_score_logs_count": 20
+  },
+  "before_serialized_bytes": 25653,
+  "budget_bytes": 1200
+}

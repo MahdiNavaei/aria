@@ -1,0 +1,67 @@
+name: Phase7 Evaluation Harness Gates
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  golden_suite_fast:
+    name: phase7/golden_suite_fast
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+      - name: Run golden fast suite
+        run: python -m aria.cli.main eval run --suite golden --subset fast --ci --output-dir evals/results
+      - name: Upload eval artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase7-golden-fast
+          path: evals/results/*
+
+  subset_eval_gate:
+    name: phase7/subset_eval_gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+      - name: Run subset gate selector
+        run: python scripts/ci/check_phase7_eval_gates.py --repo-root .
+      - name: Upload subset artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase7-subset
+          path: evals/results/*
+
+  deterministic_replay_gate:
+    name: phase7/deterministic_replay_gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+      - name: Generate baseline replay hashes
+        run: python scripts/eval/generate_phase7_baseline.py --repo-root . --manifest evals/golden/baseline_manifest.json
+      - name: Check deterministic replay
+        run: python scripts/ci/check_phase7_deterministic_replay.py --repo-root . --manifest evals/golden/baseline_manifest.json
+      - name: Upload replay diff
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase7-replay-diff
+          path: outputs/master_pipeline_evidence/phase7_replay_diff.json

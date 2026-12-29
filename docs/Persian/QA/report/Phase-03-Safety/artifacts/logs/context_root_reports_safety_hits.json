@@ -1,0 +1,352 @@
+{
+  "files_scanned": 33,
+  "files_with_hits": 30,
+  "keyword_totals": {
+    "allowlist": 51,
+    "hitl": 448,
+    "idempot": 155,
+    "judge": 295,
+    "learning": 351,
+    "policy_wall": 31,
+    "prompt injection": 9,
+    "replay": 157,
+    "rollback": 49,
+    "sandbox": 64,
+    "teacher": 276,
+    "tenant": 10,
+    "tenant_id": 1,
+    "timeout": 217,
+    "websocket": 37
+  },
+  "top_files": [
+    {
+      "keywords": {
+        "hitl": 29,
+        "idempot": 1,
+        "judge": 172,
+        "learning": 98,
+        "replay": 2,
+        "teacher": 173,
+        "timeout": 37
+      },
+      "matches": 512,
+      "path": "ARIA_MASTER_PIPELINE_REPORT.md"
+    },
+    {
+      "keywords": {
+        "allowlist": 11,
+        "hitl": 125,
+        "idempot": 33,
+        "judge": 30,
+        "learning": 62,
+        "policy_wall": 8,
+        "replay": 47,
+        "rollback": 8,
+        "sandbox": 20,
+        "teacher": 30,
+        "tenant": 4,
+        "timeout": 51,
+        "websocket": 15
+      },
+      "matches": 444,
+      "path": "AGENTS.md"
+    },
+    {
+      "keywords": {
+        "hitl": 97,
+        "tenant": 1,
+        "timeout": 48,
+        "websocket": 1
+      },
+      "matches": 147,
+      "path": "HITL_WIRING_HARDENING_REPORT_V2.md"
+    },
+    {
+      "keywords": {
+        "hitl": 83,
+        "idempot": 1,
+        "timeout": 45,
+        "websocket": 12
+      },
+      "matches": 141,
+      "path": "HITL_WIRING_HARDENING_REPORT.md"
+    },
+    {
+      "keywords": {
+        "allowlist": 3,
+        "idempot": 3,
+        "judge": 11,
+        "learning": 61,
+        "replay": 4,
+        "rollback": 16,
+        "sandbox": 6,
+        "teacher": 3
+      },
+      "matches": 107,
+      "path": "PHASE6_LEARNING_ARTIFACTS_ROLLBACKABLE_AUDITABLE_REPORT.md"
+    },
+    {
+      "keywords": {
+        "idempot": 5,
+        "judge": 36,
+        "learning": 11,
+        "replay": 10,
+        "rollback": 1,
+        "teacher": 34,
+        "timeout": 2
+      },
+      "matches": 99,
+      "path": "PHASE3_TEACHER_JUDGE_LOOP_AND_RETRY_ORDERING_REPORT.md"
+    },
+    {
+      "keywords": {
+        "hitl": 23,
+        "idempot": 33,
+        "learning": 1,
+        "prompt injection": 1,
+        "timeout": 9
+      },
+      "matches": 67,
+      "path": "BRAIN_REFACTOR_REPORT_V2.md"
+    },
+    {
+      "keywords": {
+        "allowlist": 10,
+        "learning": 37,
+        "rollback": 2,
+        "sandbox": 9
+      },
+      "matches": 58,
+      "path": "PHASE6_1_LEARNING_PROD_HARDENING_REPORT.md"
+    },
+    {
+      "keywords": {
+        "judge": 6,
+        "learning": 12,
+        "policy_wall": 2,
+        "replay": 31,
+        "teacher": 2,
+        "timeout": 1
+      },
+      "matches": 54,
+      "path": "PHASE7_EVALUATION_HARNESS_AGENTIC_FLOWS_REPORT.md"
+    },
+    {
+      "keywords": {
+        "hitl": 1,
+        "idempot": 16,
+        "judge": 1,
+        "replay": 22,
+        "teacher": 1,
+        "tenant": 2,
+        "tenant_id": 1,
+        "timeout": 3
+      },
+      "matches": 47,
+      "path": "PHASE2_5_RELIABILITY_HARDENING_ADDON_REPORT.md"
+    },
+    {
+      "keywords": {
+        "hitl": 4,
+        "judge": 15,
+        "replay": 7,
+        "sandbox": 3,
+        "teacher": 15,
+        "timeout": 1
+      },
+      "matches": 45,
+      "path": "PHASE8_OBSERVABILITY_OPS_READINESS_REPORT.md"
+    },
+    {
+      "keywords": {
+        "allowlist": 9,
+        "judge": 6,
+        "policy_wall": 20,
+        "prompt injection": 2,
+        "replay": 2,
+        "teacher": 3,
+        "tenant": 1
+      },
+      "matches": 43,
+      "path": "PHASE4_SECURITY_SAFETY_WALL_REPORT.md"
+    },
+    {
+      "keywords": {
+        "hitl": 34,
+        "timeout": 2,
+        "websocket": 6
+      },
+      "matches": 42,
+      "path": "ARIA_HITL_MCP_UI_DIAG_report.md"
+    },
+    {
+      "keywords": {
+        "allowlist": 1,
+        "hitl": 6,
+        "idempot": 23,
+        "prompt injection": 1,
+        "timeout": 5
+      },
+      "matches": 36,
+      "path": "HAND_HARDENING_REPORT_V2.md"
+    },
+    {
+      "keywords": {
+        "hitl": 24,
+        "idempot": 1,
+        "rollback": 4,
+        "timeout": 7
+      },
+      "matches": 36,
+      "path": "PHASE1_REDIS_STATE_HITL_CORRECT_BY_CONSTRUCTION_REPORT.md"
+    },
+    {
+      "keywords": {
+        "idempot": 15,
+        "replay": 17,
+        "tenant": 2,
+        "timeout": 2
+      },
+      "matches": 36,
+      "path": "PHASE2_RELIABILITY_SEMANTICS_RUN_STEP_ACTION_REPORT.md"
+    },
+    {
+      "keywords": {
+        "allowlist": 5,
+        "learning": 25,
+        "sandbox": 5
+      },
+      "matches": 35,
+      "path": "PHASE6_1_DOC_SYNC_REPORT.md"
+    },
+    {
+      "keywords": {
+        "allowlist": 4,
+        "hitl": 1,
+        "judge": 3,
+        "policy_wall": 1,
+        "sandbox": 20
+      },
+      "matches": 29,
+      "path": "PHASE5_TOOLING_SANDBOX_EVIDENCE_REPORT.md"
+    },
+    {
+      "keywords": {
+        "judge": 2,
+        "learning": 19,
+        "rollback": 4,
+        "sandbox": 1,
+        "teacher": 1
+      },
+      "matches": 27,
+      "path": "PHASE6_DOC_SYNC_REPORT.md"
+    },
+    {
+      "keywords": {
+        "allowlist": 1,
+        "idempot": 21,
+        "prompt injection": 2,
+        "timeout": 1
+      },
+      "matches": 25,
+      "path": "HAND_HARDENING_REPORT.md"
+    },
+    {
+      "keywords": {
+        "allowlist": 1,
+        "judge": 5,
+        "learning": 2,
+        "replay": 3,
+        "rollback": 5,
+        "teacher": 6
+      },
+      "matches": 22,
+      "path": "PHASE10_V1_LOAD_SOAK_CANARY_KILLSWITCH_LAUNCH_READINESS_REPORT.md"
+    },
+    {
+      "keywords": {
+        "hitl": 1,
+        "judge": 4,
+        "learning": 4,
+        "rollback": 7,
+        "teacher": 4
+      },
+      "matches": 20,
+      "path": "PHASE9_V1_GOLDEN_PATH_UX_PERMISSIONS_LOAD_CANARY_REPORT.md"
+    },
+    {
+      "keywords": {
+        "hitl": 9,
+        "idempot": 3,
+        "learning": 1,
+        "prompt injection": 3,
+        "timeout": 2
+      },
+      "matches": 18,
+      "path": "BRAIN_REFACTOR_REPORT.md"
+    },
+    {
+      "keywords": {
+        "hitl": 5,
+        "learning": 7,
+        "replay": 2,
+        "websocket": 3
+      },
+      "matches": 17,
+      "path": "README.md"
+    },
+    {
+      "keywords": {
+        "learning": 6,
+        "replay": 9
+      },
+      "matches": 15,
+      "path": "PHASE7_DOC_SYNC_REPORT.md"
+    },
+    {
+      "keywords": {
+        "hitl": 3,
+        "judge": 1,
+        "rollback": 2,
+        "teacher": 1,
+        "timeout": 1
+      },
+      "matches": 8,
+      "path": "PHASE0_SYSTEM_CONTRACT_AND_RELEASE_GATES_REPORT.md"
+    },
+    {
+      "keywords": {
+        "hitl": 3,
+        "learning": 4
+      },
+      "matches": 7,
+      "path": "CODEX_MASTER_PROMPT.md"
+    },
+    {
+      "keywords": {
+        "allowlist": 6
+      },
+      "matches": 6,
+      "path": "PHASE0_HARDENING_ADDENDUM_REPORT.md"
+    },
+    {
+      "keywords": {
+        "judge": 2,
+        "replay": 1,
+        "teacher": 2
+      },
+      "matches": 5,
+      "path": "PHASE8_DOC_SYNC_REPORT.md"
+    },
+    {
+      "keywords": {
+        "judge": 1,
+        "learning": 1,
+        "teacher": 1
+      },
+      "matches": 3,
+      "path": "PHASE9_DOC_SYNC_REPORT.md"
+    }
+  ],
+  "total_matches": 2151
+}

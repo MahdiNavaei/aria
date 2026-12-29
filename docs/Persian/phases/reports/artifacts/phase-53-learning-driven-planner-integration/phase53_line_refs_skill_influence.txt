@@ -1,0 +1,11 @@
+src/aria/core/brain/learning_signal_fusion_phase53.py:213:            "selected_skill_id": str((_as_dict(skill_retrieval.get("decision")).get("selected_skill_id") or "")) or None,
+src/aria/core/brain/learning_driven_planner_phase53.py:192:                "skill_influence_summary_verbose": {**disabled, "decision": {"skill_selected": False, "reason": "phase53_disabled", "can_bypass_gates": False}},
+src/aria/core/brain/learning_driven_planner_phase53.py:193:                "skill_influence_summary_compact": self.compact_summary_for_payload({**disabled, "decision": {"skill_selected": False, "reason": "phase53_disabled", "can_bypass_gates": False}}),
+src/aria/core/brain/learning_driven_planner_phase53.py:244:        skill_selected_id = str(skill_sig.get("selected_skill_id") or "") or None
+src/aria/core/brain/learning_driven_planner_phase53.py:246:        skill_use = bool(self.config.allow_skill_influence and self.config.mode in {"rank_only", "selective_apply"} and skill_selected_id and skill_conf >= float(self.config.thresholds.min_skill_reuse_confidence_for_influence))
+src/aria/core/brain/learning_driven_planner_phase53.py:248:            name="skill_influence_summary",
+src/aria/core/brain/learning_driven_planner_phase53.py:249:            decision={"skill_selected": bool(skill_use and skill_selected_id), "selected_skill_id": skill_selected_id, "reason": ("skill_influence_used_for_ranking" if skill_use else "advisory_or_threshold_guard"), "binding_result": "fallback_to_legacy_planning", "can_bypass_gates": False},
+src/aria/core/brain/learning_driven_planner_phase53.py:341:            "skill_influence_summary_verbose": self.sanitize_summary(skill_verbose) or skill_verbose,
+src/aria/core/brain/learning_driven_planner_phase53.py:342:            "skill_influence_summary_compact": self.sanitize_summary(skill_compact) or skill_compact,
+src/aria/core/brain/learning_driven_planner_phase53.py:381:            "skill_influence_summary_verbose": skill_v if skill_v else None,
+src/aria/core/brain/learning_driven_planner_phase53.py:382:            "skill_influence_summary_compact": self.compact_summary_for_payload(skill_v) if skill_v else None,

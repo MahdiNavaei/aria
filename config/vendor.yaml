@@ -1,0 +1,23 @@
+vendor:
+  aihawk:
+    enabled: true
+    auto_login: false
+    max_applications_per_session: 25
+    apply_delay_seconds: 30
+    easy_apply_only: true
+  skyvern:
+    enabled: true
+    use_for_complex_forms: true
+    vision_model: aria-eye
+    confidence_threshold: 0.8
+    fallback_to_dom: true
+  openadapt:
+    enabled: true
+    recordings_dir: data/recordings
+    auto_learn: true
+    min_recording_steps: 5
+  browser_use:
+    enabled: true
+    headless: false
+    use_for_navigation: true
+    emit_events: true

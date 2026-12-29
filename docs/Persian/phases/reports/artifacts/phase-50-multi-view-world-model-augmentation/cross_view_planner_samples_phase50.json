@@ -1,0 +1,737 @@
+{
+  "plan_id": "f47a2a73-2203-483b-b19d-84be41022436",
+  "selected_first_capability": "web.agent",
+  "multi_view_world_model": {
+    "enabled": true,
+    "mode": "active",
+    "view_list": [
+      "local_agent",
+      "global_state",
+      "external_observer",
+      "latent_system"
+    ],
+    "ranked_path_count": 5,
+    "top_path_id": "candidate_seq_7",
+    "top_cross_view_final_score": 0.27,
+    "top_cross_view_alignment_score": 1.0,
+    "top_prediction_confidence_score": 0.0,
+    "selected_plan_changed_by_cross_view": true,
+    "telemetry_event_names": [
+      "MULTI_VIEW_PREDICTION_STARTED",
+      "MULTI_VIEW_PREDICTION_COMPLETED",
+      "MULTI_VIEW_PREDICTION_COMPLETED",
+      "MULTI_VIEW_PREDICTION_STARTED",
+      "MULTI_VIEW_PREDICTION_COMPLETED",
+      "MULTI_VIEW_PREDICTION_COMPLETED",
+      "MULTI_VIEW_PREDICTION_STARTED",
+      "MULTI_VIEW_PREDICTION_COMPLETED",
+      "MULTI_VIEW_PREDICTION_COMPLETED",
+      "MULTI_VIEW_PREDICTION_STARTED",
+      "MULTI_VIEW_PREDICTION_COMPLETED",
+      "MULTI_VIEW_PREDICTION_COMPLETED",
+      "MULTI_VIEW_PREDICTION_STARTED",
+      "MULTI_VIEW_PREDICTION_COMPLETED",
+      "MULTI_VIEW_PREDICTION_COMPLETED",
+      "CROSS_VIEW_SCORE_EMITTED",
+      "CROSS_VIEW_SCORE_EMITTED",
+      "CROSS_VIEW_SCORE_EMITTED",
+      "CROSS_VIEW_SCORE_EMITTED",
+      "CROSS_VIEW_SCORE_EMITTED"
+    ],
+    "world_model_store_index": {
+      "version": "phase50.multi_view_world_model.v1",
+      "view_count": 4,
+      "transition_count": 24,
+      "per_view_transition_counts": {
+        "external_observer": 6,
+        "global_state": 6,
+        "latent_system": 6,
+        "local_agent": 6
+      },
+      "telemetry_count": 24,
+      "index_fingerprint": "9d518bdd2d2e017cde0c4782"
+    }
+  },
+  "cross_view_summary": {
+    "enabled": true,
+    "mode": "active",
+    "view_list": [
+      "local_agent",
+      "global_state",
+      "external_observer",
+      "latent_system"
+    ],
+    "ranked_path_count": 5,
+    "top_path_id": "candidate_seq_7",
+    "top_cross_view_final_score": 0.27,
+    "top_cross_view_alignment_score": 1.0,
+    "top_prediction_confidence_score": 0.0,
+    "selected_plan_changed_by_cross_view": true,
+    "telemetry_event_names": [
+      "MULTI_VIEW_PREDICTION_STARTED",
+      "MULTI_VIEW_PREDICTION_COMPLETED",
+      "MULTI_VIEW_PREDICTION_COMPLETED",
+      "MULTI_VIEW_PREDICTION_STARTED",
+      "MULTI_VIEW_PREDICTION_COMPLETED",
+      "MULTI_VIEW_PREDICTION_COMPLETED",
+      "MULTI_VIEW_PREDICTION_STARTED",
+      "MULTI_VIEW_PREDICTION_COMPLETED",
+      "MULTI_VIEW_PREDICTION_COMPLETED",
+      "MULTI_VIEW_PREDICTION_STARTED",
+      "MULTI_VIEW_PREDICTION_COMPLETED",
+      "MULTI_VIEW_PREDICTION_COMPLETED",
+      "MULTI_VIEW_PREDICTION_STARTED",
+      "MULTI_VIEW_PREDICTION_COMPLETED",
+      "MULTI_VIEW_PREDICTION_COMPLETED",
+      "CROSS_VIEW_SCORE_EMITTED",
+      "CROSS_VIEW_SCORE_EMITTED",
+      "CROSS_VIEW_SCORE_EMITTED",
+      "CROSS_VIEW_SCORE_EMITTED",
+      "CROSS_VIEW_SCORE_EMITTED"
+    ]
+  },
+  "cross_view_ranked_paths_top5": [
+    {
+      "path_id": "candidate_seq_7",
+      "rank": 1,
+      "score": 1.95,
+      "semantic_success_likelihood": 0.5,
+      "unified_failure_risk": 0.5,
+      "structural_drift_risk": 0.5,
+      "environment_effect_score": 0.5,
+      "observable_effect_confidence": 0.5,
+      "observable_state_diff_significance": 0.5,
+      "memory_similarity": 1.0,
+      "candidate_kind": "plan",
+      "source": "world_model_candidate",
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.agent",
+          "parameters": {
+            "instruction": "Use the website's navigation/search to open the exact product page described in the goal below.\nGOAL:\nOpen https://digikala.com and extract seller offers into excel output file\n\nDo not extract sellers yet. If multiple variants exist, choose the exact match."
+          },
+          "intent": "Search within the website and open the exact target product page"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.navigate",
+          "parameters": {
+            "url": "https://digikala.com"
+          },
+          "intent": "Navigate to the user-requested website"
+        },
+        {
+          "kind": "capability",
+          "capability": "brain.verify_product_page",
+          "parameters": {},
+          "intent": "Verify the opened page matches the exact requested product variant"
+        },
+        {
+          "kind": "capability",
+          "capability": "brain.discover_seller_area",
+          "parameters": {},
+          "intent": "Discover the multi-seller area and ensure it is visible"
+        },
+        {
+          "kind": "capability",
+          "capability": "brain.extract_and_persist_offers",
+          "parameters": {},
+          "intent": "Extract seller offers, normalize prices, and persist crash-safe partial results"
+        },
+        {
+          "kind": "capability",
+          "capability": "brain.validate_offers",
+          "parameters": {},
+          "intent": "Validate extracted offers and exclude invalid rows"
+        }
+      ],
+      "prefix_overlap": 1.0,
+      "prediction_confidence": 0.75,
+      "prediction_uncertainty": 0.25,
+      "high_level_score": 0.6,
+      "mid_level_score": 0.65,
+      "low_level_score": 0.5,
+      "hierarchical_composite_score": 0.4875,
+      "high_level_refs": [
+        "high_0"
+      ],
+      "mid_level_refs": [
+        "mid_0"
+      ],
+      "low_level_refs": [
+        "low_0",
+        "low_1",
+        "low_2",
+        "low_3",
+        "low_4",
+        "low_5"
+      ],
+      "hierarchical_rank": 1,
+      "local_view_score": 0.45,
+      "global_view_score": 0.45,
+      "cross_view_alignment_score": 1.0,
+      "prediction_confidence_score": 0.0,
+      "worst_case_outcome_score": 0.45,
+      "average_prediction_outcome_score": 0.45,
+      "cross_view_final_score": 0.27,
+      "cross_view_score_summary": {
+        "local_view_score": 0.45,
+        "global_view_score": 0.45,
+        "cross_view_alignment_score": 1.0,
+        "prediction_confidence_score": 0.0,
+        "worst_case_outcome_score": 0.45,
+        "average_prediction_outcome_score": 0.45,
+        "confidence_penalty": 0.0,
+        "uncertainty_penalty": 1.0,
+        "final_score": 0.27,
+        "weights": {
+          "local_view": 0.35,
+          "global_view": 0.25,
+          "cross_view_alignment": 0.2,
+          "worst_case": 0.1,
+          "average_outcome": 0.1
+        },
+        "score_fingerprint": "728c1e38dc82362c65e1ad7a"
+      },
+      "cross_view_simulation": {
+        "cross_view_alignment_score": 1.0,
+        "prediction_confidence_score": 0.0,
+        "single_view_mode": true,
+        "fallback": {
+          "applied": true,
+          "type": "use_single_view_simulation",
+          "selected_view_id": "local_agent",
+          "threshold": 0.2,
+          "reason": "prediction_confidence_below_threshold"
+        },
+        "view_list": [
+          "local_agent",
+          "global_state",
+          "external_observer",
+          "latent_system"
+        ]
+      },
+      "cross_view_rank": 1
+    },
+    {
+      "path_id": "candidate_current",
+      "rank": 2,
+      "score": 1.65,
+      "semantic_success_likelihood": 0.5,
+      "unified_failure_risk": 0.5,
+      "structural_drift_risk": 0.5,
+      "environment_effect_score": 0.5,
+      "observable_effect_confidence": 0.5,
+      "observable_state_diff_significance": 0.5,
+      "memory_similarity": 0.0,
+      "candidate_kind": "plan",
+      "source": "planner_current",
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.navigate",
+          "parameters": {
+            "url": "https://digikala.com"
+          },
+          "intent": "Navigate to the user-requested website"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.agent",
+          "parameters": {
+            "instruction": "Use the website's navigation/search to open the exact product page described in the goal below.\nGOAL:\nOpen https://digikala.com and extract seller offers into excel output file\n\nDo not extract sellers yet. If multiple variants exist, choose the exact match."
+          },
+          "intent": "Search within the website and open the exact target product page"
+        },
+        {
+          "kind": "capability",
+          "capability": "brain.verify_product_page",
+          "parameters": {},
+          "intent": "Verify the opened page matches the exact requested product variant"
+        },
+        {
+          "kind": "capability",
+          "capability": "brain.discover_seller_area",
+          "parameters": {},
+          "intent": "Discover the multi-seller area and ensure it is visible"
+        },
+        {
+          "kind": "capability",
+          "capability": "brain.extract_and_persist_offers",
+          "parameters": {},
+          "intent": "Extract seller offers, normalize prices, and persist crash-safe partial results"
+        },
+        {
+          "kind": "capability",
+          "capability": "brain.validate_offers",
+          "parameters": {},
+          "intent": "Validate extracted offers and exclude invalid rows"
+        },
+        {
+          "kind": "capability",
+          "capability": "brain.write_excel",
+          "parameters": {},
+          "intent": "Write validated offers to Excel on the resolved Desktop path"
+        },
+        {
+          "kind": "capability",
+          "capability": "brain.verify_learning_pipeline",
+          "parameters": {},
+          "intent": "Verify learning persistence + retrieval + application across Redis/Kafka/Qdrant"
+        }
+      ],
+      "prefix_overlap": 0.0,
+      "prediction_confidence": 0.25,
+      "prediction_uncertainty": 0.75,
+      "high_level_score": 0.4,
+      "mid_level_score": 0.35,
+      "low_level_score": 0.5,
+      "hierarchical_composite_score": 0.0125,
+      "high_level_refs": [],
+      "mid_level_refs": [],
+      "low_level_refs": [
+        "low_0",
+        "low_1",
+        "low_2",
+        "low_3",
+        "low_4",
+        "low_5"
+      ],
+      "hierarchical_rank": 2,
+      "local_view_score": 0.45,
+      "global_view_score": 0.45,
+      "cross_view_alignment_score": 1.0,
+      "prediction_confidence_score": 0.0,
+      "worst_case_outcome_score": 0.45,
+      "average_prediction_outcome_score": 0.45,
+      "cross_view_final_score": 0.27,
+      "cross_view_score_summary": {
+        "local_view_score": 0.45,
+        "global_view_score": 0.45,
+        "cross_view_alignment_score": 1.0,
+        "prediction_confidence_score": 0.0,
+        "worst_case_outcome_score": 0.45,
+        "average_prediction_outcome_score": 0.45,
+        "confidence_penalty": 0.0,
+        "uncertainty_penalty": 1.0,
+        "final_score": 0.27,
+        "weights": {
+          "local_view": 0.35,
+          "global_view": 0.25,
+          "cross_view_alignment": 0.2,
+          "worst_case": 0.1,
+          "average_outcome": 0.1
+        },
+        "score_fingerprint": "728c1e38dc82362c65e1ad7a"
+      },
+      "cross_view_simulation": {
+        "cross_view_alignment_score": 1.0,
+        "prediction_confidence_score": 0.0,
+        "single_view_mode": true,
+        "fallback": {
+          "applied": true,
+          "type": "use_single_view_simulation",
+          "selected_view_id": "local_agent",
+          "threshold": 0.2,
+          "reason": "prediction_confidence_below_threshold"
+        },
+        "view_list": [
+          "local_agent",
+          "global_state",
+          "external_observer",
+          "latent_system"
+        ]
+      },
+      "cross_view_rank": 2
+    },
+    {
+      "path_id": "candidate_seq_1",
+      "rank": 3,
+      "score": 1.65,
+      "semantic_success_likelihood": 0.5,
+      "unified_failure_risk": 0.5,
+      "structural_drift_risk": 0.5,
+      "environment_effect_score": 0.5,
+      "observable_effect_confidence": 0.5,
+      "observable_state_diff_significance": 0.5,
+      "memory_similarity": 0.0,
+      "candidate_kind": "plan",
+      "source": "world_model_candidate",
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.navigate",
+          "parameters": {
+            "url": "https://digikala.com"
+          },
+          "intent": "Navigate to the user-requested website"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.agent",
+          "parameters": {
+            "instruction": "Use the website's navigation/search to open the exact product page described in the goal below.\nGOAL:\nOpen https://digikala.com and extract seller offers into excel output file\n\nDo not extract sellers yet. If multiple variants exist, choose the exact match."
+          },
+          "intent": "Search within the website and open the exact target product page"
+        },
+        {
+          "kind": "capability",
+          "capability": "brain.verify_product_page",
+          "parameters": {},
+          "intent": "Verify the opened page matches the exact requested product variant"
+        },
+        {
+          "kind": "capability",
+          "capability": "brain.discover_seller_area",
+          "parameters": {},
+          "intent": "Discover the multi-seller area and ensure it is visible"
+        },
+        {
+          "kind": "capability",
+          "capability": "brain.extract_and_persist_offers",
+          "parameters": {},
+          "intent": "Extract seller offers, normalize prices, and persist crash-safe partial results"
+        },
+        {
+          "kind": "capability",
+          "capability": "brain.validate_offers",
+          "parameters": {},
+          "intent": "Validate extracted offers and exclude invalid rows"
+        }
+      ],
+      "prefix_overlap": 0.0,
+      "prediction_confidence": 0.25,
+      "prediction_uncertainty": 0.75,
+      "high_level_score": 0.4,
+      "mid_level_score": 0.35,
+      "low_level_score": 0.5,
+      "hierarchical_composite_score": 0.0125,
+      "high_level_refs": [],
+      "mid_level_refs": [],
+      "low_level_refs": [
+        "low_0",
+        "low_1",
+        "low_2",
+        "low_3",
+        "low_4",
+        "low_5"
+      ],
+      "hierarchical_rank": 3,
+      "local_view_score": 0.45,
+      "global_view_score": 0.45,
+      "cross_view_alignment_score": 1.0,
+      "prediction_confidence_score": 0.0,
+      "worst_case_outcome_score": 0.45,
+      "average_prediction_outcome_score": 0.45,
+      "cross_view_final_score": 0.27,
+      "cross_view_score_summary": {
+        "local_view_score": 0.45,
+        "global_view_score": 0.45,
+        "cross_view_alignment_score": 1.0,
+        "prediction_confidence_score": 0.0,
+        "worst_case_outcome_score": 0.45,
+        "average_prediction_outcome_score": 0.45,
+        "confidence_penalty": 0.0,
+        "uncertainty_penalty": 1.0,
+        "final_score": 0.27,
+        "weights": {
+          "local_view": 0.35,
+          "global_view": 0.25,
+          "cross_view_alignment": 0.2,
+          "worst_case": 0.1,
+          "average_outcome": 0.1
+        },
+        "score_fingerprint": "728c1e38dc82362c65e1ad7a"
+      },
+      "cross_view_simulation": {
+        "cross_view_alignment_score": 1.0,
+        "prediction_confidence_score": 0.0,
+        "single_view_mode": true,
+        "fallback": {
+          "applied": true,
+          "type": "use_single_view_simulation",
+          "selected_view_id": "local_agent",
+          "threshold": 0.2,
+          "reason": "prediction_confidence_below_threshold"
+        },
+        "view_list": [
+          "local_agent",
+          "global_state",
+          "external_observer",
+          "latent_system"
+        ]
+      },
+      "cross_view_rank": 3
+    },
+    {
+      "path_id": "candidate_seq_2",
+      "rank": 4,
+      "score": 1.65,
+      "semantic_success_likelihood": 0.5,
+      "unified_failure_risk": 0.5,
+      "structural_drift_risk": 0.5,
+      "environment_effect_score": 0.5,
+      "observable_effect_confidence": 0.5,
+      "observable_state_diff_significance": 0.5,
+      "memory_similarity": 0.0,
+      "candidate_kind": "plan",
+      "source": "world_model_candidate",
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.navigate",
+          "parameters": {
+            "url": "https://digikala.com"
+          },
+          "intent": "Navigate to the user-requested website"
+        }
+      ],
+      "prefix_overlap": 0.0,
+      "prediction_confidence": 0.25,
+      "prediction_uncertainty": 0.75,
+      "high_level_score": 0.4,
+      "mid_level_score": 0.35,
+      "low_level_score": 0.5,
+      "hierarchical_composite_score": 0.0125,
+      "high_level_refs": [],
+      "mid_level_refs": [],
+      "low_level_refs": [
+        "low_1"
+      ],
+      "hierarchical_rank": 4,
+      "local_view_score": 0.45,
+      "global_view_score": 0.45,
+      "cross_view_alignment_score": 1.0,
+      "prediction_confidence_score": 0.0,
+      "worst_case_outcome_score": 0.45,
+      "average_prediction_outcome_score": 0.45,
+      "cross_view_final_score": 0.27,
+      "cross_view_score_summary": {
+        "local_view_score": 0.45,
+        "global_view_score": 0.45,
+        "cross_view_alignment_score": 1.0,
+        "prediction_confidence_score": 0.0,
+        "worst_case_outcome_score": 0.45,
+        "average_prediction_outcome_score": 0.45,
+        "confidence_penalty": 0.0,
+        "uncertainty_penalty": 1.0,
+        "final_score": 0.27,
+        "weights": {
+          "local_view": 0.35,
+          "global_view": 0.25,
+          "cross_view_alignment": 0.2,
+          "worst_case": 0.1,
+          "average_outcome": 0.1
+        },
+        "score_fingerprint": "728c1e38dc82362c65e1ad7a"
+      },
+      "cross_view_simulation": {
+        "cross_view_alignment_score": 1.0,
+        "prediction_confidence_score": 0.0,
+        "single_view_mode": true,
+        "fallback": {
+          "applied": true,
+          "type": "use_single_view_simulation",
+          "selected_view_id": "local_agent",
+          "threshold": 0.2,
+          "reason": "prediction_confidence_below_threshold"
+        },
+        "view_list": [
+          "local_agent",
+          "global_state",
+          "external_observer",
+          "latent_system"
+        ]
+      },
+      "cross_view_rank": 4
+    },
+    {
+      "path_id": "candidate_seq_3",
+      "rank": 5,
+      "score": 1.65,
+      "semantic_success_likelihood": 0.5,
+      "unified_failure_risk": 0.5,
+      "structural_drift_risk": 0.5,
+      "environment_effect_score": 0.5,
+      "observable_effect_confidence": 0.5,
+      "observable_state_diff_significance": 0.5,
+      "memory_similarity": 0.0,
+      "candidate_kind": "plan",
+      "source": "world_model_candidate",
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.navigate",
+          "parameters": {
+            "url": "https://digikala.com"
+          },
+          "intent": "Navigate to the user-requested website"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.agent",
+          "parameters": {
+            "instruction": "Use the website's navigation/search to open the exact product page described in the goal below.\nGOAL:\nOpen https://digikala.com and extract seller offers into excel output file\n\nDo not extract sellers yet. If multiple variants exist, choose the exact match."
+          },
+          "intent": "Search within the website and open the exact target product page"
+        }
+      ],
+      "prefix_overlap": 0.0,
+      "prediction_confidence": 0.25,
+      "prediction_uncertainty": 0.75,
+      "high_level_score": 0.4,
+      "mid_level_score": 0.35,
+      "low_level_score": 0.5,
+      "hierarchical_composite_score": 0.0125,
+      "high_level_refs": [],
+      "mid_level_refs": [],
+      "low_level_refs": [
+        "low_0",
+        "low_1"
+      ],
+      "hierarchical_rank": 5,
+      "local_view_score": 0.45,
+      "global_view_score": 0.45,
+      "cross_view_alignment_score": 1.0,
+      "prediction_confidence_score": 0.0,
+      "worst_case_outcome_score": 0.45,
+      "average_prediction_outcome_score": 0.45,
+      "cross_view_final_score": 0.27,
+      "cross_view_score_summary": {
+        "local_view_score": 0.45,
+        "global_view_score": 0.45,
+        "cross_view_alignment_score": 1.0,
+        "prediction_confidence_score": 0.0,
+        "worst_case_outcome_score": 0.45,
+        "average_prediction_outcome_score": 0.45,
+        "confidence_penalty": 0.0,
+        "uncertainty_penalty": 1.0,
+        "final_score": 0.27,
+        "weights": {
+          "local_view": 0.35,
+          "global_view": 0.25,
+          "cross_view_alignment": 0.2,
+          "worst_case": 0.1,
+          "average_outcome": 0.1
+        },
+        "score_fingerprint": "728c1e38dc82362c65e1ad7a"
+      },
+      "cross_view_simulation": {
+        "cross_view_alignment_score": 1.0,
+        "prediction_confidence_score": 0.0,
+        "single_view_mode": true,
+        "fallback": {
+          "applied": true,
+          "type": "use_single_view_simulation",
+          "selected_view_id": "local_agent",
+          "threshold": 0.2,
+          "reason": "prediction_confidence_below_threshold"
+        },
+        "view_list": [
+          "local_agent",
+          "global_state",
+          "external_observer",
+          "latent_system"
+        ]
+      },
+      "cross_view_rank": 5
+    }
+  ],
+  "cross_view_score_logs_top5": [
+    {
+      "event_name": "CROSS_VIEW_SCORE_EMITTED",
+      "path_id": "candidate_seq_7",
+      "view_scores": {
+        "local_view_score": 0.45,
+        "global_view_score": 0.45,
+        "cross_view_alignment_score": 1.0,
+        "prediction_confidence_score": 0.0
+      },
+      "final_score": 0.27,
+      "fallback_applied": null
+    },
+    {
+      "event_name": "CROSS_VIEW_SCORE_EMITTED",
+      "path_id": "candidate_current",
+      "view_scores": {
+        "local_view_score": 0.45,
+        "global_view_score": 0.45,
+        "cross_view_alignment_score": 1.0,
+        "prediction_confidence_score": 0.0
+      },
+      "final_score": 0.27,
+      "fallback_applied": null
+    },
+    {
+      "event_name": "CROSS_VIEW_SCORE_EMITTED",
+      "path_id": "candidate_seq_1",
+      "view_scores": {
+        "local_view_score": 0.45,
+        "global_view_score": 0.45,
+        "cross_view_alignment_score": 1.0,
+        "prediction_confidence_score": 0.0
+      },
+      "final_score": 0.27,
+      "fallback_applied": null
+    },
+    {
+      "event_name": "CROSS_VIEW_SCORE_EMITTED",
+      "path_id": "candidate_seq_2",
+      "view_scores": {
+        "local_view_score": 0.45,
+        "global_view_score": 0.45,
+        "cross_view_alignment_score": 1.0,
+        "prediction_confidence_score": 0.0
+      },
+      "final_score": 0.27,
+      "fallback_applied": null
+    },
+    {
+      "event_name": "CROSS_VIEW_SCORE_EMITTED",
+      "path_id": "candidate_seq_3",
+      "view_scores": {
+        "local_view_score": 0.45,
+        "global_view_score": 0.45,
+        "cross_view_alignment_score": 1.0,
+        "prediction_confidence_score": 0.0
+      },
+      "final_score": 0.27,
+      "fallback_applied": null
+    }
+  ],
+  "world_model_planner_api": {
+    "enabled": true,
+    "interface_version": "phase49.hierarchical.world_model_planner_api.v1",
+    "inputs": {
+      "current_state_summary_fields": [],
+      "world_memory_present": true,
+      "long_horizon_steps": 6,
+      "max_hierarchical_candidates": 8
+    },
+    "simulation_trace_schema": {
+      "trajectory_fingerprint": "str",
+      "horizon": "int",
+      "predicted_semantic_success_likelihood": "float[0..1]",
+      "predicted_failure_risk": "float[0..1]"
+    },
+    "score_propagation_schema": {
+      "high_level": "list[node.score_propagation]",
+      "mid_level": "list[node.score_propagation]",
+      "low_level": "list[node.score_propagation]",
+      "best_hierarchical_path": "dict"
+    },
+    "outputs": {
+      "phase48_ranked_plan_list_count": 5,
+      "phase48_rank_scores_count": 5
+    },
+    "phase50_cross_view_interface_version": "phase50.cross_view_engine.v1",
+    "cross_view_enabled": true,
+    "cross_view_views": [
+      "local_agent",
+      "global_state",
+      "external_observer",
+      "latent_system"
+    ]
+  }
+}

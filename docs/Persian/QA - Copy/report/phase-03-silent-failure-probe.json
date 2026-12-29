@@ -1,0 +1,20 @@
+{
+  "generated_utc": "2026-02-20T08:52:58Z",
+  "targeted_checks": [
+    {
+      "test": "tests/unit/core/brain/test_graph_resilience.py::test_respond_only_reaches_session_ended",
+      "exit_code": 0
+    },
+    {
+      "test": "tests/unit/hitl/test_timeout_worker.py::test_enforce_expired_hitl_marks_status_and_emits_events",
+      "exit_code": 0
+    },
+    {
+      "test": "tests/integration/test_websocket.py::test_websocket_reconnect_receives_status_snapshot",
+      "exit_code": 0
+    }
+  ],
+  "targeted_failed": 0,
+  "phase03_suite_contains_failed": false,
+  "regression_suite_contains_failed": false
+}

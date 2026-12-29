@@ -1,0 +1,5 @@
+[
+  {"capability":"web.navigate","risk_class":"external_navigation","governance_entry_point":"HandExecutor.execute","policy_rbac_trust":"runtime policy/trust paths present","hitl_support":true,"evidence_emitted":true,"tested":false,"audit_status":"not independently audited"},
+  {"capability":"cursor.edit","risk_class":"local_write","governance_entry_point":"HandExecutor.execute","policy_rbac_trust":"runtime policy/trust paths present","hitl_support":true,"evidence_emitted":true,"tested":false,"audit_status":"not independently audited"},
+  {"capability":"cursor.run_command","risk_class":"command_execution","governance_entry_point":"HandExecutor.execute","policy_rbac_trust":"runtime policy/trust paths present","hitl_support":true,"evidence_emitted":true,"tested":false,"audit_status":"not independently audited"}
+]

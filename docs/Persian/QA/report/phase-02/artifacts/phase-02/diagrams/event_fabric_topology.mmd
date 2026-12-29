@@ -1,0 +1,12 @@
+flowchart LR
+  Brain[Brain Graph] -->|session.* / assistant.message| SessionTopic[session.lifecycle.v1]
+  HITL[HITL Node/Worker] -->|human.* / hitl.expired| HumanTopic[human.action.v1]
+  Hand[Hand Executor] -->|execution.*| HandTopic[hand.execution.v1]
+  Eye[Eye Adapter] -->|perception.*| EyeTopic[eye.perception.v1]
+  SessionTopic --> WS[WebSocket Server]
+  HumanTopic --> WS
+  HandTopic --> Consumers[Kafka Consumers]
+  EyeTopic --> WS
+  Consumers --> DLQ[dlq.v1]
+  Redis[(Redis StateStore)] --> HITL
+  Redis --> WS

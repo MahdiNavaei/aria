@@ -1,0 +1,68 @@
+[
+  {
+    "ts": "2026-02-25T17:01:32.606918+00:00",
+    "call_id": "call_cad8bb14abf7",
+    "capability": "web.navigate",
+    "step_id": "step_1",
+    "session_id": "scenario-2-daeb048d2a",
+    "injected_flags": {
+      "judge_approved": true,
+      "phase2_approved": true
+    }
+  },
+  {
+    "ts": "2026-02-25T17:01:38.431561+00:00",
+    "call_id": "call_aae4ceab71aa",
+    "capability": "web.agent",
+    "step_id": "step_2",
+    "session_id": "scenario-2-daeb048d2a",
+    "injected_flags": {
+      "judge_approved": true,
+      "phase2_approved": true
+    }
+  },
+  {
+    "ts": "2026-02-25T17:07:58.128372+00:00",
+    "call_id": "call_341e1a766db9",
+    "capability": "web.navigate",
+    "step_id": "step_1",
+    "session_id": "scenario-2-daeb048d2a",
+    "injected_flags": {
+      "judge_approved": true,
+      "phase2_approved": true
+    }
+  },
+  {
+    "ts": "2026-02-25T17:09:27.064815+00:00",
+    "call_id": "call_21335906f6af",
+    "capability": "web.navigate",
+    "step_id": "step_1",
+    "session_id": "scenario-2-daeb048d2a",
+    "injected_flags": {
+      "judge_approved": true,
+      "phase2_approved": true
+    }
+  },
+  {
+    "ts": "2026-02-25T17:12:28.014691+00:00",
+    "call_id": "call_95f54d9752de",
+    "capability": "web.navigate",
+    "step_id": "step_1",
+    "session_id": "scenario-2-daeb048d2a",
+    "injected_flags": {
+      "judge_approved": true,
+      "phase2_approved": true
+    }
+  },
+  {
+    "ts": "2026-02-25T17:14:06.592924+00:00",
+    "call_id": "call_a41f5b4eeb11",
+    "capability": "web.navigate",
+    "step_id": "step_1",
+    "session_id": "scenario-2-daeb048d2a",
+    "injected_flags": {
+      "judge_approved": true,
+      "phase2_approved": true
+    }
+  }
+]

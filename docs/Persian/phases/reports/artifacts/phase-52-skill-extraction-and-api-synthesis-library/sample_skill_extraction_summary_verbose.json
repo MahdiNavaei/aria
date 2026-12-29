@@ -1,0 +1,629 @@
+{
+  "candidates": [
+    {
+      "action_pattern": [
+        {
+          "capability": "web.extract",
+          "parameter_binding_keys": [
+            "instruction"
+          ],
+          "parameter_schema": {
+            "properties": {
+              "instruction": {
+                "len_bucket": "short",
+                "placeholder": "<instruction>",
+                "type": "str"
+              }
+            },
+            "required_keys": [
+              "instruction"
+            ],
+            "schema_fingerprint": "c724aa509f4e84fb0fd28d1b",
+            "type": "object"
+          }
+        }
+      ],
+      "anti_bot_sources": 0,
+      "capability_sequence": [
+        "web.extract"
+      ],
+      "domain": "web",
+      "drift_scores": [
+        0.1
+      ],
+      "evidence_refs": [
+        {
+          "indices": [
+            1
+          ],
+          "source": "execution_history",
+          "step_ids": [
+            "s2"
+          ],
+          "window_fingerprint": "d6145b0b88d30c38"
+        }
+      ],
+      "failure_count": 0,
+      "failure_types": {},
+      "input_schema": {
+        "properties": {
+          "instruction": {
+            "len_bucket": "short",
+            "placeholder": "<instruction>",
+            "type": "str"
+          }
+        },
+        "required_keys": [
+          "instruction"
+        ],
+        "schema_fingerprint": "c724aa509f4e84fb0fd28d1b",
+        "type": "object"
+      },
+      "intent_signature": "web:web.extract:drift_report,offers,semantic_score,semantic_success,state_diff_report",
+      "output_schema": {
+        "properties": {
+          "drift_report": {
+            "keys": [
+              "drift_kind",
+              "significance_score"
+            ],
+            "type": "object"
+          },
+          "offers": {
+            "item_types": [
+              "dict"
+            ],
+            "len": 1,
+            "type": "list"
+          },
+          "semantic_score": {
+            "placeholder": "<semantic_score>",
+            "type": "float"
+          },
+          "semantic_success": {
+            "type": "bool"
+          },
+          "state_diff_report": {
+            "keys": [
+              "diff_type",
+              "effect_occurred",
+              "significance_score"
+            ],
+            "type": "object"
+          },
+          "unified_failure_type": {
+            "len_bucket": "short",
+            "placeholder": "<unified_failure_type>",
+            "type": "str"
+          }
+        },
+        "required_keys": [
+          "drift_report",
+          "offers",
+          "semantic_score",
+          "semantic_success",
+          "state_diff_report",
+          "unified_failure_type"
+        ],
+        "schema_fingerprint": "e40bcdf4697d7065b8874112",
+        "type": "object"
+      },
+      "pattern_key": "59b5cb8e107b481a3146ca8f2a1e",
+      "policy_violation_sources": 0,
+      "semantic_score_sum": 1.0,
+      "semantic_success_sum": 1.0,
+      "skill_type": "atomic",
+      "success_count": 1,
+      "trust_violation_sources": 0
+    },
+    {
+      "action_pattern": [
+        {
+          "capability": "web.extract",
+          "parameter_binding_keys": [
+            "instruction"
+          ],
+          "parameter_schema": {
+            "properties": {
+              "instruction": {
+                "len_bucket": "short",
+                "placeholder": "<instruction>",
+                "type": "str"
+              }
+            },
+            "required_keys": [
+              "instruction"
+            ],
+            "schema_fingerprint": "c724aa509f4e84fb0fd28d1b",
+            "type": "object"
+          }
+        }
+      ],
+      "anti_bot_sources": 0,
+      "capability_sequence": [
+        "web.extract"
+      ],
+      "domain": "web",
+      "drift_scores": [
+        0.0
+      ],
+      "evidence_refs": [
+        {
+          "indices": [
+            3
+          ],
+          "source": "execution_history",
+          "step_ids": [
+            "runtime_3"
+          ],
+          "window_fingerprint": "fcc4bdd34aa2b409"
+        }
+      ],
+      "failure_count": 0,
+      "failure_types": {},
+      "input_schema": {
+        "properties": {
+          "instruction": {
+            "len_bucket": "short",
+            "placeholder": "<instruction>",
+            "type": "str"
+          }
+        },
+        "required_keys": [
+          "instruction"
+        ],
+        "schema_fingerprint": "c724aa509f4e84fb0fd28d1b",
+        "type": "object"
+      },
+      "intent_signature": "web:web.extract:offers,semantic_score,semantic_success,unified_failure_type",
+      "output_schema": {
+        "properties": {
+          "offers": {
+            "item_types": [
+              "dict"
+            ],
+            "len": 1,
+            "type": "list"
+          },
+          "semantic_score": {
+            "placeholder": "<semantic_score>",
+            "type": "float"
+          },
+          "semantic_success": {
+            "type": "bool"
+          },
+          "unified_failure_type": {
+            "len_bucket": "short",
+            "placeholder": "<unified_failure_type>",
+            "type": "str"
+          }
+        },
+        "required_keys": [
+          "offers",
+          "semantic_score",
+          "semantic_success",
+          "unified_failure_type"
+        ],
+        "schema_fingerprint": "e8aee9be0aaf88ace89e999c",
+        "type": "object"
+      },
+      "pattern_key": "a7a6d66ef76cecc30f5de14a63b2",
+      "policy_violation_sources": 0,
+      "semantic_score_sum": 1.0,
+      "semantic_success_sum": 1.0,
+      "skill_type": "atomic",
+      "success_count": 1,
+      "trust_violation_sources": 0
+    },
+    {
+      "action_pattern": [
+        {
+          "capability": "web.navigate",
+          "parameter_binding_keys": [
+            "url"
+          ],
+          "parameter_schema": {
+            "properties": {
+              "url": {
+                "placeholder": "<url>",
+                "type": "url"
+              }
+            },
+            "required_keys": [
+              "url"
+            ],
+            "schema_fingerprint": "30e727efdc1f18a92518ed36",
+            "type": "object"
+          }
+        },
+        {
+          "capability": "web.extract",
+          "parameter_binding_keys": [
+            "instruction"
+          ],
+          "parameter_schema": {
+            "properties": {
+              "instruction": {
+                "len_bucket": "short",
+                "placeholder": "<instruction>",
+                "type": "str"
+              }
+            },
+            "required_keys": [
+              "instruction"
+            ],
+            "schema_fingerprint": "c724aa509f4e84fb0fd28d1b",
+            "type": "object"
+          }
+        }
+      ],
+      "anti_bot_sources": 0,
+      "capability_sequence": [
+        "web.navigate",
+        "web.extract"
+      ],
+      "domain": "web",
+      "drift_scores": [
+        0.1
+      ],
+      "evidence_refs": [
+        {
+          "indices": [
+            0,
+            1
+          ],
+          "source": "execution_history",
+          "step_ids": [
+            "s1",
+            "s2"
+          ],
+          "window_fingerprint": "06394624f2cd704e"
+        }
+      ],
+      "failure_count": 0,
+      "failure_types": {},
+      "input_schema": {
+        "properties": {
+          "url": {
+            "placeholder": "<url>",
+            "type": "url"
+          }
+        },
+        "required_keys": [
+          "url"
+        ],
+        "schema_fingerprint": "30e727efdc1f18a92518ed36",
+        "type": "object"
+      },
+      "intent_signature": "web:web.navigate->web.extract:drift_report,offers,semantic_score,semantic_success,state_diff_report",
+      "output_schema": {
+        "properties": {
+          "drift_report": {
+            "keys": [
+              "drift_kind",
+              "significance_score"
+            ],
+            "type": "object"
+          },
+          "offers": {
+            "item_types": [
+              "dict"
+            ],
+            "len": 1,
+            "type": "list"
+          },
+          "semantic_score": {
+            "placeholder": "<semantic_score>",
+            "type": "float"
+          },
+          "semantic_success": {
+            "type": "bool"
+          },
+          "state_diff_report": {
+            "keys": [
+              "diff_type",
+              "effect_occurred",
+              "significance_score"
+            ],
+            "type": "object"
+          },
+          "unified_failure_type": {
+            "len_bucket": "short",
+            "placeholder": "<unified_failure_type>",
+            "type": "str"
+          }
+        },
+        "required_keys": [
+          "drift_report",
+          "offers",
+          "semantic_score",
+          "semantic_success",
+          "state_diff_report",
+          "unified_failure_type"
+        ],
+        "schema_fingerprint": "e40bcdf4697d7065b8874112",
+        "type": "object"
+      },
+      "pattern_key": "a0822932b73b18193e5b6db2fcb8",
+      "policy_violation_sources": 0,
+      "semantic_score_sum": 1.0,
+      "semantic_success_sum": 1.0,
+      "skill_type": "composite",
+      "success_count": 1,
+      "trust_violation_sources": 0
+    },
+    {
+      "action_pattern": [
+        {
+          "capability": "web.navigate",
+          "parameter_binding_keys": [
+            "url"
+          ],
+          "parameter_schema": {
+            "properties": {
+              "url": {
+                "placeholder": "<url>",
+                "type": "url"
+              }
+            },
+            "required_keys": [
+              "url"
+            ],
+            "schema_fingerprint": "30e727efdc1f18a92518ed36",
+            "type": "object"
+          }
+        }
+      ],
+      "anti_bot_sources": 0,
+      "capability_sequence": [
+        "web.navigate"
+      ],
+      "domain": "web",
+      "drift_scores": [
+        0.1
+      ],
+      "evidence_refs": [
+        {
+          "indices": [
+            0
+          ],
+          "source": "execution_history",
+          "step_ids": [
+            "s1"
+          ],
+          "window_fingerprint": "90afadf3c4de0eae"
+        }
+      ],
+      "failure_count": 0,
+      "failure_types": {},
+      "input_schema": {
+        "properties": {
+          "url": {
+            "placeholder": "<url>",
+            "type": "url"
+          }
+        },
+        "required_keys": [
+          "url"
+        ],
+        "schema_fingerprint": "30e727efdc1f18a92518ed36",
+        "type": "object"
+      },
+      "intent_signature": "web:web.navigate:drift_report,page,semantic_score,semantic_success,state_diff_report",
+      "output_schema": {
+        "properties": {
+          "drift_report": {
+            "keys": [
+              "drift_kind",
+              "significance_score"
+            ],
+            "type": "object"
+          },
+          "page": {
+            "len_bucket": "short",
+            "placeholder": "<page>",
+            "type": "str"
+          },
+          "semantic_score": {
+            "placeholder": "<semantic_score>",
+            "type": "float"
+          },
+          "semantic_success": {
+            "type": "bool"
+          },
+          "state_diff_report": {
+            "keys": [
+              "diff_type",
+              "effect_occurred",
+              "significance_score"
+            ],
+            "type": "object"
+          },
+          "unified_failure_type": {
+            "len_bucket": "short",
+            "placeholder": "<unified_failure_type>",
+            "type": "str"
+          }
+        },
+        "required_keys": [
+          "drift_report",
+          "page",
+          "semantic_score",
+          "semantic_success",
+          "state_diff_report",
+          "unified_failure_type"
+        ],
+        "schema_fingerprint": "ccdbb4ad42dfda08ded52476",
+        "type": "object"
+      },
+      "pattern_key": "bfe9638c0a168e670227f75e81bd",
+      "policy_violation_sources": 0,
+      "semantic_score_sum": 1.0,
+      "semantic_success_sum": 1.0,
+      "skill_type": "atomic",
+      "success_count": 1,
+      "trust_violation_sources": 0
+    }
+  ],
+  "config_fingerprint": "7ef6486fa793ff7ca5e5df4a",
+  "enabled": true,
+  "engine_version": "phase52.skill_library_engine.v1",
+  "negative_skill_signals": [
+    {
+      "anti_bot_detected": true,
+      "capability_sequence": [
+        "web.extract",
+        "web.extract",
+        "web.extract"
+      ],
+      "count": 1,
+      "domain": "web",
+      "evidence_refs": [
+        {
+          "indices": [
+            1,
+            2,
+            3
+          ],
+          "source": "execution_history",
+          "step_ids": [
+            "s2",
+            "s3",
+            "runtime_3"
+          ],
+          "window_fingerprint": "adb10faa19503d67"
+        }
+      ],
+      "intent_signature": "web:web.extract->web.extract->web.extract:offers,semantic_score,semantic_success,unified_failure_type",
+      "policy_or_trust_block": true,
+      "reason_types": [
+        "external_block"
+      ],
+      "signal_id": "neg_9860f4c8fe94de016856"
+    },
+    {
+      "anti_bot_detected": true,
+      "capability_sequence": [
+        "web.extract",
+        "web.extract"
+      ],
+      "count": 1,
+      "domain": "web",
+      "evidence_refs": [
+        {
+          "indices": [
+            1,
+            2
+          ],
+          "source": "execution_history",
+          "step_ids": [
+            "s2",
+            "s3"
+          ],
+          "window_fingerprint": "e0b7a0125e58f6e8"
+        }
+      ],
+      "intent_signature": "web:web.extract->web.extract:anti_bot_detected,drift_report,semantic_score,semantic_success,state_diff_report",
+      "policy_or_trust_block": true,
+      "reason_types": [
+        "external_block"
+      ],
+      "signal_id": "neg_c53790d47ea8d32be0e7"
+    },
+    {
+      "anti_bot_detected": true,
+      "capability_sequence": [
+        "web.extract",
+        "web.extract"
+      ],
+      "count": 1,
+      "domain": "web",
+      "evidence_refs": [
+        {
+          "indices": [
+            2,
+            3
+          ],
+          "source": "execution_history",
+          "step_ids": [
+            "s3",
+            "runtime_3"
+          ],
+          "window_fingerprint": "ed2472dda2f7d5f1"
+        }
+      ],
+      "intent_signature": "web:web.extract->web.extract:offers,semantic_score,semantic_success,unified_failure_type",
+      "policy_or_trust_block": true,
+      "reason_types": [
+        "external_block"
+      ],
+      "signal_id": "neg_a3302a872b6801606dbf"
+    },
+    {
+      "anti_bot_detected": true,
+      "capability_sequence": [
+        "web.extract"
+      ],
+      "count": 1,
+      "domain": "web",
+      "evidence_refs": [
+        {
+          "indices": [
+            2
+          ],
+          "source": "execution_history",
+          "step_ids": [
+            "s3"
+          ],
+          "window_fingerprint": "247757826e5313f1"
+        }
+      ],
+      "intent_signature": "web:web.extract:anti_bot_detected,drift_report,semantic_score,semantic_success,state_diff_report",
+      "policy_or_trust_block": true,
+      "reason_types": [
+        "external_block"
+      ],
+      "signal_id": "neg_c17998a87239f7b525b2"
+    },
+    {
+      "anti_bot_detected": true,
+      "capability_sequence": [
+        "web.navigate",
+        "web.extract",
+        "web.extract"
+      ],
+      "count": 1,
+      "domain": "web",
+      "evidence_refs": [
+        {
+          "indices": [
+            0,
+            1,
+            2
+          ],
+          "source": "execution_history",
+          "step_ids": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "window_fingerprint": "ae772788372b2c38"
+        }
+      ],
+      "intent_signature": "web:web.navigate->web.extract->web.extract:anti_bot_detected,drift_report,semantic_score,semantic_success,state_diff_report",
+      "policy_or_trust_block": true,
+      "reason_types": [
+        "external_block"
+      ],
+      "signal_id": "neg_63c336936e13491a7c4e"
+    }
+  ],
+  "rollout_mode": "planner_assisted_skill_reuse",
+  "summary_fingerprint": "64459f3b54b2928a20a7a472",
+  "summary_schema_version": "phase52.summary.v1",
+  "totals": {
+    "candidate_skill_count": 4,
+    "negative_signal_count": 5,
+    "observed_steps": 4
+  }
+}

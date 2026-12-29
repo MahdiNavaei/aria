@@ -1,0 +1,50 @@
+version: phase10-v1
+flag_set_version: phase10-v1.0.0
+canary:
+  stages_percent: [1, 5, 25, 50, 100]
+  auto_pause_on_divergence: true
+flags:
+  - name: PHASE9_GOLDEN_PATH_ENABLED
+    enabled: true
+    rollout_percent: 100
+    description: Keep golden path telemetry enabled as baseline.
+  - name: PHASE10_PERMISSION_SIMULATOR_ENABLED
+    enabled: true
+    rollout_percent: 100
+    description: Enables dev/staging permission simulator controls.
+  - name: PHASE10_PERF_LAB_ENABLED
+    enabled: true
+    rollout_percent: 100
+    description: Enables internal perf-lab payload endpoint.
+  - name: PHASE10_GOLDEN_PATH_HEALTH_BADGE_ENABLED
+    enabled: true
+    rollout_percent: 100
+    description: Enables health-badge endpoint backed by evidence telemetry.
+  - name: PHASE10_KILL_SWITCH_DISABLE_RETRY_ESCALATION
+    enabled: false
+    rollout_percent: 100
+    description: Forces failed events directly to DLQ without retry tier escalation.
+  - name: PHASE10_KILL_SWITCH_DISABLE_ORDERED_RETRY
+    enabled: false
+    rollout_percent: 100
+    description: Disables ordered-retry barrier routing when emergency rollback is needed.
+  - name: PHASE10_KILL_SWITCH_DISABLE_REMOTE_RUNNER
+    enabled: false
+    rollout_percent: 100
+    description: Blocks remote-runner delegation and keeps execution in local safe path.
+  - name: PHASE9_KILL_SWITCH_DISABLE_HAND_EXECUTION
+    enabled: false
+    rollout_percent: 100
+    description: Existing tool execution kill switch (kept for phase10 drills).
+  - name: PHASE9_KILL_SWITCH_DISABLE_TEACHER_JUDGE
+    enabled: false
+    rollout_percent: 100
+    description: Existing teacher/judge kill switch (kept for phase10 drills).
+  - name: PHASE9_KILL_SWITCH_DISABLE_LEARNING_APPLY
+    enabled: false
+    rollout_percent: 100
+    description: Existing learning apply kill switch (kept for phase10 drills).
+  - name: PHASE9_KILL_SWITCH_QUARANTINE_NEW_RUNS
+    enabled: false
+    rollout_percent: 100
+    description: Existing quarantine-new-runs kill switch (kept for phase10 drills).

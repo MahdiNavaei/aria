@@ -1,0 +1,66 @@
+name: phase2-5-reliability-gates
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  reliability_contract_gates:
+    name: phase2.5/reliability_contract_gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install minimal tooling
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pydantic pydantic-settings prometheus-client aiokafka redis pyyaml
+      - name: Reliability static/runtime gates
+        env:
+          PYTHONPATH: src
+        run: |
+          python scripts/ci/check_phase2_5_reliability_gates.py --repo-root .
+
+  reliability_test_slice:
+    name: phase2.5/reliability_test_slice
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+      - name: Reliability unit + integration slices
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m pytest tests/unit/core/reliability/test_effect_ledger.py tests/unit/core/reliability/test_idempotency.py tests/unit/core/reliability/test_retry_policy.py tests/unit/core/reliability/test_circuit_bulkhead.py tests/unit/core/reliability/test_backpressure.py tests/unit/core/reliability/test_dlq_router.py tests/unit/core/reliability/test_otel_messaging.py tests/unit/core/reliability/test_retry_budget_and_quarantine.py tests/unit/events/test_envelope_operation_id_enforcement.py tests/unit/scripts/test_replay_cli.py tests/unit/scripts/test_replay_cli_modes.py tests/unit/scripts/test_dlq_stats.py tests/unit/scripts/test_phase2_5_reliability_gates.py tests/unit/scripts/test_generate_reliability_evidence_manifest.py -q
+          python -m pytest tests/integration/test_slice_brain_kafka_worker_redis_idempotent.py tests/integration/test_slice_dlq_replay_no_double_effect.py tests/integration/test_slice_backpressure_pause_resume.py tests/integration/test_dlq_poison_pill_routes_and_triage_groups.py tests/integration/test_replay_dry_run_then_apply_no_double_effect.py tests/integration/test_reliability_chaos_lite_tool_adapter.py tests/integration/test_kafka_consumer_rebalance_duplicate_effect_dedupe.py -q
+
+  reliability_evidence_manifest_gate:
+    name: phase2.5/reliability_evidence_manifest_gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install minimal tooling
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pydantic pydantic-settings aiokafka prometheus-client redis pyyaml
+      - name: Generate reliability evidence manifest
+        env:
+          PYTHONPATH: src
+        run: |
+          python scripts/generate_reliability_evidence_manifest.py --repo-root . --out outputs/master_pipeline_evidence/reliability_manifest.json
+      - name: Upload reliability evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase2-5-reliability-evidence
+          path: outputs/master_pipeline_evidence/reliability_manifest.json

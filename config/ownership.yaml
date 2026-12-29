@@ -1,0 +1,14 @@
+failure_ownership:
+  enabled: true
+
+  auto_recovery:
+    enabled: true
+    max_retries: 3
+
+  messaging:
+    sanitize_technical_terms: true
+    include_owner_in_message: true
+
+  audit:
+    log_all_ownership: true
+    retention_days: 90

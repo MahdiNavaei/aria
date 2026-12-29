@@ -1,0 +1,397 @@
+[
+    {
+        "Id": "753a3f38dfd21bbbfe2cd8943f96b1c7cfbbe54e91aadebb4525604969806550",
+        "Created": "2026-02-15T05:23:14.768159117Z",
+        "Path": "/entrypoint.sh",
+        "Args": [
+            "redpanda",
+            "start",
+            "--smp",
+            "1",
+            "--memory",
+            "1G",
+            "--overprovisioned",
+            "--node-id",
+            "0",
+            "--check=false",
+            "--kafka-addr",
+            "PLAINTEXT://0.0.0.0:9092",
+            "--advertise-kafka-addr",
+            "PLAINTEXT://localhost:9092",
+            "--rpc-addr",
+            "0.0.0.0:33145",
+            "--advertise-rpc-addr",
+            "redpanda:33145",
+            "--schema-registry-addr",
+            "0.0.0.0:8081"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 629,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-02-20T02:34:39.6586561Z",
+            "FinishedAt": "2026-02-20T00:43:46.889620702Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2026-02-20T03:36:44.911313773Z",
+                        "End": "2026-02-20T03:36:44.998607589Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-02-20T03:36:54.99993991Z",
+                        "End": "2026-02-20T03:36:55.090692313Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-02-20T03:37:05.09053444Z",
+                        "End": "2026-02-20T03:37:05.185398826Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-02-20T03:37:15.186449422Z",
+                        "End": "2026-02-20T03:37:15.280357175Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-02-20T03:37:25.281749953Z",
+                        "End": "2026-02-20T03:37:25.377886985Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:3387a7ac6b2307129032562bf957653de13373a2748f82de7ab588a39d50b88d",
+        "ResolvConfPath": "/var/lib/docker/containers/753a3f38dfd21bbbfe2cd8943f96b1c7cfbbe54e91aadebb4525604969806550/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/753a3f38dfd21bbbfe2cd8943f96b1c7cfbbe54e91aadebb4525604969806550/hostname",
+        "HostsPath": "/var/lib/docker/containers/753a3f38dfd21bbbfe2cd8943f96b1c7cfbbe54e91aadebb4525604969806550/hosts",
+        "LogPath": "/var/lib/docker/containers/753a3f38dfd21bbbfe2cd8943f96b1c7cfbbe54e91aadebb4525604969806550/753a3f38dfd21bbbfe2cd8943f96b1c7cfbbe54e91aadebb4525604969806550-json.log",
+        "Name": "/aria-redpanda",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "workfinder_redpanda-data:/var/lib/redpanda/data:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "workfinder_aria-network",
+            "PortBindings": {
+                "8081/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "8081"
+                    }
+                ],
+                "9092/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "9092"
+                    }
+                ],
+                "9644/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "9644"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "workfinder_redpanda-data",
+                "Source": "/var/lib/docker/volumes/workfinder_redpanda-data/_data",
+                "Destination": "/var/lib/redpanda/data",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "753a3f38dfd2",
+            "Domainname": "",
+            "User": "redpanda",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "8081/tcp": {},
+                "8082/tcp": {},
+                "9092/tcp": {},
+                "9644/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "EMBEDDING_MODEL=PartAI/Tooka-SBERT-V2-Large",
+                "ARIA_LOG_LEVEL=debug",
+                "OLLAMA_MODEL_BRAIN_PERSIAN=aria-persian-chat",
+                "OLLAMA_MODEL_CODER=aria-coder",
+                "ARIA_DEBUG=true",
+                "UI_HOST=0.0.0.0",
+                "UI_PORT=8501",
+                "QDRANT_HOST=localhost",
+                "EMBEDDING_DIMS=1024",
+                "API_PORT=8000",
+                "QDRANT_PORT=6333",
+                "OLLAMA_MODEL_EYE=aria-eye",
+                "STT_MODEL=nezamisafa/whisper-persian-v4",
+                "REDIS_PORT=6379",
+                "OLLAMA_MODEL_BRAIN=aria-brain",
+                "LLM_PROVIDER=ollama",
+                "REDPANDA_LOG_LEVEL=info",
+                "REDIS_HOST=localhost",
+                "OLLAMA_BASE_URL=http://localhost:11434",
+                "ARIA_ENV=development",
+                "REDIS_DB=0",
+                "API_HOST=0.0.0.0",
+                "KAFKA_BOOTSTRAP_SERVERS=localhost:9092",
+                "OLLAMA_MODEL_AUDIO=aria-audio",
+                "TOGETHER_API_KEY=tgp_v1_Pfydr0wmr1d4sNcOCMFq5y1TYRltw7DjOM9KCkYD_tk",
+                "KAFKA_CONSUMER_GROUP=aria-dev",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "EDITOR=vi"
+            ],
+            "Cmd": [
+                "redpanda",
+                "start",
+                "--smp",
+                "1",
+                "--memory",
+                "1G",
+                "--overprovisioned",
+                "--node-id",
+                "0",
+                "--check=false",
+                "--kafka-addr",
+                "PLAINTEXT://0.0.0.0:9092",
+                "--advertise-kafka-addr",
+                "PLAINTEXT://localhost:9092",
+                "--rpc-addr",
+                "0.0.0.0:33145",
+                "--advertise-rpc-addr",
+                "redpanda:33145",
+                "--schema-registry-addr",
+                "0.0.0.0:8081"
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "CMD-SHELL",
+                    "rpk cluster health --api-urls=localhost:9644 | grep -q Healthy"
+                ],
+                "Interval": 10000000000,
+                "Timeout": 5000000000,
+                "StartPeriod": 20000000000,
+                "Retries": 10
+            },
+            "Image": "redpandadata/redpanda:v24.1.1",
+            "Volumes": {
+                "/var/lib/redpanda/data": {}
+            },
+            "WorkingDir": "",
+            "Entrypoint": [
+                "/entrypoint.sh"
+            ],
+            "Labels": {
+                "com.docker.compose.config-hash": "4fab583682739cf9369ebba77ba7a250138b6cd7c329679f1ea9a5289081e548",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:3387a7ac6b2307129032562bf957653de13373a2748f82de7ab588a39d50b88d",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "workfinder",
+                "com.docker.compose.project.config_files": "D:\\Projects\\WorkFinder\\docker-compose.yml,D:\\Projects\\WorkFinder\\docker-compose.override.yml",
+                "com.docker.compose.project.working_dir": "D:\\Projects\\WorkFinder",
+                "com.docker.compose.replace": "aria-redpanda",
+                "com.docker.compose.service": "redpanda",
+                "com.docker.compose.version": "5.0.2",
+                "org.opencontainers.image.authors": "Redpanda Data \u003chi@redpanda.com\u003e"
+            },
+            "StopTimeout": 1
+        },
+        "NetworkSettings": {
+            "SandboxID": "72b9f754746448081eec8a1a762a773f24faf335ceacf0837557331780840472",
+            "SandboxKey": "/var/run/docker/netns/72b9f7547464",
+            "Ports": {
+                "8081/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "8081"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "8081"
+                    }
+                ],
+                "9092/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "9092"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "9092"
+                    }
+                ],
+                "9644/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "9644"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "9644"
+                    }
+                ]
+            },
+            "Networks": {
+                "workfinder_aria-network": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "aria-redpanda",
+                        "redpanda"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "a964878b6f45db3b26eafac854bf22f7795b2f12d6604bb3544b6779fad710f8",
+                    "EndpointID": "8aa8eee11f80991eab969183bffb3e0aa0560761a15c9dbf65086a96fea8abeb",
+                    "Gateway": "172.18.0.1",
+                    "IPAddress": "172.18.0.4",
+                    "MacAddress": "62:b8:a7:76:fd:cc",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "aria-redpanda",
+                        "redpanda",
+                        "753a3f38dfd2"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+            "digest": "sha256:ddb23bfc2068d53ab7dfce1c9400672405b7bd3480afb1c7c30ec9273f6fd6f1",
+            "size": 1372,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]

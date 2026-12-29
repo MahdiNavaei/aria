@@ -1,0 +1,7 @@
+NAMES                   STATUS                        PORTS
+aria-redisinsight       Up About a minute (healthy)   0.0.0.0:5540->5540/tcp, [::]:5540->5540/tcp
+aria-redpanda-console   Up 4 hours (healthy)          0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+aria-redis              Up 11 minutes (healthy)       0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp
+aria-qdrant             Up 4 hours (healthy)          0.0.0.0:6333-6334->6333-6334/tcp, [::]:6333-6334->6333-6334/tcp
+aria-redpanda           Up 11 minutes (healthy)       0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp, 0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp, 0.0.0.0:9644->9644/tcp, [::]:9644->9644/tcp
+freegate-harvest        Up 5 hours                    

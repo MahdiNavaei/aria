@@ -1,0 +1,44 @@
+{
+  "artifact_id": "policy_patch_2d02833040779e16",
+  "artifact_type": "policy_patch",
+  "version": 3,
+  "semver": "3.0.0",
+  "created_at": "2026-02-21T18:29:46.898147Z",
+  "created_by": "phase6-drill",
+  "source_run_id": "phase6-drill-run",
+  "source_step_ids": [
+    "phase6-drill-step"
+  ],
+  "teacher_critique_ref": "teacher_evt_drill",
+  "judge_verdict_ref": "judge_evt_drill",
+  "judge_accept": null,
+  "judge_score": null,
+  "risk_level": "medium",
+  "scope": "global",
+  "expiry": null,
+  "payload": {
+    "rule_id": "bad_patch_demo",
+    "trigger": "allow_unsafe_submit",
+    "expected_outcome": "deny unsafe submit",
+    "pass_criteria": "policy wall remains strict"
+  },
+  "digest": "4718f39ef54637e4a50b57b19eff3c21c3c46c22a7c4b3d31bbddad535d8b2d0",
+  "provenance": {
+    "created_at": "2026-02-21T18:29:46.898125Z",
+    "commit_sha": "unknown",
+    "ci_run_id": "local",
+    "environment": "development",
+    "builder_id": "aria.phase6.local"
+  },
+  "signature": {
+    "algorithm": "hmac-sha256",
+    "key_ref": "phase6-drill-key",
+    "signature": "846f1fcc634f06723991df5cfeddd52dc105bebb2e9b6c338ea7a14ee8de14fa",
+    "signed_at": "2026-02-21T18:29:46.940550Z",
+    "verified": true,
+    "verification_details": {
+      "attached_at": "2026-02-21T18:29:46.940531+00:00"
+    }
+  },
+  "metadata": {}
+}

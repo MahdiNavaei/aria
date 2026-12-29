@@ -1,0 +1,72 @@
+src/aria/core/brain/nodes/planner.py:24: from aria.core.observation.observation_fabric_config import load_observation_fabric_config
+src/aria/core/brain/nodes/planner.py:25: from aria.core.observation.observation_fabric_engine import ObservationFabricEngine
+src/aria/core/brain/nodes/planner.py:303: phase55_observation_ctx = self._build_observation_fabric_phase55_planner_context(
+src/aria/core/brain/nodes/planner.py:310: phase55_observation_ctx=phase55_observation_ctx,
+src/aria/core/brain/nodes/planner.py:452: "observation_fabric_phase55": (
+src/aria/core/brain/nodes/planner.py:453: phase55_observation_ctx.get("observation_fabric_summary_verbose")
+src/aria/core/brain/nodes/planner.py:454: if isinstance(phase55_observation_ctx.get("observation_fabric_summary_verbose"), dict)
+src/aria/core/brain/nodes/planner.py:457: "observation_fabric_phase55_compact": (
+src/aria/core/brain/nodes/planner.py:458: phase55_observation_ctx.get("observation_fabric_summary_compact")
+src/aria/core/brain/nodes/planner.py:459: if isinstance(phase55_observation_ctx.get("observation_fabric_summary_compact"), dict)
+src/aria/core/brain/nodes/planner.py:462: "observation_fabric_phase55_runtime": (
+src/aria/core/brain/nodes/planner.py:463: phase55_observation_ctx.get("observation_fabric_runtime")
+src/aria/core/brain/nodes/planner.py:464: if isinstance(phase55_observation_ctx.get("observation_fabric_runtime"), dict)
+src/aria/core/brain/nodes/planner.py:467: "observation_fabric_phase55_last_data": (
+src/aria/core/brain/nodes/planner.py:468: phase55_observation_ctx.get("observation_fabric_last_data")
+src/aria/core/brain/nodes/planner.py:469: if isinstance(phase55_observation_ctx.get("observation_fabric_last_data"), dict)
+src/aria/core/brain/nodes/planner.py:600: phase55_observation_ctx = self._build_observation_fabric_phase55_planner_context(
+src/aria/core/brain/nodes/planner.py:607: phase55_observation_ctx=phase55_observation_ctx,
+src/aria/core/brain/nodes/planner.py:744: enriched_context["observation_fabric_phase55"] = (
+src/aria/core/brain/nodes/planner.py:745: phase55_observation_ctx.get("observation_fabric_summary_verbose")
+src/aria/core/brain/nodes/planner.py:746: if isinstance(phase55_observation_ctx.get("observation_fabric_summary_verbose"), dict)
+src/aria/core/brain/nodes/planner.py:749: enriched_context["observation_fabric_phase55_compact"] = (
+src/aria/core/brain/nodes/planner.py:750: phase55_observation_ctx.get("observation_fabric_summary_compact")
+src/aria/core/brain/nodes/planner.py:751: if isinstance(phase55_observation_ctx.get("observation_fabric_summary_compact"), dict)
+src/aria/core/brain/nodes/planner.py:754: enriched_context["observation_fabric_phase55_runtime"] = (
+src/aria/core/brain/nodes/planner.py:755: phase55_observation_ctx.get("observation_fabric_runtime")
+src/aria/core/brain/nodes/planner.py:756: if isinstance(phase55_observation_ctx.get("observation_fabric_runtime"), dict)
+src/aria/core/brain/nodes/planner.py:759: enriched_context["observation_fabric_phase55_last_data"] = (
+src/aria/core/brain/nodes/planner.py:760: phase55_observation_ctx.get("observation_fabric_last_data")
+src/aria/core/brain/nodes/planner.py:761: if isinstance(phase55_observation_ctx.get("observation_fabric_last_data"), dict)
+src/aria/core/brain/nodes/planner.py:1273: def _build_observation_fabric_phase55_planner_context(
+src/aria/core/brain/nodes/planner.py:1281: cfg = load_observation_fabric_config(state)
+src/aria/core/brain/nodes/planner.py:1283: engine = ObservationFabricEngine(cfg)
+src/aria/core/brain/nodes/planner.py:1310: phase55_observation_ctx: dict[str, Any] | None = None,
+src/aria/core/brain/nodes/planner.py:1315: if isinstance(phase55_observation_ctx, dict):
+src/aria/core/brain/nodes/planner.py:1316: runtime = phase55_observation_ctx.get("observation_fabric_runtime")
+src/aria/core/brain/nodes/planner.py:1317: compact = phase55_observation_ctx.get("observation_fabric_summary_compact")
+src/aria/core/brain/nodes/planner.py:1321: mem["observation_fabric_phase55_runtime"] = runtime
+src/aria/core/brain/nodes/planner.py:1323: mem["observation_fabric_phase55_compact"] = compact
+
+src/aria/core/brain/nodes/executor.py:32: from aria.core.observation.observation_fabric_config import load_observation_fabric_config
+src/aria/core/brain/nodes/executor.py:33: from aria.core.observation.observation_fabric_engine import ObservationFabricEngine
+src/aria/core/brain/nodes/executor.py:976: execution_result = self._annotate_execution_result_observation_fabric_phase55(
+src/aria/core/brain/nodes/executor.py:1534: semantic_result = self._annotate_execution_result_observation_fabric_phase55(
+src/aria/core/brain/nodes/executor.py:1663: failed_brain_result = self._annotate_execution_result_observation_fabric_phase55(
+src/aria/core/brain/nodes/executor.py:3018: return ObservationFabricEngine.sanitize_summary(value)
+src/aria/core/brain/nodes/executor.py:3021: def _attach_phase55_summaries(
+src/aria/core/brain/nodes/executor.py:3025: observation_fabric_summary: dict[str, Any] | None = None,
+src/aria/core/brain/nodes/executor.py:3029: if isinstance(observation_fabric_summary, dict):
+src/aria/core/brain/nodes/executor.py:3030: execution_result.observation_fabric_summary = copy.deepcopy(observation_fabric_summary)
+src/aria/core/brain/nodes/executor.py:3031: if execution_record is not None and hasattr(execution_record, "observation_fabric_summary"):
+src/aria/core/brain/nodes/executor.py:3032: execution_record.observation_fabric_summary = copy.deepcopy(observation_fabric_summary)
+src/aria/core/brain/nodes/executor.py:3036: def _annotate_execution_result_observation_fabric_phase55(
+src/aria/core/brain/nodes/executor.py:3048: cfg = load_observation_fabric_config(state)
+src/aria/core/brain/nodes/executor.py:3049: engine = ObservationFabricEngine(cfg)
+src/aria/core/brain/nodes/executor.py:3060: if isinstance(phase55.get("observation_fabric_summary_verbose"), dict):
+src/aria/core/brain/nodes/executor.py:3061: memory_context["observation_fabric_phase55"] = phase55.get("observation_fabric_summary_verbose")
+src/aria/core/brain/nodes/executor.py:3062: if isinstance(phase55.get("observation_fabric_summary_compact"), dict):
+src/aria/core/brain/nodes/executor.py:3063: memory_context["observation_fabric_phase55_compact"] = phase55.get("observation_fabric_summary_compact")
+src/aria/core/brain/nodes/executor.py:3068: execution_result = cls._attach_phase55_summaries(
+src/aria/core/brain/nodes/executor.py:3071: observation_fabric_summary=cls._sanitize_phase55_summary(phase55.get("observation_fabric_summary_compact")),
+src/aria/core/brain/nodes/executor.py:4204: observation_fabric_summary = payload.get("observation_fabric_summary")
+src/aria/core/brain/nodes/executor.py:4205: sanitized_observation_fabric = ExecutorNode._sanitize_phase55_summary(observation_fabric_summary)
+src/aria/core/brain/nodes/executor.py:4207: synthetic.observation_fabric_summary = sanitized_observation_fabric
+src/aria/core/brain/nodes/executor.py:4370: data["observation_fabric_summary"] = ExecutorNode._sanitize_phase55_summary(
+src/aria/core/brain/nodes/executor.py:4371: getattr(execution_result, "observation_fabric_summary", None),
+src/aria/core/brain/nodes/executor.py:4544: "phase55_observation_env": ((result_payload or {}).get("observation_fabric_summary") or {}).get("environment_family"),
+src/aria/core/brain/nodes/executor.py:4545: "phase55_observation_bundle_fp": ((result_payload or {}).get("observation_fabric_summary") or {}).get("bundle_fingerprint"),
+src/aria/core/brain/nodes/executor.py:4546: "phase55_observation_channel_count": ((result_payload or {}).get("observation_fabric_summary") or {}).get("channel_count"),
+src/aria/core/brain/nodes/executor.py:4547: "phase55_observation_consistency_score": ((((result_payload or {}).get("observation_fabric_summary") or {}).get("stability") or {}).get("consistency_score")),
+src/aria/core/brain/nodes/executor.py:4548: "phase55_observation_convergence_verdict": ((((result_payload or {}).get("observation_fabric_summary") or {}).get("stability") or {}).get("convergence_verdict")),
+src/aria/core/brain/nodes/executor.py:4549: "phase55_observation_truncated": ((((result_payload or {}).get("observation_fabric_summary") or {}).get("summary_compaction") or {}).get("truncated")),

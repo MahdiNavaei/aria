@@ -1,0 +1,16 @@
+{
+  "aria-redis": {
+    "before": "running healthy 0",
+    "after_kill1": "running healthy 0",
+    "recovered": true,
+    "recovery_elapsed_sec": 0,
+    "final": "running healthy 0"
+  },
+  "aria-redpanda": {
+    "before": "running healthy 0",
+    "after_kill1": "running healthy 0",
+    "recovered": true,
+    "recovery_elapsed_sec": 0,
+    "final": "running healthy 0"
+  }
+}

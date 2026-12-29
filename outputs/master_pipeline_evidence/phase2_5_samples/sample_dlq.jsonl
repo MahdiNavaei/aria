@@ -1,0 +1,3 @@
+{"payload": {"failure": {"error_fingerprint": "fp-same", "reason_code": "timeout", "failure_class": "TIMEOUT"}}, "metadata": {}}
+{"payload": {"failure": {"error_fingerprint": "fp-same", "reason_code": "timeout", "failure_class": "TIMEOUT"}}, "metadata": {}}
+{"payload": {"failure": {"error_fingerprint": "fp-other", "reason_code": "invalid_envelope", "failure_class": "VALIDATION"}}, "metadata": {}}

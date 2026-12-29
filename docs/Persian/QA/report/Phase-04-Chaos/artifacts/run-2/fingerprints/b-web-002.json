@@ -1,0 +1,30 @@
+{
+  "assertions": {
+    "duplicate_execution": false,
+    "missing_terminal_emit": false,
+    "orphan_decision": false,
+    "stuck": false
+  },
+  "fingerprint_hash": "79c157d9b1b5122314647f5274cd1e9083370b5c0c256e9a9715c96a5186c650",
+  "idempotency_keys": [
+    "b-web-002"
+  ],
+  "ordered_kafka_events": [],
+  "ordered_state_transitions": [
+    "submitted",
+    "running",
+    "completed"
+  ],
+  "ordered_ws_events": [
+    "session.started",
+    "assistant.message",
+    "session.ended"
+  ],
+  "run_id": "b-web-002",
+  "scenario": "B_20_concurrent_mixed",
+  "terminal_reason": "completed",
+  "terminal_state": "completed",
+  "tool_invocation_ids": [
+    "web.extract"
+  ]
+}

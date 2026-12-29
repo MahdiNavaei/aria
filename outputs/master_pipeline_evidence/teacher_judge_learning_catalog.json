@@ -1,0 +1,2902 @@
+{
+  "generated_at": "2026-02-21T01:32:16+00:00",
+  "persistence_references": [
+    {
+      "line": 11,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "from aria.core.teacher_judge.kafka_contracts import ("
+    },
+    {
+      "line": 12,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "from aria.core.teacher_judge.kafka_contracts import KafkaTopicMap, event_key_for"
+    },
+    {
+      "line": 16,
+      "path": "src/aria/core/teacher_judge/learning.py",
+      "snippet": "from aria.core.teacher_judge.kafka_contracts import KafkaTopicMap, event_key_for"
+    },
+    {
+      "line": 15,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "from aria.core.teacher_judge.kafka_contracts import KafkaTopicMap"
+    },
+    {
+      "line": 12,
+      "path": "src/aria/core/teacher_judge/policy_flags.py",
+      "snippet": "from aria.core.teacher_judge.kafka_contracts import KafkaTopicMap"
+    }
+  ],
+  "references": [
+    {
+      "line": 481,
+      "path": "src/aria/core/brain/capability_specs.py",
+      "snippet": "CapabilitySpec(\"brain.verify_learning_pipeline\", params_model=_NoParams, side_effect_level=SideEffectLevel.READ),"
+    },
+    {
+      "line": 308,
+      "path": "src/aria/core/brain/graph.py",
+      "snippet": "initial_state[\"learning_events_path\"] = str(run_dir / \"agent_learning_events.jsonl\")"
+    },
+    {
+      "line": 356,
+      "path": "src/aria/core/brain/graph.py",
+      "snippet": "# Enforce no learning \"graceful degradation\": Redis-backed state store is required."
+    },
+    {
+      "line": 73,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "\"brain.verify_learning_pipeline\","
+    },
+    {
+      "line": 225,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "\"\"\"Record attempt summary + store a runtime lesson. Returns (summaries, lesson_id, learning_broken).\"\"\""
+    },
+    {
+      "line": 243,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "from aria.core.learning.lessons import append_runtime_lesson  # noqa: PLC0415"
+    },
+    {
+      "line": 281,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "# Persist attempt summary to learning event log."
+    },
+    {
+      "line": 283,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "from aria.core.learning.lessons import append_learning_event  # noqa: PLC0415"
+    },
+    {
+      "line": 285,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "append_learning_event("
+    },
+    {
+      "line": 286,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "path=self._learning_log_path(state),"
+    },
+    {
+      "line": 292,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "learning_broken = False"
+    },
+    {
+      "line": 301,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "learning_broken = True"
+    },
+    {
+      "line": 307,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "\"code\": \"learning_broken_repeated_mistake\","
+    },
+    {
+      "line": 315,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "return summaries, lesson_id, learning_broken"
+    },
+    {
+      "line": 780,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "# Action-level learning correlation log for every executed capability."
+    },
+    {
+      "line": 782,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "from aria.core.learning.lessons import append_learning_event  # noqa: PLC0415"
+    },
+    {
+      "line": 784,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "append_learning_event("
+    },
+    {
+      "line": 785,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "path=self._learning_log_path(state),"
+    },
+    {
+      "line": 1051,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "summaries, _lesson_id, learning_broken = await self._record_attempt_failure_and_store_lesson("
+    },
+    {
+      "line": 1057,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "if learning_broken:"
+    },
+    {
+      "line": 1061,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "\"error\": \"learning_broken_repeated_mistake\","
+    },
+    {
+      "line": 1185,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "summaries, _lesson_id, learning_broken = await self._record_attempt_failure_and_store_lesson("
+    },
+    {
+      "line": 1191,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "if learning_broken:"
+    },
+    {
+      "line": 1195,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "\"error\": \"learning_broken_repeated_mistake\","
+    },
+    {
+      "line": 1301,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "if cap == \"brain.verify_learning_pipeline\":"
+    },
+    {
+      "line": 1302,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "return await self._brain_verify_learning_pipeline(state, step_id=step_id)"
+    },
+    {
+      "line": 1308,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "def _learning_log_path(state: AgentState) -> Path:"
+    },
+    {
+      "line": 1309,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "raw = str(state.get(\"learning_events_path\") or \"\").strip()"
+    },
+    {
+      "line": 1313,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "return Path(\"reports\") / \"agent_learning_events.jsonl\""
+    },
+    {
+      "line": 1327,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "# Also log to learning events."
+    },
+    {
+      "line": 1328,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "from aria.core.learning.lessons import append_learning_event  # noqa: PLC0415"
+    },
+    {
+      "line": 1330,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "append_learning_event("
+    },
+    {
+      "line": 1331,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "path=self._learning_log_path(state),"
+    },
+    {
+      "line": 1411,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "from aria.core.learning.lessons import append_learning_event  # noqa: PLC0415"
+    },
+    {
+      "line": 1481,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "append_learning_event("
+    },
+    {
+      "line": 1482,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "path=self._learning_log_path(state),"
+    },
+    {
+      "line": 1513,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "learning_log_path=self._learning_log_path,"
+    },
+    {
+      "line": 1523,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "from aria.core.learning.lessons import append_learning_event  # noqa: PLC0415"
+    },
+    {
+      "line": 1545,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "append_learning_event("
+    },
+    {
+      "line": 1546,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "path=self._learning_log_path(state),"
+    },
+    {
+      "line": 1569,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "async def _brain_verify_learning_pipeline(self, state: AgentState, *, step_id: str) -> dict[str, Any]:"
+    },
+    {
+      "line": 1571,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "from aria.core.learning.lessons import verify_learning_pipeline  # noqa: PLC0415"
+    },
+    {
+      "line": 1573,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "learning_path = self._learning_log_path(state)"
+    },
+    {
+      "line": 1574,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "details = await verify_learning_pipeline("
+    },
+    {
+      "line": 1577,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "learning_log_path=learning_path,"
+    },
+    {
+      "line": 1582,
+      "path": "src/aria/core/brain/nodes/executor.py",
+      "snippet": "return {\"learning_verified\": True, \"details\": details}"
+    },
+    {
+      "line": 183,
+      "path": "src/aria/core/brain/nodes/planner.py",
+      "snippet": "from aria.core.learning.lessons import retrieve_cross_session_lessons  # noqa: PLC0415"
+    },
+    {
+      "line": 47,
+      "path": "src/aria/core/brain/planning/web_extraction.py",
+      "snippet": "\"brain.verify_learning_pipeline\","
+    },
+    {
+      "line": 125,
+      "path": "src/aria/core/brain/planning/web_extraction.py",
+      "snippet": "action=\"Verify learning persistence + retrieval + application across Redis/Kafka/Qdrant\","
+    },
+    {
+      "line": 126,
+      "path": "src/aria/core/brain/planning/web_extraction.py",
+      "snippet": "capability=\"brain.verify_learning_pipeline\","
+    },
+    {
+      "line": 132,
+      "path": "src/aria/core/brain/planning/web_extraction.py",
+      "snippet": "action=\"Write run report and artifacts (including learning logs and checksums)\","
+    },
+    {
+      "line": 20,
+      "path": "src/aria/core/brain/playbooks/web_extraction.py",
+      "snippet": "learning_log_path: Callable[[AgentState], Path],"
+    },
+    {
+      "line": 31,
+      "path": "src/aria/core/brain/playbooks/web_extraction.py",
+      "snippet": "from aria.core.learning.lessons import append_learning_event  # noqa: PLC0415"
+    },
+    {
+      "line": 128,
+      "path": "src/aria/core/brain/playbooks/web_extraction.py",
+      "snippet": "append_learning_event("
+    },
+    {
+      "line": 129,
+      "path": "src/aria/core/brain/playbooks/web_extraction.py",
+      "snippet": "path=learning_log_path(state),"
+    },
+    {
+      "line": 144,
+      "path": "src/aria/core/brain/playbooks/web_extraction.py",
+      "snippet": "append_learning_event("
+    },
+    {
+      "line": 145,
+      "path": "src/aria/core/brain/playbooks/web_extraction.py",
+      "snippet": "path=learning_log_path(state),"
+    },
+    {
+      "line": 218,
+      "path": "src/aria/core/brain/state.py",
+      "snippet": "learning_events_path: str | None"
+    },
+    {
+      "line": 238,
+      "path": "src/aria/core/brain/state.py",
+      "snippet": "# Attempt tracking for learning application verification."
+    },
+    {
+      "line": 283,
+      "path": "src/aria/core/brain/state.py",
+      "snippet": "learning_events_path=None,"
+    },
+    {
+      "line": 1,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "\"\"\"Teacher-Judge loop (on-demand, cost-aware, Kafka-first).\"\"\""
+    },
+    {
+      "line": 3,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "from aria.core.teacher_judge.interfaces import ("
+    },
+    {
+      "line": 7,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "JudgeInterface,"
+    },
+    {
+      "line": 8,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "TeacherInterface,"
+    },
+    {
+      "line": 11,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "from aria.core.teacher_judge.kafka_contracts import ("
+    },
+    {
+      "line": 13,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "TeacherJudgeKafkaProducer,"
+    },
+    {
+      "line": 17,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "from aria.core.teacher_judge.ladder import ("
+    },
+    {
+      "line": 23,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "from aria.core.teacher_judge.learning import JudgeGate, JudgeGatedLearningPipeline, RunIdentity"
+    },
+    {
+      "line": 24,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "from aria.core.teacher_judge.message_models import ("
+    },
+    {
+      "line": 28,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "JudgeRequestMessage,"
+    },
+    {
+      "line": 29,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "JudgeVerdictMessage,"
+    },
+    {
+      "line": 32,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "TeacherConstraints,"
+    },
+    {
+      "line": 33,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "TeacherCritiqueMessage,"
+    },
+    {
+      "line": 34,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "TeacherRecentStep,"
+    },
+    {
+      "line": 35,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "TeacherRequestMessage,"
+    },
+    {
+      "line": 36,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "TeacherToolContext,"
+    },
+    {
+      "line": 40,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "from aria.core.teacher_judge.modes import OperatingMode, OperatingModeConfig, get_mode_config"
+    },
+    {
+      "line": 41,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "from aria.core.teacher_judge.triggers import ("
+    },
+    {
+      "line": 49,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "from aria.core.teacher_judge.trust_registry import ToolTrustRegistry, TrustLevel, TrustResolution"
+    },
+    {
+      "line": 59,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "\"JudgeGate\","
+    },
+    {
+      "line": 60,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "\"JudgeGatedLearningPipeline\","
+    },
+    {
+      "line": 61,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "\"JudgeInterface\","
+    },
+    {
+      "line": 62,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "\"JudgeRequestMessage\","
+    },
+    {
+      "line": 63,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "\"JudgeVerdictMessage\","
+    },
+    {
+      "line": 73,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "\"TeacherConstraints\","
+    },
+    {
+      "line": 74,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "\"TeacherCritiqueMessage\","
+    },
+    {
+      "line": 75,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "\"TeacherInterface\","
+    },
+    {
+      "line": 76,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "\"TeacherJudgeKafkaProducer\","
+    },
+    {
+      "line": 77,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "\"TeacherRecentStep\","
+    },
+    {
+      "line": 78,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "\"TeacherRequestMessage\","
+    },
+    {
+      "line": 79,
+      "path": "src/aria/core/teacher_judge/__init__.py",
+      "snippet": "\"TeacherToolContext\","
+    },
+    {
+      "line": 1,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "\"\"\"Teacher/Judge adapters and outbound request builders.\"\"\""
+    },
+    {
+      "line": 13,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "from aria.core.teacher_judge.learning import RunIdentity"
+    },
+    {
+      "line": 14,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "from aria.core.teacher_judge.message_models import ("
+    },
+    {
+      "line": 15,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "JudgeRequestMessage,"
+    },
+    {
+      "line": 16,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "JudgeVerdictMessage,"
+    },
+    {
+      "line": 19,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "TeacherConstraints,"
+    },
+    {
+      "line": 20,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "TeacherCritiqueMessage,"
+    },
+    {
+      "line": 21,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "TeacherRecentStep,"
+    },
+    {
+      "line": 22,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "TeacherRequestMessage,"
+    },
+    {
+      "line": 23,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "TeacherToolContext,"
+    },
+    {
+      "line": 25,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "from aria.core.teacher_judge.redaction import OutboundRedactionPolicy, OutboundRedactor"
+    },
+    {
+      "line": 40,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "def build_teacher_request("
+    },
+    {
+      "line": 54,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": ") -> TeacherRequestMessage:"
+    },
+    {
+      "line": 55,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "\"\"\"Build redacted teacher request with strict schema.\"\"\""
+    },
+    {
+      "line": 68,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "TeacherRecentStep("
+    },
+    {
+      "line": 74,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "return TeacherRequestMessage("
+    },
+    {
+      "line": 84,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "tool_context=TeacherToolContext("
+    },
+    {
+      "line": 91,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "constraints=TeacherConstraints("
+    },
+    {
+      "line": 98,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "expected_output_format=\"TeacherCritiqueMessage:v1\","
+    },
+    {
+      "line": 102,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "def build_judge_request("
+    },
+    {
+      "line": 109,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": ") -> JudgeRequestMessage:"
+    },
+    {
+      "line": 110,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "\"\"\"Build redacted judge request with strict schema.\"\"\""
+    },
+    {
+      "line": 117,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "return JudgeRequestMessage("
+    },
+    {
+      "line": 131,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "class TogetherJudgeAdapter:"
+    },
+    {
+      "line": 132,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "\"\"\"Together-backed Judge adapter using Qwen3.5-397B-A17B.\"\"\""
+    },
+    {
+      "line": 151,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "async def verdict(self, request: JudgeRequestMessage) -> JudgeVerdictMessage:"
+    },
+    {
+      "line": 152,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "\"\"\"Call Together and parse strict verdict schema.\"\"\""
+    },
+    {
+      "line": 157,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "return JudgeVerdictMessage("
+    },
+    {
+      "line": 173,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "request: JudgeRequestMessage,"
+    },
+    {
+      "line": 174,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": ") -> tuple[JudgeVerdictMessage, AdapterError | None]:"
+    },
+    {
+      "line": 180,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "fallback = JudgeVerdictMessage("
+    },
+    {
+      "line": 189,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "reason_codes=[f\"judge_adapter_failure:{str(exc)[:80]}\"],"
+    },
+    {
+      "line": 228,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "msg = \"judge_response_missing_choices\""
+    },
+    {
+      "line": 233,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "msg = \"judge_response_missing_content\""
+    },
+    {
+      "line": 242,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "from together import Together  # noqa: PLC0415"
+    },
+    {
+      "line": 245,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "return Together(api_key=api_key) if api_key else Together()"
+    },
+    {
+      "line": 251,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "\"You are ARIA Judge.\\n\""
+    },
+    {
+      "line": 265,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "msg = f\"judge_response_missing_fields:{','.join(missing)}\""
+    },
+    {
+      "line": 271,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "raise AdapterResponseError(\"judge_response_invalid_numeric_fields\") from exc"
+    },
+    {
+      "line": 274,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "msg = f\"judge_response_invalid_risk:{risk}\""
+    },
+    {
+      "line": 277,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "msg = \"judge_response_score_out_of_range\""
+    },
+    {
+      "line": 280,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "msg = \"judge_response_confidence_out_of_range\""
+    },
+    {
+      "line": 284,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "msg = \"judge_response_reason_codes_must_be_list\""
+    },
+    {
+      "line": 299,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "class StubTeacherAdapter:"
+    },
+    {
+      "line": 300,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "\"\"\"Deterministic teacher adapter for tests and local integration flows.\"\"\""
+    },
+    {
+      "line": 305,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "async def critique(self, request: TeacherRequestMessage) -> TeacherCritiqueMessage:"
+    },
+    {
+      "line": 306,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "\"\"\"Return validated teacher critique payload.\"\"\""
+    },
+    {
+      "line": 339,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "return TeacherCritiqueMessage.model_validate(payload)"
+    },
+    {
+      "line": 341,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "msg = f\"teacher_stub_invalid_payload:{exc.errors()[:1]}\""
+    },
+    {
+      "line": 370,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "def _normalize_recent_steps(raw_steps: Any) -> list[TeacherRecentStep]:"
+    },
+    {
+      "line": 371,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "\"\"\"Coerce recent step digests into strict TeacherRecentStep objects.\"\"\""
+    },
+    {
+      "line": 374,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "normalized: list[TeacherRecentStep] = []"
+    },
+    {
+      "line": 378,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "TeacherRecentStep("
+    },
+    {
+      "line": 389,
+      "path": "src/aria/core/teacher_judge/adapters.py",
+      "snippet": "TeacherRecentStep("
+    },
+    {
+      "line": 1,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "\"\"\"Dashboard-ready counters for teacher/judge pre-E2E hardening.\"\"\""
+    },
+    {
+      "line": 12,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "from aria.core.teacher_judge.kafka_contracts import KafkaTopicMap, event_key_for"
+    },
+    {
+      "line": 13,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "from aria.core.teacher_judge.learning import RunIdentity"
+    },
+    {
+      "line": 20,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "teacher_calls_per_run: int"
+    },
+    {
+      "line": 21,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "judge_calls_per_run: int"
+    },
+    {
+      "line": 22,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "judge_accept_rate: float"
+    },
+    {
+      "line": 28,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "class TeacherJudgeCounterRegistry:"
+    },
+    {
+      "line": 41,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "self._teacher_calls_by_run: dict[str, int] = {}"
+    },
+    {
+      "line": 42,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "self._judge_calls_by_run: dict[str, int] = {}"
+    },
+    {
+      "line": 43,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "self._judge_accepts_by_run: dict[str, int] = {}"
+    },
+    {
+      "line": 49,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "async def record_teacher_call("
+    },
+    {
+      "line": 56,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "\"\"\"Record one teacher call if not already counted for same key.\"\"\""
+    },
+    {
+      "line": 59,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "counter_name=\"teacher_calls_per_run\","
+    },
+    {
+      "line": 61,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "mutate=lambda run_id: self._inc(self._teacher_calls_by_run, run_id),"
+    },
+    {
+      "line": 65,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "async def record_judge_call("
+    },
+    {
+      "line": 72,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "\"\"\"Record one judge call and acceptance ratio inputs.\"\"\""
+    },
+    {
+      "line": 75,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "counter_name=\"judge_calls_per_run\","
+    },
+    {
+      "line": 77,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "mutate=lambda run_id: self._mutate_judge(run_id, accept=accept),"
+    },
+    {
+      "line": 113,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "teacher_calls = int(self._teacher_calls_by_run.get(run_key, 0))"
+    },
+    {
+      "line": 114,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "judge_calls = int(self._judge_calls_by_run.get(run_key, 0))"
+    },
+    {
+      "line": 115,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "judge_accepts = int(self._judge_accepts_by_run.get(run_key, 0))"
+    },
+    {
+      "line": 120,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "judge_accept_rate = ("
+    },
+    {
+      "line": 121,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "float(judge_accepts) / float(judge_calls)"
+    },
+    {
+      "line": 122,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "if judge_calls > 0"
+    },
+    {
+      "line": 132,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "teacher_calls_per_run=teacher_calls,"
+    },
+    {
+      "line": 133,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "judge_calls_per_run=judge_calls,"
+    },
+    {
+      "line": 134,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "judge_accept_rate=judge_accept_rate,"
+    },
+    {
+      "line": 203,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "def _mutate_judge(self, run_id: str, *, accept: bool) -> None:"
+    },
+    {
+      "line": 204,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "self._inc(self._judge_calls_by_run, run_id)"
+    },
+    {
+      "line": 206,
+      "path": "src/aria/core/teacher_judge/counters.py",
+      "snippet": "self._inc(self._judge_accepts_by_run, run_id)"
+    },
+    {
+      "line": 1,
+      "path": "src/aria/core/teacher_judge/interfaces.py",
+      "snippet": "\"\"\"Hard role separation interfaces for Teacher-Judge loop.\"\"\""
+    },
+    {
+      "line": 15,
+      "path": "src/aria/core/teacher_judge/interfaces.py",
+      "snippet": "teacher_critiques: list[dict[str, Any]],"
+    },
+    {
+      "line": 16,
+      "path": "src/aria/core/teacher_judge/interfaces.py",
+      "snippet": "judge_verdicts: list[dict[str, Any]],"
+    },
+    {
+      "line": 35,
+      "path": "src/aria/core/teacher_judge/interfaces.py",
+      "snippet": "class TeacherInterface(Protocol):"
+    },
+    {
+      "line": 42,
+      "path": "src/aria/core/teacher_judge/interfaces.py",
+      "snippet": "class JudgeInterface(Protocol):"
+    },
+    {
+      "line": 50,
+      "path": "src/aria/core/teacher_judge/interfaces.py",
+      "snippet": "\"\"\"Raise when teacher/judge module exposes execution APIs.\"\"\""
+    },
+    {
+      "line": 1,
+      "path": "src/aria/core/teacher_judge/kafka_contracts.py",
+      "snippet": "\"\"\"Kafka topics, keys, and idempotent producer for Teacher-Judge loop.\"\"\""
+    },
+    {
+      "line": 17,
+      "path": "src/aria/core/teacher_judge/kafka_contracts.py",
+      "snippet": "TEACHER_REQUESTS = \"aria.teacher.requests\""
+    },
+    {
+      "line": 18,
+      "path": "src/aria/core/teacher_judge/kafka_contracts.py",
+      "snippet": "TEACHER_CRITIQUES = \"aria.teacher.critiques\""
+    },
+    {
+      "line": 19,
+      "path": "src/aria/core/teacher_judge/kafka_contracts.py",
+      "snippet": "JUDGE_REQUESTS = \"aria.judge.requests\""
+    },
+    {
+      "line": 20,
+      "path": "src/aria/core/teacher_judge/kafka_contracts.py",
+      "snippet": "JUDGE_VERDICTS = \"aria.judge.verdicts\""
+    },
+    {
+      "line": 21,
+      "path": "src/aria/core/teacher_judge/kafka_contracts.py",
+      "snippet": "LEARNING_POLICY_CANDIDATES = \"aria.learning.policy_candidates\""
+    },
+    {
+      "line": 22,
+      "path": "src/aria/core/teacher_judge/kafka_contracts.py",
+      "snippet": "LEARNING_POLICY_PATCHES = \"aria.learning.policy_patches\""
+    },
+    {
+      "line": 23,
+      "path": "src/aria/core/teacher_judge/kafka_contracts.py",
+      "snippet": "LEARNING_MEMORY_NOTES = \"aria.learning.memory_notes\""
+    },
+    {
+      "line": 24,
+      "path": "src/aria/core/teacher_judge/kafka_contracts.py",
+      "snippet": "LEARNING_EVAL_CASES = \"aria.learning.eval_cases\""
+    },
+    {
+      "line": 25,
+      "path": "src/aria/core/teacher_judge/kafka_contracts.py",
+      "snippet": "LEARNING_ROLLOUT_EVENTS = \"aria.learning.rollout_events\""
+    },
+    {
+      "line": 29,
+      "path": "src/aria/core/teacher_judge/kafka_contracts.py",
+      "snippet": "\"\"\"Return all supported topics for teacher-judge loop.\"\"\""
+    },
+    {
+      "line": 81,
+      "path": "src/aria/core/teacher_judge/kafka_contracts.py",
+      "snippet": "class TeacherJudgeKafkaProducer:"
+    },
+    {
+      "line": 82,
+      "path": "src/aria/core/teacher_judge/kafka_contracts.py",
+      "snippet": "\"\"\"Idempotent producer wrapper for teacher-judge loop messages.\"\"\""
+    },
+    {
+      "line": 1,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "\"\"\"On-demand, cost-aware decision ladder for teacher/judge escalation.\"\"\""
+    },
+    {
+      "line": 15,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "TEACHER_LITE = \"teacher_lite\""
+    },
+    {
+      "line": 16,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "TEACHER_HEAVY = \"teacher_heavy\""
+    },
+    {
+      "line": 17,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "JUDGE = \"judge\""
+    },
+    {
+      "line": 30,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "apply_policy_patch: bool = False"
+    },
+    {
+      "line": 31,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "commit_learning: bool = False"
+    },
+    {
+      "line": 38,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "teacher_call_limit: int = 2"
+    },
+    {
+      "line": 39,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "judge_call_limit: int = 1"
+    },
+    {
+      "line": 40,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "teacher_calls: int = 0"
+    },
+    {
+      "line": 41,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "judge_calls: int = 0"
+    },
+    {
+      "line": 42,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "judge_rejections: int = 0"
+    },
+    {
+      "line": 55,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "\"\"\"Implements local->teacher->judge escalation with strict caps.\"\"\""
+    },
+    {
+      "line": 68,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "if state.judge_rejections >= self._JUDGE_REJECTION_ESCALATION_LIMIT:"
+    },
+    {
+      "line": 71,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "reason=\"judge_rejected_twice\","
+    },
+    {
+      "line": 77,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "should_call_judge = bool("
+    },
+    {
+      "line": 78,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "context.apply_policy_patch"
+    },
+    {
+      "line": 79,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "or context.commit_learning"
+    },
+    {
+      "line": 82,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "if should_call_judge:"
+    },
+    {
+      "line": 83,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "decision = self._judge_decision(state)"
+    },
+    {
+      "line": 85,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "decision = self._teacher_decision("
+    },
+    {
+      "line": 87,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "budget_reason=\"teacher_call_budget_exhausted_high_severity\","
+    },
+    {
+      "line": 92,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "decision = self._teacher_decision("
+    },
+    {
+      "line": 94,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "budget_reason=\"teacher_call_budget_exhausted_med_severity\","
+    },
+    {
+      "line": 113,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "def _judge_decision(state: LadderState) -> LadderDecision:"
+    },
+    {
+      "line": 114,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "if state.judge_calls >= state.judge_call_limit:"
+    },
+    {
+      "line": 117,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "reason=\"judge_call_budget_exhausted\","
+    },
+    {
+      "line": 121,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "reason=\"judge_required_for_patch_learning_or_high_impact\","
+    },
+    {
+      "line": 125,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "def _teacher_decision("
+    },
+    {
+      "line": 132,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "if state.teacher_calls >= state.teacher_call_limit:"
+    },
+    {
+      "line": 143,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "def record_teacher_call(state: LadderState) -> LadderState:"
+    },
+    {
+      "line": 144,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "\"\"\"Increment teacher calls and return mutated state.\"\"\""
+    },
+    {
+      "line": 145,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "state.teacher_calls += 1"
+    },
+    {
+      "line": 150,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "def record_judge_call(state: LadderState, *, accepted: bool) -> LadderState:"
+    },
+    {
+      "line": 151,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "\"\"\"Increment judge calls and track rejection count.\"\"\""
+    },
+    {
+      "line": 152,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "state.judge_calls += 1"
+    },
+    {
+      "line": 154,
+      "path": "src/aria/core/teacher_judge/ladder.py",
+      "snippet": "state.judge_rejections += 1"
+    },
+    {
+      "line": 1,
+      "path": "src/aria/core/teacher_judge/learning.py",
+      "snippet": "\"\"\"Judge-gated learning artifacts for policy, memory, and eval cases.\"\"\""
+    },
+    {
+      "line": 16,
+      "path": "src/aria/core/teacher_judge/learning.py",
+      "snippet": "from aria.core.teacher_judge.kafka_contracts import KafkaTopicMap, event_key_for"
+    },
+    {
+      "line": 20,
+      "path": "src/aria/core/teacher_judge/learning.py",
+      "snippet": "\"\"\"Minimal producer interface used by the learning pipeline.\"\"\""
+    },
+    {
+      "line": 85,
+      "path": "src/aria/core/teacher_judge/learning.py",
+      "snippet": "\"\"\"Identity envelope attached to every learning event.\"\"\""
+    },
+    {
+      "line": 95,
+      "path": "src/aria/core/teacher_judge/learning.py",
+      "snippet": "class JudgeGate:"
+    },
+    {
+      "line": 96,
+      "path": "src/aria/core/teacher_judge/learning.py",
+      "snippet": "\"\"\"Judge verdict data used by learning gate.\"\"\""
+    },
+    {
+      "line": 103,
+      "path": "src/aria/core/teacher_judge/learning.py",
+      "snippet": "class JudgeGatedLearningPipeline:"
+    },
+    {
+      "line": 104,
+      "path": "src/aria/core/teacher_judge/learning.py",
+      "snippet": "\"\"\"Create 3 learning outputs only when Judge accepts.\"\"\""
+    },
+    {
+      "line": 109,
+      "path": "src/aria/core/teacher_judge/learning.py",
+      "snippet": "base_dir: str = \"data/learning/teacher_judge\","
+    },
+    {
+      "line": 115,
+      "path": "src/aria/core/teacher_judge/learning.py",
+      "snippet": "self._policy_dir = self._root / \"policy_patches\""
+    },
+    {
+      "line": 128,
+      "path": "src/aria/core/teacher_judge/learning.py",
+      "snippet": "judge: JudgeGate,"
+    },
+    {
+      "line": 132,
+      "path": "src/aria/core/teacher_judge/learning.py",
+      "snippet": "\"\"\"Apply learning triad only when judge accepts.\"\"\""
+    },
+    {
+      "line": 133,
+      "path": "src/aria/core/teacher_judge/learning.py",
+      "snippet": "if not judge.accept:"
+    },
+    {
+      "line": 136,
+      "path": "src/aria/core/teacher_judge/learning.py",
+      "snippet": "\"reason\": \"judge_rejected\","
+    },
+    {
+      "line": 137,
+      "path": "src/aria/core/teacher_judge/learning.py",
+      "snippet": "\"judge_score\": int(judge.score),"
+    },
+    {
+      "line": 138,
+      "path": "src/aria/core/teacher_judge/learning.py",
+      "snippet": "\"reason_codes\": list(judge.reason_codes),"
+    },
+    {
+      "line": 158,
+      "path": "src/aria/core/teacher_judge/learning.py",
+      "snippet": "patch = self._build_policy_patch(stable_id=stable_id, payload=safe_payload)"
+    },
+    {
+      "line": 170,
+      "path": "src/aria/core/teacher_judge/learning.py",
+      "snippet": "\"policy_patch\": str(policy_path),"
+    },
+    {
+      "line": 276,
+      "path": "src/aria/core/teacher_judge/learning.py",
+      "snippet": "def _build_policy_patch(*, stable_id: str, payload: dict[str, Any]) -> PolicyPatchArtifact:"
+    },
+    {
+      "line": 298,
+      "path": "src/aria/core/teacher_judge/learning.py",
+      "snippet": "else [\"teacher\", \"judge\"]"
+    },
+    {
+      "line": 319,
+      "path": "src/aria/core/teacher_judge/learning.py",
+      "snippet": "category=str(payload.get(\"category\") or \"teacher_judge_regression\"),"
+    },
+    {
+      "line": 1,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "\"\"\"Contract-first message models for Teacher-Judge Kafka loop.\"\"\""
+    },
+    {
+      "line": 39,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "\"\"\"Teacher verdict values.\"\"\""
+    },
+    {
+      "line": 48,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "\"\"\"Teacher critique error taxonomy.\"\"\""
+    },
+    {
+      "line": 59,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "\"\"\"Judge request decision type.\"\"\""
+    },
+    {
+      "line": 79,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "class TeacherToolContext(BaseModel):"
+    },
+    {
+      "line": 88,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "class TeacherRecentStep(BaseModel):"
+    },
+    {
+      "line": 101,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "class TeacherConstraints(BaseModel):"
+    },
+    {
+      "line": 102,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "\"\"\"Execution constraints sent to Teacher.\"\"\""
+    },
+    {
+      "line": 111,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "class TeacherRequestMessage(BaseMessage):"
+    },
+    {
+      "line": 112,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "\"\"\"Teacher request schema (privacy-safe digest only).\"\"\""
+    },
+    {
+      "line": 118,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "tool_context: TeacherToolContext"
+    },
+    {
+      "line": 119,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "recent_steps_digest: list[TeacherRecentStep] = Field(min_length=5, max_length=10)"
+    },
+    {
+      "line": 120,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "constraints: TeacherConstraints"
+    },
+    {
+      "line": 140,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "if \"TeacherCritiqueMessage\" not in value:"
+    },
+    {
+      "line": 141,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "msg = \"expected_output_format must reference TeacherCritiqueMessage schema\""
+    },
+    {
+      "line": 146,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "class TeacherCritiqueMessage(BaseMessage):"
+    },
+    {
+      "line": 147,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "\"\"\"Teacher critique schema with Why/Why-not fields.\"\"\""
+    },
+    {
+      "line": 168,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "class JudgeRequestMessage(BaseMessage):"
+    },
+    {
+      "line": 169,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "\"\"\"Judge request schema.\"\"\""
+    },
+    {
+      "line": 181,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "class JudgeVerdictMessage(BaseMessage):"
+    },
+    {
+      "line": 182,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "\"\"\"Judge verdict schema.\"\"\""
+    },
+    {
+      "line": 195,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "\"teacher_request\": TeacherRequestMessage,"
+    },
+    {
+      "line": 196,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "\"teacher_critique\": TeacherCritiqueMessage,"
+    },
+    {
+      "line": 197,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "\"judge_request\": JudgeRequestMessage,"
+    },
+    {
+      "line": 198,
+      "path": "src/aria/core/teacher_judge/message_models.py",
+      "snippet": "\"judge_verdict\": JudgeVerdictMessage,"
+    },
+    {
+      "line": 1,
+      "path": "src/aria/core/teacher_judge/modes.py",
+      "snippet": "\"\"\"Operating modes for teacher-judge loop behavior.\"\"\""
+    },
+    {
+      "line": 24,
+      "path": "src/aria/core/teacher_judge/modes.py",
+      "snippet": "teacher_aggressiveness: str"
+    },
+    {
+      "line": 33,
+      "path": "src/aria/core/teacher_judge/modes.py",
+      "snippet": "teacher_aggressiveness=\"high\","
+    },
+    {
+      "line": 40,
+      "path": "src/aria/core/teacher_judge/modes.py",
+      "snippet": "teacher_aggressiveness=\"balanced\","
+    },
+    {
+      "line": 47,
+      "path": "src/aria/core/teacher_judge/modes.py",
+      "snippet": "teacher_aggressiveness=\"low\","
+    },
+    {
+      "line": 1,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "\"\"\"Mini teacher->judge->learning pipeline for non-UI integration testing.\"\"\""
+    },
+    {
+      "line": 8,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "from aria.core.teacher_judge.adapters import ("
+    },
+    {
+      "line": 9,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "StubTeacherAdapter,"
+    },
+    {
+      "line": 10,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "TogetherJudgeAdapter,"
+    },
+    {
+      "line": 11,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "build_judge_request,"
+    },
+    {
+      "line": 12,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "build_teacher_request,"
+    },
+    {
+      "line": 14,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "from aria.core.teacher_judge.counters import TeacherJudgeCounterRegistry"
+    },
+    {
+      "line": 15,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "from aria.core.teacher_judge.kafka_contracts import KafkaTopicMap"
+    },
+    {
+      "line": 16,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "from aria.core.teacher_judge.learning import JudgeGate, JudgeGatedLearningPipeline, RunIdentity"
+    },
+    {
+      "line": 17,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "from aria.core.teacher_judge.message_models import ("
+    },
+    {
+      "line": 20,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "TeacherCritiqueMessage,"
+    },
+    {
+      "line": 22,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "from aria.core.teacher_judge.policy_flags import ("
+    },
+    {
+      "line": 27,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "from aria.core.teacher_judge.redaction import OutboundRedactor"
+    },
+    {
+      "line": 28,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "from aria.core.teacher_judge.triggers import TriggerEngine, TriggerName, TriggerSnapshot"
+    },
+    {
+      "line": 31,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "class TeacherAdapterProtocol(Protocol):"
+    },
+    {
+      "line": 32,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "\"\"\"Protocol for teacher adapters used by the mini pipeline.\"\"\""
+    },
+    {
+      "line": 34,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "async def critique(self, request: Any) -> TeacherCritiqueMessage:"
+    },
+    {
+      "line": 35,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "\"\"\"Return one structured teacher critique.\"\"\""
+    },
+    {
+      "line": 38,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "class JudgeAdapterProtocol(Protocol):"
+    },
+    {
+      "line": 39,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "\"\"\"Protocol for judge adapters used by the mini pipeline.\"\"\""
+    },
+    {
+      "line": 50,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "teacher_request: dict[str, Any]"
+    },
+    {
+      "line": 51,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "teacher_critique: dict[str, Any]"
+    },
+    {
+      "line": 52,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "judge_request: dict[str, Any]"
+    },
+    {
+      "line": 53,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "judge_verdict: dict[str, Any]"
+    },
+    {
+      "line": 54,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "judge_error: str | None"
+    },
+    {
+      "line": 55,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "learning_result: dict[str, Any]"
+    },
+    {
+      "line": 59,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "class TeacherJudgeMiniPipeline:"
+    },
+    {
+      "line": 66,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "learning_pipeline: JudgeGatedLearningPipeline,"
+    },
+    {
+      "line": 68,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "metrics: TeacherJudgeCounterRegistry,"
+    },
+    {
+      "line": 69,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "teacher_adapter: TeacherAdapterProtocol | None = None,"
+    },
+    {
+      "line": 70,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "judge_adapter: JudgeAdapterProtocol | None = None,"
+    },
+    {
+      "line": 74,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "self._learning_pipeline = learning_pipeline"
+    },
+    {
+      "line": 77,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "self._teacher_adapter = teacher_adapter or StubTeacherAdapter()"
+    },
+    {
+      "line": 78,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "self._judge_adapter = judge_adapter or TogetherJudgeAdapter(redactor=redactor)"
+    },
+    {
+      "line": 92,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "\"\"\"Execute synthetic high-impact teacher->judge->learning path.\"\"\""
+    },
+    {
+      "line": 94,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "teacher_request = build_teacher_request("
+    },
+    {
+      "line": 110,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "\"budget\": {\"max_teacher_calls\": 2, \"max_judge_calls\": 1},"
+    },
+    {
+      "line": 116,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "message=teacher_request.model_dump(mode=\"json\"),"
+    },
+    {
+      "line": 119,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "await self._metrics.record_teacher_call("
+    },
+    {
+      "line": 125,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "teacher_critique = await self._teacher_adapter.critique(teacher_request)"
+    },
+    {
+      "line": 128,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "message=teacher_critique.model_dump(mode=\"json\"),"
+    },
+    {
+      "line": 129,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "error_payload={\"verdict\": teacher_critique.verdict},"
+    },
+    {
+      "line": 132,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "judge_request = build_judge_request("
+    },
+    {
+      "line": 134,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "critique_ref=str(teacher_critique.event_id),"
+    },
+    {
+      "line": 141,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "message=judge_request.model_dump(mode=\"json\"),"
+    },
+    {
+      "line": 142,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "error_payload={\"requested_decision\": judge_request.requested_decision},"
+    },
+    {
+      "line": 145,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "judge_verdict, judge_error = await self._judge_adapter.verdict_safe(judge_request)"
+    },
+    {
+      "line": 148,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "message=judge_verdict.model_dump(mode=\"json\"),"
+    },
+    {
+      "line": 150,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "\"accept\": judge_verdict.accept,"
+    },
+    {
+      "line": 151,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "\"reason_codes\": judge_verdict.reason_codes,"
+    },
+    {
+      "line": 154,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "await self._metrics.record_judge_call("
+    },
+    {
+      "line": 156,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "accept=bool(judge_verdict.accept),"
+    },
+    {
+      "line": 161,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "learning_result: dict[str, Any]"
+    },
+    {
+      "line": 162,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "if judge_verdict.accept:"
+    },
+    {
+      "line": 164,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "teacher_critique.policy_rule_candidate.get(\"rule_id\")"
+    },
+    {
+      "line": 180,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "str(teacher_critique.policy_rule_candidate.get(\"trigger_pattern\") or \"HIGH_IMPACT\"),"
+    },
+    {
+      "line": 182,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "learning_result = await self._learning_pipeline.apply("
+    },
+    {
+      "line": 183,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "judge=JudgeGate("
+    },
+    {
+      "line": 185,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "score=int(judge_verdict.score),"
+    },
+    {
+      "line": 186,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "reason_codes=list(judge_verdict.reason_codes),"
+    },
+    {
+      "line": 192,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "learning_result = {"
+    },
+    {
+      "line": 194,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "\"reason\": \"judge_rejected\","
+    },
+    {
+      "line": 195,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "\"judge_score\": int(judge_verdict.score),"
+    },
+    {
+      "line": 196,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "\"reason_codes\": list(judge_verdict.reason_codes),"
+    },
+    {
+      "line": 201,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "teacher_request=teacher_request.model_dump(mode=\"json\"),"
+    },
+    {
+      "line": 202,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "teacher_critique=teacher_critique.model_dump(mode=\"json\"),"
+    },
+    {
+      "line": 203,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "judge_request=judge_request.model_dump(mode=\"json\"),"
+    },
+    {
+      "line": 204,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "judge_verdict=judge_verdict.model_dump(mode=\"json\"),"
+    },
+    {
+      "line": 205,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "judge_error=str(judge_error) if judge_error is not None else None,"
+    },
+    {
+      "line": 206,
+      "path": "src/aria/core/teacher_judge/pipeline.py",
+      "snippet": "learning_result=learning_result,"
+    },
+    {
+      "line": 12,
+      "path": "src/aria/core/teacher_judge/policy_flags.py",
+      "snippet": "from aria.core.teacher_judge.kafka_contracts import KafkaTopicMap"
+    },
+    {
+      "line": 13,
+      "path": "src/aria/core/teacher_judge/policy_flags.py",
+      "snippet": "from aria.core.teacher_judge.learning import RunIdentity"
+    },
+    {
+      "line": 1,
+      "path": "src/aria/core/teacher_judge/redaction.py",
+      "snippet": "\"\"\"Redaction and outbound payload minimization for teacher/judge adapters.\"\"\""
+    },
+    {
+      "line": 1,
+      "path": "src/aria/core/teacher_judge/triggers.py",
+      "snippet": "\"\"\"Teacher on-demand triggers with severity and evidence refs.\"\"\""
+    },
+    {
+      "line": 26,
+      "path": "src/aria/core/teacher_judge/trust_registry.py",
+      "snippet": "trigger_teacher: bool"
+    },
+    {
+      "line": 56,
+      "path": "src/aria/core/teacher_judge/trust_registry.py",
+      "snippet": "\"\"\"Resolve confirmation/teacher requirements from trust and impact.\"\"\""
+    },
+    {
+      "line": 59,
+      "path": "src/aria/core/teacher_judge/trust_registry.py",
+      "snippet": "trigger_teacher = high_impact and score in {TrustLevel.UNKNOWN, TrustLevel.LOW}"
+    },
+    {
+      "line": 62,
+      "path": "src/aria/core/teacher_judge/trust_registry.py",
+      "snippet": "trigger_teacher = True"
+    },
+    {
+      "line": 68,
+      "path": "src/aria/core/teacher_judge/trust_registry.py",
+      "snippet": "trigger_teacher=trigger_teacher,"
+    },
+    {
+      "line": 25,
+      "path": "src/aria/models/events/__init__.py",
+      "snippet": "from aria.models.events.learning import ("
+    },
+    {
+      "line": 32,
+      "path": "src/aria/models/events/envelope.py",
+      "snippet": "HUMAN_FEEDBACK_RECEIVED = \"human.feedback.received\""
+    },
+    {
+      "line": 34,
+      "path": "src/aria/models/events/envelope.py",
+      "snippet": "LEARNING_ARTIFACT = \"learning.artifact\""
+    },
+    {
+      "line": 81,
+      "path": "src/aria/models/events/envelope.py",
+      "snippet": "agent_role: str | None = Field(default=None, description=\"Event producer role (planner/tool/teacher/judge).\")"
+    },
+    {
+      "line": 39,
+      "path": "src/aria/models/events/human.py",
+      "snippet": "\"\"\"Payload for human.feedback events.\"\"\""
+    },
+    {
+      "line": 11,
+      "path": "src/aria/models/events/learning.py",
+      "snippet": "\"\"\"Payload for learning.skill.created events.\"\"\""
+    },
+    {
+      "line": 22,
+      "path": "src/aria/models/events/learning.py",
+      "snippet": "\"\"\"Payload for learning.policy.updated events.\"\"\""
+    },
+    {
+      "line": 33,
+      "path": "src/aria/models/events/learning.py",
+      "snippet": "\"\"\"Payload for learning.artifact events.\"\"\""
+    },
+    {
+      "line": 1,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "\"\"\"Teacher Feedback System for ARIA.\"\"\""
+    },
+    {
+      "line": 5,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "from aria.teacher.analyzer import AnalysisBatch, TeacherAnalyzer, get_teacher_analyzer"
+    },
+    {
+      "line": 6,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "from aria.teacher.client import TeacherClient, get_teacher_client"
+    },
+    {
+      "line": 7,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "from aria.teacher.contract import ("
+    },
+    {
+      "line": 14,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "TeacherFeedback,"
+    },
+    {
+      "line": 16,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "from aria.teacher.rules import LearningAction, LearningDecision, PromotionRules, get_promotion_rules"
+    },
+    {
+      "line": 17,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "from aria.teacher.judge import JudgeDecision, TogetherJudgeClient"
+    },
+    {
+      "line": 18,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "from aria.teacher.ladder import EvaluationLadderPolicy, LadderContext, LadderResult"
+    },
+    {
+      "line": 19,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "from aria.teacher.structured_contract import TeacherCritique, parse_teacher_critique"
+    },
+    {
+      "line": 20,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "from aria.teacher.trigger_engine import ("
+    },
+    {
+      "line": 22,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "TeacherRequestType,"
+    },
+    {
+      "line": 23,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "TeacherTriggerEngine,"
+    },
+    {
+      "line": 36,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "\"JudgeDecision\","
+    },
+    {
+      "line": 43,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "\"TeacherCritique\","
+    },
+    {
+      "line": 44,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "\"TeacherRequestType\","
+    },
+    {
+      "line": 45,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "\"TeacherTriggerEngine\","
+    },
+    {
+      "line": 46,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "\"TeacherAnalyzer\","
+    },
+    {
+      "line": 47,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "\"TeacherClient\","
+    },
+    {
+      "line": 48,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "\"TeacherFeedback\","
+    },
+    {
+      "line": 49,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "\"TogetherJudgeClient\","
+    },
+    {
+      "line": 52,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "\"get_teacher_analyzer\","
+    },
+    {
+      "line": 53,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "\"get_teacher_client\","
+    },
+    {
+      "line": 54,
+      "path": "src/aria/teacher/__init__.py",
+      "snippet": "\"parse_teacher_critique\","
+    },
+    {
+      "line": 1,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "\"\"\"Teacher Analyzer — orchestrates offline analysis.\"\"\""
+    },
+    {
+      "line": 13,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "from aria.teacher.client import TeacherClient, get_teacher_client"
+    },
+    {
+      "line": 14,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "from aria.teacher.contract import TeacherFeedback"
+    },
+    {
+      "line": 15,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "from aria.teacher.rules import LearningAction, LearningDecision, PromotionRules, get_promotion_rules"
+    },
+    {
+      "line": 25,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "feedbacks: list[TeacherFeedback] = Field(default_factory=list)"
+    },
+    {
+      "line": 35,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "class TeacherAnalyzer:"
+    },
+    {
+      "line": 36,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "\"\"\"Orchestrate Teacher feedback collection and promotion decisions.\"\"\""
+    },
+    {
+      "line": 41,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "client: TeacherClient | None = None,"
+    },
+    {
+      "line": 45,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "self._client = client or get_teacher_client()"
+    },
+    {
+      "line": 47,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "self._feedbacks: dict[str, TeacherFeedback] = {}"
+    },
+    {
+      "line": 50,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "async def analyze_trace(self, trace_id: str, task_description: str | None = None) -> tuple[TeacherFeedback, LearningDecision]:"
+    },
+    {
+      "line": 54,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "feedback = await self._client.analyze_trace(trace, task_description)"
+    },
+    {
+      "line": 55,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "decision = self._rules.evaluate(feedback)"
+    },
+    {
+      "line": 56,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "self._feedbacks[trace_id] = feedback"
+    },
+    {
+      "line": 58,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "logger.info(\"Trace analyzed\", trace_id=trace_id, verdict=feedback.verdict.value, decision=decision.action.value)"
+    },
+    {
+      "line": 59,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "return feedback, decision"
+    },
+    {
+      "line": 68,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "batch.feedbacks.append(fb)"
+    },
+    {
+      "line": 79,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "def get_feedback(self, trace_id: str) -> TeacherFeedback | None:"
+    },
+    {
+      "line": 80,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "return self._feedbacks.get(trace_id)"
+    },
+    {
+      "line": 85,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "async def get_pending_reviews(self) -> list[tuple[str, TeacherFeedback]]:"
+    },
+    {
+      "line": 86,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "return [(tid, fb) for tid, fb in self._feedbacks.items() if self._decisions.get(tid) and self._decisions[tid].action == LearningAction.HOLD]"
+    },
+    {
+      "line": 89,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "_analyzer: TeacherAnalyzer | None = None"
+    },
+    {
+      "line": 92,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "def get_teacher_analyzer() -> TeacherAnalyzer:"
+    },
+    {
+      "line": 95,
+      "path": "src/aria/teacher/analyzer.py",
+      "snippet": "_analyzer = TeacherAnalyzer()"
+    },
+    {
+      "line": 1,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "\"\"\"Teacher LLM Client — offline analysis of execution traces."
+    },
+    {
+      "line": 5,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "- ``together``  — Together AI  (set ``TOGETHER_API_KEY`` env var)"
+    },
+    {
+      "line": 19,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "from aria.teacher.contract import ("
+    },
+    {
+      "line": 26,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "TeacherFeedback,"
+    },
+    {
+      "line": 32,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "TEACHER_PROMPT = '''You are an expert AI teacher reviewing an AI agent's execution."
+    },
+    {
+      "line": 33,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "Analyze the trace and provide JSON feedback ONLY."
+    },
+    {
+      "line": 48,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "class TeacherClient:"
+    },
+    {
+      "line": 49,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "\"\"\"Client for Teacher LLM interactions (offline, not real-time).\"\"\""
+    },
+    {
+      "line": 55,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "async def analyze_trace(self, trace: ExecutionTrace, task_description: str | None = None) -> TeacherFeedback:"
+    },
+    {
+      "line": 60,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "feedback = self._parse_response(raw, trace.trace_id)"
+    },
+    {
+      "line": 62,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "logger.error(\"Teacher analysis failed\", error=str(exc))"
+    },
+    {
+      "line": 63,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "feedback = TeacherFeedback("
+    },
+    {
+      "line": 68,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "issues=[FeedbackIssue(issue_type=IssueType.ROBUSTNESS, severity=IssueSeverity.HIGH, description=\"Teacher analysis failed\")],"
+    },
+    {
+      "line": 70,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "feedback.teacher_model = self._model"
+    },
+    {
+      "line": 71,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "feedback.analysis_duration_ms = int((time.time() - t0) * 1000)"
+    },
+    {
+      "line": 72,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "return feedback"
+    },
+    {
+      "line": 102,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "\"\"\"Call Together AI (OpenAI-compatible API).\"\"\""
+    },
+    {
+      "line": 104,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "from together import Together  # noqa: PLC0415"
+    },
+    {
+      "line": 107,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "client = Together(api_key=api_key) if api_key else Together()"
+    },
+    {
+      "line": 111,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "{\"role\": \"system\", \"content\": \"You are an expert AI teacher. Respond ONLY with valid JSON.\"},"
+    },
+    {
+      "line": 119,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "msg = \"Together response has no choices\""
+    },
+    {
+      "line": 124,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "msg = \"Together response choice has no text content\""
+    },
+    {
+      "line": 131,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "logger.warning(\"Together API call failed, falling back to mock\", error=str(exc))"
+    },
+    {
+      "line": 143,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "{\"role\": \"system\", \"content\": \"You are an expert AI teacher. Respond ONLY with valid JSON.\"},"
+    },
+    {
+      "line": 197,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "\"summary\": \"Mock analysis — Teacher LLM not configured\","
+    },
+    {
+      "line": 203,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "def _parse_response(self, raw: str, trace_id: str) -> TeacherFeedback:"
+    },
+    {
+      "line": 222,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "return TeacherFeedback("
+    },
+    {
+      "line": 233,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "return TeacherFeedback(trace_id=trace_id, verdict=FeedbackVerdict.NEEDS_REVIEW, confidence=FeedbackConfidence.LOW, summary=f\"Parse error: {str(exc)[:200]}\")"
+    },
+    {
+      "line": 255,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "_client: TeacherClient | None = None"
+    },
+    {
+      "line": 258,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "def get_teacher_client() -> TeacherClient:"
+    },
+    {
+      "line": 261,
+      "path": "src/aria/teacher/client.py",
+      "snippet": "_client = TeacherClient()"
+    },
+    {
+      "line": 1,
+      "path": "src/aria/teacher/contract.py",
+      "snippet": "\"\"\"Teacher Feedback Contract — structured format for Teacher LLM feedback.\"\"\""
+    },
+    {
+      "line": 57,
+      "path": "src/aria/teacher/contract.py",
+      "snippet": "class TeacherFeedback(BaseModel):"
+    },
+    {
+      "line": 58,
+      "path": "src/aria/teacher/contract.py",
+      "snippet": "\"\"\"Complete structured feedback from Teacher LLM.\"\"\""
+    },
+    {
+      "line": 60,
+      "path": "src/aria/teacher/contract.py",
+      "snippet": "feedback_id: str = Field(default_factory=lambda: str(uuid4()))"
+    },
+    {
+      "line": 74,
+      "path": "src/aria/teacher/contract.py",
+      "snippet": "teacher_model: str | None = None"
+    },
+    {
+      "line": 1,
+      "path": "src/aria/teacher/display.py",
+      "snippet": "\"\"\"Teacher Feedback display processor — bias-minimized UI data preparation.\"\"\""
+    },
+    {
+      "line": 10,
+      "path": "src/aria/teacher/display.py",
+      "snippet": "from aria.teacher.contract import FeedbackConfidence, FeedbackIssue, FeedbackVerdict, TeacherFeedback"
+    },
+    {
+      "line": 41,
+      "path": "src/aria/teacher/display.py",
+      "snippet": "\"\"\"Processed feedback ready for UI (evidence-first order).\"\"\""
+    },
+    {
+      "line": 60,
+      "path": "src/aria/teacher/display.py",
+      "snippet": "class TeacherFeedbackDisplayProcessor:"
+    },
+    {
+      "line": 61,
+      "path": "src/aria/teacher/display.py",
+      "snippet": "\"\"\"Process Teacher feedback into bias-minimized display data.\"\"\""
+    },
+    {
+      "line": 66,
+      "path": "src/aria/teacher/display.py",
+      "snippet": "def process(self, fb: TeacherFeedback) -> FeedbackDisplayData:"
+    },
+    {
+      "line": 107,
+      "path": "src/aria/teacher/display.py",
+      "snippet": "return {\"high\": \"High confidence\", \"medium\": \"Medium confidence — Teacher may be wrong\", \"low\": \"Low confidence — human review recommended\"}.get(c.value, \"Unknown\")"
+    },
+    {
+      "line": 110,
+      "path": "src/aria/teacher/display.py",
+      "snippet": "def _assess_risk(fb: TeacherFeedback) -> RiskAssessment:"
+    },
+    {
+      "line": 112,
+      "path": "src/aria/teacher/display.py",
+      "snippet": "return RiskAssessment(risk_if_accept=\"May learn incorrect behaviour if Teacher is wrong\", risk_if_reject=\"Lose a good learning opportunity\", risk_level=\"low\" if fb.confidence == FeedbackConfidence.HIGH else \"medium\")"
+    },
+    {
+      "line": 114,
+      "path": "src/aria/teacher/display.py",
+      "snippet": "return RiskAssessment(risk_if_accept=\"May learn incorrect behaviour\", risk_if_reject=\"Lose learning opportunity if Teacher is wrong\", risk_level=\"low\" if fb.confidence == FeedbackConfidence.HIGH else \"medium\")"
+    },
+    {
+      "line": 115,
+      "path": "src/aria/teacher/display.py",
+      "snippet": "return RiskAssessment(risk_if_accept=\"Teacher uncertain — risk of bad learning\", risk_if_reject=\"Teacher uncertain — may be fine\", risk_level=\"medium\")"
+    },
+    {
+      "line": 118,
+      "path": "src/aria/teacher/display.py",
+      "snippet": "def _detect_bias(fb: TeacherFeedback) -> list[BiasWarning]:"
+    },
+    {
+      "line": 1,
+      "path": "src/aria/teacher/judge.py",
+      "snippet": "\"\"\"Judge role adapter and schema for acceptance/risk gating.\"\"\""
+    },
+    {
+      "line": 15,
+      "path": "src/aria/teacher/judge.py",
+      "snippet": "class JudgeDecision(BaseModel):"
+    },
+    {
+      "line": 16,
+      "path": "src/aria/teacher/judge.py",
+      "snippet": "\"\"\"Strict schema for judge decisions.\"\"\""
+    },
+    {
+      "line": 27,
+      "path": "src/aria/teacher/judge.py",
+      "snippet": "class TogetherJudgeClient:"
+    },
+    {
+      "line": 28,
+      "path": "src/aria/teacher/judge.py",
+      "snippet": "\"\"\"Judge client powered by Together + Qwen3.5-397B-A17B.\"\"\""
+    },
+    {
+      "line": 43,
+      "path": "src/aria/teacher/judge.py",
+      "snippet": "async def evaluate(self, payload: dict[str, Any]) -> JudgeDecision:"
+    },
+    {
+      "line": 55,
+      "path": "src/aria/teacher/judge.py",
+      "snippet": "return JudgeDecision("
+    },
+    {
+      "line": 59,
+      "path": "src/aria/teacher/judge.py",
+      "snippet": "reason_codes=[f\"judge_unavailable:{last_error[:80]}\"],"
+    },
+    {
+      "line": 64,
+      "path": "src/aria/teacher/judge.py",
+      "snippet": "return JudgeDecision(accept=False, score=0, risk=\"high\", reason_codes=[\"judge_unknown_error\"])"
+    },
+    {
+      "line": 70,
+      "path": "src/aria/teacher/judge.py",
+      "snippet": "\"You are a strict Judge for agent actions.\\n\""
+    },
+    {
+      "line": 78,
+      "path": "src/aria/teacher/judge.py",
+      "snippet": "\"\"\"Call Together model with timeout and bounded retries in caller.\"\"\""
+    },
+    {
+      "line": 82,
+      "path": "src/aria/teacher/judge.py",
+      "snippet": "from together import Together  # noqa: PLC0415"
+    },
+    {
+      "line": 85,
+      "path": "src/aria/teacher/judge.py",
+      "snippet": "client = Together(api_key=api_key) if api_key else Together()"
+    },
+    {
+      "line": 97,
+      "path": "src/aria/teacher/judge.py",
+      "snippet": "msg = \"Judge response has no choices\""
+    },
+    {
+      "line": 102,
+      "path": "src/aria/teacher/judge.py",
+      "snippet": "msg = \"Judge response has no text payload\""
+    },
+    {
+      "line": 107,
+      "path": "src/aria/teacher/judge.py",
+      "snippet": "def _parse_decision(raw: str) -> JudgeDecision:"
+    },
+    {
+      "line": 118,
+      "path": "src/aria/teacher/judge.py",
+      "snippet": "decision = JudgeDecision.model_validate(payload)"
+    },
+    {
+      "line": 120,
+      "path": "src/aria/teacher/judge.py",
+      "snippet": "raise ValueError(f\"judge_schema_invalid:{exc.errors()[:1]}\") from exc"
+    },
+    {
+      "line": 122,
+      "path": "src/aria/teacher/judge.py",
+      "snippet": "raise ValueError(f\"judge_risk_invalid:{decision.risk}\")"
+    },
+    {
+      "line": 1,
+      "path": "src/aria/teacher/ladder.py",
+      "snippet": "\"\"\"Cost-controlled evaluation ladder for teacher/judge orchestration.\"\"\""
+    },
+    {
+      "line": 8,
+      "path": "src/aria/teacher/ladder.py",
+      "snippet": "from aria.teacher.judge import JudgeDecision, TogetherJudgeClient"
+    },
+    {
+      "line": 18,
+      "path": "src/aria/teacher/ladder.py",
+      "snippet": "apply_policy_patch: bool = False"
+    },
+    {
+      "line": 19,
+      "path": "src/aria/teacher/ladder.py",
+      "snippet": "commit_learning: bool = False"
+    },
+    {
+      "line": 27,
+      "path": "src/aria/teacher/ladder.py",
+      "snippet": "judge_decision: JudgeDecision | None = None"
+    },
+    {
+      "line": 31,
+      "path": "src/aria/teacher/ladder.py",
+      "snippet": "\"\"\"Selects a minimal-cost evaluation stack with explicit judge gates.\"\"\""
+    },
+    {
+      "line": 38,
+      "path": "src/aria/teacher/ladder.py",
+      "snippet": "stages.append(\"teacher_lite\")"
+    },
+    {
+      "line": 40,
+      "path": "src/aria/teacher/ladder.py",
+      "snippet": "stages.append(\"teacher_heavy\")"
+    },
+    {
+      "line": 41,
+      "path": "src/aria/teacher/ladder.py",
+      "snippet": "if self.should_call_judge(context):"
+    },
+    {
+      "line": 42,
+      "path": "src/aria/teacher/ladder.py",
+      "snippet": "stages.append(\"judge\")"
+    },
+    {
+      "line": 46,
+      "path": "src/aria/teacher/ladder.py",
+      "snippet": "def should_call_judge(context: LadderContext) -> bool:"
+    },
+    {
+      "line": 48,
+      "path": "src/aria/teacher/ladder.py",
+      "snippet": "context.apply_policy_patch"
+    },
+    {
+      "line": 49,
+      "path": "src/aria/teacher/ladder.py",
+      "snippet": "or context.commit_learning"
+    },
+    {
+      "line": 57,
+      "path": "src/aria/teacher/ladder.py",
+      "snippet": "judge_client: TogetherJudgeClient,"
+    },
+    {
+      "line": 58,
+      "path": "src/aria/teacher/ladder.py",
+      "snippet": "judge_payload: dict[str, Any],"
+    },
+    {
+      "line": 60,
+      "path": "src/aria/teacher/ladder.py",
+      "snippet": "\"\"\"Execute ladder and call judge only when gate conditions are met.\"\"\""
+    },
+    {
+      "line": 63,
+      "path": "src/aria/teacher/ladder.py",
+      "snippet": "if \"judge\" in stages:"
+    },
+    {
+      "line": 64,
+      "path": "src/aria/teacher/ladder.py",
+      "snippet": "result.judge_decision = await judge_client.evaluate(judge_payload)"
+    },
+    {
+      "line": 1,
+      "path": "src/aria/teacher/rules.py",
+      "snippet": "\"\"\"Learning Promotion Rules — deterministic decision from Teacher feedback.\"\"\""
+    },
+    {
+      "line": 11,
+      "path": "src/aria/teacher/rules.py",
+      "snippet": "from aria.teacher.contract import FeedbackConfidence, FeedbackVerdict, TeacherFeedback"
+    },
+    {
+      "line": 29,
+      "path": "src/aria/teacher/rules.py",
+      "snippet": "feedback_id: str"
+    },
+    {
+      "line": 33,
+      "path": "src/aria/teacher/rules.py",
+      "snippet": "learning_weight: float = 1.0"
+    },
+    {
+      "line": 38,
+      "path": "src/aria/teacher/rules.py",
+      "snippet": "\"\"\"Deterministic rules mapping Teacher feedback to learning actions."
+    },
+    {
+      "line": 53,
+      "path": "src/aria/teacher/rules.py",
+      "snippet": "def evaluate(self, fb: TeacherFeedback) -> LearningDecision:"
+    },
+    {
+      "line": 59,
+      "path": "src/aria/teacher/rules.py",
+      "snippet": "return LearningDecision(trace_id=fb.trace_id, feedback_id=fb.feedback_id, action=LearningAction.REJECT, reason=\"Critical issues\", rules_applied=rules, learning_weight=0.0)"
+    },
+    {
+      "line": 64,
+      "path": "src/aria/teacher/rules.py",
+      "snippet": "return LearningDecision(trace_id=fb.trace_id, feedback_id=fb.feedback_id, action=LearningAction.QUARANTINE, reason=f\"Rejected: {fb.summary[:100]}\", rules_applied=rules, learning_weight=0.0)"
+    },
+    {
+      "line": 69,
+      "path": "src/aria/teacher/rules.py",
+      "snippet": "return LearningDecision(trace_id=fb.trace_id, feedback_id=fb.feedback_id, action=LearningAction.HOLD, reason=\"Human review required\", rules_applied=rules, learning_weight=0.0)"
+    },
+    {
+      "line": 78,
+      "path": "src/aria/teacher/rules.py",
+      "snippet": "return LearningDecision(trace_id=fb.trace_id, feedback_id=fb.feedback_id, action=LearningAction.PARTIAL, reason=\"Approved but low scores\", rules_applied=rules, learning_weight=self._partial_weight)"
+    },
+    {
+      "line": 79,
+      "path": "src/aria/teacher/rules.py",
+      "snippet": "return LearningDecision(trace_id=fb.trace_id, feedback_id=fb.feedback_id, action=LearningAction.PROMOTE, reason=\"Approved + high confidence\", rules_applied=rules, learning_weight=1.0)"
+    },
+    {
+      "line": 83,
+      "path": "src/aria/teacher/rules.py",
+      "snippet": "return LearningDecision(trace_id=fb.trace_id, feedback_id=fb.feedback_id, action=LearningAction.PARTIAL, reason=\"Approved + medium confidence\", rules_applied=rules, learning_weight=self._partial_weight, constraints=[\"Verify results\"])"
+    },
+    {
+      "line": 87,
+      "path": "src/aria/teacher/rules.py",
+      "snippet": "return LearningDecision(trace_id=fb.trace_id, feedback_id=fb.feedback_id, action=LearningAction.HOLD, reason=\"Low confidence\", rules_applied=rules, learning_weight=0.0)"
+    },
+    {
+      "line": 89,
+      "path": "src/aria/teacher/rules.py",
+      "snippet": "def batch_evaluate(self, feedbacks: list[TeacherFeedback]) -> list[LearningDecision]:"
+    },
+    {
+      "line": 90,
+      "path": "src/aria/teacher/rules.py",
+      "snippet": "return [self.evaluate(fb) for fb in feedbacks]"
+    },
+    {
+      "line": 1,
+      "path": "src/aria/teacher/structured_contract.py",
+      "snippet": "\"\"\"Structured teacher critique contract for machine-consumable feedback.\"\"\""
+    },
+    {
+      "line": 11,
+      "path": "src/aria/teacher/structured_contract.py",
+      "snippet": "class TeacherCritique(BaseModel):"
+    },
+    {
+      "line": 12,
+      "path": "src/aria/teacher/structured_contract.py",
+      "snippet": "\"\"\"Strict schema for teacher critiques.\"\"\""
+    },
+    {
+      "line": 24,
+      "path": "src/aria/teacher/structured_contract.py",
+      "snippet": "def uncertain(cls, reason: str) -> TeacherCritique:"
+    },
+    {
+      "line": 31,
+      "path": "src/aria/teacher/structured_contract.py",
+      "snippet": "rule=\"Ignore malformed teacher outputs.\","
+    },
+    {
+      "line": 50,
+      "path": "src/aria/teacher/structured_contract.py",
+      "snippet": "def parse_teacher_critique(raw: str | dict[str, Any]) -> TeacherCritique:"
+    },
+    {
+      "line": 51,
+      "path": "src/aria/teacher/structured_contract.py",
+      "snippet": "\"\"\"Parse and validate strict teacher JSON output.\"\"\""
+    },
+    {
+      "line": 55,
+      "path": "src/aria/teacher/structured_contract.py",
+      "snippet": "return TeacherCritique.uncertain(f\"invalid_json:{exc}\")"
+    },
+    {
+      "line": 58,
+      "path": "src/aria/teacher/structured_contract.py",
+      "snippet": "critique = TeacherCritique.model_validate(payload)"
+    },
+    {
+      "line": 60,
+      "path": "src/aria/teacher/structured_contract.py",
+      "snippet": "return TeacherCritique.uncertain(f\"validation_error:{exc.errors()[:1]}\")"
+    },
+    {
+      "line": 63,
+      "path": "src/aria/teacher/structured_contract.py",
+      "snippet": "return TeacherCritique.uncertain(f\"invalid_verdict:{critique.verdict}\")"
+    },
+    {
+      "line": 65,
+      "path": "src/aria/teacher/structured_contract.py",
+      "snippet": "return TeacherCritique.uncertain(f\"invalid_error_type:{critique.error_type}\")"
+    },
+    {
+      "line": 67,
+      "path": "src/aria/teacher/structured_contract.py",
+      "snippet": "return TeacherCritique.uncertain(f\"invalid_severity:{critique.severity}\")"
+    },
+    {
+      "line": 1,
+      "path": "src/aria/teacher/trigger_engine.py",
+      "snippet": "\"\"\"Deterministic trigger engine for teacher requests.\"\"\""
+    },
+    {
+      "line": 8,
+      "path": "src/aria/teacher/trigger_engine.py",
+      "snippet": "class TeacherRequestType(str):"
+    },
+    {
+      "line": 9,
+      "path": "src/aria/teacher/trigger_engine.py",
+      "snippet": "\"\"\"Teacher request classes.\"\"\""
+    },
+    {
+      "line": 45,
+      "path": "src/aria/teacher/trigger_engine.py",
+      "snippet": "class TeacherTriggerEngine:"
+    },
+    {
+      "line": 59,
+      "path": "src/aria/teacher/trigger_engine.py",
+      "snippet": "request_type=TeacherRequestType.HIGH_IMPACT_REVIEW,"
+    },
+    {
+      "line": 67,
+      "path": "src/aria/teacher/trigger_engine.py",
+      "snippet": "request_type=TeacherRequestType.POLICY_CHECK,"
+    },
+    {
+      "line": 85,
+      "path": "src/aria/teacher/trigger_engine.py",
+      "snippet": "request_type=TeacherRequestType.TOOL_RECOVERY,"
+    },
+    {
+      "line": 93,
+      "path": "src/aria/teacher/trigger_engine.py",
+      "snippet": "request_type=TeacherRequestType.CLARIFICATION_NEEDED,"
+    },
+    {
+      "line": 101,
+      "path": "src/aria/teacher/trigger_engine.py",
+      "snippet": "request_type=TeacherRequestType.CLARIFICATION_NEEDED,"
+    },
+    {
+      "line": 120,
+      "path": "src/aria/teacher/trigger_engine.py",
+      "snippet": "request_type=TeacherRequestType.SAFE_ALTERNATIVE,"
+    },
+    {
+      "line": 1,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "\"\"\"Vision teacher labeling client (offline supervision only).\"\"\""
+    },
+    {
+      "line": 17,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "from aria.config.teacher import TeacherConfig"
+    },
+    {
+      "line": 23,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "class VisionTeacherLabel(BaseModel):"
+    },
+    {
+      "line": 24,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "\"\"\"One persisted label from the vision teacher.\"\"\""
+    },
+    {
+      "line": 37,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "def _safe_teacher_config() -> TeacherConfig:"
+    },
+    {
+      "line": 39,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "raw = get_settings().teacher"
+    },
+    {
+      "line": 40,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "if isinstance(raw, TeacherConfig):"
+    },
+    {
+      "line": 43,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "return TeacherConfig.model_validate(raw)"
+    },
+    {
+      "line": 44,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "return TeacherConfig()"
+    },
+    {
+      "line": 46,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "return TeacherConfig()"
+    },
+    {
+      "line": 49,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "def _has_together_key(cfg: TeacherConfig) -> bool:"
+    },
+    {
+      "line": 57,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "class VisionTeacherClient:"
+    },
+    {
+      "line": 63,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "config: TeacherConfig | None = None,"
+    },
+    {
+      "line": 66,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "self._cfg = config or _safe_teacher_config()"
+    },
+    {
+      "line": 79,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": ") -> VisionTeacherLabel:"
+    },
+    {
+      "line": 82,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "raise ValueError(\"Either image_url or image_path is required for vision teacher.\")"
+    },
+    {
+      "line": 90,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "label = VisionTeacherLabel("
+    },
+    {
+      "line": 106,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "\"Mock vision teacher output. Configure teacher.provider=together and \""
+    },
+    {
+      "line": 113,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "from together import Together  # noqa: PLC0415"
+    },
+    {
+      "line": 120,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "client = Together(api_key=api_key) if api_key else Together()"
+    },
+    {
+      "line": 137,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "raise ValueError(\"Together vision response has no choices\")"
+    },
+    {
+      "line": 145,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "raise ValueError(\"Together vision response has empty content\")"
+    },
+    {
+      "line": 158,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "logger.warning(\"together SDK not installed for vision teacher; using mock output\")"
+    },
+    {
+      "line": 160,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "\"Mock vision teacher output. Install together SDK for real labels.\","
+    },
+    {
+      "line": 164,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "logger.warning(\"Vision teacher call failed; returning mock output\", error=str(exc))"
+    },
+    {
+      "line": 165,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "return (f\"Vision teacher failed: {str(exc)[:220]}\", None)"
+    },
+    {
+      "line": 177,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "def _persist_label(self, label: VisionTeacherLabel) -> None:"
+    },
+    {
+      "line": 183,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "logger.warning(\"Failed to persist vision teacher label\", error=str(exc))"
+    },
+    {
+      "line": 193,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "logger.warning(\"Failed to persist vision teacher raw output\", error=str(exc))"
+    },
+    {
+      "line": 197,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "_vision_teacher_client: VisionTeacherClient | None = None"
+    },
+    {
+      "line": 200,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "def get_vision_teacher_client() -> VisionTeacherClient:"
+    },
+    {
+      "line": 201,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "global _vision_teacher_client  # noqa: PLW0603"
+    },
+    {
+      "line": 202,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "if _vision_teacher_client is None:"
+    },
+    {
+      "line": 203,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "cfg = _safe_teacher_config()"
+    },
+    {
+      "line": 211,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "_vision_teacher_client = VisionTeacherClient(config=cfg, provider=provider)"
+    },
+    {
+      "line": 212,
+      "path": "src/aria/teacher/vision.py",
+      "snippet": "return _vision_teacher_client"
+    }
+  ]
+}

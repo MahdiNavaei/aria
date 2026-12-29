@@ -1,0 +1,66 @@
+name: phase5-tooling-sandbox-gates
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  dependency_review:
+    name: phase5/dependency_review
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependency Review
+        uses: actions/dependency-review-action@v4
+
+  tooling_policy_tests:
+    name: phase5/tooling_policy_tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+      - name: Run Phase5 tooling tests
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m pytest tests/unit/core/hand/test_evidence_pack_phase5.py tests/unit/core/hand/test_sandbox_phase5.py tests/unit/core/hand/test_trust_score_phase5.py tests/unit/core/hand/test_remote_runner_phase5.py tests/unit/scripts/test_phase5_security_gate_scripts.py -q
+          python -m pytest tests/integration/test_phase5_sandbox_block_and_evidence.py tests/integration/test_phase5_high_risk_confirmation_gate.py tests/integration/test_phase5_remote_runner_isolation.py -q
+
+  tooling_security_gates:
+    name: phase5/tooling_security_gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install gate tooling
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyyaml semgrep
+      - name: Run Semgrep custom rules
+        run: |
+          semgrep --config contracts/security/semgrep-rules.yml --error
+      - name: Run Phase5 gates
+        env:
+          ARIA_SIGNING_KEY_REF: ${{ secrets.ARIA_SIGNING_KEY_REF }}
+          ARIA_PROVENANCE_BUILDER_ID: ${{ secrets.ARIA_PROVENANCE_BUILDER_ID }}
+        run: |
+          python scripts/ci/check_phase5_tooling_gates.py --repo-root .
+      - name: Upload security artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase5-security-artifacts
+          path: |
+            outputs/security/sbom.json
+            outputs/security/provenance.json

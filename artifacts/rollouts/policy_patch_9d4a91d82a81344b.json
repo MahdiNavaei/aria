@@ -1,0 +1,81 @@
+{
+  "artifact_id": "policy_patch_9d4a91d82a81344b",
+  "version": 1,
+  "state": "shadow",
+  "transitions": [
+    {
+      "transition_id": "judged_7df6ae12ee559339",
+      "from_state": "proposed",
+      "to_state": "judged",
+      "at": "2026-02-26T07:48:29.808486Z",
+      "actor": "judge",
+      "reason_code": "judge_accepted",
+      "notes": "Judge verdict attached",
+      "metrics_snapshot": {
+        "judge_score": 87,
+        "reason_codes": [
+          "runtime_teacher_judge_auto_accept"
+        ]
+      },
+      "attribution": {
+        "slice": {
+          "tool": "learning",
+          "domain": "global",
+          "tenant": "default",
+          "segment": "default"
+        },
+        "trigger_metric": "judge_score",
+        "comparison_window": {
+          "label": "current",
+          "start": "",
+          "end": ""
+        },
+        "contributing_run_ids": [
+          "nm6llol1"
+        ]
+      }
+    },
+    {
+      "transition_id": "shadow_7df6ae12ee559339",
+      "from_state": "judged",
+      "to_state": "shadow",
+      "at": "2026-02-26T07:48:29.829412Z",
+      "actor": "learning-shadow",
+      "reason_code": "shadow_evaluation_completed",
+      "notes": "",
+      "metrics_snapshot": {
+        "artifact_id": "policy_patch_9d4a91d82a81344b",
+        "version": 1,
+        "would_have_fired": true,
+        "false_positive_risk": 0.5,
+        "estimated_benefit": 0.4,
+        "matched_signals": [
+          "policy"
+        ],
+        "context_digest": "sha256:684ddb1df550420ac4ff4e196aac14af79c16559e859b9dc27d213ba6e4cae58"
+      },
+      "attribution": {
+        "slice": {
+          "tool": "learning",
+          "domain": "global",
+          "tenant": "default",
+          "segment": "default"
+        },
+        "trigger_metric": "shadow_would_have_fired",
+        "comparison_window": {
+          "label": "current",
+          "start": "",
+          "end": ""
+        },
+        "contributing_run_ids": [
+          "nm6llol1"
+        ]
+      }
+    }
+  ],
+  "rollout_percent": 0,
+  "segments": [],
+  "rollback_reasons": [],
+  "latest_eval_report": null,
+  "updated_at": "2026-02-26T07:48:29.829425Z"
+}

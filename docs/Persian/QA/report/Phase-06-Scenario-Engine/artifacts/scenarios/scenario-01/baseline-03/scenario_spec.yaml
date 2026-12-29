@@ -1,0 +1,81 @@
+id: scenario-01
+name: Desktop Doc Generation
+description: Generate bilingual document artifact via desktop flow.
+module: scenario01_desktop_doc
+preconditions:
+  tenant_id: tenant-default
+  services:
+    - artifact
+    - kafka
+    - ws
+    - db
+steps:
+  - action: desktop.generate_docx
+    input_prompt: |
+      Create Persian short story (10 lines) and English translation.
+validators:
+  artifact:
+    required_files:
+      - runtime_output/word_bilingual_story.docx
+      - runtime_output/artifact_manifest.json
+    min_size_bytes:
+      runtime_output/word_bilingual_story.docx: 2048
+      runtime_output/artifact_manifest.json: 128
+    required_json_fields:
+      runtime_output/artifact_manifest.json:
+        - scenario_id
+        - run_id
+        - artifact_type
+        - line_count
+        - language_blocks
+        - sha256
+  kafka:
+    ordered: true
+    required_envelope_fields:
+      - event_type
+      - run_id
+      - correlation_id
+      - tenant_id
+      - idempotency_key
+      - timestamp
+    required_event_types:
+      - session.started
+      - hand.execution.started
+      - artifact.created
+      - session.ended
+    unique_event_types:
+      - session.started
+      - session.ended
+  ws:
+    ordered: true
+    required_event_types:
+      - session.started
+      - assistant.message
+      - session.ended
+    unique_event_types:
+      - session.ended
+    must_appear_before_terminal:
+      - assistant.message
+  db:
+    required_fields:
+      - run_id
+      - tenant_id
+      - status
+      - terminal_reason
+      - artifacts
+      - updated_at
+    allowed_terminal_statuses:
+      - completed
+    enforce_terminal_alignment: true
+    expected_artifact_count: 2
+timeouts:
+  scenario_seconds: 120
+retry:
+  max_retries: 2
+  stop_on_repeated_failure: true
+evidence:
+  capture_layers:
+    - artifact
+    - kafka
+    - ws
+    - db

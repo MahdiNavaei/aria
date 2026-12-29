@@ -1,0 +1,48 @@
+{
+  "certificate_id": "ARIA-QA-PH2-EVENT-FABRIC-INTEGRITY-2026-02-22-FINAL",
+  "phase": "phase-02",
+  "issued_at_utc": "2026-02-22T19:51:27Z",
+  "verdict": "PASS",
+  "open_blocker_count": 0,
+  "open_high_count": 0,
+  "gates": {
+    "deliverable_completeness_path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_deliverable_completeness.json",
+    "deliverable_completeness_overall_pass": true,
+    "consistency_index_path": "Docs/Persian/QA/report/artifacts/phase-02/consistency/diffs/index.json",
+    "consistency_overall_pass": true
+  },
+  "commit_sha": "58c7269fc939719a6ff2a503ab74ddf80db2f781",
+  "environment": {
+    "os": "Microsoft Windows 11 Pro",
+    "os_version": "10.0.26200",
+    "python": "3.13.10",
+    "pytest": "9.0.2"
+  },
+  "sha256": {
+    "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_deliverable_completeness.json": "45f81b99a2e172310ece7bdf4ffbd3afe1d3730a3757f068e27bf5cff0534cd6",
+    "Docs/Persian/QA/report/artifacts/phase-02/consistency/diffs/index.json": "2bb33994c97136c9733ad2fe82fe4801a966e77cf146f63a09955b63ed094b65",
+    "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_rerun_summary.json": "786c719fdf6d74b6f128704e4aa5304f808cdbc71ba03bfdbd136a30aaeb62c5",
+    "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_artifact_manifest.json": "71ef1bfcf64df8589accb839c02cf786cf416f33ae5e71952bff4f82e49af609",
+    "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_suite_unit.log": "2288181f539688e62dc33d088e9b088580a4f3353d74247e3f1d807cf2d9af59",
+    "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_suite_integration_kafka.log": "a9c93768e75e4db8e246f5a1e47d5d06025806b6ebcfe460340eb266eb02f157",
+    "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_suite_integration_redis_ws.log": "bc86355e1db93622e33fecaaee8c10777627c86a05d911080bdadd0cd67eb68f",
+    "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_suite_integration_kafka_dlq_rerun.log": "b3b1c0321dadd4206a8ae085e6e6f4d74c8b8df7c0f6db908284eda52226d4b1"
+  },
+  "fix_closure": [
+    {
+      "issue_id": "P2-001",
+      "severity": "HIGH",
+      "before": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_unit_fabric.log",
+      "after": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_unit_fabric_rerun.log",
+      "status": "CLOSED"
+    },
+    {
+      "issue_id": "P2-002",
+      "severity": "MEDIUM",
+      "before": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_suite_integration_kafka_dlq.log",
+      "after": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_suite_integration_kafka_dlq_rerun.log",
+      "status": "CLOSED"
+    }
+  ]
+}
+

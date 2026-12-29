@@ -1,0 +1,15 @@
+{
+  "details": {
+    "observed_files": [
+      "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-01/runtime_output/resume-uploaded.docx",
+      "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-01/runtime_output/resume_extraction.json"
+    ],
+    "required_files": [
+      "runtime_output/resume-uploaded.docx",
+      "runtime_output/resume_extraction.json"
+    ]
+  },
+  "failures": [],
+  "name": "artifact",
+  "passed": true
+}

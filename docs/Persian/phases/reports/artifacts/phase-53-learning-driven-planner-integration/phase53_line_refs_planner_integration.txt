@@ -1,0 +1,39 @@
+src/aria/core/brain/learning_driven_planner_phase53.py:185:                "selected_plan": plan,
+src/aria/core/brain/learning_driven_planner_phase53.py:334:            "selected_plan": plan,
+src/aria/core/brain/learning_driven_planner_phase53.py:356:        planning_v = _as_dict(memory_context.get("learning_driven_planning_phase53"))
+src/aria/core/brain/nodes/planner.py:264:            selected_plan = adaptive_diag.pop("selected_plan", plan)
+src/aria/core/brain/nodes/planner.py:265:            if isinstance(selected_plan, Plan):
+src/aria/core/brain/nodes/planner.py:266:                plan = selected_plan
+src/aria/core/brain/nodes/planner.py:269:            hierarchical_selected_plan = hierarchical_diag.pop("selected_plan", plan)
+src/aria/core/brain/nodes/planner.py:270:            if isinstance(hierarchical_selected_plan, Plan):
+src/aria/core/brain/nodes/planner.py:271:                plan = hierarchical_selected_plan
+src/aria/core/brain/nodes/planner.py:286:            phase53_learning_ctx = self._build_learning_driven_phase53_planner_context(
+src/aria/core/brain/nodes/planner.py:295:            phase53_selected_plan = phase53_learning_ctx.pop("selected_plan", plan)
+src/aria/core/brain/nodes/planner.py:296:            if isinstance(phase53_selected_plan, Plan):
+src/aria/core/brain/nodes/planner.py:297:                plan = phase53_selected_plan
+src/aria/core/brain/nodes/planner.py:385:                    "learning_driven_planning_phase53": (
+src/aria/core/brain/nodes/planner.py:513:        selected_plan = adaptive_diag.pop("selected_plan", plan)
+src/aria/core/brain/nodes/planner.py:514:        if isinstance(selected_plan, Plan):
+src/aria/core/brain/nodes/planner.py:515:            plan = selected_plan
+src/aria/core/brain/nodes/planner.py:518:        hierarchical_selected_plan = hierarchical_diag.pop("selected_plan", plan)
+src/aria/core/brain/nodes/planner.py:519:        if isinstance(hierarchical_selected_plan, Plan):
+src/aria/core/brain/nodes/planner.py:520:            plan = hierarchical_selected_plan
+src/aria/core/brain/nodes/planner.py:535:        phase53_learning_ctx = self._build_learning_driven_phase53_planner_context(
+src/aria/core/brain/nodes/planner.py:544:        phase53_selected_plan = phase53_learning_ctx.pop("selected_plan", plan)
+src/aria/core/brain/nodes/planner.py:545:        if isinstance(phase53_selected_plan, Plan):
+src/aria/core/brain/nodes/planner.py:546:            plan = phase53_selected_plan
+src/aria/core/brain/nodes/planner.py:629:        enriched_context["learning_driven_planning_phase53"] = (
+src/aria/core/brain/nodes/planner.py:1107:    def _build_learning_driven_phase53_planner_context(
+src/aria/core/brain/nodes/planner.py:1134:                "selected_plan": plan,
+src/aria/core/brain/nodes/planner.py:1199:                "selected_plan": plan,
+src/aria/core/brain/nodes/planner.py:1235:            "selected_plan_changed": bool(
+src/aria/core/brain/nodes/planner.py:1236:                getattr(ranked.get("selected_plan"), "plan_id", None) != getattr(plan, "plan_id", None)
+src/aria/core/brain/nodes/planner.py:1238:                    hasattr(ranked.get("selected_plan"), "steps")
+src/aria/core/brain/nodes/planner.py:1241:                        getattr(s, "capability", None) for s in getattr(ranked.get("selected_plan"), "steps", [])[:3]
+src/aria/core/brain/nodes/planner.py:1247:        diagnostics["selected_plan"] = ranked.get("selected_plan") or plan
+src/aria/core/brain/nodes/planner.py:1268:                "selected_plan": plan,
+src/aria/core/brain/nodes/planner.py:1308:            "selected_plan_changed": bool(ranked.get("selected_plan_changed")),
+src/aria/core/brain/nodes/planner.py:1310:        diagnostics["selected_plan"] = ranked.get("selected_plan") or plan
+src/aria/core/brain/nodes/planner.py:1315:                plan=diagnostics["selected_plan"] if isinstance(diagnostics.get("selected_plan"), Plan) else plan,
+src/aria/core/brain/nodes/planner.py:1321:                if isinstance(phase50.get("selected_plan"), Plan):
+src/aria/core/brain/nodes/planner.py:1322:                    diagnostics["selected_plan"] = phase50["selected_plan"]

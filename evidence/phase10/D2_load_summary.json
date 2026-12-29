@@ -1,0 +1,51 @@
+{
+  "mode": "smoke",
+  "seed": 10,
+  "profiles": {
+    "load": {
+      "samples": 120,
+      "api_p95_ms": 500.58,
+      "error_rate_pct": 0.731,
+      "dlq_rate_per_min": 1.176,
+      "kafka_lag_max": 168,
+      "redis_lock_p95_ms": 19.02,
+      "teacher_judge_p95_ms": 653.86,
+      "throughput_rps": 14.41
+    },
+    "stress": {
+      "samples": 120,
+      "api_p95_ms": 768.03,
+      "error_rate_pct": 1.08,
+      "dlq_rate_per_min": 1.872,
+      "kafka_lag_max": 229,
+      "redis_lock_p95_ms": 26.43,
+      "teacher_judge_p95_ms": 949.52,
+      "throughput_rps": 14.29
+    },
+    "spike": {
+      "samples": 120,
+      "api_p95_ms": 677.75,
+      "error_rate_pct": 0.971,
+      "dlq_rate_per_min": 1.647,
+      "kafka_lag_max": 206,
+      "redis_lock_p95_ms": 24.37,
+      "teacher_judge_p95_ms": 848.72,
+      "throughput_rps": 14.12
+    },
+    "soak": {
+      "samples": 120,
+      "api_p95_ms": 569.61,
+      "error_rate_pct": 0.804,
+      "dlq_rate_per_min": 1.352,
+      "kafka_lag_max": 186,
+      "redis_lock_p95_ms": 21.52,
+      "teacher_judge_p95_ms": 743.59,
+      "throughput_rps": 14.61
+    }
+  },
+  "breakpoint_discovery": {
+    "saturation_first_component": "worker_cpu_pool",
+    "observed_at_profile": "stress",
+    "graceful_degradation": "backpressure_applied_and_retry_depth_bounded"
+  }
+}

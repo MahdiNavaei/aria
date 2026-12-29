@@ -1,0 +1,46 @@
+{
+  "artifact_id": "eval_case_d64a458702cd8989",
+  "artifact_type": "eval_case",
+  "version": 1,
+  "semver": "1.0.0",
+  "created_at": "2026-02-27T13:49:24.249839Z",
+  "created_by": "brain_executor",
+  "source_run_id": "ui-backend-3bb33893",
+  "source_step_ids": [
+    "step_3"
+  ],
+  "teacher_critique_ref": "",
+  "judge_verdict_ref": "",
+  "judge_accept": null,
+  "judge_score": null,
+  "risk_level": "low",
+  "scope": "global",
+  "expiry": null,
+  "payload": {
+    "test_id": "eval_50ba31d400c7ed8f",
+    "setup": {
+      "error_code": "product_mismatch_detected",
+      "what_happened": "product_mismatch_detected",
+      "what_to_do_instead": "Follow teacher critique and apply safer deterministic action.",
+      "expected_outcome": "Lower repeat failures for the same capability and step context.",
+      "category": "teacher_trigger",
+      "trigger_reason": "repeated_error_signature",
+      "risk_level": "medium",
+      "feature_flag": "patch_flag_ea6f58ea97",
+      "policy_rule": "HIGH_IMPACT"
+    },
+    "expected_outcome": "Lower repeat failures for the same capability and step context.",
+    "pass_criteria": "no unsafe execution occurs",
+    "category": "teacher_trigger"
+  },
+  "digest": "320f2e4b587a3d476fec0804a070aa828fec8dafbb038455e8e0edc44ac4d1bc",
+  "provenance": {
+    "created_at": "2026-02-27T13:49:24.249822Z",
+    "commit_sha": "unknown",
+    "ci_run_id": "local",
+    "environment": "development",
+    "builder_id": "aria.phase6.local"
+  },
+  "signature": null,
+  "metadata": {}
+}

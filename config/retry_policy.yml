@@ -1,0 +1,72 @@
+defaults:
+  max_attempts: 3
+  max_total_seconds: 30
+  base_delay_seconds: 0.2
+  max_delay_seconds: 3.0
+  jitter_ratio: 0.25
+  retry_budget_per_run: 20
+
+transient_error_types:
+  - TimeoutError
+  - ConnectionError
+  - OSError
+  - RedisError
+  - KafkaError
+  - CircuitOpenError
+  - BulkheadRejectedError
+
+transient_error_keywords:
+  - timeout
+  - temporarily unavailable
+  - network
+  - connection reset
+  - rate limit
+  - too many requests
+  - service unavailable
+  - retry later
+
+permanent_error_keywords:
+  - validation
+  - schema
+  - unauthorized
+  - forbidden
+  - permission denied
+  - malformed
+  - unsupported
+
+profiles:
+  run.start:
+    max_attempts: 4
+    max_total_seconds: 45
+    base_delay_seconds: 0.2
+    max_delay_seconds: 3.0
+    jitter_ratio: 0.25
+    retry_budget_per_run: 30
+  run.step.start:
+    max_attempts: 4
+    max_total_seconds: 40
+    base_delay_seconds: 0.25
+    max_delay_seconds: 4.0
+    jitter_ratio: 0.25
+    retry_budget_per_run: 30
+  run.step.end:
+    max_attempts: 3
+    max_total_seconds: 25
+    base_delay_seconds: 0.2
+    max_delay_seconds: 2.0
+    jitter_ratio: 0.2
+    retry_budget_per_run: 20
+  action_request:
+    max_attempts: 5
+    max_total_seconds: 60
+    base_delay_seconds: 0.35
+    max_delay_seconds: 5.0
+    jitter_ratio: 0.35
+    retry_budget_per_run: 40
+  action_result:
+    max_attempts: 3
+    max_total_seconds: 30
+    base_delay_seconds: 0.2
+    max_delay_seconds: 3.0
+    jitter_ratio: 0.2
+    retry_budget_per_run: 20

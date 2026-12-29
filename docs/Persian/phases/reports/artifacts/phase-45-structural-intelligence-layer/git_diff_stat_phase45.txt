@@ -1,0 +1,5 @@
+ src/aria/core/brain/nodes/executor.py            | 537 ++++++++++++++++++++++-
+ src/aria/core/brain/state.py                     |   4 +-
+ src/aria/core/schemas/execution.py               |  84 ++++
+ tests/unit/core/brain/test_executor_hardening.py | 296 +++++++++++++
+ 4 files changed, 919 insertions(+), 2 deletions(-)

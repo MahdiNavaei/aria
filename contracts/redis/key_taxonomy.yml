@@ -1,0 +1,77 @@
+version: 1
+owners:
+  - subsystem: state_store
+    team: aria-data-plane-maintainers
+families:
+  - key_family: session
+    prefix: session
+    owner_subsystem: brain_hitl
+    ttl_required: true
+    default_ttl_seconds: 86400
+    retention_strategy: rolling_ttl
+    contains_pii: false
+    notes: Session and HITL state blobs.
+  - key_family: memory
+    prefix: memory
+    owner_subsystem: memory
+    ttl_required: true
+    default_ttl_seconds: 14400
+    retention_strategy: bounded_list
+    contains_pii: false
+    notes: Working memory list.
+  - key_family: cache
+    prefix: cache
+    owner_subsystem: core_cache
+    ttl_required: true
+    default_ttl_seconds: 3600
+    retention_strategy: ttl_cache
+    contains_pii: false
+    notes: Generic cache bucket.
+  - key_family: flag
+    prefix: flag
+    owner_subsystem: runtime
+    ttl_required: false
+    default_ttl_seconds: 600
+    retention_strategy: toggle
+    contains_pii: false
+    notes: Runtime boolean feature flags.
+  - key_family: hitl
+    prefix: aria:hitl
+    owner_subsystem: hitl
+    ttl_required: false
+    default_ttl_seconds: null
+    retention_strategy: indexed_pending_set_zset
+    contains_pii: false
+    notes: HITL pending indexes and operational markers.
+  - key_family: idempotency
+    prefix: idempotency
+    owner_subsystem: hand_executor
+    ttl_required: true
+    default_ttl_seconds: 3600
+    retention_strategy: ttl_record
+    contains_pii: false
+    notes: Shared idempotency records.
+  - key_family: lock
+    prefix: aria:lock
+    owner_subsystem: distributed_locking
+    ttl_required: true
+    default_ttl_seconds: 30
+    retention_strategy: short_lease
+    contains_pii: false
+    notes: Lease records for leader/critical sections.
+  - key_family: fence
+    prefix: aria:fence
+    owner_subsystem: distributed_locking
+    ttl_required: false
+    default_ttl_seconds: null
+    retention_strategy: monotonic_counter
+    contains_pii: false
+    notes: Monotonic fencing counters.
+  - key_family: retry
+    prefix: aria:retry
+    owner_subsystem: event_fabric_reliability
+    ttl_required: true
+    default_ttl_seconds: 600
+    retention_strategy: bounded_retry_queue_with_marker
+    contains_pii: false
+    notes: Ordered retry marker and pending-event queue keys.

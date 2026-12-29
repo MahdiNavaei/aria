@@ -1,0 +1,10 @@
+{
+  "added_events": [
+    "assistant.message"
+  ],
+  "deterministic_replay_passed": true,
+  "post_fix_fingerprint": "56683f13384958671fcc2642a8d4961af8837bf078f01359ba85720db92fdb19",
+  "pre_fix_fingerprint": "ccc5134d854f9c499a8ee8331503b6309af07e81d853828f3310989feeafd6a2",
+  "removed_events": [],
+  "run_id": "scenario-05-baseline-01"
+}

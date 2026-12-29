@@ -1,0 +1,183 @@
+{
+  "generated_at": "2026-02-23T22:14:47.795373+00:00",
+  "resume_path": "C:\\Users\\paran\\Desktop\\Mahdi_Navaei_Resume (Out).pdf",
+  "user_id": "phase7_indeed_audit",
+  "parse": {
+    "profile_id": "profile_dca93a114800",
+    "display_name": "Mahdi Navaei",
+    "headline": "Senior AI/ML Engineer at Daria Hamrah Paytakht",
+    "email": "mahdinavaei1367@gmail.com",
+    "phone": "+989125945239",
+    "linkedin_url": "https://linkedin.com/in/mahdinavaei",
+    "skills_count": 24,
+    "experience_count": 3,
+    "education_count": 5,
+    "top_skills": [
+      "Kafka",
+      "Spark",
+      "GIT",
+      "Next.Js",
+      "Tensorflow",
+      "GO",
+      "Airflow",
+      "Pytorch",
+      "Typescript",
+      "Mysql",
+      "Pandas",
+      "Docker",
+      "Numpy",
+      "React",
+      "Redis",
+      "Kubernetes",
+      "SQL",
+      "Ci/Cd",
+      "R",
+      "Mongodb"
+    ],
+    "checks": {
+      "has_name_in_source": true,
+      "has_email_in_source": true,
+      "has_phone_in_source": true,
+      "has_linkedin_in_source": true,
+      "quality_ok": true
+    }
+  },
+  "search": {
+    "search_term": "Senior AI/ML Engineer at Daria Hamrah Paytakht",
+    "search_terms_tried": [
+      "Senior AI/ML Engineer at Daria Hamrah Paytakht",
+      "Kafka Engineer",
+      "Kafka Spark Engineer",
+      "Machine Learning Engineer",
+      "AI Engineer",
+      "MLOps Engineer",
+      "Data Scientist",
+      "LLM Engineer"
+    ],
+    "location": "Germany",
+    "country_indeed": "germany",
+    "total_results": 0,
+    "non_linkedin_results": 0,
+    "sample": [],
+    "error": "No usable non-linkedin jobs found across search strategies",
+    "strategy": "none",
+    "attempts": [
+      {
+        "term": "Senior AI/ML Engineer at Daria Hamrah Paytakht",
+        "strategy": "jobspy",
+        "total_results": 0,
+        "usable_results": 0,
+        "error": "python-jobspy import failed: No module named 'jobspy'"
+      },
+      {
+        "term": "Kafka Engineer",
+        "strategy": "jobspy",
+        "total_results": 0,
+        "usable_results": 0,
+        "error": "python-jobspy import failed: No module named 'jobspy'"
+      },
+      {
+        "term": "Kafka Spark Engineer",
+        "strategy": "jobspy",
+        "total_results": 0,
+        "usable_results": 0,
+        "error": "python-jobspy import failed: No module named 'jobspy'"
+      },
+      {
+        "term": "Machine Learning Engineer",
+        "strategy": "jobspy",
+        "total_results": 0,
+        "usable_results": 0,
+        "error": "python-jobspy import failed: No module named 'jobspy'"
+      },
+      {
+        "term": "AI Engineer",
+        "strategy": "jobspy",
+        "total_results": 0,
+        "usable_results": 0,
+        "error": "python-jobspy import failed: No module named 'jobspy'"
+      },
+      {
+        "term": "MLOps Engineer",
+        "strategy": "jobspy",
+        "total_results": 0,
+        "usable_results": 0,
+        "error": "python-jobspy import failed: No module named 'jobspy'"
+      },
+      {
+        "term": "Data Scientist",
+        "strategy": "jobspy",
+        "total_results": 0,
+        "usable_results": 0,
+        "error": "python-jobspy import failed: No module named 'jobspy'"
+      },
+      {
+        "term": "LLM Engineer",
+        "strategy": "jobspy",
+        "total_results": 0,
+        "usable_results": 0,
+        "error": "python-jobspy import failed: No module named 'jobspy'"
+      },
+      {
+        "term": "Senior AI/ML Engineer at Daria Hamrah Paytakht",
+        "strategy": "browser_fallback",
+        "total_results": 0,
+        "usable_results": 0,
+        "error": null
+      },
+      {
+        "term": "Kafka Engineer",
+        "strategy": "browser_fallback",
+        "total_results": 0,
+        "usable_results": 0,
+        "error": null
+      },
+      {
+        "term": "Kafka Spark Engineer",
+        "strategy": "browser_fallback",
+        "total_results": 0,
+        "usable_results": 0,
+        "error": null
+      },
+      {
+        "term": "Machine Learning Engineer",
+        "strategy": "browser_fallback",
+        "total_results": 0,
+        "usable_results": 0,
+        "error": null
+      },
+      {
+        "term": "AI Engineer",
+        "strategy": "browser_fallback",
+        "total_results": 0,
+        "usable_results": 0,
+        "error": null
+      },
+      {
+        "term": "MLOps Engineer",
+        "strategy": "browser_fallback",
+        "total_results": 0,
+        "usable_results": 0,
+        "error": null
+      },
+      {
+        "term": "Data Scientist",
+        "strategy": "browser_fallback",
+        "total_results": 0,
+        "usable_results": 0,
+        "error": null
+      },
+      {
+        "term": "LLM Engineer",
+        "strategy": "browser_fallback",
+        "total_results": 0,
+        "usable_results": 0,
+        "error": null
+      }
+    ]
+  },
+  "matching": {},
+  "apply": {},
+  "passed": false,
+  "error": "search failed: No usable non-linkedin jobs found across search strategies"
+}

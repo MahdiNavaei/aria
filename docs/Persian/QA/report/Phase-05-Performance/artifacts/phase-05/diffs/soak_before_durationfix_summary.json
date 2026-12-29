@@ -1,0 +1,113 @@
+{
+  "budget_details": {
+    "cpu_observed": {
+      "sustained_cpu_over_80_ratio": 0.03271028037383177,
+      "system_cpu_p95": 77.565
+    },
+    "cpu_rule": "system_cpu_p95 < 80 and sustained_cpu_over_80_ratio <= 0.10",
+    "memory_observed": {
+      "rss_delta_bytes": 32116736.0,
+      "rss_slope_bytes_per_sec": 27216.560232483018,
+      "sample_duration_seconds": 572.9630746000912
+    },
+    "memory_rule": "abs(rss_slope_bytes_per_sec) <= 200000"
+  },
+  "budget_eval": {
+    "cpu_under_80_sustained": true,
+    "hitl_resume_under_3s": false,
+    "memory_slope_flat": true,
+    "respond_only_under_5s": true,
+    "tail_p99_lte_2x_p95": true,
+    "ws_under_200ms": true
+  },
+  "concurrency": 10,
+  "failure_count": 0,
+  "failures": [],
+  "generated_at": "2026-02-23T05:54:46.067487+00:00",
+  "label": "soak-20min",
+  "llm_summary": {
+    "call_count": 3844,
+    "error_count": 0,
+    "error_rate": 0.0,
+    "latency_ms": {
+      "max": 1711.4455999108031,
+      "p50": 329.3592000263743,
+      "p95": 738.4921999706421,
+      "p99": 1045.9967900498314
+    }
+  },
+  "mode": "soak",
+  "request_count": 4800,
+  "request_summary": {
+    "hitl_resume": {
+      "count": 961,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "latency_ms": {
+        "max": 11824.368400033563,
+        "p50": 3377.9160999692976,
+        "p95": 7321.409699972719,
+        "p99": 8674.905280047096,
+        "p99_to_p95_ratio": 1.1848681654954265
+      }
+    },
+    "overall": {
+      "count": 4800,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "latency_ms": {
+        "max": 11824.368400033563,
+        "p50": 523.9552999846637,
+        "p95": 4855.363209993814,
+        "p99": 7321.451258972521,
+        "p99_to_p95_ratio": 1.5079101073021164
+      }
+    },
+    "respond_only": {
+      "count": 3839,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "latency_ms": {
+        "max": 1845.9628999698907,
+        "p50": 460.2834000252187,
+        "p95": 910.5401000590062,
+        "p99": 1195.4617099999446,
+        "p99_to_p95_ratio": 1.3129149500636759
+      }
+    }
+  },
+  "resource_summary": {
+    "duration_seconds": 572.9630746000912,
+    "num_fds_max": 0,
+    "num_handles_max": 436,
+    "open_files_max": 3,
+    "process_cpu_max": 100.1,
+    "process_cpu_p50": 91.8,
+    "process_cpu_p95": 96.9,
+    "process_cpu_p99": 98.873,
+    "rss_delta_bytes": 32116736,
+    "rss_end_bytes": 381407232,
+    "rss_slope_bytes_per_sec": 27216.560232483018,
+    "rss_start_bytes": 349290496,
+    "sample_count": 428,
+    "sustained_cpu_over_80_ratio": 0.03271028037383177,
+    "system_cpu_max": 89.0,
+    "system_cpu_p50": 59.95,
+    "system_cpu_p95": 77.565,
+    "system_cpu_p99": 85.311,
+    "threads_max": 16
+  },
+  "run_duration_seconds": 571.2101016999222,
+  "seed": 5050,
+  "suite_hash": "54e7830f11ee013c942212691404ca17d3cd844c75b9702d7876b69a523309e7",
+  "warmup_count": 5,
+  "ws_summary": {
+    "count": 13454,
+    "latency_ms": {
+      "max": 571.7425,
+      "p50": 0.38245,
+      "p95": 164.32173999999975,
+      "p99": 281.10190699999976
+    }
+  }
+}

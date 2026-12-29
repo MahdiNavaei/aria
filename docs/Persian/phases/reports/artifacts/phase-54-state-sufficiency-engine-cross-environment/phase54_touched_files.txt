@@ -1,0 +1,17 @@
+src/aria/core/brain/state_sufficiency_profiles.py
+src/aria/core/brain/state_sufficiency_signals.py
+src/aria/core/brain/state_sufficiency_observation_adapters.py
+src/aria/core/brain/state_sufficiency_config.py
+src/aria/core/brain/state_sufficiency_engine.py
+src/aria/core/brain/nodes/planner.py
+src/aria/core/brain/nodes/executor.py
+src/aria/core/schemas/execution.py
+src/aria/core/brain/state.py
+tests/unit/core/brain/test_state_sufficiency_config_phase54.py
+tests/unit/core/brain/test_state_sufficiency_profiles_phase54.py
+tests/unit/core/brain/test_state_sufficiency_engine_phase54.py
+tests/unit/core/brain/test_state_sufficiency_serialization_phase54.py
+tests/unit/core/brain/test_state_sufficiency_cross_env_phase54.py
+tests/unit/core/brain/test_planner_state_sufficiency_phase54.py
+tests/unit/core/brain/test_executor_state_sufficiency_phase54.py
+tests/unit/core/hand/test_contracts_state_sufficiency_phase54.py

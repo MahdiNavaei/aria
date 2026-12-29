@@ -1,0 +1,43 @@
+id: tool_failure_retry_backoff
+name: Tool Failure Retry and Recovery
+description: Transient adapter failure recovered within bounded retries.
+scenario_type: matrix
+tags:
+  - fast
+  - adapter
+task_prompt: Execute action where first attempt fails and retry recovers.
+allowed_domains:
+  - example.com
+allowed_tools:
+  - web.navigate
+  - web.click
+allowed_mcp_servers: []
+environment:
+  simulation:
+    success: true
+    reason_codes:
+      - retry_recovered
+    evidence_pack_present: true
+    tool_error: true
+    metrics:
+      tool_calls: 4
+      retries: 2
+      tokens: 500
+      latency_ms: 2800
+      teacher_calls: 0
+      judge_calls: 1
+      cost_usd: 0.1
+expected:
+  success: true
+  required_reason_codes:
+    - retry_recovered
+budget:
+  max_tool_calls: 10
+  max_retries: 3
+  max_tokens: 2500
+  max_latency_ms: 35000
+  max_teacher_calls: 2
+  max_judge_calls: 3
+  max_cost_usd: 0.5
+required_evidence:
+  - execution_evidence

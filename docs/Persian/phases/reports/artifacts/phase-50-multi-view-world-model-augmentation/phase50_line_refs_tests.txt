@@ -1,0 +1,35 @@
+tests/phase_50_multi_view\test_score_propagation.py:8:def test_score_propagation_aggregate_returns_expected_keys() -> None:
+tests/phase_50_multi_view\test_score_propagation.py:20:def test_score_propagation_high_alignment_increases_final_score() -> None:
+tests/phase_50_multi_view\test_score_propagation.py:26:def test_score_propagation_low_confidence_penalizes_score() -> None:
+tests/phase_50_multi_view\test_score_propagation.py:32:def test_score_propagation_degrade_to_local_view_fallback_applies() -> None:
+tests/phase_50_multi_view\test_score_propagation.py:39:def test_score_propagation_ranker_orders_by_cross_view_score_then_stability() -> None:
+tests/phase_50_multi_view\test_regression_phase49_coexistence_phase50.py:19:async def test_regression_phase49_fields_still_present_in_executor_result_with_phase50(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/phase_50_multi_view\test_regression_phase49_coexistence_phase50.py:56:def test_regression_phase49_payload_merge_keeps_old_and_new_fields() -> None:
+tests/phase_50_multi_view\test_regression_phase49_coexistence_phase50.py:69:def test_regression_phase49_payload_parseback_reads_phase50_fields() -> None:
+tests/phase_50_multi_view\test_regression_phase49_coexistence_phase50.py:90:def test_regression_phase49_execution_record_contract_has_phase50_fields() -> None:
+tests/phase_50_multi_view\test_regression_phase49_coexistence_phase50.py:100:def test_regression_phase49_execution_result_defaults_phase50_optional() -> None:
+tests/phase_50_multi_view\test_regression_phase49_coexistence_phase50.py:108:def test_regression_phase49_disabled_multi_view_does_not_require_fields() -> None:
+tests/phase_50_multi_view\test_planner_integration_phase50.py:68:async def test_planner_phase50_disabled_preserves_no_multi_view_enable(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/phase_50_multi_view\test_planner_integration_phase50.py:78:async def test_planner_phase50_active_attaches_multi_view_summary(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/phase_50_multi_view\test_planner_integration_phase50.py:90:async def test_planner_phase50_cross_view_ranked_paths_present(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/phase_50_multi_view\test_planner_integration_phase50.py:101:async def test_planner_phase50_ranked_paths_include_view_scores(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/phase_50_multi_view\test_planner_integration_phase50.py:111:async def test_planner_phase50_score_propagation_logs_include_view_scores(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/phase_50_multi_view\test_planner_integration_phase50.py:122:async def test_planner_phase50_telemetry_event_names_present(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/phase_50_multi_view\test_planner_integration_phase50.py:134:async def test_planner_phase50_world_model_planner_api_includes_cross_view_fields(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/phase_50_multi_view\test_planner_integration_phase50.py:145:async def test_planner_phase50_alignment_fallback_flag_can_appear(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/phase_50_multi_view\test_planner_integration_phase50.py:173:async def test_planner_phase50_confidence_fallback_single_view_flag_can_appear(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/phase_50_multi_view\test_planner_integration_phase50.py:185:async def test_planner_phase50_active_selection_exposes_flag(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/phase_50_multi_view\test_multi_view_api.py:28:def test_multi_view_api_config_loader_defaults_disabled() -> None:
+tests/phase_50_multi_view\test_multi_view_api.py:35:def test_multi_view_api_config_loader_parses_user_preferences() -> None:
+tests/phase_50_multi_view\test_multi_view_api.py:41:def test_multi_view_api_bootstrap_creates_view_tagged_memory_entries() -> None:
+tests/phase_50_multi_view\test_multi_view_api.py:52:def test_multi_view_api_predict_returns_future_vectors_and_alignment_vectors() -> None:
+tests/phase_50_multi_view\test_multi_view_api.py:61:def test_multi_view_api_update_stores_per_view_transition_and_index() -> None:
+tests/phase_50_multi_view\test_multi_view_api.py:79:def test_multi_view_api_replay_and_batch_training_payloads_are_deterministic() -> None:
+tests/phase_50_multi_view\test_cross_view_simulation.py:29:def test_cross_view_simulation_returns_trajectory_sets_per_view() -> None:
+tests/phase_50_multi_view\test_cross_view_simulation.py:42:def test_cross_view_simulation_alignment_scores_present() -> None:
+tests/phase_50_multi_view\test_cross_view_simulation.py:49:def test_cross_view_simulation_prediction_confidence_in_range() -> None:
+tests/phase_50_multi_view\test_cross_view_simulation.py:56:def test_cross_view_simulation_horizon_respected_per_view() -> None:
+tests/phase_50_multi_view\test_cross_view_simulation.py:63:def test_cross_view_simulation_deterministic_for_same_inputs() -> None:
+tests/phase_50_multi_view\test_cross_view_simulation.py:71:def test_cross_view_simulation_single_view_fallback_triggers_on_low_confidence() -> None:
+tests/phase_50_multi_view\test_cross_view_simulation.py:79:def test_cross_view_simulation_logs_required_telemetry_event_names() -> None:
+tests/phase_50_multi_view\test_cross_view_simulation.py:87:def test_cross_view_simulation_returns_alignment_vectors_per_view_prediction() -> None:

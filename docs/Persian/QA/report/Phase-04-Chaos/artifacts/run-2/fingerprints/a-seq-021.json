@@ -1,0 +1,28 @@
+{
+  "assertions": {
+    "duplicate_execution": false,
+    "missing_terminal_emit": false,
+    "orphan_decision": false,
+    "stuck": false
+  },
+  "fingerprint_hash": "8b82d52c5161a0de2e63ad35eff579ad2110db8ca7af09cdae83ff84b4be46d2",
+  "idempotency_keys": [
+    "a-seq-021"
+  ],
+  "ordered_kafka_events": [],
+  "ordered_state_transitions": [
+    "submitted",
+    "running",
+    "completed"
+  ],
+  "ordered_ws_events": [
+    "session.started",
+    "assistant.message",
+    "session.ended"
+  ],
+  "run_id": "a-seq-021",
+  "scenario": "A_30_sequential_respond_only",
+  "terminal_reason": "completed",
+  "terminal_state": "completed",
+  "tool_invocation_ids": []
+}

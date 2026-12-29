@@ -1,0 +1,40 @@
+{
+  "scenario": "phase7_scenario1_indeed",
+  "started_at": "2026-02-23T23:21:37.419980+00:00",
+  "finished_at": "2026-02-23T23:22:10.985918+00:00",
+  "duration_seconds": 33.566,
+  "repo_root": "D:\\Projects\\WorkFinder",
+  "runtime_dir": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-01-indeed\\runtime",
+  "resume_path": "C:\\Users\\paran\\Desktop\\Mahdi_Navaei_Resume (Out).pdf",
+  "desktop_jobs_excel": "C:\\Users\\paran\\Desktop\\Jobs.xlsx",
+  "jobs_excel_meta": {
+    "path": "C:\\Users\\paran\\Desktop\\Jobs.xlsx",
+    "rows_written": 0,
+    "columns": [
+      "Job Title",
+      "Job Description (JD)",
+      "Company Name",
+      "Apply Link"
+    ]
+  },
+  "screenshot_meta": {
+    "copied": false,
+    "reason": "screenshot_not_found",
+    "screenshot_ref": ""
+  },
+  "aria_report_path": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-01-indeed\\runtime\\resume_germany_apply_scenario_report.json",
+  "aria_report_summary": {
+    "passed": false,
+    "error": "search failed: No usable non-linkedin jobs found across search strategies",
+    "parse_quality_ok": true,
+    "search_non_linkedin_results": 0,
+    "matched_jobs": 0,
+    "apply_successful": false
+  },
+  "env_snapshot": {
+    "BROWSER_HEADLESS": "true",
+    "BROWSER_SLOW_MO": "0",
+    "POLICY_WALL_ALLOWLIST_TOOLS": "web.navigate,web.agent,web.click,web.fill,web.select,web.extract,web.screenshot,web.scroll,web.wait,web.upload,web.get_text,web.submit_application,web.click_submit,web.fill_form,web.login,web.type,web.upload_file,web.upload_resume,web.upload_cover_letter,web.final_submit,desktop.click,desktop.type,desktop.hotkey,desktop.screenshot,desktop.find_window,desktop.focus_window,desktop.window.list,desktop.window.maximize,desktop.window.minimize,desktop.window.close,desktop.ui.find_element,desktop.ui.click_element,desktop.ui.type_in_element,desktop.ui.get_tree,desktop.move_mouse,cursor.run_command",
+    "POLICY_WALL_ALLOWLIST_DOMAINS": "linkedin.com,indeed.com,glassdoor.com,digikala.com,divar.ir,alibaba.ir,booking.com"
+  }
+}

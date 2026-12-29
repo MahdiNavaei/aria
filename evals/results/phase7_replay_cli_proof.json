@@ -1,0 +1,16 @@
+{
+  "trace_fixture": "evals/golden/traces/happy_path_trace.json",
+  "expected_hash": "c9706d812a2cda7dfd38884c14d0adc4316d1d8b8abcf600d079c9f3385207ce",
+  "replay_hash": "c9706d812a2cda7dfd38884c14d0adc4316d1d8b8abcf600d079c9f3385207ce",
+  "matched": true,
+  "summary": {
+    "replay_id": "4fe37674-7266-4aa5-b4fe-94881fec91c4",
+    "trace_id": "trace-fixture-happy-v1",
+    "status": "success",
+    "steps": "2/2/2",
+    "match_rate": "100.0%",
+    "first_divergence": null,
+    "duration_ms": 2,
+    "counterfactuals": 0
+  }
+}

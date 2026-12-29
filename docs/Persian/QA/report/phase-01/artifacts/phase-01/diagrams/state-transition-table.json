@@ -1,0 +1,66 @@
+[
+  {
+    "from_state": "pending",
+    "trigger": "graph entry",
+    "to_state": "planning/executing via planner node",
+    "emitted_events": ["session.started"],
+    "persisted_fields": ["run_output_dir", "learning_events_path", "expected_artifacts"],
+    "notes": "Brain.run emits session.started once before graph streaming."
+  },
+  {
+    "from_state": "executing",
+    "trigger": "should_continue + no plan",
+    "to_state": "planner",
+    "emitted_events": [],
+    "persisted_fields": ["plan_attempts", "todo_list"],
+    "notes": "Deterministic route in should_continue()."
+  },
+  {
+    "from_state": "executing",
+    "trigger": "missing current_observation",
+    "to_state": "observer",
+    "emitted_events": [],
+    "persisted_fields": ["current_observation", "observations_history"],
+    "notes": "Observer path collects runtime observation before reasoner/executor."
+  },
+  {
+    "from_state": "waiting_human",
+    "trigger": "hitl pending",
+    "to_state": "hitl node",
+    "emitted_events": ["human.action.received (mapped to hitl.pending_created WS)"],
+    "persisted_fields": ["hitl:{session_id}.status=pending", "decision_state=waiting", "expires_at", "trace_id", "step_id", "call_id"],
+    "notes": "Checkpoint/pause materialized in Redis state store."
+  },
+  {
+    "from_state": "waiting_human",
+    "trigger": "approve/correct/completed",
+    "to_state": "executing",
+    "emitted_events": ["human.feedback.received"],
+    "persisted_fields": ["hitl:{session_id}.status=responded", "decision_state=approved"],
+    "notes": "Resume is idempotent and request_id-gated."
+  },
+  {
+    "from_state": "waiting_human",
+    "trigger": "reject",
+    "to_state": "cancelled",
+    "emitted_events": ["human.feedback.received"],
+    "persisted_fields": ["hitl:{session_id}.status=responded", "decision_state=rejected"],
+    "notes": "Reject path is terminal and irreversible (subsequent approve ignored)."
+  },
+  {
+    "from_state": "waiting_human",
+    "trigger": "timeout worker / node timeout",
+    "to_state": "failed",
+    "emitted_events": ["hitl.expired"],
+    "persisted_fields": ["hitl:{session_id}.status=expired", "decision_state=expired", "response.status=timeout"],
+    "notes": "CAS/leader fencing ensures exactly-one terminal move."
+  },
+  {
+    "from_state": "completed|failed|cancelled",
+    "trigger": "Brain.run finally block",
+    "to_state": "terminal",
+    "emitted_events": ["session.ended"],
+    "persisted_fields": ["task_status", "error_code", "last_response"],
+    "notes": "terminal_emit_count invariant enforces exactly one terminal emit."
+  }
+]

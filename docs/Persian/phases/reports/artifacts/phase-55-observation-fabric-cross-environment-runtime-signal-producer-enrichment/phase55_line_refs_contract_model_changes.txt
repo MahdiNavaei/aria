@@ -1,0 +1,2 @@
+src/aria/core/schemas/execution.py:415: observation_fabric_summary: dict[str, Any] | None = None
+src/aria/core/brain/state.py:125: observation_fabric_summary: dict[str, Any] | None = None

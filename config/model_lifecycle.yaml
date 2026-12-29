@@ -1,0 +1,42 @@
+model_lifecycle:
+  deployment:
+    default_strategy: "blue_green"
+    allow_direct_in_production: false
+    auto_rollback_on_failure: true
+
+  slots:
+    planner:
+      max_active: 1
+    evaluator:
+      max_active: 1
+    vision:
+      max_active: 1
+    reasoning:
+      max_active: 1
+
+  drift_detection:
+    enabled: true
+    thresholds:
+      success_rate: 0.05
+      latency_ms: 250
+      hitl_rate: 0.05
+
+  skill_compatibility:
+    enabled: true
+    thresholds:
+      verified: 0.95
+      degraded: 0.70
+      incompatible: 0.50
+    unverified_policy:
+      allow_execution: false
+      require_hitl: true
+
+  learning_binding:
+    enabled: true
+    revalidate_after_days: 30
+
+  skill_degradation:
+    time_decay_per_day: 0.01
+    model_deprecation_penalty: 0.30
+    failure_decay_rate: 0.10
+    min_confidence_threshold: 0.30

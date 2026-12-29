@@ -1,0 +1,41 @@
+{
+  "artifact_id": "policy_patch_3ae4863791a6d8df",
+  "latest_eval_report": null,
+  "latest_event": {
+    "actor": "learning-promotion",
+    "artifact_id": "policy_patch_3ae4863791a6d8df",
+    "at": "2026-02-27T12:30:52.092496+00:00",
+    "attribution": {
+      "comparison_window": {
+        "end": "",
+        "label": "current",
+        "start": ""
+      },
+      "contributing_run_ids": [
+        "b35a8243-1e01-4929-93f2-c33620f1abef"
+      ],
+      "slice": {
+        "domain": "global",
+        "segment": "default",
+        "tenant": "default",
+        "tool": "learning"
+      },
+      "trigger_metric": "manual_review_gate"
+    },
+    "from_state": "shadow",
+    "metrics_snapshot": {},
+    "reason_code": "manual_pr_required",
+    "rollout_percent": 0,
+    "segments": [],
+    "to_state": "pr_ready",
+    "transition_id": "pr_ready_59025ab5eb3357ab",
+    "version": 1
+  },
+  "rollback_reasons": [],
+  "rollout_percent": 0,
+  "segments": [],
+  "state": "pr_ready",
+  "transition_count": 3,
+  "updated_at": "2026-02-27T12:30:52.092509+00:00",
+  "version": 1
+}

@@ -1,0 +1,38 @@
+{
+  "execution_id": "phase7-20260223T230754Z",
+  "run_id": "phase7-20260223T230754Z",
+  "started_at": "2026-02-23T23:21:08.755336+00:00",
+  "phase_spec_hash": "602A5A3879274ECA898020D66AEFC5EB19883263C30A1B61FD0792D81C03D9A5",
+  "agents_contract_hash": "8904338AE0157E28A59D0A4AEB3117CC0398B0B6E46AD0C41028EB95BA3FECD3",
+  "repo_branch": "wip/local-full-state-14041204-203700",
+  "git_status_snapshot_path": "d:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\shared\\git_status_short.txt",
+  "policy": {
+    "audit_only": true,
+    "no_production_code_changes": true,
+    "no_local_fixture": true
+  },
+  "scenarios": [
+    {
+      "scenario_id": "scenario-01-indeed",
+      "verdict": "FAIL",
+      "taxonomy": [
+        "F-CAPTCHA-BLOCK",
+        "F-AGENCY-DEADLOCK_OR_EARLY_TERMINATION",
+        "F-STATE-LOSS_OR_NO_COMPLETION"
+      ],
+      "aria_manifest_path": "D:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-01-indeed\\runtime\\scenario1_manifest.json",
+      "verify_path": "D:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-01-indeed\\verify\\verify_indeed_result.json"
+    },
+    {
+      "scenario_id": "scenario-02-digikala",
+      "verdict": "FAIL",
+      "taxonomy": [
+        "F-NONDETERMINISM-SHADOW-MISMATCH"
+      ],
+      "aria_manifest_path": "D:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\runtime\\scenario2_manifest.json",
+      "verify_path": "D:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\verify\\verify_digikala_result.json"
+    }
+  ],
+  "final_verdict": "FAIL",
+  "finished_at": "2026-02-25T23:38:43.296881+00:00"
+}

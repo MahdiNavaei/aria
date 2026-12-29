@@ -1,0 +1,209 @@
+diff --git a/src/aria/core/brain/nodes/executor.py b/src/aria/core/brain/nodes/executor.py
+index bb3f5d4..035e0b0 100644
+--- a/src/aria/core/brain/nodes/executor.py
++++ b/src/aria/core/brain/nodes/executor.py
+@@ -24,0 +25 @@ from aria.core.brain.policy_evaluator import (
++from aria.core.brain.semantic_outcome import evaluate_semantic_outcome
+@@ -764,0 +766,9 @@ class ExecutorNode:
++            execution_result = self._annotate_execution_result_semantics(
++                state=state,
++                execution_result=execution_result,
++                capability=routed_capability,
++                parameters=routed_parameters,
++                expected_output_keys=(
++                    list(routed_spec.expected_output_keys) if routed_spec is not None else []
++                ),
++            )
+@@ -778,0 +789,4 @@ class ExecutorNode:
++            result.data = self._merge_semantic_fields_into_payload(
++                payload=result.data,
++                execution_result=execution_result,
++            )
+@@ -1164,0 +1179,18 @@ class ExecutorNode:
++            semantic_result = ExecutionResult(
++                call_id=f"brain:{step.step_id}",
++                success=True,
++                status="completed",
++                result=dict(result_data) if isinstance(result_data, dict) else {"value": result_data},
++            )
++            semantic_result.mark_completed(success=True)
++            semantic_result = self._annotate_execution_result_semantics(
++                state=state,
++                execution_result=semantic_result,
++                capability=str(step.capability),
++                parameters=dict(step.parameters or {}),
++            )
++            if isinstance(result_data, dict):
++                result_data = self._merge_semantic_fields_into_payload(
++                    payload=result_data,
++                    execution_result=semantic_result,
++                )
+@@ -1790,0 +1823,6 @@ class ExecutorNode:
++        synthetic_result = self._annotate_execution_result_semantics(
++            state=state,
++            execution_result=synthetic_result,
++            capability=str(step.capability),
++            parameters=dict(step.parameters or {}),
++        )
+@@ -1857,0 +1896,60 @@ class ExecutorNode:
++    @staticmethod
++    def _semantic_eval_state(
++        state: AgentState,
++        *,
++        capability: str,
++        parameters: dict[str, Any],
++        expected_output_keys: list[str] | None = None,
++    ) -> AgentState:
++        semantic_state = dict(state)
++        semantic_state["_semantic_eval_capability"] = str(capability or "")
++        semantic_state["_semantic_eval_parameters"] = dict(parameters or {})
++        semantic_state["_semantic_eval_expected_output_keys"] = list(expected_output_keys or [])
++        return semantic_state  # type: ignore[return-value]
++
++    @classmethod
++    def _annotate_execution_result_semantics(
++        cls,
++        *,
++        state: AgentState,
++        execution_result: Any,  # noqa: ANN401
++        capability: str,
++        parameters: dict[str, Any],
++        expected_output_keys: list[str] | None = None,
++    ) -> Any:  # noqa: ANN401
++        if not isinstance(execution_result, ExecutionResult):
++            return execution_result
++        semantic_state = cls._semantic_eval_state(
++            state,
++            capability=capability,
++            parameters=parameters,
++            expected_output_keys=expected_output_keys,
++        )
++        try:
++            return evaluate_semantic_outcome(execution_result, semantic_state)
++        except Exception as exc:  # noqa: BLE001
++            logger.debug(
++                "Semantic outcome annotation skipped",
++                capability=capability,
++                error=str(exc),
++            )
++            return execution_result
++
++    @staticmethod
++    def _merge_semantic_fields_into_payload(
++        *,
++        payload: dict[str, Any] | None,
++        execution_result: Any,  # noqa: ANN401
++    ) -> dict[str, Any]:
++        data = dict(payload or {})
++        data["semantic_success"] = bool(getattr(execution_result, "semantic_success", True))
++        raw_score = getattr(execution_result, "semantic_score", 1.0)
++        try:
++            data["semantic_score"] = float(raw_score)
++        except (TypeError, ValueError):
++            data["semantic_score"] = 1.0
++        data["semantic_reason"] = getattr(execution_result, "semantic_reason", None)
++        summary = getattr(execution_result, "structured_outcome_summary", None)
++        data["structured_outcome_summary"] = dict(summary) if isinstance(summary, dict) else None
++        return data
++
+diff --git a/src/aria/core/schemas/execution.py b/src/aria/core/schemas/execution.py
+index 45333a9..400fad5 100644
+--- a/src/aria/core/schemas/execution.py
++++ b/src/aria/core/schemas/execution.py
+@@ -32,0 +33,2 @@ class ErrorCategory(str, Enum):
++    SEMANTIC_EMPTY_SUCCESS = "semantic_empty_success"
++    SIDE_EFFECT_NOT_OBSERVED = "side_effect_not_observed"
+@@ -136,0 +139,4 @@ class ExecutionResult(BaseModel):
++    semantic_success: bool = True
++    semantic_score: float = Field(default=1.0, ge=0.0, le=1.0)
++    semantic_reason: str | None = None
++    structured_outcome_summary: dict[str, Any] | None = None
+diff --git a/tests/unit/core/brain/test_executor_hardening.py b/tests/unit/core/brain/test_executor_hardening.py
+index a385efa..7ae0e67 100644
+--- a/tests/unit/core/brain/test_executor_hardening.py
++++ b/tests/unit/core/brain/test_executor_hardening.py
+@@ -8,0 +9 @@ from aria.core.schemas.execution import ExecutionConfig
++from aria.core.schemas.execution import ExecutionResult
+@@ -256,0 +258,82 @@ async def test_executor_runtime_domain_guard_blocks_local_hosts_from_observation
++
++
++@pytest.mark.asyncio
++async def test_executor_propagates_semantic_failure_signal_without_changing_success(monkeypatch: pytest.MonkeyPatch) -> None:
++    async def _trust_ok(*_args, **_kwargs):  # noqa: ANN002, ANN003
++        return True, None
++
++    async def _no_policies(*_args, **_kwargs):  # noqa: ANN002, ANN003
++        return None
++
++    from aria.core.trust.integration import TrustGate  # noqa: PLC0415
++
++    monkeypatch.setattr(TrustGate, "check_execution", _trust_ok)
++    node = ExecutorNode()
++    monkeypatch.setattr(node, "_evaluate_policies", _no_policies)
++
++    execution_result = ExecutionResult(
++        call_id="call-semantic-empty",
++        success=True,
++        status="completed",
++        result={"offers": []},
++    )
++    execution_result.mark_completed(success=True)
++
++    hand = _CaptureHandExecutor(execution_result)
++    monkeypatch.setattr(executor_module, "get_hand_executor", lambda: hand)
++    monkeypatch.setattr(executor_module, "get_hand", lambda: None)
++
++    step = Step(
++        step_id="s-semantic",
++        action="Extract",
++        capability="web.extract",
++        parameters={"instruction": "extract offers"},
++        max_retries=1,
++    )
++    plan = Plan(plan_id="p-semantic", goal="Extract offers", steps=[step])
++
++    state = create_initial_state("sess-semantic", "user-semantic", "Extract offers", "job_apply")
++    state["task_status"] = TaskStatus.EXECUTING
++    state["plan"] = plan
++    state["current_observation"] = {"state": "ready", "page_url": "https://example.com"}
++
++    update = await node(state)
++
++    assert update["task_status"] == TaskStatus.COMPLETED
++    assert update["last_result"]["semantic_success"] is False
++    assert update["last_result"]["semantic_reason"] == "structured_output_empty"
++    assert update["last_result"]["semantic_score"] == 0.0
++
++
++@pytest.mark.asyncio
++async def test_brain_capability_success_can_carry_semantic_failure_signal(monkeypatch: pytest.MonkeyPatch) -> None:
++    node = ExecutorNode()
++
++    async def _dispatch(*_args, **_kwargs):  # noqa: ANN002, ANN003
++        return {"offers": [], "jsonl_path": "data/temp/offers.jsonl"}
++
++    monkeypatch.setattr(node, "_dispatch_brain_capability", _dispatch)
++
++    step = Step(
++        step_id="s-brain-semantic",
++        action="Extract offers",
++        capability="brain.extract_and_persist_offers",
++        parameters={},
++        max_retries=1,
++    )
++    plan = Plan(plan_id="p-brain-semantic", goal="Extract offers", steps=[step])
++    state = create_initial_state("sess-brain-sem", "user-brain-sem", "Extract offers", "generic")
++    state["task_status"] = TaskStatus.EXECUTING
++    state["plan"] = plan
++
++    update = await node._execute_brain_capability(  # noqa: SLF001
++        state=state,
++        plan=plan,
++        step=step,
++        todo_list=[],
++        todo_revision=0,
++    )
++
++    assert update["last_result"]["semantic_success"] is False
++    assert update["last_result"]["semantic_reason"] == "structured_output_empty"
++    assert update["task_status"] == TaskStatus.COMPLETED

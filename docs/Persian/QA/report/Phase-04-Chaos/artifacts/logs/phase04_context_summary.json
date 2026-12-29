@@ -1,0 +1,68 @@
+{
+  "docs_hits": {
+    "files_scanned": 583,
+    "keyword_totals": {
+      "chaos": 220,
+      "concurrency": 213,
+      "determinism": 449,
+      "fingerprint": 349,
+      "hitl": 5289,
+      "idempotency": 303,
+      "kafka": 1827,
+      "orphan": 99,
+      "redis": 1860,
+      "restart": 331,
+      "stuck": 78,
+      "timeout": 2669,
+      "websocket": 1285
+    },
+    "total_matches": 14972
+  },
+  "entrypoints": {
+    "api_main": "src/aria/api/main.py",
+    "brain_graph": "src/aria/core/brain/graph.py",
+    "hitl_timeout_worker": "src/aria/hitl/timeout_worker.py",
+    "kafka_consumer": "src/aria/adapters/kafka/consumer.py",
+    "mcp_client": "src/aria/core/mcp/client.py",
+    "redis_state_store": "src/aria/adapters/redis/state_store.py",
+    "ws_server": "src/aria/api/websocket/server.py"
+  },
+  "qa_report_hits": {
+    "files_scanned": 42,
+    "keyword_totals": {
+      "chaos": 1,
+      "concurrency": 4,
+      "determinism": 36,
+      "fingerprint": 75,
+      "hitl": 230,
+      "idempotency": 10,
+      "kafka": 123,
+      "orphan": 5,
+      "redis": 119,
+      "restart": 21,
+      "stuck": 3,
+      "timeout": 66,
+      "websocket": 68
+    },
+    "total_matches": 761
+  },
+  "root_phase_hits": {
+    "files_scanned": 20,
+    "keyword_totals": {
+      "chaos": 9,
+      "concurrency": 6,
+      "determinism": 1,
+      "fingerprint": 14,
+      "hitl": 34,
+      "idempotency": 32,
+      "kafka": 116,
+      "orphan": 0,
+      "redis": 47,
+      "restart": 5,
+      "stuck": 2,
+      "timeout": 17,
+      "websocket": 0
+    },
+    "total_matches": 283
+  }
+}

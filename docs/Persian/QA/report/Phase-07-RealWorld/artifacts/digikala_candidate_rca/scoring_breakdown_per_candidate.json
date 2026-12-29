@@ -1,0 +1,287 @@
+{
+  "scoring_function_path": "d:\\Projects\\WorkFinder\\scripts\\e2e\\run_windows_real_world_scenarios.py",
+  "scoring_function_line_range": "876-915",
+  "score_formula_properties": {
+    "threshold_required": false,
+    "exact_match_required": false,
+    "brand_mismatch_penalty": false,
+    "tie_break": "first_max_seen (strict > best_score)"
+  },
+  "query": {
+    "raw": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام",
+    "tokens": [
+      "256",
+      "4g",
+      "a17",
+      "galaxy",
+      "دو",
+      "رم",
+      "سامسونگ",
+      "سیم",
+      "ظرفیت",
+      "مدل",
+      "موبایل",
+      "ویتنام",
+      "کارت",
+      "گوشی",
+      "گیگابایت"
+    ],
+    "strong_tokens": [
+      "256",
+      "4g",
+      "a17",
+      "galaxy",
+      "سامسونگ",
+      "ظرفیت",
+      "موبایل",
+      "ویتنام",
+      "گیگابایت"
+    ],
+    "numeric_tokens": [
+      "256",
+      "4g",
+      "a17"
+    ]
+  },
+  "candidates": [
+    {
+      "candidate_label": "selected_redmi_current_run",
+      "source": "bridge_meta.candidate_url",
+      "url": "https://www.digikala.com/product/dkp-17580036/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B4%DB%8C%D8%A7%D8%A6%D9%88%D9%85%DB%8C-%D9%85%D8%AF%D9%84-redmi-note-14-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA",
+      "candidate_text": "",
+      "replay_mode": "url_only_proxy",
+      "target_tokens": [
+        "256",
+        "4g",
+        "a17",
+        "galaxy",
+        "دو",
+        "رم",
+        "سامسونگ",
+        "سیم",
+        "ظرفیت",
+        "مدل",
+        "موبایل",
+        "ویتنام",
+        "کارت",
+        "گوشی",
+        "گیگابایت"
+      ],
+      "strong_tokens": [
+        "256",
+        "4g",
+        "a17",
+        "galaxy",
+        "سامسونگ",
+        "ظرفیت",
+        "موبایل",
+        "ویتنام",
+        "گیگابایت"
+      ],
+      "numeric_tokens": [
+        "256",
+        "4g",
+        "a17"
+      ],
+      "candidate_tokens": [
+        "14",
+        "17580036",
+        "256",
+        "4g",
+        "81",
+        "84",
+        "85",
+        "88",
+        "8c",
+        "a6",
+        "a7",
+        "a8",
+        "a9",
+        "aa",
+        "af",
+        "b1",
+        "b3",
+        "b4",
+        "b8",
+        "com",
+        "d8",
+        "d9",
+        "da",
+        "db",
+        "digikala",
+        "dkp",
+        "https",
+        "note",
+        "product",
+        "redmi",
+        "www"
+      ],
+      "overlap_tokens": [
+        "256",
+        "4g"
+      ],
+      "strong_overlap_tokens": [
+        "256",
+        "4g"
+      ],
+      "numeric_overlap_tokens": [
+        "256",
+        "4g"
+      ],
+      "missed_key_tokens": [
+        "a17",
+        "galaxy",
+        "سامسونگ",
+        "ظرفیت",
+        "موبایل",
+        "ویتنام",
+        "گیگابایت"
+      ],
+      "score_terms": {
+        "overlap_x10": 20,
+        "strong_overlap_x14": 28,
+        "numeric_overlap_x18": 36,
+        "strong_zero_penalty": 0,
+        "numeric_zero_penalty": 0,
+        "generic_non_product_penalty": 0,
+        "product_url_bonus": 8,
+        "same_host_bonus": 3,
+        "absolute_url_bonus": 1
+      },
+      "total_score": 96,
+      "exact_target_signals": {
+        "brand_samsung_present": false,
+        "model_a17_present": false,
+        "galaxy_present": false,
+        "country_vietnam_present": false,
+        "storage_256_present": true,
+        "ram_8_present": false
+      }
+    },
+    {
+      "candidate_label": "expected_samsung_historical_proxy",
+      "source": "historical agent_learning_events web.agent url",
+      "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%D8%A7%D8%B1%DA%98%D8%B1-25-%D9%88%D8%A7%D8%AA-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF/",
+      "candidate_text": "",
+      "replay_mode": "url_only_proxy",
+      "target_tokens": [
+        "256",
+        "4g",
+        "a17",
+        "galaxy",
+        "دو",
+        "رم",
+        "سامسونگ",
+        "سیم",
+        "ظرفیت",
+        "مدل",
+        "موبایل",
+        "ویتنام",
+        "کارت",
+        "گوشی",
+        "گیگابایت"
+      ],
+      "strong_tokens": [
+        "256",
+        "4g",
+        "a17",
+        "galaxy",
+        "سامسونگ",
+        "ظرفیت",
+        "موبایل",
+        "ویتنام",
+        "گیگابایت"
+      ],
+      "numeric_tokens": [
+        "256",
+        "4g",
+        "a17"
+      ],
+      "candidate_tokens": [
+        "20519609",
+        "25",
+        "256",
+        "4g",
+        "81",
+        "84",
+        "85",
+        "86",
+        "87",
+        "88",
+        "8c",
+        "98",
+        "a17",
+        "a7",
+        "a8",
+        "a9",
+        "aa",
+        "af",
+        "b1",
+        "b3",
+        "b4",
+        "b8",
+        "com",
+        "d8",
+        "d9",
+        "da",
+        "db",
+        "digikala",
+        "dkp",
+        "galaxy",
+        "https",
+        "product",
+        "www"
+      ],
+      "overlap_tokens": [
+        "256",
+        "4g",
+        "a17",
+        "galaxy"
+      ],
+      "strong_overlap_tokens": [
+        "256",
+        "4g",
+        "a17",
+        "galaxy"
+      ],
+      "numeric_overlap_tokens": [
+        "256",
+        "4g",
+        "a17"
+      ],
+      "missed_key_tokens": [
+        "سامسونگ",
+        "ظرفیت",
+        "موبایل",
+        "ویتنام",
+        "گیگابایت"
+      ],
+      "score_terms": {
+        "overlap_x10": 40,
+        "strong_overlap_x14": 56,
+        "numeric_overlap_x18": 54,
+        "strong_zero_penalty": 0,
+        "numeric_zero_penalty": 0,
+        "generic_non_product_penalty": 0,
+        "product_url_bonus": 8,
+        "same_host_bonus": 3,
+        "absolute_url_bonus": 1
+      },
+      "total_score": 162,
+      "exact_target_signals": {
+        "brand_samsung_present": false,
+        "model_a17_present": true,
+        "galaxy_present": true,
+        "country_vietnam_present": false,
+        "storage_256_present": true,
+        "ram_8_present": false
+      }
+    }
+  ],
+  "comparative_findings": {
+    "samsung_proxy_total_score": 162,
+    "redmi_selected_total_score": 96,
+    "samsung_minus_redmi": 66,
+    "conclusion": "Samsung proxy would outrank selected Redmi under current scorer if present in candidate set"
+  }
+}

@@ -1,0 +1,95 @@
+﻿# Safety configuration
+safety:
+  enabled: true
+  strict_mode: false
+  rate_limit_enabled: true
+
+  domain_policy:
+    mode: allowlist
+    default_action: block
+    allowlist_path: config/domains/allowlist.yaml
+    denylist_path: config/domains/denylist.yaml
+
+  risk_levels:
+    high_risk_capabilities:
+      - web.submit_application
+      - web.upload_file
+      - web.click_submit
+      - desktop.run_command
+      - desktop.delete_file
+    medium_risk_capabilities:
+      - web.fill_form
+      - web.click
+      - desktop.type
+    low_risk_capabilities:
+      - web.extract
+      - web.screenshot
+      - web.get_text
+      - web.scroll
+      - web.wait
+
+  rate_limits:
+    default: "100/minute"
+    submit: "10/hour"
+    apply: "50/day"
+    api_call: "1000/hour"
+    login: "5/minute"
+
+  pii:
+    detect: true
+    redact_in_logs: true
+    redact_in_events: false
+    entities:
+      - EMAIL
+      - PHONE
+      - CREDIT_CARD
+      - IBAN
+      - NATIONAL_ID
+      - PASSWORD
+
+policy_wall:
+  enabled: true
+  mode: strict
+  allowlist:
+    domains:
+      - linkedin.com
+      - indeed.com
+      - glassdoor.com
+    tools:
+      - web.navigate
+      - web.agent
+      - web.click
+      - web.fill
+      - web.select
+      - web.extract
+      - web.screenshot
+      - web.scroll
+      - web.wait
+      - web.upload
+      - desktop.click
+      - desktop.type
+      - desktop.window.maximize
+      - cursor.run_command
+      - fs.write
+      - ml.extract_job_info
+    mcp_servers:
+      - cursor
+      - playwright
+      - mcp-playwright
+      - filesystem
+      - git
+      - fetch
+      - time
+      - memory
+      - sequentialthinking
+  unsafe_ops:
+    blocked: true
+    blocked_command_tokens:
+      - rm -rf
+      - del /f
+      - format
+      - reg add
+      - reg delete
+      - powershell -enc
+      - curl http://127.
+      - curl http://169.254.169.254

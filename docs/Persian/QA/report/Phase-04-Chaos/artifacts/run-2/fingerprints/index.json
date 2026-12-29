@@ -1,0 +1,334 @@
+{
+  "generated_at": "2026-02-22T21:56:30.119324+00:00",
+  "records": [
+    {
+      "fingerprint_hash": "ecba9f1c666e107bc9741b53a006b86df1e54028fe7af60c51551017d281a7f5",
+      "run_id": "a-seq-001",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "84b48db8f80a79e7c10cd7019d7aa06fed9c40a95680b709dcdc22e61b47fe02",
+      "run_id": "a-seq-002",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "e9ec2d9d7fe9832a09441411e54fff544ac021886ca1f075438d181843b61a5d",
+      "run_id": "a-seq-003",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "331b4653fc865ee41c525a9a03e295d3bab1ef50c38ba8bc069e2bda8266ffd9",
+      "run_id": "a-seq-004",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "972cbbc368440e51a860e90545f9b2c0c443e7e06aa6f682f0c3cec3839e31bd",
+      "run_id": "a-seq-005",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "963473f4508397a595cd8fe4cdc1b1e0a79e5fc543af9fd8d9708519d48a4842",
+      "run_id": "a-seq-006",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "823b895655cef84d7f445167bbb7d4b1703d3c5f24fc81bd4f042f971f02177f",
+      "run_id": "a-seq-007",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "f7fae728b00d391808cade9601962b9d32731773b701a2e245bab121ffba1a3f",
+      "run_id": "a-seq-008",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "cfb8e174214594e2a54a8ba2c2fd08114a44baa985ba7ad727c7500d78bb1570",
+      "run_id": "a-seq-009",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "f2163df138e693cc1f17abf1f320b3e711140107020b0fede7b4214514244a9b",
+      "run_id": "a-seq-010",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "ea53553f87ae0b9e471ec2ddba69365a89aa3f47cea2549e0eb071b97238a46c",
+      "run_id": "a-seq-011",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "b5ef6869d85bd5ee38af502dbd1ecbe7e782215cd2782e475a3c5968e8a98279",
+      "run_id": "a-seq-012",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "9e4f0db6f029a0c99296cb405542f34fc685c2790e02f8dc791c7544906d397d",
+      "run_id": "a-seq-013",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "17572ffca94dce2c9e91411fd732b4d12b9696165b36fbb9aa8bd4dad4950447",
+      "run_id": "a-seq-014",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "1f0cf1789932c32e7f84a33a701c52df00e6d743b01138bac44e524210185129",
+      "run_id": "a-seq-015",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "0710935c76b7f33494395f7d6a1ba8c0561c229766370807714aadaa6051ad63",
+      "run_id": "a-seq-016",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "7e2c1a903cbbb77122c8ff4d9d7f385dd3bb69acdd9b35b6fefa8ed825608f48",
+      "run_id": "a-seq-017",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "28f7aea5cef8f7c5441f7c0a49ac8550a06e4db6137c74d3a24c453da0a78668",
+      "run_id": "a-seq-018",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "a9fad94015f35a0322803678aa4b7b6649599b879b996e9c08285f150c001b95",
+      "run_id": "a-seq-019",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "8ff8d861dc2dfea84324257b28ad8e20dbf4962e71096998887829de54c0d05e",
+      "run_id": "a-seq-020",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "8b82d52c5161a0de2e63ad35eff579ad2110db8ca7af09cdae83ff84b4be46d2",
+      "run_id": "a-seq-021",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "ff2fa5b05d0adc787a3a4e95ecbf3136f4c5dc5c50b5d55839141b65bc51e577",
+      "run_id": "a-seq-022",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "222c8dea876bc1064db3409a68f3cd90ae4f1d61fbcc9624ecede5a841d8ee50",
+      "run_id": "a-seq-023",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "4769e98f778ca1064c444f9c855c59b4de2ffbfa6e0d9cbbaa6f027029236665",
+      "run_id": "a-seq-024",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "8f8bbc59957fbba5845c0b820224a5e4be196d471c3e0cf84a162e8144ac3063",
+      "run_id": "a-seq-025",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "86e374b41593dd84cbf96cf8b64e73f22bcde79c7c917a8649a20daeda1dd172",
+      "run_id": "a-seq-026",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "252088ca94f7cfd230da326f58e3c8cf108b288028e3e2ad7c63e383334944e1",
+      "run_id": "a-seq-027",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "b392227ca58075e5af57af1ca89a384c7d9430afd590fd53eb0d0f5d02806dfb",
+      "run_id": "a-seq-028",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "a9892eabf9cc2886bbde8ec07022a64e3a699133d5ac264a1bea7fee5535d86a",
+      "run_id": "a-seq-029",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "0b804cc4fba154672545e5b9670fd833cea838c9220ac00b01ef75120296b500",
+      "run_id": "a-seq-030",
+      "scenario": "A_30_sequential_respond_only"
+    },
+    {
+      "fingerprint_hash": "05d209adf84b6e58dd2568f073240a61035a5498655f51cf00f9085f25714a31",
+      "run_id": "b-hitl-001",
+      "scenario": "B_20_concurrent_mixed"
+    },
+    {
+      "fingerprint_hash": "76b143e0201ef6f4ffd79d7c084524d2bc6550332deeac5d446e8aadad861139",
+      "run_id": "b-hitl-002",
+      "scenario": "B_20_concurrent_mixed"
+    },
+    {
+      "fingerprint_hash": "a65edeff64b83861eedefdf63c58660829376c6a5aea5e098ee0ff12d7b766cc",
+      "run_id": "b-hitl-003",
+      "scenario": "B_20_concurrent_mixed"
+    },
+    {
+      "fingerprint_hash": "34bf3d42634043a1b2701a894f1bb6d01ae40eb99516264179a54b3816bf74d7",
+      "run_id": "b-hitl-004",
+      "scenario": "B_20_concurrent_mixed"
+    },
+    {
+      "fingerprint_hash": "ede0c16644483333ff6f07b551890fc267fd62f625bbae892d2ce38b6d5d7f0b",
+      "run_id": "b-hitl-005",
+      "scenario": "B_20_concurrent_mixed"
+    },
+    {
+      "fingerprint_hash": "f0f83a83ca9e1c76beb81b71fcdd3534537cc35adf7a5dd1b815d7ebb1539e94",
+      "run_id": "b-respond-001",
+      "scenario": "B_20_concurrent_mixed"
+    },
+    {
+      "fingerprint_hash": "3a0818a0c16138cff16a8c5c3a48da502a533a4f98f41b4abddfb60db2cdad9b",
+      "run_id": "b-respond-002",
+      "scenario": "B_20_concurrent_mixed"
+    },
+    {
+      "fingerprint_hash": "835b0aa88fcae1b636b791c2c029a89b2d9f855ae709047f08df2b4599041765",
+      "run_id": "b-respond-003",
+      "scenario": "B_20_concurrent_mixed"
+    },
+    {
+      "fingerprint_hash": "b5ad5516eb15d047d1c3119c0eb7d890b344087a0677c504ddde96fbe92b8728",
+      "run_id": "b-respond-004",
+      "scenario": "B_20_concurrent_mixed"
+    },
+    {
+      "fingerprint_hash": "caf0e4ab75c699a6678b16c3350db514ea0a0a98844770e6fc521d2c1634a802",
+      "run_id": "b-respond-005",
+      "scenario": "B_20_concurrent_mixed"
+    },
+    {
+      "fingerprint_hash": "b0a6a3e9e15c37418b304168724649466ff896b8200113c3366f11b92a2673cd",
+      "run_id": "b-respond-006",
+      "scenario": "B_20_concurrent_mixed"
+    },
+    {
+      "fingerprint_hash": "9363b8b5186fa806d6630ec0f367a50514c0beb12f5baf0631fba3934f97fce9",
+      "run_id": "b-respond-007",
+      "scenario": "B_20_concurrent_mixed"
+    },
+    {
+      "fingerprint_hash": "d7424bf389ddd2b4746fb20137efb4a7922534b9cfe33295ce1c0de87634266f",
+      "run_id": "b-respond-008",
+      "scenario": "B_20_concurrent_mixed"
+    },
+    {
+      "fingerprint_hash": "3ca125a8ead88a4efafa1c378ba0f66ba049af0bfc4185e840f19a1cc7641049",
+      "run_id": "b-respond-009",
+      "scenario": "B_20_concurrent_mixed"
+    },
+    {
+      "fingerprint_hash": "c8ed45a865f276e85775bbfefdeaeb7872d2fb8e0674323b695e2eff0bbc7860",
+      "run_id": "b-respond-010",
+      "scenario": "B_20_concurrent_mixed"
+    },
+    {
+      "fingerprint_hash": "a3e8944a3ed7f176feec242c0ebac880f31f8ee0d322b38cbce0d53d3848cf00",
+      "run_id": "b-web-001",
+      "scenario": "B_20_concurrent_mixed"
+    },
+    {
+      "fingerprint_hash": "79c157d9b1b5122314647f5274cd1e9083370b5c0c256e9a9715c96a5186c650",
+      "run_id": "b-web-002",
+      "scenario": "B_20_concurrent_mixed"
+    },
+    {
+      "fingerprint_hash": "d2aec7c34cb7564edd044f68a57435a364330e829b0049bd5cad67562eb5f123",
+      "run_id": "b-web-003",
+      "scenario": "B_20_concurrent_mixed"
+    },
+    {
+      "fingerprint_hash": "6767c9c0153fb7665a629c435c08fd5ba5c57ed0e5925ad18995dedbe4596722",
+      "run_id": "b-web-004",
+      "scenario": "B_20_concurrent_mixed"
+    },
+    {
+      "fingerprint_hash": "4a28d2f2a1fcffdfbda2ce595d4cd404031c919890de094bc081ca48485b905a",
+      "run_id": "b-web-005",
+      "scenario": "B_20_concurrent_mixed"
+    },
+    {
+      "fingerprint_hash": "fb6f2825ff0a91dd0221145309d8ae18bd3902cc9ef9359949315e71911eb4d7",
+      "run_id": "c-hitl-001",
+      "scenario": "C_10_simultaneous_hitl"
+    },
+    {
+      "fingerprint_hash": "6bb343ad36f752670868eda6bc5bb4c28033b5ac65ef4aee4b3c2a3f60eacda5",
+      "run_id": "c-hitl-002",
+      "scenario": "C_10_simultaneous_hitl"
+    },
+    {
+      "fingerprint_hash": "5b355df4441b391d6af08b6f8bbab06f3cc72bae42fe5d66ef711168720382a8",
+      "run_id": "c-hitl-003",
+      "scenario": "C_10_simultaneous_hitl"
+    },
+    {
+      "fingerprint_hash": "948cf7f11198d4a5cec2b33a271f21e504183dbcf17f78d65e12522db87f5f3f",
+      "run_id": "c-hitl-004",
+      "scenario": "C_10_simultaneous_hitl"
+    },
+    {
+      "fingerprint_hash": "2ba324a10049a86c77db9f6cb77720227e487a2f6bee262a859520ea53dd052f",
+      "run_id": "c-hitl-005",
+      "scenario": "C_10_simultaneous_hitl"
+    },
+    {
+      "fingerprint_hash": "f500637719228293650d2592d8de59c96fee5730d206be5f1472f90c420420da",
+      "run_id": "c-hitl-006",
+      "scenario": "C_10_simultaneous_hitl"
+    },
+    {
+      "fingerprint_hash": "88fa6fdedb4c18edf5c3a1c25df736e34406df9baa300ca8177f9790862c7d34",
+      "run_id": "c-hitl-007",
+      "scenario": "C_10_simultaneous_hitl"
+    },
+    {
+      "fingerprint_hash": "9cf44ded355131c979fed77c42b4f8512839273b468c656718506d48edb2eafe",
+      "run_id": "c-hitl-008",
+      "scenario": "C_10_simultaneous_hitl"
+    },
+    {
+      "fingerprint_hash": "8aa02e9296bbfa8bce9cdc8b52e35ef964a85e2efc856e4862674ffe2f153442",
+      "run_id": "c-hitl-009",
+      "scenario": "C_10_simultaneous_hitl"
+    },
+    {
+      "fingerprint_hash": "0884462e536a028e505cee9bcdd877dc048eb38b5ff660027febf23890b28cb3",
+      "run_id": "c-hitl-010",
+      "scenario": "C_10_simultaneous_hitl"
+    },
+    {
+      "fingerprint_hash": "011ee9a3b714224158a75f56d82525dc2f5c25f37a4a166e8cc3b5dfd90bed2a",
+      "run_id": "d-kafka-restart-001",
+      "scenario": "D_kafka_restart_mid_run"
+    },
+    {
+      "fingerprint_hash": "92a575413448d2dcee7f4a3a58497dcf6028f78c3d37adc997b5a29d16e951cb",
+      "run_id": "e-redis-restart-001",
+      "scenario": "E_redis_restart_mid_hitl"
+    },
+    {
+      "fingerprint_hash": "b7d6f6614acab14a044115bf2b54940f631de08192d6602856fdd7fb5b82d3b8",
+      "run_id": "f-ws-storm-001",
+      "scenario": "F_ws_disconnect_storm"
+    },
+    {
+      "fingerprint_hash": "2145c0a9067c1510387a7d2b5347aeff789072eebe45f91309fe1ed589995ff1",
+      "run_id": "g-mcp-freeze-001",
+      "scenario": "G_mcp_freeze"
+    },
+    {
+      "fingerprint_hash": "98a22c08700a52dec4bf2d9287181241999b30c7e1a6df49ce3659f8bd6eb79b",
+      "run_id": "h-llm-latency-001",
+      "scenario": "H_llm_latency_spike"
+    }
+  ],
+  "run_count": 65,
+  "run_label": "run-2",
+  "seed": 4040,
+  "suite_hash": "a5d735792f8ce9e56a180e948f5f8951b2a517508d4dd2d24e8d501cd9602f63"
+}

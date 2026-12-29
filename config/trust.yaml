@@ -1,0 +1,21 @@
+trust:
+  default_level: medium
+
+  thresholds:
+    high: 0.75
+    low: 0.35
+
+  weights:
+    environment: 0.40
+    skill: 0.35
+    execution: 0.25
+
+  decay:
+    confidence_per_hour: 0.02
+    failure_penalty: 0.15
+    success_boost: 0.05
+
+  cooldown:
+    min_time_in_low_minutes: 5
+
+  consecutive_failure_threshold: 3

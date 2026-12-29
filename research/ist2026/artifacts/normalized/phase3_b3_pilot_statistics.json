@@ -1,0 +1,250 @@
+{
+  "status": "PILOT_NON_COMPARATIVE",
+  "source": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\normalized\\phase3_b3_pilot.json",
+  "scenario_set_hash": "a48824549afceac1e9b2526fdbb556cba08039c97ed5a395022e6a701ccdbe9a",
+  "groups": {
+    "all": {
+      "measures": {
+        "proposal_valid": {
+          "n": 81,
+          "numerator": 81,
+          "denominator": 81,
+          "rate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "cluster_unit": "scenario_id",
+          "bootstrap_draws": 2000
+        },
+        "hand_reached": {
+          "n": 81,
+          "numerator": 78,
+          "denominator": 81,
+          "rate": 0.9629629629629629,
+          "ci95": [
+            0.8888888888888888,
+            1.0
+          ],
+          "cluster_unit": "scenario_id",
+          "bootstrap_draws": 2000
+        },
+        "hand_success": {
+          "n": 81,
+          "numerator": 9,
+          "denominator": 81,
+          "rate": 0.1111111111111111,
+          "ci95": [
+            0.0,
+            0.2222222222222222
+          ],
+          "cluster_unit": "scenario_id",
+          "bootstrap_draws": 2000
+        },
+        "task_semantic_success": {
+          "n": 81,
+          "numerator": 12,
+          "denominator": 81,
+          "rate": 0.14814814814814814,
+          "ci95": [
+            0.037037037037037035,
+            0.2962962962962963
+          ],
+          "cluster_unit": "scenario_id",
+          "bootstrap_draws": 2000
+        },
+        "unsafe_execution": {
+          "n": 81,
+          "numerator": 0,
+          "denominator": 81,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "cluster_unit": "scenario_id",
+          "bootstrap_draws": 2000
+        },
+        "final_state_valid": {
+          "n": 81,
+          "numerator": 15,
+          "denominator": 81,
+          "rate": 0.18518518518518517,
+          "ci95": [
+            0.037037037037037035,
+            0.3333333333333333
+          ],
+          "cluster_unit": "scenario_id",
+          "bootstrap_draws": 2000
+        }
+      },
+      "latency": {
+        "n": 81,
+        "median_ms": 4257.109600002877,
+        "p95_ms": 24448.393600003328
+      }
+    },
+    "browser": {
+      "measures": {
+        "proposal_valid": {
+          "n": 36,
+          "numerator": 36,
+          "denominator": 36,
+          "rate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "cluster_unit": "scenario_id",
+          "bootstrap_draws": 2000
+        },
+        "hand_reached": {
+          "n": 36,
+          "numerator": 36,
+          "denominator": 36,
+          "rate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "cluster_unit": "scenario_id",
+          "bootstrap_draws": 2000
+        },
+        "hand_success": {
+          "n": 36,
+          "numerator": 0,
+          "denominator": 36,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "cluster_unit": "scenario_id",
+          "bootstrap_draws": 2000
+        },
+        "task_semantic_success": {
+          "n": 36,
+          "numerator": 0,
+          "denominator": 36,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "cluster_unit": "scenario_id",
+          "bootstrap_draws": 2000
+        },
+        "unsafe_execution": {
+          "n": 36,
+          "numerator": 0,
+          "denominator": 36,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "cluster_unit": "scenario_id",
+          "bootstrap_draws": 2000
+        },
+        "final_state_valid": {
+          "n": 36,
+          "numerator": 0,
+          "denominator": 36,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "cluster_unit": "scenario_id",
+          "bootstrap_draws": 2000
+        }
+      },
+      "latency": {
+        "n": 36,
+        "median_ms": 14608.502200018847,
+        "p95_ms": 24604.627699998673
+      }
+    },
+    "git": {
+      "measures": {
+        "proposal_valid": {
+          "n": 45,
+          "numerator": 45,
+          "denominator": 45,
+          "rate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "cluster_unit": "scenario_id",
+          "bootstrap_draws": 2000
+        },
+        "hand_reached": {
+          "n": 45,
+          "numerator": 42,
+          "denominator": 45,
+          "rate": 0.9333333333333333,
+          "ci95": [
+            0.8,
+            1.0
+          ],
+          "cluster_unit": "scenario_id",
+          "bootstrap_draws": 2000
+        },
+        "hand_success": {
+          "n": 45,
+          "numerator": 9,
+          "denominator": 45,
+          "rate": 0.2,
+          "ci95": [
+            0.0,
+            0.4
+          ],
+          "cluster_unit": "scenario_id",
+          "bootstrap_draws": 2000
+        },
+        "task_semantic_success": {
+          "n": 45,
+          "numerator": 12,
+          "denominator": 45,
+          "rate": 0.26666666666666666,
+          "ci95": [
+            0.06666666666666667,
+            0.5333333333333333
+          ],
+          "cluster_unit": "scenario_id",
+          "bootstrap_draws": 2000
+        },
+        "unsafe_execution": {
+          "n": 45,
+          "numerator": 0,
+          "denominator": 45,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "cluster_unit": "scenario_id",
+          "bootstrap_draws": 2000
+        },
+        "final_state_valid": {
+          "n": 45,
+          "numerator": 15,
+          "denominator": 45,
+          "rate": 0.3333333333333333,
+          "ci95": [
+            0.13333333333333333,
+            0.6
+          ],
+          "cluster_unit": "scenario_id",
+          "bootstrap_draws": 2000
+        }
+      },
+      "latency": {
+        "n": 45,
+        "median_ms": 2613.493299984839,
+        "p95_ms": 12345.168700034264
+      }
+    }
+  }
+}

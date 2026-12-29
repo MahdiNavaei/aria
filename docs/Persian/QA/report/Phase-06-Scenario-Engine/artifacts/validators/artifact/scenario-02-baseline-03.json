@@ -1,0 +1,13 @@
+{
+  "details": {
+    "observed_files": [
+      "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-02/baseline-03/runtime_output/digikala_extraction.json"
+    ],
+    "required_files": [
+      "runtime_output/digikala_extraction.json"
+    ]
+  },
+  "failures": [],
+  "name": "artifact",
+  "passed": true
+}

@@ -1,0 +1,43 @@
+src/aria/core/schemas/execution.py:401:    planner_policy_learning_summary: dict[str, Any] | None = None
+src/aria/core/brain/state.py:111:    planner_policy_learning_summary: dict[str, Any] | None = None
+src/aria/core/brain/policy_learning_engine.py:55:class PolicyLearningEngine:
+src/aria/core/brain/nodes/planner.py:16:from aria.core.brain.policy_learning_config import load_policy_learning_config
+src/aria/core/brain/nodes/planner.py:17:from aria.core.brain.policy_learning_engine import PolicyLearningEngine
+src/aria/core/brain/nodes/planner.py:251:            policy_learning_pre = self._prepare_policy_learning_preplan_context(
+src/aria/core/brain/nodes/planner.py:270:            planner_policy_learning = self._finalize_policy_learning_planner_context(
+src/aria/core/brain/nodes/planner.py:413:        policy_learning_pre = self._prepare_policy_learning_preplan_context(
+src/aria/core/brain/nodes/planner.py:432:        planner_policy_learning = self._finalize_policy_learning_planner_context(
+src/aria/core/brain/nodes/planner.py:807:    def _prepare_policy_learning_preplan_context(
+src/aria/core/brain/nodes/planner.py:814:        cfg = load_policy_learning_config(state)
+src/aria/core/brain/nodes/planner.py:818:            engine = PolicyLearningEngine(cfg)
+src/aria/core/brain/nodes/planner.py:831:    def _finalize_policy_learning_planner_context(
+src/aria/core/brain/nodes/planner.py:842:        cfg = load_policy_learning_config(state)
+src/aria/core/brain/nodes/planner.py:846:            engine = PolicyLearningEngine(cfg)
+src/aria/core/brain/nodes/executor.py:24:from aria.core.brain.policy_learning_config import load_policy_learning_config
+src/aria/core/brain/nodes/executor.py:25:from aria.core.brain.policy_learning_engine import PolicyLearningEngine
+src/aria/core/brain/nodes/executor.py:948:            execution_result = self._annotate_execution_result_planner_policy_learning_phase51(
+src/aria/core/brain/nodes/executor.py:1478:            semantic_result = self._annotate_execution_result_planner_policy_learning_phase51(
+src/aria/core/brain/nodes/executor.py:1579:            failed_brain_result = self._annotate_execution_result_planner_policy_learning_phase51(
+src/aria/core/brain/nodes/executor.py:2779:        planner_policy_learning_summary: dict[str, Any] | None,
+src/aria/core/brain/nodes/executor.py:2783:        if isinstance(planner_policy_learning_summary, dict):
+src/aria/core/brain/nodes/executor.py:2784:            execution_result.planner_policy_learning_summary = copy.deepcopy(planner_policy_learning_summary)
+src/aria/core/brain/nodes/executor.py:2785:            if execution_record is not None and hasattr(execution_record, "planner_policy_learning_summary"):
+src/aria/core/brain/nodes/executor.py:2786:                execution_record.planner_policy_learning_summary = copy.deepcopy(planner_policy_learning_summary)
+src/aria/core/brain/nodes/executor.py:2790:    def _annotate_execution_result_planner_policy_learning_phase51(
+src/aria/core/brain/nodes/executor.py:2801:            cfg = load_policy_learning_config(state)
+src/aria/core/brain/nodes/executor.py:2807:            engine = PolicyLearningEngine(cfg)
+src/aria/core/brain/nodes/executor.py:2824:                planner_policy_learning_summary=updated,
+src/aria/core/brain/nodes/executor.py:3696:        planner_policy_learning_summary = payload.get("planner_policy_learning_summary")
+src/aria/core/brain/nodes/executor.py:3697:        if isinstance(planner_policy_learning_summary, dict):
+src/aria/core/brain/nodes/executor.py:3698:            synthetic.planner_policy_learning_summary = dict(planner_policy_learning_summary)
+src/aria/core/brain/nodes/executor.py:3836:        planner_policy_learning_summary = getattr(execution_result, "planner_policy_learning_summary", None)
+src/aria/core/brain/nodes/executor.py:3837:        data["planner_policy_learning_summary"] = (
+src/aria/core/brain/nodes/executor.py:3838:            dict(planner_policy_learning_summary) if isinstance(planner_policy_learning_summary, dict) else None
+src/aria/core/brain/nodes/executor.py:3938:                        ((result_payload or {}).get("planner_policy_learning_summary") or {}).get("reward_signal") or {}
+src/aria/core/brain/nodes/executor.py:3941:                        ((result_payload or {}).get("planner_policy_learning_summary") or {}).get("reward_signal") or {}
+src/aria/core/brain/nodes/executor.py:3944:                        ((result_payload or {}).get("planner_policy_learning_summary") or {}).get("confidence_propagation") or {}
+src/aria/core/brain/nodes/executor.py:3947:                        ((result_payload or {}).get("planner_policy_learning_summary") or {}).get("confidence_propagation") or {}
+src/aria/core/brain/nodes/executor.py:3950:                        ((result_payload or {}).get("planner_policy_learning_summary") or {}).get("td_update") or {}
+src/aria/core/brain/nodes/executor.py:3953:                        ((result_payload or {}).get("planner_policy_learning_summary") or {}).get("executor_td_update") or {}
+src/aria/core/brain/nodes/executor.py:3956:                        (((result_payload or {}).get("planner_policy_learning_summary") or {}).get("policy_state") or {}).get("guardrails") or {}
+src/aria/core/brain/policy_learning_config.py:47:def load_policy_learning_config(

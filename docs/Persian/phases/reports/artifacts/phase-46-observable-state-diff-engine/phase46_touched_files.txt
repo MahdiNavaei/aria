@@ -1,0 +1,8 @@
+src/aria/core/schemas/execution.py
+src/aria/core/brain/state_capture.py
+src/aria/core/brain/state_diff.py
+src/aria/core/brain/nodes/executor.py
+src/aria/core/brain/state.py
+tests/unit/core/brain/test_observable_state_diff_phase46.py
+tests/unit/core/hand/test_contracts_state_diff_phase46.py
+tests/unit/core/brain/test_executor_hardening.py

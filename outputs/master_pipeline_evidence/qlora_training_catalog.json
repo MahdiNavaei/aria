@@ -1,0 +1,508 @@
+{
+  "generated_at": "2026-02-21T01:32:16+00:00",
+  "references": [
+    {
+      "line": 836,
+      "path": "Docs/English/matching-spec.md",
+      "snippet": "- **Feedback Loop:** اگر کاربر override کرد (skip یک strong match یا apply یک weak match)، این signal برای fine-tune."
+    },
+    {
+      "line": 154,
+      "path": "Docs/English/runtime-models.md",
+      "snippet": "| **sbhnmb-Qwen3-4B-Persian-ctg.F16.Q4_K_M.gguf** | [sbhnmb/Qwen3-4B-Persian-ctg](https://huggingface.co/sbhnmb/Qwen3-4B-Persian-ctg) · GGUF: [ramgpt/sbhnmb-Qwen3-4B-Persian-ctg-finetuned-instruct-GGUF-Q4_K_M](https://huggingface.co/ramgpt/sbhnmb-Qwen3-4B-Persian-ctg-finetuned-instruct-GGUF-Q4_K_M) | **Brain / ML** — Qwen3 4B فاین‌تیون‌شده برای **فارسی**؛ مدل سبک برای تسک‌های فارسی. |"
+    },
+    {
+      "line": 257,
+      "path": "Docs/Persian/QA/10_Autonomous_Scenario_Stress_Orchestration_ULTRA_STRICT.md",
+      "snippet": "If fine-tuned models exist:"
+    },
+    {
+      "line": 70,
+      "path": "Docs/Persian/QA/report/_docs-persian-read-inventory.csv",
+      "snippet": "\"D:\\Projects\\WorkFinder\\Docs\\Persian\\phases\\phase-37-adaptive-routing-and-continual-qlora.md\",\"4235\",\"1ba43e80a171412d39db20cfef4da1bdb46f7e7ff843a3ff469938983a632bf3\",\"# فاز ۳۷: Adaptive Routing + Continual QLoRA Loop\""
+    },
+    {
+      "line": 71,
+      "path": "Docs/Persian/QA/report/_docs-persian-read-inventory.csv",
+      "snippet": "\"D:\\Projects\\WorkFinder\\Docs\\Persian\\phases\\phase-38-continual-qlora-pipeline.md\",\"2568\",\"6c4f346a256348cd2e45d6f9af682e6b6af53c5f87983b921fb8e4f8a5d7543f\",\"# فاز ۳۸: Continual QLoRA Pipeline + Release Gate\""
+    },
+    {
+      "line": 72,
+      "path": "Docs/Persian/QA/report/_docs-persian-read-inventory.csv",
+      "snippet": "\"D:\\Projects\\WorkFinder\\Docs\\Persian\\phases\\phase-39-background-qlora-orchestrator.md\",\"2143\",\"857dc15276697785a172826402bb1533cd34db45fd58e416c3a07e9635dcc010\",\"# فاز ۳۹: Background QLoRA Orchestrator (User-Invisible)\""
+    },
+    {
+      "line": 130,
+      "path": "Docs/Persian/QA/report/_docs-persian-read-inventory.csv",
+      "snippet": "\"D:\\Projects\\WorkFinder\\Docs\\Persian\\phases\\UI Design\\phases\\phase-11-run-detail-l2.md\",\"3258\",\"4069bb0b3c561146adbe392358e9fc79698bc7b5a42600783dce60ad493e1b1d\",\"# فاز ۱۱: Run Detail L2 — Cross-linked Exploration\""
+    },
+    {
+      "line": 75,
+      "path": "Docs/Persian/QA/report/phase-02-docs-persian-read-inventory.csv",
+      "snippet": "\"Docs\\Persian\\phases\\phase-37-adaptive-routing-and-continual-qlora.md\",\"4235\",\"2026-02-09T14:27:06\",\"1ba43e80a171412d39db20cfef4da1bdb46f7e7ff843a3ff469938983a632bf3\""
+    },
+    {
+      "line": 76,
+      "path": "Docs/Persian/QA/report/phase-02-docs-persian-read-inventory.csv",
+      "snippet": "\"Docs\\Persian\\phases\\phase-38-continual-qlora-pipeline.md\",\"2568\",\"2026-02-09T15:02:33\",\"6c4f346a256348cd2e45d6f9af682e6b6af53c5f87983b921fb8e4f8a5d7543f\""
+    },
+    {
+      "line": 77,
+      "path": "Docs/Persian/QA/report/phase-02-docs-persian-read-inventory.csv",
+      "snippet": "\"Docs\\Persian\\phases\\phase-39-background-qlora-orchestrator.md\",\"2143\",\"2026-02-09T18:27:35\",\"857dc15276697785a172826402bb1533cd34db45fd58e416c3a07e9635dcc010\""
+    },
+    {
+      "line": 75,
+      "path": "Docs/Persian/QA/report/phase-03-docs-persian-read-inventory.csv",
+      "snippet": "\"Docs\\Persian\\phases\\phase-37-adaptive-routing-and-continual-qlora.md\",\"4235\",\"2026-02-09T14:27:06\",\"1ba43e80a171412d39db20cfef4da1bdb46f7e7ff843a3ff469938983a632bf3\""
+    },
+    {
+      "line": 76,
+      "path": "Docs/Persian/QA/report/phase-03-docs-persian-read-inventory.csv",
+      "snippet": "\"Docs\\Persian\\phases\\phase-38-continual-qlora-pipeline.md\",\"2568\",\"2026-02-09T15:02:33\",\"6c4f346a256348cd2e45d6f9af682e6b6af53c5f87983b921fb8e4f8a5d7543f\""
+    },
+    {
+      "line": 77,
+      "path": "Docs/Persian/QA/report/phase-03-docs-persian-read-inventory.csv",
+      "snippet": "\"Docs\\Persian\\phases\\phase-39-background-qlora-orchestrator.md\",\"2143\",\"2026-02-09T18:27:35\",\"857dc15276697785a172826402bb1533cd34db45fd58e416c3a07e9635dcc010\""
+    },
+    {
+      "line": 75,
+      "path": "Docs/Persian/QA/report/phase-04-docs-persian-read-inventory.csv",
+      "snippet": "\"Docs\\Persian\\phases\\phase-37-adaptive-routing-and-continual-qlora.md\",\"4235\",\"2026-02-09T14:27:06\",\"1ba43e80a171412d39db20cfef4da1bdb46f7e7ff843a3ff469938983a632bf3\""
+    },
+    {
+      "line": 76,
+      "path": "Docs/Persian/QA/report/phase-04-docs-persian-read-inventory.csv",
+      "snippet": "\"Docs\\Persian\\phases\\phase-38-continual-qlora-pipeline.md\",\"2568\",\"2026-02-09T15:02:33\",\"6c4f346a256348cd2e45d6f9af682e6b6af53c5f87983b921fb8e4f8a5d7543f\""
+    },
+    {
+      "line": 77,
+      "path": "Docs/Persian/QA/report/phase-04-docs-persian-read-inventory.csv",
+      "snippet": "\"Docs\\Persian\\phases\\phase-39-background-qlora-orchestrator.md\",\"2143\",\"2026-02-09T18:27:35\",\"857dc15276697785a172826402bb1533cd34db45fd58e416c3a07e9635dcc010\""
+    },
+    {
+      "line": 88,
+      "path": "Docs/Persian/QA/report/phase-05-docs-persian-read-inventory.csv",
+      "snippet": "\"D:\\Projects\\WorkFinder\\Docs\\Persian\\phases\\phase-37-adaptive-routing-and-continual-qlora.md\",\"4235\",\"20/11/1404 02:27:06 ب.ظ\""
+    },
+    {
+      "line": 89,
+      "path": "Docs/Persian/QA/report/phase-05-docs-persian-read-inventory.csv",
+      "snippet": "\"D:\\Projects\\WorkFinder\\Docs\\Persian\\phases\\phase-38-continual-qlora-pipeline.md\",\"2568\",\"20/11/1404 03:02:33 ب.ظ\""
+    },
+    {
+      "line": 90,
+      "path": "Docs/Persian/QA/report/phase-05-docs-persian-read-inventory.csv",
+      "snippet": "\"D:\\Projects\\WorkFinder\\Docs\\Persian\\phases\\phase-39-background-qlora-orchestrator.md\",\"2143\",\"20/11/1404 06:27:35 ب.ظ\""
+    },
+    {
+      "line": 836,
+      "path": "Docs/Persian/matching-spec.md",
+      "snippet": "- **Feedback Loop:** اگر کاربر override کرد (skip یک strong match یا apply یک weak match)، این signal برای fine-tune."
+    },
+    {
+      "line": 2,
+      "path": "Docs/Persian/phases/UI Design/phases/phase-11-run-detail-l2.md",
+      "snippet": "title: \"Phase 11: Run Detail L2 — Cross-linked Exploration\""
+    },
+    {
+      "line": 13,
+      "path": "Docs/Persian/phases/UI Design/phases/phase-11-run-detail-l2.md",
+      "snippet": "# فاز ۱۱: Run Detail L2 — Cross-linked Exploration"
+    },
+    {
+      "line": 29,
+      "path": "Docs/Persian/phases/phase-37-adaptive-routing-and-continual-qlora.md",
+      "snippet": "فقط routing ثابت یا فقط fine-tune دوره‌ای کافی نیست:"
+    },
+    {
+      "line": 31,
+      "path": "Docs/Persian/phases/phase-37-adaptive-routing-and-continual-qlora.md",
+      "snippet": "- fine-tune مداوم آنلاین ریسک ناپایداری و افت کیفیت دارد."
+    },
+    {
+      "line": 98,
+      "path": "Docs/Persian/phases/phase-37-adaptive-routing-and-continual-qlora.md",
+      "snippet": "- https://docs.vllm.ai/en/v0.15.0/features/lora/"
+    },
+    {
+      "line": 103,
+      "path": "Docs/Persian/phases/phase-37-adaptive-routing-and-continual-qlora.md",
+      "snippet": "- https://github.com/huggingface/peft"
+    },
+    {
+      "line": 115,
+      "path": "Docs/Persian/phases/phase-37-adaptive-routing-and-continual-qlora.md",
+      "snippet": "- fine-tune لحظه‌ای و پیوسته روی همه مدل‌ها توصیه نمی‌شود."
+    },
+    {
+      "line": 28,
+      "path": "Docs/Persian/phases/phase-38-continual-qlora-pipeline.md",
+      "snippet": "- `src/aria/core/models/qlora_pipeline.py`"
+    },
+    {
+      "line": 30,
+      "path": "Docs/Persian/phases/phase-38-continual-qlora-pipeline.md",
+      "snippet": "- `scripts/llm/manage_qlora_pipeline.py`"
+    },
+    {
+      "line": 32,
+      "path": "Docs/Persian/phases/phase-38-continual-qlora-pipeline.md",
+      "snippet": "- `config/qlora.yaml`"
+    },
+    {
+      "line": 34,
+      "path": "Docs/Persian/phases/phase-38-continual-qlora-pipeline.md",
+      "snippet": "- `tests/unit/core/test_qlora_pipeline.py`"
+    },
+    {
+      "line": 42,
+      "path": "Docs/Persian/phases/phase-38-continual-qlora-pipeline.md",
+      "snippet": "- ذخیره persistent در `data/qlora/runs.json`"
+    },
+    {
+      "line": 74,
+      "path": "Docs/Persian/phases/phase-38-continual-qlora-pipeline.md",
+      "snippet": ".venv\\Scripts\\python.exe scripts\\llm\\manage_qlora_pipeline.py create --role coder --base-model aria-coder --adapter-name aria-coder-qlora --dataset data\\llm\\feedback\\coder.jsonl"
+    },
+    {
+      "line": 77,
+      "path": "Docs/Persian/phases/phase-38-continual-qlora-pipeline.md",
+      "snippet": ".venv\\Scripts\\python.exe scripts\\llm\\manage_qlora_pipeline.py build-train-cmd --run-id <RUN_ID>"
+    },
+    {
+      "line": 80,
+      "path": "Docs/Persian/phases/phase-38-continual-qlora-pipeline.md",
+      "snippet": ".venv\\Scripts\\python.exe scripts\\llm\\manage_qlora_pipeline.py mark-trained --run-id <RUN_ID> --metrics-json \"{\\\"loss\\\":1.2}\""
+    },
+    {
+      "line": 83,
+      "path": "Docs/Persian/phases/phase-38-continual-qlora-pipeline.md",
+      "snippet": ".venv\\Scripts\\python.exe scripts\\llm\\manage_qlora_pipeline.py evaluate --run-id <RUN_ID> --benchmark reports\\llm-benchmark.json"
+    },
+    {
+      "line": 86,
+      "path": "Docs/Persian/phases/phase-38-continual-qlora-pipeline.md",
+      "snippet": ".venv\\Scripts\\python.exe scripts\\llm\\manage_qlora_pipeline.py promote --run-id <RUN_ID> --provider vllm --strategy blue_green"
+    },
+    {
+      "line": 34,
+      "path": "Docs/Persian/phases/phase-39-background-qlora-orchestrator.md",
+      "snippet": "- `src/aria/core/models/qlora_background.py`"
+    },
+    {
+      "line": 36,
+      "path": "Docs/Persian/phases/phase-39-background-qlora-orchestrator.md",
+      "snippet": "- `src/aria/core/models/qlora_pipeline.py`"
+    },
+    {
+      "line": 38,
+      "path": "Docs/Persian/phases/phase-39-background-qlora-orchestrator.md",
+      "snippet": "- `scripts/llm/qlora_background_worker.py`"
+    },
+    {
+      "line": 39,
+      "path": "Docs/Persian/phases/phase-39-background-qlora-orchestrator.md",
+      "snippet": "- `scripts/llm/register_qlora_worker_task.ps1`"
+    },
+    {
+      "line": 41,
+      "path": "Docs/Persian/phases/phase-39-background-qlora-orchestrator.md",
+      "snippet": "- `config/qlora.yaml`"
+    },
+    {
+      "line": 43,
+      "path": "Docs/Persian/phases/phase-39-background-qlora-orchestrator.md",
+      "snippet": "- `tests/unit/core/test_qlora_background.py`"
+    },
+    {
+      "line": 44,
+      "path": "Docs/Persian/phases/phase-39-background-qlora-orchestrator.md",
+      "snippet": "- `tests/unit/core/test_qlora_pipeline.py` (extended)"
+    },
+    {
+      "line": 154,
+      "path": "Docs/Persian/runtime-models.md",
+      "snippet": "| **sbhnmb-Qwen3-4B-Persian-ctg.F16.Q4_K_M.gguf** | [sbhnmb/Qwen3-4B-Persian-ctg](https://huggingface.co/sbhnmb/Qwen3-4B-Persian-ctg) · GGUF: [ramgpt/sbhnmb-Qwen3-4B-Persian-ctg-finetuned-instruct-GGUF-Q4_K_M](https://huggingface.co/ramgpt/sbhnmb-Qwen3-4B-Persian-ctg-finetuned-instruct-GGUF-Q4_K_M) | **Brain / ML** — Qwen3 4B فاین‌تیون‌شده برای **فارسی**؛ مدل سبک برای تسک‌های فارسی. |"
+    },
+    {
+      "line": 40,
+      "path": "Docs/v1-capability-inventory.md",
+      "snippet": "- `src/aria/core/models/qlora_pipeline.py`"
+    },
+    {
+      "line": 8,
+      "path": "config/llm.yaml",
+      "snippet": "exploration_rate: 0.06"
+    },
+    {
+      "line": 1,
+      "path": "config/qlora.yaml",
+      "snippet": "qlora:"
+    },
+    {
+      "line": 11,
+      "path": "config/qlora.yaml",
+      "snippet": "- \"peft\""
+    },
+    {
+      "line": 57,
+      "path": "config/qlora.yaml",
+      "snippet": "- \"valorant.exe\""
+    },
+    {
+      "line": 19,
+      "path": "scripts/ci/check_report_evidence.py",
+      "snippet": "\"qlora_training_catalog.json\","
+    },
+    {
+      "line": 39,
+      "path": "scripts/e2e/run_windows_real_world_scenarios.py",
+      "snippet": "from aria.core.models.qlora_pipeline import QLoRAPipeline, QLoRARole"
+    },
+    {
+      "line": 168,
+      "path": "scripts/e2e/run_windows_real_world_scenarios.py",
+      "snippet": "def _queue_qlora_feedback_run(dataset_path: Path) -> dict[str, Any]:"
+    },
+    {
+      "line": 1374,
+      "path": "scripts/e2e/run_windows_real_world_scenarios.py",
+      "snippet": "qlora_queue = _queue_qlora_feedback_run(Path(learning[\"feedback_dataset\"]))"
+    },
+    {
+      "line": 1386,
+      "path": "scripts/e2e/run_windows_real_world_scenarios.py",
+      "snippet": "\"qlora_queue\": qlora_queue,"
+    },
+    {
+      "line": 39,
+      "path": "scripts/generate_aria_master_pipeline_report.py",
+      "snippet": "'qlora_training_catalog.json',"
+    },
+    {
+      "line": 342,
+      "path": "scripts/generate_aria_master_pipeline_report.py",
+      "snippet": "def discover_qlora(repo_root: Path) -> dict[str, Any]:"
+    },
+    {
+      "line": 345,
+      "path": "scripts/generate_aria_master_pipeline_report.py",
+      "snippet": "r'(qlora|lora|peft|fine[-_ ]?tune|manage_qlora|qlora_background_worker)',"
+    },
+    {
+      "line": 356,
+      "path": "scripts/generate_aria_master_pipeline_report.py",
+      "snippet": "'search_pattern': '(qlora|lora|peft|fine-tune)',"
+    },
+    {
+      "line": 390,
+      "path": "scripts/generate_aria_master_pipeline_report.py",
+      "snippet": "qlora_catalog: dict[str, Any],"
+    },
+    {
+      "line": 446,
+      "path": "scripts/generate_aria_master_pipeline_report.py",
+      "snippet": "if qlora_catalog.get('status') == 'NOT_FOUND':"
+    },
+    {
+      "line": 610,
+      "path": "scripts/generate_aria_master_pipeline_report.py",
+      "snippet": "qlora_catalog: dict[str, Any],"
+    },
+    {
+      "line": 805,
+      "path": "scripts/generate_aria_master_pipeline_report.py",
+      "snippet": "Status: `{qlora_catalog.get('status', 'UNKNOWN')}`"
+    },
+    {
+      "line": 806,
+      "path": "scripts/generate_aria_master_pipeline_report.py",
+      "snippet": "{md_table(qlora_catalog.get('references', [])[:80], ['path', 'line', 'snippet'])}"
+    },
+    {
+      "line": 891,
+      "path": "scripts/generate_aria_master_pipeline_report.py",
+      "snippet": "qlora_catalog = discover_qlora(repo_root)"
+    },
+    {
+      "line": 893,
+      "path": "scripts/generate_aria_master_pipeline_report.py",
+      "snippet": "findings = build_reality_findings(entrypoints, kafka_catalog, redis_catalog, qlora_catalog, vendor_catalog, repo_root / args.hitl_report)"
+    },
+    {
+      "line": 903,
+      "path": "scripts/generate_aria_master_pipeline_report.py",
+      "snippet": "write_json(evidence_dir / 'qlora_training_catalog.json', qlora_catalog)"
+    },
+    {
+      "line": 917,
+      "path": "scripts/generate_aria_master_pipeline_report.py",
+      "snippet": "qlora_catalog=qlora_catalog,"
+    },
+    {
+      "line": 9,
+      "path": "scripts/llm/manage_qlora_pipeline.py",
+      "snippet": "from aria.core.models.qlora_pipeline import QLoRAPipeline, QLoRARole"
+    },
+    {
+      "line": 44,
+      "path": "scripts/llm/manage_qlora_pipeline.py",
+      "snippet": "build_train.add_argument(\"--output-dir\", default=\"data/qlora/artifacts\")"
+    },
+    {
+      "line": 13,
+      "path": "scripts/llm/qlora_background_worker.py",
+      "snippet": "from aria.core.models.qlora_background import ResourceSnapshot"
+    },
+    {
+      "line": 14,
+      "path": "scripts/llm/qlora_background_worker.py",
+      "snippet": "from aria.core.models.qlora_pipeline import QLoRAPipeline"
+    },
+    {
+      "line": 282,
+      "path": "scripts/llm/qlora_background_worker.py",
+      "snippet": "\"--output-dir\", default=\"data/qlora/artifacts\", help=\"Training artifact directory.\""
+    },
+    {
+      "line": 22,
+      "path": "scripts/llm/register_qlora_worker_task.ps1",
+      "snippet": "$worker = Join-Path $root \"scripts\\llm\\qlora_background_worker.py\""
+    },
+    {
+      "line": 1876,
+      "path": "src/aria/ARIA_CODEBASE_SCHEMATIC_REPORT.md",
+      "snippet": "- Key Classes/Functions: classes=`DashboardMetrics`, `SystemHealth`, `WebVitalPayload` | functions=`_load_json_object`, `_load_qlora_state`, `_log_mcp_transition`, `_now_iso`, `_safe_state_store`, `_store_cache_get`, `_to_float`, `_to_int`, `get_metrics`, `get_recent_tasks`"
+    },
+    {
+      "line": 2298,
+      "path": "src/aria/ARIA_CODEBASE_SCHEMATIC_REPORT.md",
+      "snippet": "- Used By (Across Repo): `Docs/English/phases/phase-00-foundation.md` (string-path-ref); `Docs/Persian/phases/phase-00-foundation.md` (string-path-ref); `Docs/Persian/phases/phase-37-adaptive-routing-and-continual-qlora.md` (string-path-ref); `src/aria/ARIA_CODEBASE_SCHEMATIC_REPORT.md` (string-module-ref,string-path-ref); `src/aria/config/__init__.py` (from-import,string-module-ref); `src/aria/config/settings.py` (from-import,string-module-ref); `tests/unit/core/test_health_checks.py` (from-import,string-module-ref); `tests/unit/test_ollama_client_fallback.py` (from-import,string-module-ref); `tests/unit/test_ollama_response_parsing.py` (from-import,string-module-ref)"
+    },
+    {
+      "line": 2703,
+      "path": "src/aria/ARIA_CODEBASE_SCHEMATIC_REPORT.md",
+      "snippet": "- Used By (Across Repo): `BRAIN_REFACTOR_REPORT.md` (string-path-ref); `Docs/English/phases/phase-03-brain.md` (string-module-ref,string-path-ref); `Docs/English/phases/phase-10-safety.md` (string-path-ref); `Docs/Persian/QA/report/brain-architecture-map.md` (string-path-ref); `Docs/Persian/QA/report/brain-reasoning-stability.md` (string-path-ref); `Docs/Persian/phases/phase-03-brain.md` (string-module-ref,string-path-ref); `Docs/Persian/phases/phase-10-safety.md` (string-path-ref); `Docs/Persian/phases/phase-37-adaptive-routing-and-continual-qlora.md` (string-path-ref); `outputs/arch_hardening/coordination_audit.md` (string-path-ref); `outputs/arch_hardening/latency_audit.md` (string-path-ref); ... (+12 more)"
+    },
+    {
+      "line": 2716,
+      "path": "src/aria/ARIA_CODEBASE_SCHEMATIC_REPORT.md",
+      "snippet": "- Used By (Across Repo): `BRAIN_REFACTOR_REPORT.md` (string-path-ref); `BRAIN_REFACTOR_REPORT_V2.md` (string-path-ref); `Docs/Persian/QA/report/brain-architecture-map.md` (string-path-ref); `Docs/Persian/QA/report/brain-reasoning-stability.md` (string-path-ref); `Docs/Persian/phases/phase-37-adaptive-routing-and-continual-qlora.md` (string-path-ref); `outputs/arch_hardening/coordination_audit.md` (string-path-ref); `outputs/arch_hardening/latency_audit.md` (string-path-ref); `src/aria/ARIA_CODEBASE_SCHEMATIC_REPORT.md` (string-module-ref,string-path-ref); `src/aria/core/brain/graph.py` (from-import,string-module-ref); `tests/e2e/test_full_workflow.py` (import,string-module-ref); ... (+5 more)"
+    },
+    {
+      "line": 3446,
+      "path": "src/aria/ARIA_CODEBASE_SCHEMATIC_REPORT.md",
+      "snippet": "- Used By (Across Repo): `Docs/Persian/phases/phase-37-adaptive-routing-and-continual-qlora.md` (string-path-ref); `src/aria/ARIA_CODEBASE_SCHEMATIC_REPORT.md` (string-module-ref,string-path-ref); `src/aria/core/llm/router.py` (from-import,string-module-ref); `tests/unit/core/test_adaptive_selector.py` (from-import,string-module-ref)"
+    },
+    {
+      "line": 3525,
+      "path": "src/aria/ARIA_CODEBASE_SCHEMATIC_REPORT.md",
+      "snippet": "- Used By (Across Repo): `BRAIN_REFACTOR_REPORT.md` (string-path-ref); `Docs/Persian/phases/phase-31-brain-hand-contract.md` (string-path-ref); `Docs/Persian/phases/phase-36-hybrid-llm-runtime-model-selection.md` (string-path-ref); `Docs/Persian/phases/phase-37-adaptive-routing-and-continual-qlora.md` (string-path-ref); `scripts/llm/apply_benchmark_feedback.py` (from-import,string-module-ref); `src/aria/ARIA_CODEBASE_SCHEMATIC_REPORT.md` (string-module-ref,string-path-ref); `src/aria/core/llm/__init__.py` (from-import,string-module-ref); `tests/integration/test_brain_hardening_mini_loop.py` (from-import,string-module-ref); `tests/unit/core/brain/test_injection_safety.py` (from-import,string-module-ref); `tests/unit/core/test_adaptive_selector.py` (from-import,string-module-ref); ... (+2 more)"
+    },
+    {
+      "line": 4269,
+      "path": "src/aria/ARIA_CODEBASE_SCHEMATIC_REPORT.md",
+      "snippet": "- Used By (Across Repo): `Docs/English/phases/phase-10-safety.md` (string-module-ref,string-path-ref); `Docs/Persian/phases/phase-10-safety.md` (string-module-ref,string-path-ref); `outputs/market_readiness/qlora_data_hygiene.md` (string-module-ref); `src/aria/ARIA_CODEBASE_SCHEMATIC_REPORT.md` (string-module-ref,string-path-ref); `src/aria/core/safety/__init__.py` (string-module-ref); `src/aria/core/safety/safety_gate.py` (from-import,string-module-ref); `tests/governance/test_governance.py` (from-import,string-module-ref); `tests/unit/test_pii_handler.py` (from-import,string-module-ref); `tests/unit/test_safety_gate.py` (from-import,string-module-ref)"
+    },
+    {
+      "line": 66,
+      "path": "src/aria/api/routes/metrics.py",
+      "snippet": "qlora_background_worker: str = \"unknown\""
+    },
+    {
+      "line": 67,
+      "path": "src/aria/api/routes/metrics.py",
+      "snippet": "qlora_pending_runs: int = 0"
+    },
+    {
+      "line": 68,
+      "path": "src/aria/api/routes/metrics.py",
+      "snippet": "qlora_running_runs: int = 0"
+    },
+    {
+      "line": 250,
+      "path": "src/aria/api/routes/metrics.py",
+      "snippet": "qlora_state = _load_qlora_state()"
+    },
+    {
+      "line": 251,
+      "path": "src/aria/api/routes/metrics.py",
+      "snippet": "health.qlora_background_worker = qlora_state[\"worker_status\"]"
+    },
+    {
+      "line": 252,
+      "path": "src/aria/api/routes/metrics.py",
+      "snippet": "health.qlora_pending_runs = qlora_state[\"pending_runs\"]"
+    },
+    {
+      "line": 253,
+      "path": "src/aria/api/routes/metrics.py",
+      "snippet": "health.qlora_running_runs = qlora_state[\"running_runs\"]"
+    },
+    {
+      "line": 310,
+      "path": "src/aria/api/routes/metrics.py",
+      "snippet": "def _load_qlora_state() -> dict[str, Any]:"
+    },
+    {
+      "line": 312,
+      "path": "src/aria/api/routes/metrics.py",
+      "snippet": "config_path = Path(\"config/qlora.yaml\")"
+    },
+    {
+      "line": 321,
+      "path": "src/aria/api/routes/metrics.py",
+      "snippet": "bg = payload.get(\"qlora\", {}).get(\"background\", {})"
+    },
+    {
+      "line": 327,
+      "path": "src/aria/api/routes/metrics.py",
+      "snippet": "runs_path = Path(\"data/qlora/runs.json\")"
+    },
+    {
+      "line": 341,
+      "path": "src/aria/api/routes/metrics.py",
+      "snippet": "logger.warning(\"Failed to load qlora runs state\", path=str(runs_path), error=str(exc))"
+    },
+    {
+      "line": 104,
+      "path": "src/aria/config/llm.py",
+      "snippet": "exploration_rate: float = 0.08"
+    },
+    {
+      "line": 62,
+      "path": "src/aria/core/llm/adaptive_selector.py",
+      "snippet": "exploration_rate: float,"
+    },
+    {
+      "line": 69,
+      "path": "src/aria/core/llm/adaptive_selector.py",
+      "snippet": "self._exploration_rate = max(0.0, min(1.0, float(exploration_rate)))"
+    },
+    {
+      "line": 100,
+      "path": "src/aria/core/llm/adaptive_selector.py",
+      "snippet": "# Occasionally force exploration."
+    },
+    {
+      "line": 101,
+      "path": "src/aria/core/llm/adaptive_selector.py",
+      "snippet": "if self._rng.random() < self._exploration_rate:"
+    },
+    {
+      "line": 452,
+      "path": "src/aria/core/llm/router.py",
+      "snippet": "exploration_rate=cfg.exploration_rate,"
+    }
+  ],
+  "search_pattern": "(qlora|lora|peft|fine-tune)",
+  "searched_paths": [
+    "src/aria",
+    "scripts",
+    "config",
+    "Docs"
+  ],
+  "status": "FOUND"
+}

@@ -1,0 +1,32 @@
+{
+  "eval_green": true,
+  "eval_report_path": "D:\\Projects\\WorkFinder\\outputs\\master_pipeline_evidence\\phase6_1_soak_eval\\learning_eval_report_96ce8490e6ec.json",
+  "metrics_window": {
+    "comparison_window": {
+      "end": "",
+      "label": "24h",
+      "start": ""
+    },
+    "contributing_run_ids": [
+      "soak-run-001",
+      "soak-run-002"
+    ],
+    "cost_increase_ratio": 0.07,
+    "error_rate": 0.05,
+    "eval_regression_failures": 0,
+    "latency_increase_ratio": 0.08,
+    "regret_rate": 0.03,
+    "safety_incident_rate": 0.01,
+    "slice": {
+      "domain": "global",
+      "segment": "nightly",
+      "tenant": "default",
+      "tool": "learning"
+    }
+  },
+  "nightly_job": "phase6.1_soak_canary",
+  "pass": true,
+  "promoted": false,
+  "rollback_reasons": [],
+  "would_trigger_rollback": false
+}

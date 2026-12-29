@@ -1,0 +1,30 @@
+[
+  {
+    "data": {
+      "status": "running"
+    },
+    "event_id": "027de09fed2ac824",
+    "run_id": "scenario-01-baseline-01",
+    "timestamp": "2026-02-23T19:32:15.445860+00:00",
+    "type": "session.started"
+  },
+  {
+    "data": {
+      "message": "Desktop document generated successfully."
+    },
+    "event_id": "f74886a40279f75c",
+    "run_id": "scenario-01-baseline-01",
+    "timestamp": "2026-02-23T19:32:15.445870+00:00",
+    "type": "assistant.message"
+  },
+  {
+    "data": {
+      "status": "completed",
+      "terminal_reason": "completed"
+    },
+    "event_id": "94e0e67ede0b9fb0",
+    "run_id": "scenario-01-baseline-01",
+    "timestamp": "2026-02-23T19:32:15.445878+00:00",
+    "type": "session.ended"
+  }
+]

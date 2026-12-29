@@ -1,0 +1,158 @@
+groups:
+  - name: aria-phase8-user-impact
+    rules:
+      - alert: AriaRunCompletionSLOBurn
+        expr: |
+          (1 - (sum(rate(aria_tasks_total{status="success"}[15m])) / clamp_min(sum(rate(aria_tasks_total{status=~"success|failed"}[15m])), 1))) > 0.05
+        for: 10m
+        labels:
+          severity: page
+          component: orchestrator
+        annotations:
+          summary: "Run completion SLO burn above 5%"
+          description: "User-visible failures are sustained for 10m."
+          dashboard: "aria-overview-golden-signals"
+          runbook: "Docs/ops/runbooks/run-completion-slo-burn.md"
+
+      - alert: AriaUserLatencyP95High
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(aria_task_duration_seconds_bucket[10m]))) > 8
+        for: 15m
+        labels:
+          severity: ticket
+          component: api
+        annotations:
+          summary: "User-visible p95 latency above target"
+          description: "Run orchestration p95 latency crossed 8 seconds."
+          dashboard: "aria-overview-golden-signals"
+          runbook: "Docs/ops/runbooks/high-latency.md"
+
+  - name: aria-phase8-kafka-reliability
+    rules:
+      - alert: AriaKafkaConsumerLagHigh
+        expr: topk(1, sum by (group, topic) (kafka_consumergroup_lag)) > 5000
+        for: 10m
+        labels:
+          severity: ticket
+          component: kafka
+        annotations:
+          summary: "Kafka consumer lag high"
+          description: "Consumer lag exceeded threshold for 10m."
+          dashboard: "aria-kafka-health"
+          runbook: "Docs/ops/runbooks/kafka-lag.md"
+
+      - alert: AriaDLQSpikeSustained
+        expr: sum(rate(aria_reliability_dlq_rate_total[10m])) > 2
+        for: 15m
+        labels:
+          severity: page
+          component: reliability
+        annotations:
+          summary: "Sustained DLQ spike"
+          description: "DLQ growth indicates persistent processing failures."
+          dashboard: "aria-kafka-health"
+          runbook: "Docs/ops/runbooks/dlq-spike.md"
+
+      - alert: AriaRetryBarrierPressure
+        expr: sum(rate(aria_reliability_ordered_retry_barrier_events_total{action=~"mark_in_retry|redirect_existing"}[10m])) > 5
+        for: 20m
+        labels:
+          severity: ticket
+          component: retry
+        annotations:
+          summary: "Ordered retry barrier pressure rising"
+          description: "Hot keys or ordering contention causing retry pressure."
+          dashboard: "aria-kafka-health"
+          runbook: "Docs/ops/runbooks/ordered-retry-pressure.md"
+
+      - alert: AriaBreakerStuckOpen
+        expr: sum(rate(aria_reliability_breaker_state_changes_total{to_state="OPEN"}[15m])) > 0 and sum(rate(aria_reliability_breaker_state_changes_total{from_state="OPEN",to_state="HALF_OPEN"}[15m])) == 0
+        for: 15m
+        labels:
+          severity: page
+          component: adapters
+        annotations:
+          summary: "Critical breaker stuck open"
+          description: "Dependency breaker opens but does not recover."
+          dashboard: "aria-tool-adapter-sandbox"
+          runbook: "Docs/ops/runbooks/breaker-stuck-open.md"
+
+  - name: aria-phase8-redis-hitl
+    rules:
+      - alert: AriaRedisLatencySpike
+        expr: |
+          rate(redis_commands_duration_seconds_sum[5m]) / clamp_min(rate(redis_commands_duration_seconds_count[5m]), 1) > 0.05
+        for: 10m
+        labels:
+          severity: ticket
+          component: redis
+        annotations:
+          summary: "Redis latency spike"
+          description: "Mean Redis command latency crossed 50ms."
+          dashboard: "aria-redis-hitl-health"
+          runbook: "Docs/ops/runbooks/redis-latency.md"
+
+      - alert: AriaHITLPendingTooLong
+        expr: aria_hitl_pending_sessions > 100
+        for: 20m
+        labels:
+          severity: page
+          component: hitl
+        annotations:
+          summary: "HITL pending backlog high"
+          description: "Pending HITL queue indicates user-impact risk."
+          dashboard: "aria-redis-hitl-health"
+          runbook: "Docs/ops/runbooks/hitl-pending-backlog.md"
+
+  - name: aria-phase8-teacher-judge
+    rules:
+      - alert: AriaTeacherJudgeLatencyDrift
+        expr: histogram_quantile(0.95, sum by (le,role) (rate(aria_gen_ai_client_operation_duration_seconds_bucket{component="teacher_judge"}[15m]))) > 5
+        for: 20m
+        labels:
+          severity: ticket
+          component: teacher_judge
+        annotations:
+          summary: "Teacher/Judge latency drift"
+          description: "p95 operation latency exceeded 5 seconds."
+          dashboard: "aria-teacher-judge-observability"
+          runbook: "Docs/ops/runbooks/teacher-judge-latency.md"
+
+      - alert: AriaJudgeAcceptRateCollapse
+        expr: |
+          (sum(rate(aria_teacher_judge_calls_total{role="judge",outcome="accepted"}[30m])) / clamp_min(sum(rate(aria_teacher_judge_calls_total{role="judge"}[30m])), 1)) < 0.40
+        for: 30m
+        labels:
+          severity: page
+          component: teacher_judge
+        annotations:
+          summary: "Judge accept rate collapse"
+          description: "Potential prompt/policy regression in teacher/judge loop."
+          dashboard: "aria-teacher-judge-observability"
+          runbook: "Docs/ops/runbooks/judge-accept-rate-collapse.md"
+
+      - alert: AriaTeacherCallExplosion
+        expr: sum(rate(aria_teacher_judge_calls_total{role="teacher"}[10m])) > 20
+        for: 15m
+        labels:
+          severity: ticket
+          component: teacher_judge
+        annotations:
+          summary: "Teacher call explosion"
+          description: "Trigger loop risk or drift in escalation ladder."
+          dashboard: "aria-teacher-judge-observability"
+          runbook: "Docs/ops/runbooks/teacher-call-explosion.md"
+
+  - name: aria-phase8-security-log-signal
+    rules:
+      - alert: AriaPotentialSecretLeakPattern
+        expr: sum(rate(logql_secret_pattern_matches_total[5m])) > 0
+        for: 5m
+        labels:
+          severity: page
+          component: logging
+        annotations:
+          summary: "Potential secret leak pattern in logs"
+          description: "High-signal secret pattern detected in runtime logs."
+          dashboard: "aria-overview-golden-signals"
+          runbook: "Docs/ops/runbooks/secret-leak-response.md"

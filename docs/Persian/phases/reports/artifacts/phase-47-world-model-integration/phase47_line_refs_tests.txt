@@ -1,0 +1,27 @@
+tests/unit/core/brain/test_executor_hardening.py:567:async def test_executor_additively_propagates_world_model_fields_to_history_payload_and_memory(
+tests/unit/core/brain/test_executor_hardening.py:626:    assert isinstance(last_result.get("predicted_trajectory_scores"), list)
+tests/unit/core/brain/test_executor_hardening.py:627:    assert isinstance(last_result.get("world_model_delta_summary"), dict)
+tests/unit/core/brain/test_executor_hardening.py:628:    assert "transition_count" in last_result["world_model_delta_summary"]
+tests/unit/core/brain/test_executor_hardening.py:630:    assert history[-1].world_model_delta_summary is not None
+tests/unit/core/brain/test_executor_hardening.py:631:    assert isinstance(history[-1].predicted_trajectory_scores, list)
+tests/unit/core/brain/test_executor_hardening.py:633:    runtime_advisory = (state.get("memory_context") or {}).get("world_model_advisory_runtime")
+tests/unit/core/brain/test_executor_hardening.py:635:    assert isinstance(runtime_advisory.get("predicted_trajectory_scores"), list)
+tests/unit/core/brain/test_planner_world_model_phase47.py:10:async def test_planner_adds_world_model_advisory_without_changing_template_plan(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/unit/core/brain/test_planner_world_model_phase47.py:21:        "sess-phase47-planner",
+tests/unit/core/brain/test_planner_world_model_phase47.py:22:        "user-phase47-planner",
+tests/unit/core/brain/test_planner_world_model_phase47.py:49:    advisory = (update.get("memory_context") or {}).get("world_model_advisory")
+tests/unit/core/brain/test_planner_world_model_phase47.py:53:    assert isinstance(advisory.get("predicted_trajectory_scores"), list)
+tests/unit/core/brain/test_planner_world_model_phase47.py:54:    assert isinstance(advisory.get("world_model_delta_summary"), dict)
+tests/unit/core/hand/test_contracts_world_model_phase47.py:8:def test_build_execution_result_from_capability_result_preserves_world_model_defaults() -> None:
+tests/unit/core/hand/test_contracts_world_model_phase47.py:18:    assert execution_result.predicted_trajectory_scores == []
+tests/unit/core/hand/test_contracts_world_model_phase47.py:19:    assert execution_result.world_model_delta_summary is None
+tests/unit/core/hand/test_contracts_world_model_phase47.py:21:    assert dumped["predicted_trajectory_scores"] == []
+tests/unit/core/hand/test_contracts_world_model_phase47.py:22:    assert dumped["world_model_delta_summary"] is None
+tests/unit/core/brain/test_world_model_phase47.py:6:    simulate_in_world_model,
+tests/unit/core/brain/test_world_model_phase47.py:9:from aria.core.brain.world_model import WorldModelLearner
+tests/unit/core/brain/test_world_model_phase47.py:35:def test_world_model_predictive_accuracy_matches_seen_transition_signature() -> None:
+tests/unit/core/brain/test_world_model_phase47.py:94:    preds = simulate_in_world_model(_snap("web", "sA"), seqs, world_model=learner)
+tests/unit/core/brain/test_world_model_phase47.py:140:def test_world_model_and_predictive_planner_outputs_are_deterministic() -> None:
+tests/unit/core/brain/test_world_model_phase47.py:160:    scores_a = [x.model_dump(mode="json") for x in score_predicted_outcomes(simulate_in_world_model(_snap("document", "d0"), seqs_a, world_model=learner_a), None, sequences=seqs_a)]
+tests/unit/core/brain/test_world_model_phase47.py:161:    scores_b = [x.model_dump(mode="json") for x in score_predicted_outcomes(simulate_in_world_model(_snap("document", "d0"), seqs_b, world_model=learner_b), None, sequences=seqs_b)]
+tests/unit/core/brain/test_world_model_phase47.py:175:    preds = simulate_in_world_model(_snap("web", "w0"), sequences, world_model=learner)

@@ -1,0 +1,23 @@
+ M Docs/AGENTS_LEDGER.md
+ D Docs/Persian/QA/ARIA_QA_Phase_07_Production_Simulation_Observability.md
+ M Docs/Persian/QA/report/phase-02/phase-02-certificate.md
+ M Docs/Persian/QA/report/phase-02/phase-02-context-understanding.md
+ M Docs/Persian/QA/report/phase-02/phase-02-cross-system-consistency.md
+ M Docs/Persian/QA/report/phase-02/phase-02-fixes.md
+ M Docs/Persian/QA/report/phase-02/phase-02-kafka-integrity.md
+ M Docs/Persian/QA/report/phase-02/phase-02-proof.md
+ M Docs/Persian/QA/report/phase-02/phase-02-redis-integrity.md
+ M Docs/Persian/QA/report/phase-02/phase-02-summary.md
+ M Docs/Persian/QA/report/phase-02/phase-02-test-suite.md
+ M Docs/Persian/QA/report/phase-02/phase-02-ws-integrity.md
+ M outputs/security/provenance.json
+ M outputs/security/sbom.json
+ m vendor/mcp-playwright
+ m vendor/playwright-mcp
+ m vendor/servers
+?? docs/Persian/QA/ARIA_QA_Phase_07_RealWorld_Agency_Torture.md
+?? docs/Persian/QA/ARIA_QA_Phase_08_Production_Simulation_Observability.md
+?? docs/Persian/QA/report/Phase-06-Scenario-Engine/
+?? docs/Persian/QA/report/Phase-07-RealWorld/
+?? scripts/engine/
+?? tests/unit/scripts/test_phase6_scenario_engine.py

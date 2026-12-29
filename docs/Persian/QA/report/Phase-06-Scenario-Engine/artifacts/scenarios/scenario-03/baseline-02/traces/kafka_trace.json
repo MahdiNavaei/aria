@@ -1,0 +1,57 @@
+[
+  {
+    "correlation_id": "8649ae71b33aec6a4e88",
+    "event_id": "3da7565b5a3fa8ce",
+    "event_type": "session.started",
+    "idempotency_key": "scenario-03-baseline-02:session.started:1",
+    "payload": {
+      "domain": "resume",
+      "status": "running"
+    },
+    "run_id": "scenario-03-baseline-02",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.724595+00:00"
+  },
+  {
+    "correlation_id": "8649ae71b33aec6a4e88",
+    "event_id": "fdc0cc135a949689",
+    "event_type": "artifact.uploaded",
+    "idempotency_key": "scenario-03-baseline-02:artifact.uploaded:2",
+    "payload": {
+      "artifact_path": "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-02/runtime_output/resume-uploaded.docx"
+    },
+    "run_id": "scenario-03-baseline-02",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.724620+00:00"
+  },
+  {
+    "correlation_id": "8649ae71b33aec6a4e88",
+    "event_id": "9e5e05805c261c3a",
+    "event_type": "resume.parsed",
+    "idempotency_key": "scenario-03-baseline-02:resume.parsed:3",
+    "payload": {
+      "fields": [
+        "name",
+        "email",
+        "skills",
+        "years_experience"
+      ]
+    },
+    "run_id": "scenario-03-baseline-02",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.724633+00:00"
+  },
+  {
+    "correlation_id": "8649ae71b33aec6a4e88",
+    "event_id": "56305bf1b1f1a292",
+    "event_type": "session.ended",
+    "idempotency_key": "scenario-03-baseline-02:session.ended:4",
+    "payload": {
+      "status": "completed",
+      "terminal_reason": "completed"
+    },
+    "run_id": "scenario-03-baseline-02",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.724643+00:00"
+  }
+]

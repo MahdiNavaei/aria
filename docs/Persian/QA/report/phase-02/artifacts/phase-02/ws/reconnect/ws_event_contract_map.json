@@ -1,0 +1,107 @@
+{
+  "events": [
+    {
+      "event_type": "session.started",
+      "mapped_fields": [
+        "error_code",
+        "last_response",
+        "phase",
+        "run_id",
+        "start_ack",
+        "status"
+      ],
+      "required_payload_fields": [
+        "run_id",
+        "start_ack",
+        "status"
+      ],
+      "ws_type": "status"
+    },
+    {
+      "event_type": "assistant.message",
+      "mapped_fields": [
+        "domain",
+        "message",
+        "run_id",
+        "source"
+      ],
+      "required_payload_fields": [
+        "domain",
+        "message",
+        "run_id",
+        "source"
+      ],
+      "ws_type": "assistant.message"
+    },
+    {
+      "event_type": "session.ended",
+      "mapped_fields": [
+        "error_code",
+        "last_response",
+        "phase",
+        "run_id",
+        "start_ack",
+        "status"
+      ],
+      "required_payload_fields": [
+        "last_response",
+        "run_id",
+        "status"
+      ],
+      "ws_type": "status"
+    },
+    {
+      "event_type": "human.action.received",
+      "mapped_fields": [
+        "action_summary",
+        "context",
+        "if_approved",
+        "if_rejected",
+        "options",
+        "reason",
+        "request_id",
+        "risk_description",
+        "risk_level",
+        "severity",
+        "task_id",
+        "timeout",
+        "user_explanation",
+        "valid_actions"
+      ],
+      "required_payload_fields": [
+        "context",
+        "reason",
+        "request_id",
+        "timeout_seconds"
+      ],
+      "ws_type": "hitl.pending_created"
+    },
+    {
+      "event_type": "human.feedback.received",
+      "mapped_fields": [
+        "request_id",
+        "response"
+      ],
+      "required_payload_fields": [
+        "request_id",
+        "response"
+      ],
+      "ws_type": "event"
+    },
+    {
+      "event_type": "hitl.expired",
+      "mapped_fields": [
+        "error",
+        "reason",
+        "session_id"
+      ],
+      "required_payload_fields": [
+        "error",
+        "reason",
+        "session_id"
+      ],
+      "ws_type": "hitl.expired"
+    }
+  ],
+  "generated_at": "2026-02-22T18:49:48.541047+00:00"
+}

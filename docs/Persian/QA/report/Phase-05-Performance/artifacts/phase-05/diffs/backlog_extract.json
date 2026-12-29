@@ -1,0 +1,22 @@
+{
+  "mode": "simulated",
+  "lag": {
+    "drain_to_zero_at_t_sec": 168.8,
+    "p50": 800.0,
+    "p95": 6866.0,
+    "p99": 7406.0,
+    "peak": 7550,
+    "peak_at_t_sec": 84.8,
+    "recovery_duration_sec": 83.80000000000001
+  },
+  "estimated_delivery_delay_ms": {
+    "max": 58076.92307692308,
+    "p50": 5323.076923076923,
+    "p95": 44230.769230769234,
+    "p99": 55307.692307692305
+  },
+  "pause_window_seconds": {
+    "end": 85.0,
+    "start": 40.0
+  }
+}

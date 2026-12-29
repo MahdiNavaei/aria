@@ -1,0 +1,26 @@
+observability:
+  logging:
+    level: info
+    format: json
+    include_trace_id: true
+    include_session_id: true
+    redact_pii: true
+
+  metrics:
+    enabled: true
+    endpoint: /metrics
+    include_default_metrics: true
+    buckets:
+      latency: [0.01, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0]
+
+  tracing:
+    enabled: true
+    exporter: console
+    endpoint: "http://localhost:4317"
+    sample_rate: 1.0
+
+  health:
+    check_ollama: true
+    check_redis: true
+    check_disk: true
+    disk_threshold_percent: 90

@@ -1,0 +1,16 @@
+{
+  "budget_max_bytes": 1200,
+  "compact_serialized_bytes": 1154,
+  "compaction": {
+    "max_bytes": 1200,
+    "serialized_bytes": 953,
+    "truncated": true,
+    "truncated_fields": [
+      "root.diagnostics.note",
+      "root.items",
+      "root.items[].blob"
+    ]
+  },
+  "deterministic_repeat_equal": true,
+  "raw_serialized_bytes": 29437
+}

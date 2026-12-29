@@ -1,0 +1,7 @@
+{"stage": "1%", "decision": "promote", "reason": "candidate_within_control_budget"}
+{"stage": "5%", "decision": "promote", "reason": "error_delta_within_threshold"}
+{"stage": "25%", "decision": "pause", "reason": "simulated_latency_burn_alert"}
+{"stage": "25%", "decision": "rollback", "reason": "simulated_trigger_validation"}
+{"stage": "25%", "decision": "resume", "reason": "post_mitigation_metrics_stable"}
+{"stage": "50%", "decision": "promote", "reason": "stable_after_resume"}
+{"stage": "100%", "decision": "promote", "reason": "final_stage_green"}

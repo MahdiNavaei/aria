@@ -1,0 +1,1236 @@
+diff --git a/src/aria/adapters/kafka/event_bus.py b/src/aria/adapters/kafka/event_bus.py
+index 12a1e9c..5c52f2a 100644
+--- a/src/aria/adapters/kafka/event_bus.py
++++ b/src/aria/adapters/kafka/event_bus.py
+@@ -3,6 +3,7 @@
+ from __future__ import annotations
+ 
+ import asyncio
++import os
+ import time
+ from typing import TYPE_CHECKING
+ 
+@@ -21,8 +22,17 @@ from aria.adapters.kafka.topics import (
+     SESSION_LIFECYCLE_TOPIC,
+ )
+ from aria.config import get_settings
++from aria.core.events.baggage_policy import apply_boundary_policy
++from aria.core.events.envelope_contract import (
++    extract_trace_context,
++    inject_trace_context,
++    validate_envelope,
++)
++from aria.core.security.redaction import RedactionFailure, get_shared_redactor
++from aria.core.reliability.otel_messaging import messaging_span
+ from aria.core.resilience.infra_autostart import ensure_infra_services
+ from aria.models.events import EventEnvelope, EventType
++from aria.models.events.envelope import TraceContext as EventTraceContext
+ from aria.utils.logging import get_logger
+ 
+ if TYPE_CHECKING:
+@@ -31,6 +41,31 @@ if TYPE_CHECKING:
+ logger = get_logger(__name__)
+ 
+ 
++def _resolve_timeout_seconds(env_name: str, default: float, *, minimum: float) -> float:
++    raw = str(os.getenv(env_name, "")).strip()
++    if not raw:
++        return default
++    try:
++        value = float(raw)
++    except (TypeError, ValueError):
++        return default
++    if value < minimum:
++        return minimum
++    return value
++
++
++_KAFKA_CONNECT_TIMEOUT_SECONDS = _resolve_timeout_seconds(
++    "ARIA_KAFKA_CONNECT_TIMEOUT_SECONDS",
++    20.0,
++    minimum=3.0,
++)
++_KAFKA_PUBLISH_TIMEOUT_SECONDS = _resolve_timeout_seconds(
++    "ARIA_KAFKA_PUBLISH_TIMEOUT_SECONDS",
++    15.0,
++    minimum=1.0,
++)
++
++
+ _EVENT_TYPE_TOPIC = {
+     EventType.AGENT_COMMAND: AGENT_COMMAND_TOPIC,
+     EventType.AGENT_PLAN: AGENT_PLAN_TOPIC,
+@@ -51,6 +86,7 @@ _EVENT_TYPE_TOPIC = {
+     EventType.HITL_EXPIRED: HUMAN_ACTION_TOPIC,
+     EventType.LEARNING_ARTIFACT: LEARNING_ARTIFACT_TOPIC,
+     EventType.AGENT_ERROR: AGENT_ERROR_TOPIC,
++    EventType.ASSISTANT_MESSAGE: SESSION_LIFECYCLE_TOPIC,
+     EventType.SESSION_STARTED: SESSION_LIFECYCLE_TOPIC,
+     EventType.SESSION_ENDED: SESSION_LIFECYCLE_TOPIC,
+ }
+@@ -73,11 +109,19 @@ class EventBus:
+             return
+         self._producer = AIOKafkaProducer(
+             bootstrap_servers=self.settings.bootstrap_servers,
+-            value_serializer=lambda v: v.to_kafka_message(),
++            value_serializer=lambda v: None if v is None else v.to_kafka_message(),
+             enable_idempotence=True,
+             acks="all",
+         )
+-        await self._producer.start()
++        try:
++            await asyncio.wait_for(
++                self._producer.start(),
++                timeout=_KAFKA_CONNECT_TIMEOUT_SECONDS,
++            )
++        except asyncio.TimeoutError as exc:
++            self._producer = None
++            msg = f"Kafka producer connect timeout after {_KAFKA_CONNECT_TIMEOUT_SECONDS:.1f}s"
++            raise RuntimeError(msg) from exc
+         logger.info("EventBus connected", servers=self.settings.bootstrap_servers)
+ 
+     async def disconnect(self) -> None:
+@@ -85,7 +129,7 @@ class EventBus:
+         if self._producer is not None:
+             await self._producer.stop()
+             self._producer = None
+-        for consumer in self._consumers.values():
++        for consumer in list(self._consumers.values()):
+             await consumer.stop()
+         self._consumers.clear()
+ 
+@@ -96,8 +140,69 @@ class EventBus:
+         topic = self._get_topic_for_event(event.event_type)
+         await self.publish_to_topic(topic, event, retries=retries)
+ 
+-    async def publish_to_topic(self, topic: str, event: EventEnvelope, retries: int = 3) -> None:
++    async def publish_to_topic(
++        self,
++        topic: str,
++        event: EventEnvelope,
++        retries: int = 3,
++        *,
++        extra_headers: dict[str, str] | None = None,
++    ) -> None:
+         """Publish event to a specific Kafka topic with retries."""
++        redactor = get_shared_redactor()
++        try:
++            payload_redaction = redactor.redact_payload(event.payload, fail_closed=True)
++            metadata_redaction = redactor.redact_payload(event.metadata, fail_closed=True)
++        except RedactionFailure as exc:
++            logger.error(
++                "Redaction failed before Kafka publish",
++                code="REDACTION_FAIL_CLOSED",
++                event_id=event.event_id,
++                topic=topic,
++                error=str(exc),
++            )
++            raise ValueError("Redaction failed before Kafka publish") from exc
++
++        event.payload = payload_redaction.payload
++        event.metadata = metadata_redaction.payload
++        if payload_redaction.sensitive_hits or metadata_redaction.sensitive_hits:
++            event.metadata["redaction_summary"] = {
++                "payload_hits": payload_redaction.sensitive_hits,
++                "metadata_hits": metadata_redaction.sensitive_hits,
++                "payload_fields": payload_redaction.redacted_fields,
++                "metadata_fields": metadata_redaction.redacted_fields,
++            }
++
++        boundary_trace = apply_boundary_policy(event.trace_context, boundary_name="kafka_publish")
++        event.trace_context = EventTraceContext.model_validate(
++            boundary_trace.context.model_dump(mode="json"),
++        )
++
++        envelope_validation = validate_envelope(
++            event,
++            strict_mode=self.settings.envelope_strict_mode,
++            allow_legacy_envelope=self.settings.allow_legacy_envelope,
++        )
++        if not envelope_validation.valid:
++            logger.error(
++                "Envelope validation failed before publish",
++                code="ENVELOPE_VALIDATION_FAILED",
++                event_id=event.event_id,
++                topic=topic,
++                errors=envelope_validation.errors,
++            )
++            msg = "; ".join(envelope_validation.errors) or "Invalid event envelope"
++            if self.settings.envelope_strict_mode and not self.settings.allow_legacy_envelope:
++                raise ValueError(msg)
++        if envelope_validation.warnings:
++            logger.warning(
++                "Envelope validation warnings before publish",
++                code="ENVELOPE_TRACE_CONTEXT_MISSING",
++                event_id=event.event_id,
++                topic=topic,
++                warnings=envelope_validation.warnings,
++            )
++
+         producer = self._producer
+         if producer is None:
+             await self.connect()
+@@ -106,6 +211,7 @@ class EventBus:
+             msg = "Kafka producer is not available"
+             raise RuntimeError(msg)
+         event_key = str(event.event_key or "").strip()
++        message_key = str(event_key or event.idempotency_key or event.trace_id).strip()
+         if event_key and self._is_duplicate_event_key(event_key):
+             logger.debug(
+                 "Duplicate event skipped by idempotency key",
+@@ -114,13 +220,35 @@ class EventBus:
+                 topic=topic,
+             )
+             return
+-        key = (event_key or event.trace_id).encode("utf-8")
++        key = message_key.encode("utf-8")
++        headers = inject_trace_context(event.trace_context, boundary_name="kafka_publish")
++        for key_name, value in (extra_headers or {}).items():
++            if value is None:
++                continue
++            headers.append((str(key_name), str(value).encode("utf-8")))
+ 
+         attempt = 0
+         while attempt < retries:
+             try:
+-                await producer.send_and_wait(topic, event, key=key)
+-            except KafkaError as exc:
++                with messaging_span(
++                    "kafka.publish",
++                    attributes={
++                        "messaging.system": "kafka",
++                        "messaging.operation": "send",
++                        "messaging.destination.name": topic,
++                        "aria.run_id": event.run_id,
++                        "aria.step_id": event.step_id,
++                        "aria.action_id": event.action_id,
++                        "aria.operation_id": event.operation_id,
++                        "aria.idempotency_key": event.idempotency_key,
++                    },
++                    link_contexts=self._trace_link_contexts(event.trace_context),
++                ):
++                    await asyncio.wait_for(
++                        producer.send_and_wait(topic, event, key=key, headers=headers),
++                        timeout=_KAFKA_PUBLISH_TIMEOUT_SECONDS,
++                    )
++            except (KafkaError, asyncio.TimeoutError) as exc:
+                 attempt += 1
+                 logger.warning(
+                     "Publish failed",
+@@ -144,6 +272,57 @@ class EventBus:
+                     self._published_event_keys[event_key] = time.monotonic()
+                 return
+ 
++    async def publish_tombstone(
++        self,
++        *,
++        topic: str,
++        key: str,
++        retries: int = 3,
++        headers: dict[str, str] | None = None,
++    ) -> None:
++        """Publish a tombstone record (value=None) for compaction-friendly topics."""
++        producer = self._producer
++        if producer is None:
++            await self.connect()
++            producer = self._producer
++        if producer is None:
++            msg = "Kafka producer is not available"
++            raise RuntimeError(msg)
++        raw_headers = [
++            (str(header_key), str(header_value).encode("utf-8"))
++            for header_key, header_value in (headers or {}).items()
++            if header_value is not None
++        ]
++        attempt = 0
++        encoded_key = str(key).encode("utf-8")
++        while attempt < retries:
++            try:
++                with messaging_span(
++                    "kafka.publish.tombstone",
++                    attributes={
++                        "messaging.system": "kafka",
++                        "messaging.operation": "send",
++                        "messaging.operation.type": "tombstone",
++                        "messaging.destination.name": topic,
++                    },
++                ):
++                    await asyncio.wait_for(
++                        producer.send_and_wait(topic, None, key=encoded_key, headers=raw_headers),
++                        timeout=_KAFKA_PUBLISH_TIMEOUT_SECONDS,
++                    )
++                return
++            except (KafkaError, asyncio.TimeoutError) as exc:
++                attempt += 1
++                if attempt >= retries:
++                    raise
++                logger.warning(
++                    "Tombstone publish failed; retrying",
++                    topic=topic,
++                    attempt=attempt,
++                    error=str(exc),
++                )
++                await asyncio.sleep(0.5 * attempt)
++
+     def _is_duplicate_event_key(self, event_key: str) -> bool:
+         now = time.monotonic()
+         stale = [
+@@ -182,7 +361,44 @@ class EventBus:
+         try:
+             async for msg in consumer:
+                 try:
+-                    await handler(msg.value)
++                    header_trace_context = extract_trace_context(getattr(msg, "headers", None))
++                    with messaging_span(
++                        "kafka.subscribe.receive",
++                        attributes={
++                            "messaging.system": "kafka",
++                            "messaging.operation": "receive",
++                            "messaging.destination.name": msg.topic,
++                            "messaging.kafka.partition": getattr(msg, "partition", None),
++                            "messaging.kafka.offset": getattr(msg, "offset", None),
++                            "messaging.kafka.consumer_group": group_id or self.settings.consumer_group,
++                        },
++                        link_contexts=self._trace_link_contexts(msg.value.trace_context, header_trace_context),
++                    ):
++                        validation = validate_envelope(
++                            msg.value,
++                            expected_trace_context=header_trace_context,
++                            strict_mode=self.settings.envelope_strict_mode,
++                            allow_legacy_envelope=self.settings.allow_legacy_envelope,
++                        )
++                        if not validation.valid:
++                            logger.warning(
++                                "Consumed invalid envelope; skipping event",
++                                code="ENVELOPE_VALIDATION_FAILED",
++                                event_id=getattr(msg.value, "event_id", None),
++                                topics=topics,
++                                errors=validation.errors,
++                            )
++                            if self.settings.envelope_strict_mode and not self.settings.allow_legacy_envelope:
++                                continue
++                        if validation.warnings:
++                            logger.warning(
++                                "Consumed envelope warning",
++                                code="ENVELOPE_TRACE_CONTEXT_MISSING",
++                                event_id=getattr(msg.value, "event_id", None),
++                                topics=topics,
++                                warnings=validation.warnings,
++                            )
++                        await handler(msg.value)
+                 except Exception as exc:
+                     event_id = getattr(msg.value, "event_id", None)
+                     logger.exception(
+@@ -197,6 +413,22 @@ class EventBus:
+             await consumer.stop()
+             self._consumers.pop(consumer_key, None)
+ 
++    @staticmethod
++    def _trace_link_contexts(*contexts: object) -> list[dict[str, str]]:
++        links: list[dict[str, str]] = []
++        seen: set[str] = set()
++        for context in contexts:
++            traceparent = str(getattr(context, "traceparent", "") or "").strip()
++            if not traceparent or traceparent in seen:
++                continue
++            tracestate = str(getattr(context, "tracestate", "") or "").strip()
++            payload: dict[str, str] = {"traceparent": traceparent}
++            if tracestate:
++                payload["tracestate"] = tracestate
++            links.append(payload)
++            seen.add(traceparent)
++        return links
++
+ 
+ _event_bus: EventBus | None = None
+ _event_bus_loop: asyncio.AbstractEventLoop | None = None
+diff --git a/src/aria/api/websocket/server.py b/src/aria/api/websocket/server.py
+index 6959ce7..61772b8 100644
+--- a/src/aria/api/websocket/server.py
++++ b/src/aria/api/websocket/server.py
+@@ -34,12 +34,21 @@ class ConnectionManager:
+         """Initialize connection manager with a maximum connection limit."""
+         self._max_connections = max_connections
+         self.active_connections: dict[WebSocket, str] = {}
++        self._trace_ids: dict[WebSocket, str] = {}
++        self._request_ids: dict[WebSocket, str] = {}
+         self._subscriptions: dict[WebSocket, set[str]] = {}
+         self._last_pong_ts: dict[WebSocket, float] = {}
+         self._last_event_type: dict[WebSocket, str] = {}
+         self._lock = asyncio.Lock()
+ 
+-    async def connect(self, websocket: WebSocket, session_id: str) -> bool:
++    async def connect(
++        self,
++        websocket: WebSocket,
++        session_id: str,
++        *,
++        trace_id: str,
++        request_id: str,
++    ) -> bool:
+         """Accept and register a websocket connection."""
+         async with self._lock:
+             if len(self.active_connections) >= self._max_connections:
+@@ -48,6 +57,8 @@ class ConnectionManager:
+ 
+             await websocket.accept()
+             self.active_connections[websocket] = session_id
++            self._trace_ids[websocket] = trace_id
++            self._request_ids[websocket] = request_id
+             self._subscriptions[websocket] = set()
+             self._last_pong_ts[websocket] = time.monotonic()
+             self._last_event_type[websocket] = "connected"
+@@ -57,13 +68,16 @@ class ConnectionManager:
+             session_id=session_id,
+             session_hash=_session_hash(session_id),
+             run_id=session_id,
+-            trace_id=session_id,
++            trace_id=trace_id,
++            request_id=request_id,
+         )
+         return True
+ 
+     def disconnect(self, websocket: WebSocket, *, reason: str = "disconnect") -> None:
+         """Remove a websocket connection."""
+         session_id = self.active_connections.pop(websocket, None)
++        trace_id = self._trace_ids.pop(websocket, None)
++        request_id = self._request_ids.pop(websocket, None)
+         self._subscriptions.pop(websocket, None)
+         self._last_pong_ts.pop(websocket, None)
+         last_event_type = self._last_event_type.pop(websocket, None)
+@@ -73,7 +87,8 @@ class ConnectionManager:
+                 session_id=session_id,
+                 session_hash=_session_hash(session_id),
+                 run_id=session_id,
+-                trace_id=session_id,
++                trace_id=trace_id or session_id,
++                request_id=request_id,
+                 reason=reason,
+                 last_event_type=last_event_type,
+             )
+@@ -161,12 +176,15 @@ class ConnectionManager:
+             return False
+         except Exception as exc:  # noqa: BLE001
+             session_id = self.active_connections.get(websocket)
++            trace_id = self._trace_ids.get(websocket)
++            request_id = self._request_ids.get(websocket)
+             logger.warning(
+                 "ws_error",
+                 session_id=session_id,
+                 session_hash=_session_hash(session_id),
+                 run_id=session_id,
+-                trace_id=session_id,
++                trace_id=trace_id or session_id,
++                request_id=request_id,
+                 error=str(exc),
+                 last_event_type=self._last_event_type.get(websocket),
+             )
+@@ -199,6 +217,45 @@ def _session_hash(session_id: str | None) -> str:
+     return hashlib.sha256(value.encode("utf-8")).hexdigest()[:12]
+ 
+ 
++def _resolve_ws_correlation_ids(
++    websocket: WebSocket,
++    *,
++    session_id_hint: str | None = None,
++) -> tuple[str, str, str]:
++    """Resolve session/trace/request IDs from headers/query params with safe defaults."""
++    header_trace = str(websocket.headers.get("x-trace-id") or "").strip()
++    header_session = str(websocket.headers.get("x-session-id") or "").strip()
++    header_request = str(websocket.headers.get("x-request-id") or "").strip()
++
++    query_trace = str(websocket.query_params.get("trace_id") or "").strip()
++    query_session = str(websocket.query_params.get("session_id") or "").strip()
++    query_request = str(websocket.query_params.get("request_id") or "").strip()
++
++    session_id = header_session or query_session or str(session_id_hint or "").strip() or str(uuid4())
++    trace_id = header_trace or query_trace or str(uuid4())
++    request_id = header_request or query_request or str(uuid4())
++    return session_id, trace_id, request_id
++
++
++def _authorize_ws_connection(websocket: WebSocket) -> tuple[bool, str | None]:
++    """Optional token guard for websocket connections."""
++    require_token = bool(getattr(settings, "require_token", False))
++    if not require_token:
++        return True, None
++
++    expected_token = str(getattr(settings, "auth_token", "") or "").strip()
++    if not expected_token:
++        return False, "ws_auth_token_not_configured"
++
++    header_name = str(getattr(settings, "auth_header", "x-api-key") or "x-api-key").lower()
++    provided_header = str(websocket.headers.get(header_name) or "").strip()
++    provided_query = str(websocket.query_params.get("token") or "").strip()
++    provided_token = provided_header or provided_query
++    if provided_token != expected_token:
++        return False, "ws_auth_token_invalid"
++    return True, None
++
++
+ def _prepare_ws_message(message: dict[str, Any], *, max_bytes: int) -> dict[str, Any]:
+     """Prepare outbound websocket message safely for serialization/size limits."""
+     try:
+@@ -403,6 +460,20 @@ async def _map_event_to_ws_message(event: EventEnvelope) -> dict[str, Any]:
+             "reason": event.payload.get("reason", "timeout"),
+             "error": event.payload.get("error"),
+         }
++    elif event.event_type == EventType.ASSISTANT_MESSAGE:
++        message_text = str(
++            event.payload.get("message")
++            or event.payload.get("content")
++            or event.payload.get("text")
++            or "",
++        ).strip()
++        ws_message["type"] = "assistant.message"
++        ws_message["data"] = {
++            "message": message_text,
++            "run_id": event.payload.get("run_id"),
++            "domain": event.payload.get("domain"),
++            "source": event.payload.get("source"),
++        }
+     elif event.event_type in (
+         EventType.SESSION_STARTED,
+         EventType.SESSION_ENDED,
+@@ -535,6 +606,7 @@ async def _handle_client_message(
+     websocket: WebSocket,
+     session_id: str,
+     message: dict[str, Any],
++    trace_id: str | None = None,
+ ) -> None:
+     msg_type = message.get("type", "")
+     payload = _extract_payload(message)
+@@ -606,7 +678,15 @@ async def _handle_client_message(
+                 return
+ 
+         try:
+-            await _emit_human_action(session_id, action_type, action_payload)
++            if trace_id is None:
++                await _emit_human_action(session_id, action_type, action_payload)
++            else:
++                await _emit_human_action(
++                    session_id,
++                    action_type,
++                    action_payload,
++                    trace_id=trace_id,
++                )
+             await websocket.send_json({"type": "ack", "action": action_type})
+         except Exception as exc:  # noqa: BLE001
+             logger.exception("Human action emit failed", session_id=session_id, action=action_type)
+@@ -902,6 +982,7 @@ async def _emit_human_action(
+     session_id: str,
+     action_type: str,
+     payload: dict[str, Any],
++    trace_id: str | None = None,
+ ) -> None:
+     event_payload: dict[str, Any] = {"action_type": action_type}
+ 
+@@ -923,7 +1004,7 @@ async def _emit_human_action(
+     event = EventEnvelope(
+         event_type=EventType.HUMAN_ACTION_RECEIVED,
+         session_id=session_id,
+-        trace_id=session_id,
++        trace_id=str(trace_id or session_id),
+         payload=event_payload,
+     )
+ 
+@@ -981,14 +1062,25 @@ def _looks_like_web_task(goal: str) -> bool:
+     return any(token in text for token in web_tokens)
+ 
+ 
+-async def _websocket_loop(websocket: WebSocket, session_id: str) -> None:
+-    connected = await manager.connect(websocket, session_id)
++async def _websocket_loop(
++    websocket: WebSocket,
++    session_id: str,
++    *,
++    trace_id: str,
++    request_id: str,
++) -> None:
++    connected = await manager.connect(
++        websocket,
++        session_id,
++        trace_id=trace_id,
++        request_id=request_id,
++    )
+     if not connected:
+         return
+ 
+     stop_heartbeat = asyncio.Event()
+     heartbeat_task = _spawn_background_task(
+-        _heartbeat_loop(websocket, session_id, stop_heartbeat),
++        _heartbeat_loop(websocket, session_id, trace_id, request_id, stop_heartbeat),
+         name=f"ws_heartbeat:{session_id}",
+     )
+ 
+@@ -1010,7 +1102,7 @@ async def _websocket_loop(websocket: WebSocket, session_id: str) -> None:
+             raw = await websocket.receive_text()
+             manager.mark_pong(websocket)
+             message = _parse_message(raw)
+-            await _handle_client_message(websocket, session_id, message)
++            await _handle_client_message(websocket, session_id, message, trace_id=trace_id)
+     except WebSocketDisconnect:
+         manager.disconnect(websocket, reason="client_disconnect")
+     except Exception as exc:
+@@ -1019,7 +1111,8 @@ async def _websocket_loop(websocket: WebSocket, session_id: str) -> None:
+             session_id=session_id,
+             session_hash=_session_hash(session_id),
+             run_id=session_id,
+-            trace_id=session_id,
++            trace_id=trace_id,
++            request_id=request_id,
+             error=str(exc),
+         )
+         manager.disconnect(websocket, reason="server_error")
+@@ -1030,7 +1123,13 @@ async def _websocket_loop(websocket: WebSocket, session_id: str) -> None:
+             await heartbeat_task
+ 
+ 
+-async def _heartbeat_loop(websocket: WebSocket, session_id: str, stop_event: asyncio.Event) -> None:
++async def _heartbeat_loop(
++    websocket: WebSocket,
++    session_id: str,
++    trace_id: str,
++    request_id: str,
++    stop_event: asyncio.Event,
++) -> None:
+     """Maintain websocket heartbeat and close stale connections."""
+     while not stop_event.is_set():
+         await asyncio.sleep(_HEARTBEAT_INTERVAL_SECONDS)
+@@ -1044,7 +1143,8 @@ async def _heartbeat_loop(websocket: WebSocket, session_id: str, stop_event: asy
+                 session_id=session_id,
+                 session_hash=_session_hash(session_id),
+                 run_id=session_id,
+-                trace_id=session_id,
++                trace_id=trace_id,
++                request_id=request_id,
+                 reason="heartbeat_timeout",
+                 pong_age_seconds=round(pong_age, 2),
+             )
+@@ -1106,18 +1206,76 @@ app = FastAPI(title="ARIA WebSocket API", lifespan=_ws_lifespan)
+ @app.websocket("/")
+ async def websocket_root(websocket: WebSocket) -> None:
+     """WebSocket endpoint for mounted app (/ws)."""
+-    session_id = websocket.query_params.get("session_id") or str(uuid4())
+-    await _websocket_loop(websocket, session_id)
++    session_id, trace_id, request_id = _resolve_ws_correlation_ids(websocket)
++    allowed, reason = _authorize_ws_connection(websocket)
++    if not allowed:
++        logger.warning(
++            "ws_disconnect",
++            session_id=session_id,
++            session_hash=_session_hash(session_id),
++            run_id=session_id,
++            trace_id=trace_id,
++            request_id=request_id,
++            reason=reason or "ws_auth_failed",
++        )
++        await websocket.close(code=4401, reason=reason or "ws_auth_failed")
++        return
++    await _websocket_loop(
++        websocket,
++        session_id,
++        trace_id=trace_id,
++        request_id=request_id,
++    )
+ 
+ 
+ @app.websocket("/ws")
+ async def websocket_alias(websocket: WebSocket) -> None:
+     """Alias endpoint for direct websocket use."""
+-    session_id = websocket.query_params.get("session_id") or str(uuid4())
+-    await _websocket_loop(websocket, session_id)
++    session_id, trace_id, request_id = _resolve_ws_correlation_ids(websocket)
++    allowed, reason = _authorize_ws_connection(websocket)
++    if not allowed:
++        logger.warning(
++            "ws_disconnect",
++            session_id=session_id,
++            session_hash=_session_hash(session_id),
++            run_id=session_id,
++            trace_id=trace_id,
++            request_id=request_id,
++            reason=reason or "ws_auth_failed",
++        )
++        await websocket.close(code=4401, reason=reason or "ws_auth_failed")
++        return
++    await _websocket_loop(
++        websocket,
++        session_id,
++        trace_id=trace_id,
++        request_id=request_id,
++    )
+ 
+ 
+ @app.websocket("/session/{session_id}")
+ async def websocket_session(websocket: WebSocket, session_id: str) -> None:
+     """WebSocket endpoint with explicit session id."""
+-    await _websocket_loop(websocket, session_id)
++    resolved_session, trace_id, request_id = _resolve_ws_correlation_ids(
++        websocket,
++        session_id_hint=session_id,
++    )
++    allowed, reason = _authorize_ws_connection(websocket)
++    if not allowed:
++        logger.warning(
++            "ws_disconnect",
++            session_id=resolved_session,
++            session_hash=_session_hash(resolved_session),
++            run_id=resolved_session,
++            trace_id=trace_id,
++            request_id=request_id,
++            reason=reason or "ws_auth_failed",
++        )
++        await websocket.close(code=4401, reason=reason or "ws_auth_failed")
++        return
++    await _websocket_loop(
++        websocket,
++        resolved_session,
++        trace_id=trace_id,
++        request_id=request_id,
++    )
+diff --git a/src/aria/core/brain/graph.py b/src/aria/core/brain/graph.py
+index f65f318..b9cab39 100644
+--- a/src/aria/core/brain/graph.py
++++ b/src/aria/core/brain/graph.py
+@@ -3,6 +3,7 @@
+ from __future__ import annotations
+ 
+ import asyncio
++import os
+ from datetime import UTC, datetime
+ from pathlib import Path
+ from typing import TYPE_CHECKING, Any, cast
+@@ -319,10 +320,9 @@ class Brain:
+         interval_seconds = int(time_based.get("interval_seconds", 30))
+         last_checkpoint = datetime.now(UTC)
+         loop_guard = LoopGuard(LoopBudget.from_state(initial_state))
+-        session_ended_emitted = False
+ 
+         async def _consume_graph() -> AgentState:
+-            nonlocal final_state, last_checkpoint, session_ended_emitted
++            nonlocal final_state, last_checkpoint
+             async with event_context(session_id=session_id, trace_id=initial_state["trace_id"]):
+                 # Strict infra preflight: Redis/Kafka/Qdrant must be up for Brain runs.
+                 from aria.core.resilience.preflight import ensure_infrastructure_ready  # noqa: PLC0415
+@@ -349,6 +349,7 @@ class Brain:
+                     failed["error"] = "infrastructure_failure"
+                     failed["error_code"] = "infrastructure_failure"
+                     failed["last_update"] = datetime.now(UTC)
++                    preflight_failure = cast("AgentState", failed)
+                 else:
+                     # Persist infra diagnostics in state for downstream reporting.
+                     initial_state["infra_health_status"] = infra  # type: ignore[index]
+@@ -471,21 +472,6 @@ class Brain:
+                 final_candidate = cast("AgentState", dict(final_state or initial_state))
+                 final_state = _enforce_completion_postconditions(final_candidate)
+ 
+-                try:
+-                    await EventEmitter.emit(
+-                        EventType.SESSION_ENDED,
+-                        {
+-                            "domain": domain,
+-                            "status": (final_state or {}).get("task_status"),
+-                            "error_code": (final_state or {}).get("error_code"),
+-                            "run_id": session_id,
+-                            "last_response": (final_state or {}).get("last_response"),
+-                        },
+-                    )
+-                    session_ended_emitted = True
+-                except Exception:
+-                    pass
+-
+             return cast("AgentState", final_state or initial_state)
+ 
+         async def _cleanup_run_memory() -> None:
+@@ -502,15 +488,65 @@ class Brain:
+             except Exception as exc:  # noqa: BLE001
+                 logger.debug("Run memory cleanup skipped", session_id=session_id, error=str(exc))
+ 
++        terminal_emit_count = 0
++
++        def _terminalize_state(candidate: AgentState | dict[str, Any] | None) -> AgentState:
++            base = dict(candidate or final_state or initial_state)
++            status = base.get("task_status")
++            if status in {TaskStatus.COMPLETED, TaskStatus.FAILED, TaskStatus.CANCELLED}:
++                return cast("AgentState", base)
++
++            # Hard guarantee: emitted terminal status must be deterministic.
++            details = dict(base.get("error_details") or {})
++            details.setdefault("previous_status", str(getattr(status, "value", status) or "unknown"))
++            base["task_status"] = TaskStatus.FAILED
++            base["error"] = str(base.get("error") or "non_terminal_final_state")
++            base["error_code"] = str(base.get("error_code") or "non_terminal_final_state")
++            base["error_details"] = details
++            base["last_update"] = datetime.now(UTC)
++            return cast("AgentState", base)
++
++        async def _emit_terminal_once(state: AgentState) -> None:
++            nonlocal terminal_emit_count
++            if terminal_emit_count >= 1:
++                return
++            terminal_emit_count += 1
++
++            from aria.models.events.envelope import EventType  # noqa: PLC0415
++            from aria.utils.events import EventEmitter  # noqa: PLC0415
++
++            async with event_context(session_id=session_id, trace_id=initial_state["trace_id"]):
++                assistant_message = str(state.get("last_response") or "").strip()
++                if assistant_message:
++                    await EventEmitter.emit(
++                        EventType.ASSISTANT_MESSAGE,
++                        {
++                            "domain": domain,
++                            "run_id": session_id,
++                            "message": assistant_message,
++                            "source": "brain_terminal_payload",
++                        },
++                    )
++                await EventEmitter.emit(
++                    EventType.SESSION_ENDED,
++                    {
++                        "domain": domain,
++                        "status": state.get("task_status"),
++                        "error_code": state.get("error_code"),
++                        "run_id": session_id,
++                        "last_response": state.get("last_response"),
++                    },
++                )
++
++        result_state: AgentState = cast("AgentState", dict(initial_state))
++        terminal_emit_error: Exception | None = None
+         try:
+-            final = await asyncio.wait_for(_consume_graph(), timeout=30 * 60)
++            result_state = await asyncio.wait_for(_consume_graph(), timeout=30 * 60)
+             logger.info(
+                 "Brain completed",
+                 session_id=session_id,
+-                status=final.get("task_status"),
++                status=result_state.get("task_status"),
+             )
+-            await _cleanup_run_memory()
+-            return final
+         except asyncio.TimeoutError:
+             try:
+                 from aria.models.events.envelope import EventType  # noqa: PLC0415
+@@ -528,55 +564,61 @@ class Brain:
+                     )
+             except Exception:
+                 pass
++
+             failed_state = dict(final_state or initial_state)
+             failed_state["task_status"] = TaskStatus.FAILED
+             failed_state["error"] = "timeout_failure"
+             failed_state["error_code"] = "timeout_failure"
+             failed_state["last_update"] = datetime.now(UTC)
+-            if not session_ended_emitted:
+-                try:
+-                    async with event_context(session_id=session_id, trace_id=initial_state["trace_id"]):
+-                        await EventEmitter.emit(
+-                            EventType.SESSION_ENDED,
+-                            {
+-                                "domain": domain,
+-                                "status": failed_state.get("task_status"),
+-                                "error_code": failed_state.get("error_code"),
+-                                "run_id": session_id,
+-                                "last_response": failed_state.get("last_response"),
+-                            },
+-                        )
+-                except Exception:
+-                    pass
+-            await _cleanup_run_memory()
+-            return failed_state  # type: ignore[return-value]
++            result_state = cast("AgentState", failed_state)
+         except Exception as exc:  # noqa: BLE001
+             logger.exception("Brain run failed", session_id=session_id, error=str(exc))
+-            from aria.models.events.envelope import EventType  # noqa: PLC0415
+-            from aria.utils.events import EventEmitter  # noqa: PLC0415
+-
+             failed_state = dict(final_state or initial_state)
+             failed_state["task_status"] = TaskStatus.FAILED
+             failed_state["error"] = str(exc)
+             failed_state["error_code"] = failed_state.get("error_code") or "brain_run_failed"
+             failed_state["last_update"] = datetime.now(UTC)
+-            if not session_ended_emitted:
+-                try:
+-                    async with event_context(session_id=session_id, trace_id=initial_state["trace_id"]):
+-                        await EventEmitter.emit(
+-                            EventType.SESSION_ENDED,
+-                            {
+-                                "domain": domain,
+-                                "status": failed_state.get("task_status"),
+-                                "error_code": failed_state.get("error_code"),
+-                                "run_id": session_id,
+-                                "last_response": failed_state.get("last_response"),
+-                            },
+-                        )
+-                except Exception:
+-                    pass
++            result_state = cast("AgentState", failed_state)
++        finally:
++            result_state = _terminalize_state(result_state)
++            try:
++                force_double_emit = str(os.getenv("ARIA_QA_FORCE_DOUBLE_TERMINAL_EMIT", "0")).strip().lower() in {
++                    "1",
++                    "true",
++                    "yes",
++                    "on",
++                }
++                force_emit_race = str(os.getenv("ARIA_QA_FORCE_TERMINAL_EMIT_RACE", "0")).strip().lower() in {
++                    "1",
++                    "true",
++                    "yes",
++                    "on",
++                }
++
++                # QA-only adversarial mode for deterministic exactly-once terminal emit tests.
++                if force_emit_race:
++                    await asyncio.gather(
++                        _emit_terminal_once(result_state),
++                        _emit_terminal_once(result_state),
++                    )
++                else:
++                    await _emit_terminal_once(result_state)
++                    if force_double_emit:
++                        await _emit_terminal_once(result_state)
++            except Exception as exc:  # noqa: BLE001
++                terminal_emit_error = exc
++                logger.exception("Failed to emit SESSION_ENDED", session_id=session_id, error=str(exc))
++
+             await _cleanup_run_memory()
+-            return failed_state  # type: ignore[return-value]
++
++            if terminal_emit_count != 1:
++                raise RuntimeError(
++                    f"terminal_emit_invariant_failed: expected 1 SESSION_ENDED emit, got {terminal_emit_count}",
++                )
++            if terminal_emit_error is not None:
++                raise RuntimeError("terminal_emit_failed") from terminal_emit_error
++
++        return result_state
+ 
+     async def resume(self, session_id: str) -> AgentState:
+         """Resume brain graph from checkpoint."""
+diff --git a/src/aria/models/events/envelope.py b/src/aria/models/events/envelope.py
+index f9ef058..3660705 100644
+--- a/src/aria/models/events/envelope.py
++++ b/src/aria/models/events/envelope.py
+@@ -2,12 +2,13 @@
+ 
+ from __future__ import annotations
+ 
++import hashlib
+ from datetime import UTC, datetime
+ from enum import Enum
+ from typing import Any
+ from uuid import uuid4
+ 
+-from pydantic import BaseModel, ConfigDict, Field, field_validator
++from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+ 
+ 
+ class EventType(str, Enum):
+@@ -32,10 +33,29 @@ class EventType(str, Enum):
+     HITL_EXPIRED = "hitl.expired"
+     LEARNING_ARTIFACT = "learning.artifact"
+     AGENT_ERROR = "agent.error"
++    ASSISTANT_MESSAGE = "assistant.message"
+     SESSION_STARTED = "session.started"
+     SESSION_ENDED = "session.ended"
+ 
+ 
++def _hex_digest(value: str, *, size: int) -> str:
++    return hashlib.sha256(value.encode("utf-8")).hexdigest()[:size]
++
++
++def _traceparent_from_ids(*, trace_id: str, event_id: str) -> str:
++    return f"00-{_hex_digest(trace_id, size=32)}-{_hex_digest(event_id, size=16)}-01"
++
++
++class TraceContext(BaseModel):
++    """Trace context persisted in envelope payload."""
++
++    model_config = ConfigDict(extra="forbid")
++
++    traceparent: str | None = None
++    tracestate: str | None = None
++    baggage: dict[str, str] = Field(default_factory=dict)
++
++
+ class EventEnvelope(BaseModel):
+     """Base envelope for all ARIA events."""
+ 
+@@ -48,9 +68,19 @@ class EventEnvelope(BaseModel):
+         default_factory=lambda: datetime.now(UTC),
+         description="UTC timestamp when the event was produced.",
+     )
++    created_at: datetime = Field(
++        default_factory=lambda: datetime.now(UTC),
++        description="Canonical RFC3339 UTC timestamp.",
++    )
+     session_id: str = Field(description="Session correlation id.")
+     trace_id: str = Field(description="Trace correlation id.")
++    run_id: str | None = Field(default=None, description="Run correlation id.")
++    correlation_id: str | None = Field(default=None, description="Cross-service correlation id.")
++    causation_id: str | None = Field(default=None, description="Causation chain id.")
+     step_id: str | None = Field(default=None, description="Optional plan step id.")
++    operation_id: str | None = Field(default=None, description="Deterministic logical operation id.")
++    action_id: str | None = Field(default=None, description="Deterministic logical action id.")
++    idempotency_key: str | None = Field(default=None, description="Idempotency key for effectful processing.")
+     event_key: str | None = Field(default=None, description="Idempotency key for event consumers.")
+     agent_role: str | None = Field(default=None, description="Event producer role (planner/tool/teacher/judge).")
+     parent_event_id: str | None = Field(
+@@ -58,16 +88,53 @@ class EventEnvelope(BaseModel):
+         description="Parent event id for chaining.",
+     )
+     model_id: str | None = Field(default=None, description="Optional model identifier.")
++    producer: str = Field(default="aria.unknown", description="Producer service/module identifier.")
++    retry_count: int = Field(default=0, ge=0, description="Producer retry count when event was emitted.")
++    trace_context: TraceContext = Field(default_factory=TraceContext)
+     payload: dict[str, Any] = Field(description="Event payload.")
+     metadata: dict[str, Any] = Field(default_factory=dict, description="Event metadata.")
+ 
+-    @field_validator("produced_at")
++    @field_validator("produced_at", "created_at")
+     @classmethod
+     def _ensure_timezone(cls, value: datetime) -> datetime:
+         if value.tzinfo is None:
+             return value.replace(tzinfo=UTC)
+         return value.astimezone(UTC)
+ 
++    @model_validator(mode="after")
++    def _apply_contract_defaults(self) -> EventEnvelope:
++        if not self.run_id:
++            self.run_id = self.session_id
++        if not self.correlation_id:
++            self.correlation_id = self.trace_id
++        if not self.causation_id:
++            self.causation_id = self.parent_event_id or self.event_id
++        if not self.operation_id:
++            op_seed = f"{self.run_id or self.session_id}:{self.step_id or 'step'}:{self.event_type.value}"
++            self.operation_id = f"op_{_hex_digest(op_seed, size=24)}"
++        if not self.action_id:
++            payload = self.payload if isinstance(self.payload, dict) else {}
++            candidate = payload.get("action_id") or payload.get("call_id") or payload.get("request_id") or self.event_id
++            self.action_id = str(candidate)
++        if not self.idempotency_key:
++            idmp_seed = f"{self.operation_id}:{self.action_id}:{self.causation_id or self.event_id}"
++            self.idempotency_key = f"idmp_{_hex_digest(idmp_seed, size=32)}"
++        if not self.producer.strip():
++            self.producer = "aria.unknown"
++
++        # Keep backward compatibility: produced_at and created_at remain synchronized.
++        if self.created_at is None:
++            self.created_at = self.produced_at
++        if self.produced_at is None:
++            self.produced_at = self.created_at
++
++        if not self.trace_context.traceparent:
++            self.trace_context.traceparent = _traceparent_from_ids(
++                trace_id=self.trace_id,
++                event_id=self.event_id,
++            )
++        return self
++
+     def to_kafka_message(self) -> bytes:
+         """Serialize event to UTF-8 bytes."""
+         return self.model_dump_json().encode("utf-8")
+diff --git a/tests/integration/test_websocket.py b/tests/integration/test_websocket.py
+index e287d35..c59abd8 100644
+--- a/tests/integration/test_websocket.py
++++ b/tests/integration/test_websocket.py
+@@ -652,3 +652,31 @@ def test_websocket_maps_hitl_expired_event(monkeypatch) -> None:  # noqa: ANN001
+     finally:
+         asyncio.run(close_event_bus())
+         get_settings.cache_clear()
++
++
++def test_websocket_maps_assistant_message_event(monkeypatch) -> None:  # noqa: ANN001
++    monkeypatch.setenv("ARIA_EVENT_BUS_BACKEND", "inmemory")
++    monkeypatch.setenv("WS_PING_INTERVAL", "1")
++    get_settings.cache_clear()
++    asyncio.run(close_event_bus())
++
++    from aria.api.websocket import server as websocket_server
++    from aria.models.events import EventType
++    from aria.models.events.envelope import EventEnvelope
++
++    websocket_server = importlib.reload(websocket_server)
++
++    try:
++        envelope = EventEnvelope(
++            event_type=EventType.ASSISTANT_MESSAGE,
++            session_id="ws-assistant-message",
++            trace_id="ws-assistant-message",
++            payload={"message": "READY_PHASE1", "run_id": "ws-assistant-message", "domain": "generic"},
++        )
++        mapped = asyncio.run(websocket_server._map_event_to_ws_message(envelope))
++        assert mapped["type"] == "assistant.message"
++        assert mapped["event_type"] == EventType.ASSISTANT_MESSAGE.value
++        assert mapped["data"]["message"] == "READY_PHASE1"
++    finally:
++        asyncio.run(close_event_bus())
++        get_settings.cache_clear()
+diff --git a/tests/unit/adapters/test_kafka_event_bus.py b/tests/unit/adapters/test_kafka_event_bus.py
+index 4e9dc97..c5a9656 100644
+--- a/tests/unit/adapters/test_kafka_event_bus.py
++++ b/tests/unit/adapters/test_kafka_event_bus.py
+@@ -1,16 +1,19 @@
++import asyncio
++
+ import pytest
+ from aiokafka.errors import KafkaError
+ 
+ import aria.adapters.kafka.event_bus as kafka_module
+ from aria.adapters.kafka.event_bus import EventBus
+-from aria.adapters.kafka.topics import AGENT_ERROR_TOPIC, HAND_EXECUTION_TOPIC, HUMAN_ACTION_TOPIC
++from aria.adapters.kafka.topics import AGENT_ERROR_TOPIC, HAND_EXECUTION_TOPIC, HUMAN_ACTION_TOPIC, SESSION_LIFECYCLE_TOPIC
+ from aria.models.events import EventEnvelope, EventType
+ 
+ 
+ class FakeProducer:
+-    def __init__(self, fail_first: bool = False) -> None:
++    def __init__(self, fail_first: bool = False, timeout_first: bool = False) -> None:
+         self.fail_first = fail_first
+-        self.calls: list[tuple[str, EventEnvelope, bytes | None]] = []
++        self.timeout_first = timeout_first
++        self.calls: list[tuple[str, EventEnvelope, bytes | None, list[tuple[str, bytes]] | None]] = []
+         self.attempts = 0
+ 
+     async def send_and_wait(
+@@ -18,12 +21,16 @@ class FakeProducer:
+         topic: str,
+         event: EventEnvelope,
+         key: bytes | None = None,
++        headers: list[tuple[str, bytes]] | None = None,
+     ) -> None:
+         self.attempts += 1
+         if self.fail_first and self.attempts == 1:
+             msg = "boom"
+             raise KafkaError(msg)
+-        self.calls.append((topic, event, key))
++        if self.timeout_first and self.attempts == 1:
++            msg = "publish timeout"
++            raise asyncio.TimeoutError(msg)
++        self.calls.append((topic, event, key, headers))
+ 
+ 
+ @pytest.mark.asyncio
+@@ -45,6 +52,25 @@ async def test_publish_to_topic_retries() -> None:
+     assert producer.calls[0][0] == HAND_EXECUTION_TOPIC
+ 
+ 
++@pytest.mark.asyncio
++async def test_publish_to_topic_retries_on_timeout() -> None:
++    bus = EventBus()
++    producer = FakeProducer(timeout_first=True)
++    bus._producer = producer
++
++    event = EventEnvelope(
++        event_type=EventType.HAND_EXECUTION,
++        session_id="sess-timeout",
++        trace_id="trace-timeout",
++        payload={"action": "click"},
++    )
++
++    await bus.publish_to_topic(HAND_EXECUTION_TOPIC, event, retries=2)
++
++    assert producer.attempts == 2
++    assert len(producer.calls) == 1
++
++
+ @pytest.mark.asyncio
+ async def test_publish_to_topic_is_idempotent_by_event_key() -> None:
+     bus = EventBus()
+@@ -65,6 +91,7 @@ async def test_publish_to_topic_is_idempotent_by_event_key() -> None:
+ 
+     assert len(producer.calls) == 1
+     assert producer.calls[0][2] == b"user:run:step:abcd"
++    assert producer.calls[0][3] is not None
+ 
+ 
+ def test_get_topic_for_event() -> None:
+@@ -72,6 +99,7 @@ def test_get_topic_for_event() -> None:
+     assert bus._get_topic_for_event(EventType.HAND_EXECUTION) == HAND_EXECUTION_TOPIC
+     assert bus._get_topic_for_event(EventType.AGENT_ERROR) == AGENT_ERROR_TOPIC
+     assert bus._get_topic_for_event(EventType.HITL_EXPIRED) == HUMAN_ACTION_TOPIC
++    assert bus._get_topic_for_event(EventType.ASSISTANT_MESSAGE) == SESSION_LIFECYCLE_TOPIC
+ 
+ 
+ @pytest.mark.asyncio
+diff --git a/tests/unit/core/brain/test_graph_resilience.py b/tests/unit/core/brain/test_graph_resilience.py
+index 31ed839..a67800a 100644
+--- a/tests/unit/core/brain/test_graph_resilience.py
++++ b/tests/unit/core/brain/test_graph_resilience.py
+@@ -92,6 +92,37 @@ async def test_state_store_requirement_failure_emits_session_ended(monkeypatch:
+     assert ended[-1].get("error_code") == "infrastructure_failure"
+ 
+ 
++@pytest.mark.asyncio
++async def test_infrastructure_preflight_failure_short_circuits_graph(monkeypatch: pytest.MonkeyPatch) -> None:
++    """Infra preflight failure must stop before SESSION_STARTED and emit one terminal event."""
++    emitted: list[tuple[str, dict[str, Any]]] = []
++
++    async def _infra_fail() -> dict[str, Any]:
++        return {"ok": False, "redis": "down"}
++
++    async def _capture_emit(event_type: Any, payload: dict[str, Any]) -> None:
++        emitted.append((getattr(event_type, "value", str(event_type)), dict(payload)))
++
++    monkeypatch.setattr("aria.core.resilience.preflight.ensure_infrastructure_ready", _infra_fail)
++    monkeypatch.setattr("aria.utils.events.EventEmitter.emit", _capture_emit)
++
++    brain = Brain()
++    result = await brain.run(
++        goal="test",
++        domain="job_apply",
++        session_id="session-preflight-fail",
++        user_id="default",
++    )
++
++    assert result["task_status"] == TaskStatus.FAILED
++    assert result.get("error_code") == "infrastructure_failure"
++    started = [payload for event, payload in emitted if event == EventType.SESSION_STARTED.value]
++    ended = [payload for event, payload in emitted if event == EventType.SESSION_ENDED.value]
++    assert not started, "SESSION_STARTED must not be emitted when infra preflight fails"
++    assert len(ended) == 1, "SESSION_ENDED must be emitted exactly once"
++    assert ended[0].get("status") == TaskStatus.FAILED
++
++
+ def test_guarded_should_continue_falls_back_for_unknown_route() -> None:
+     state = {
+         "task_status": TaskStatus.EXECUTING,
+@@ -131,11 +162,14 @@ async def test_respond_only_reaches_session_ended(
+ 
+     observed_events: list[str] = []
+     session_ended_payload: dict[str, Any] = {}
++    assistant_payload: dict[str, Any] = {}
+ 
+     async def _capturing_emit(event_type: Any, payload: dict[str, Any]) -> None:
+-        nonlocal session_ended_payload
++        nonlocal assistant_payload, session_ended_payload
+         value = getattr(event_type, "value", event_type)
+         observed_events.append(str(value))
++        if value == EventType.ASSISTANT_MESSAGE.value:
++            assistant_payload = dict(payload)
+         if value == EventType.SESSION_ENDED.value:
+             session_ended_payload = dict(payload)
+ 
+@@ -167,13 +201,16 @@ async def test_respond_only_reaches_session_ended(
+ 
+     assert result["task_status"] == TaskStatus.COMPLETED
+     assert EventType.SESSION_STARTED.value in observed_events
++    assert EventType.ASSISTANT_MESSAGE.value in observed_events
+     assert EventType.SESSION_ENDED.value in observed_events
+-    assert observed_events.index(EventType.SESSION_STARTED.value) < observed_events.index(EventType.SESSION_ENDED.value)
++    assert observed_events.index(EventType.SESSION_STARTED.value) < observed_events.index(EventType.ASSISTANT_MESSAGE.value)
++    assert observed_events.index(EventType.ASSISTANT_MESSAGE.value) < observed_events.index(EventType.SESSION_ENDED.value)
+     assert session_ended_payload.get("status") == TaskStatus.COMPLETED
+     assert "last_response" in session_ended_payload, "SESSION_ENDED must include last_response"
+     assert session_ended_payload.get("last_response") == "آماده", (
+         "last_response must match assistant reply"
+     )
++    assert assistant_payload.get("message") == "آماده"
+ 
+ 
+ @pytest.mark.asyncio

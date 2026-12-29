@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExecutionEvidencePack",
+  "type": "object",
+  "required": ["pack_id", "pack_version", "intent", "before_state", "parameters", "outcome", "evidence_hash"],
+  "properties": {
+    "pack_id": {"type": "string"},
+    "pack_version": {"type": "string"},
+    "intent": {
+      "type": "object",
+      "required": ["run_id", "session_id", "step_id", "trace_id", "action_id", "capability", "requested_at"],
+      "properties": {
+        "run_id": {"type": "string"},
+        "session_id": {"type": "string"},
+        "step_id": {"type": "string"},
+        "trace_id": {"type": "string"},
+        "action_id": {"type": "string"},
+        "capability": {"type": "string"},
+        "requested_at": {"type": "string"}
+      }
+    },
+    "before_state": {"type": "object"},
+    "parameters": {"type": "object"},
+    "outcome": {
+      "type": "object",
+      "required": ["success", "status", "result_digest", "completed_at"],
+      "properties": {
+        "success": {"type": "boolean"},
+        "status": {"type": "string"},
+        "error_code": {"type": ["string", "null"]},
+        "result_digest": {"type": "string"},
+        "completed_at": {"type": "string"}
+      }
+    },
+    "artifacts": {"type": "array"},
+    "policy_evaluation": {"type": "object"},
+    "sandbox": {"type": "object"},
+    "trust": {"type": "object"},
+    "evidence_hash": {"type": "string"}
+  }
+}

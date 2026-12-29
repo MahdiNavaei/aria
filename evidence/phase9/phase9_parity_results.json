@@ -1,0 +1,52 @@
+[
+  {
+    "command": ".\\\\.venv\\\\Scripts\\\\python.exe scripts/schema_check.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence\\phase9\\parity_01.log"
+  },
+  {
+    "command": ".\\\\.venv\\\\Scripts\\\\python.exe scripts/ci/check_topic_ownership.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence\\phase9\\parity_02.log"
+  },
+  {
+    "command": ".\\\\.venv\\\\Scripts\\\\python.exe scripts/capability_smoke_check.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence\\phase9\\parity_03.log"
+  },
+  {
+    "command": ".\\\\.venv\\\\Scripts\\\\python.exe scripts/ci/check_capability_presence.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence\\phase9\\parity_04.log"
+  },
+  {
+    "command": ".\\\\.venv\\\\Scripts\\\\python.exe scripts/ci/check_phase2_5_reliability_gates.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence\\phase9\\parity_05.log"
+  },
+  {
+    "command": ".\\\\.venv\\\\Scripts\\\\python.exe scripts/ci/check_phase6_learning_gates.py --repo-root . --allow-missing-signing-config",
+    "exit_code": 0,
+    "log": "evidence\\phase9\\parity_06.log"
+  },
+  {
+    "command": ".\\\\.venv\\\\Scripts\\\\python.exe scripts/ci/check_phase6_1_learning_prod_hardening.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence\\phase9\\parity_07.log"
+  },
+  {
+    "command": ".\\\\.venv\\\\Scripts\\\\python.exe scripts/ci/check_phase7_eval_gates.py --repo-root . --changed-file src/aria/api/routes/tasks.py",
+    "exit_code": 0,
+    "log": "evidence\\phase9\\parity_08.log"
+  },
+  {
+    "command": ".\\\\.venv\\\\Scripts\\\\python.exe scripts/ci/check_phase8_ops_gates.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence\\phase9\\parity_09.log"
+  },
+  {
+    "command": ".\\\\.venv\\\\Scripts\\\\python.exe scripts/ci/check_report_evidence.py --report ARIA_MASTER_PIPELINE_REPORT.md --evidence outputs/master_pipeline_evidence",
+    "exit_code": 0,
+    "log": "evidence\\phase9\\parity_10.log"
+  }
+]

@@ -1,0 +1,9 @@
+# Phase-0 governance placeholders (replace with real GitHub handles)
+
+/contracts/event_envelope/** @aria-core-maintainers
+/contracts/kafka/** @aria-data-plane-maintainers
+/src/aria/adapters/kafka/** @aria-data-plane-maintainers
+/src/aria/models/events/** @aria-core-maintainers
+/scripts/schema_* @aria-data-plane-maintainers
+/scripts/ci/check_topic_ownership.py @aria-data-plane-maintainers
+/scripts/ci/check_report_evidence.py @aria-data-plane-maintainers

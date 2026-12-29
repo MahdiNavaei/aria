@@ -1,0 +1,37 @@
+stateDiagram-v2
+    [*] --> PENDING
+    PENDING --> PLANNER: entry_point
+    PLANNER --> OBSERVER: should_continue=observer
+    PLANNER --> REASONER: should_continue=reasoner
+    PLANNER --> HITL: should_continue=hitl
+    PLANNER --> PLANNER: guarded fallback=replan
+    PLANNER --> TERMINAL: should_continue=end
+
+    OBSERVER --> OBSERVER: re-observe transient
+    OBSERVER --> REASONER: should_continue=reasoner
+    OBSERVER --> HITL: should_continue=hitl
+    OBSERVER --> PLANNER: should_continue=planner
+    OBSERVER --> TERMINAL: should_continue=end
+
+    REASONER --> EXECUTOR: after_reasoner=executor
+    REASONER --> PLANNER: after_reasoner=planner
+    REASONER --> HITL: after_reasoner=hitl
+    REASONER --> REASONER: guarded fallback=reasoner
+    REASONER --> TERMINAL: after_reasoner=end
+
+    EXECUTOR --> OBSERVER: should_continue=observer
+    EXECUTOR --> REASONER: should_continue=reasoner
+    EXECUTOR --> HITL: should_continue=hitl
+    EXECUTOR --> PLANNER: should_continue=planner
+    EXECUTOR --> TERMINAL: should_continue=end
+
+    HITL --> EXECUTOR: approve/correct/completed
+    HITL --> TERMINAL_CANCELLED: reject
+    HITL --> TERMINAL_FAILED: timeout/expire
+    HITL --> HITL: waiting_human
+
+    state TERMINAL {
+      [*] --> COMPLETED
+      [*] --> FAILED
+      [*] --> CANCELLED
+    }

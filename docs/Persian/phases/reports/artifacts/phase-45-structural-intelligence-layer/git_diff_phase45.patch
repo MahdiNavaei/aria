@@ -1,0 +1,1126 @@
+diff --git a/src/aria/core/brain/nodes/executor.py b/src/aria/core/brain/nodes/executor.py
+index bb3f5d4..9954453 100644
+--- a/src/aria/core/brain/nodes/executor.py
++++ b/src/aria/core/brain/nodes/executor.py
+@@ -22,6 +22,13 @@ from aria.core.brain.policy_evaluator import (
+     PolicyActionType,
+     get_policy_evaluator,
+ )
++from aria.core.brain.semantic_outcome import evaluate_semantic_outcome
++from aria.core.brain.structural_intelligence import (
++    detect_drift as detect_structural_drift,
++    extract_structure as extract_structural_representation,
++    infer_schema as infer_structural_schema,
++    observe as observe_structural_context,
++)
+ from aria.core.brain.state import (
+     AgentState,
+     HITLRequest,
+@@ -31,14 +38,17 @@ from aria.core.brain.state import (
+     TodoStatus,
+     record_execution,
+ )
++from aria.core.brain.unified_failure_classifier import classify_unified_failure
+ from aria.core.hand import CapabilityResult, get_hand, get_hand_executor
+ from aria.core.schemas.execution import (
+     ErrorCategory,
+     CapabilityCall,
++    DriftReport,
+     ExecutionConfig,
+     ExecutionError,
+     ExecutionResult,
+     ExecutionContext as ContractExecutionContext,
++    UnifiedFailureType,
+ )
+ from aria.core.trust.integration import TrustGate
+ from aria.models.events import EventType
+@@ -762,6 +772,37 @@ class ExecutorNode:
+             hand_executor_module.get_hand = get_hand
+             attempted_execution = True
+             execution_result = await get_hand_executor().execute(call)
++            execution_result = self._annotate_execution_result_structural_observation(
++                state=state,
++                execution_result=execution_result,
++                capability=routed_capability,
++                parameters=routed_parameters,
++            )
++            execution_result = self._annotate_execution_result_semantics(
++                state=state,
++                execution_result=execution_result,
++                capability=routed_capability,
++                parameters=routed_parameters,
++                expected_output_keys=(
++                    list(routed_spec.expected_output_keys) if routed_spec is not None else []
++                ),
++            )
++            execution_result = self._annotate_execution_result_structure_representation(
++                execution_result=execution_result,
++            )
++            execution_result = self._annotate_unified_failure_type(
++                state=state,
++                execution_result=execution_result,
++                planner_context=None,
++            )
++            execution_result = self._annotate_execution_result_inferred_schema(
++                execution_result=execution_result,
++            )
++            execution_result = self._annotate_execution_result_drift_report(
++                state=state,
++                execution_result=execution_result,
++                execution_record=execution_record,
++            )
+             runtime_current_url: str | None = None
+             if getattr(execution_result, "observation", None) is not None:
+                 observation_payload = execution_result.observation
+@@ -776,6 +817,10 @@ class ExecutorNode:
+                 data=execution_result.result or {},
+                 error=execution_result.error.message if execution_result.error else None,
+             )
++            result.data = self._merge_semantic_fields_into_payload(
++                payload=result.data,
++                execution_result=execution_result,
++            )
+ 
+             # Action-level learning correlation log for every executed capability.
+             try:
+@@ -792,7 +837,16 @@ class ExecutorNode:
+                         "confidence": 0.7,
+                         "alternatives_considered": ["replan", "request_human", "stop"],
+                         "why_this_action": "next_plan_step",
+-                        "result": {"success": result.success, "error": result.error, "data": result.data},
++                        "result": {
++                            "success": result.success,
++                            "error": result.error,
++                            "data": result.data,
++                            "unified_failure_type": (
++                                str(getattr(execution_result, "unified_failure_type", UnifiedFailureType.NONE).value)
++                                if hasattr(getattr(execution_result, "unified_failure_type", None), "value")
++                                else str(getattr(execution_result, "unified_failure_type", UnifiedFailureType.NONE) or "none")
++                            ),
++                        },
+                     },
+                 )
+             except Exception:
+@@ -876,8 +930,16 @@ class ExecutorNode:
+                         }
+ 
+                 if safety_decision == "block":
++                    blocked_unified_failure_type = self._classify_capability_result_unified_failure(
++                        state=state,
++                        step=step,
++                        result=result,
++                    )
++                    if isinstance(result.data, dict):
++                        result.data["unified_failure_type"] = blocked_unified_failure_type.value
+                     step.status = StepStatus.FAILED
+                     step.error = result.error
++                    execution_record.unified_failure_type = blocked_unified_failure_type
+                     execution_record.mark_completed(
+                         success=False,
+                         result=result.data,
+@@ -972,9 +1034,18 @@ class ExecutorNode:
+                     result.data["error_code"] = runtime_guard.error_code or "runtime_domain_violation"
+                     result.data["runtime_url"] = runtime_guard.url
+ 
++            final_unified_failure_type = self._classify_capability_result_unified_failure(
++                state=state,
++                step=step,
++                result=result,
++            )
++            if isinstance(result.data, dict):
++                result.data["unified_failure_type"] = final_unified_failure_type.value
++
+             if result.success:
+                 step.status = StepStatus.COMPLETED
+                 step.result = result.data
++                execution_record.unified_failure_type = final_unified_failure_type
+                 todo_list, todo_delta = self._mark_todo_status(
+                     todo_list,
+                     step.step_id,
+@@ -992,6 +1063,7 @@ class ExecutorNode:
+                     {
+                         "step_id": step.step_id,
+                         "success": True,
++                        "unified_failure_type": final_unified_failure_type.value,
+                         "result": result.data,
+                     },
+                 )
+@@ -1031,6 +1103,7 @@ class ExecutorNode:
+                 )
+                 todo_revision += todo_delta
+                 execution_record.retry_count = step.retries
++                execution_record.unified_failure_type = final_unified_failure_type
+                 execution_record.mark_completed(
+                     success=False,
+                     result=result.data,
+@@ -1041,6 +1114,7 @@ class ExecutorNode:
+                     {
+                         "step_id": step.step_id,
+                         "success": False,
++                        "unified_failure_type": final_unified_failure_type.value,
+                         "error": result.error,
+                     },
+                 )
+@@ -1097,6 +1171,7 @@ class ExecutorNode:
+                 error=result.error,
+             )
+             execution_record.retry_count = step.retries
++            execution_record.unified_failure_type = final_unified_failure_type
+             execution_record.mark_completed(
+                 success=False,
+                 result=result.data,
+@@ -1132,6 +1207,7 @@ class ExecutorNode:
+             )
+             todo_revision += todo_delta
+             if execution_record is not None:
++                execution_record.unified_failure_type = UnifiedFailureType.PLAN_ERROR
+                 execution_record.mark_completed(success=False, error=str(exc))
+             return {
+                 "plan": plan,
+@@ -1160,13 +1236,110 @@ class ExecutorNode:
+             capability=step.capability,
+             parameters=step.parameters,
+         )
++        semantic_result: ExecutionResult | None = None
+         try:
+             result_data = await self._dispatch_brain_capability(step.capability, state=state, step_id=step.step_id)
++            semantic_result = ExecutionResult(
++                call_id=f"brain:{step.step_id}",
++                success=True,
++                status="completed",
++                result=dict(result_data) if isinstance(result_data, dict) else {"value": result_data},
++            )
++            semantic_result.mark_completed(success=True)
++            semantic_result = self._annotate_execution_result_structural_observation(
++                state=state,
++                execution_result=semantic_result,
++                capability=str(step.capability),
++                parameters=dict(step.parameters or {}),
++            )
++            semantic_result = self._annotate_execution_result_semantics(
++                state=state,
++                execution_result=semantic_result,
++                capability=str(step.capability),
++                parameters=dict(step.parameters or {}),
++            )
++            semantic_result = self._annotate_execution_result_structure_representation(
++                execution_result=semantic_result,
++            )
++            semantic_result = self._annotate_unified_failure_type(
++                state=state,
++                execution_result=semantic_result,
++                planner_context=None,
++            )
++            semantic_result = self._annotate_execution_result_inferred_schema(
++                execution_result=semantic_result,
++            )
++            semantic_result = self._annotate_execution_result_drift_report(
++                state=state,
++                execution_result=semantic_result,
++                execution_record=execution_record,
++            )
++            if isinstance(result_data, dict):
++                result_data = self._merge_semantic_fields_into_payload(
++                    payload=result_data,
++                    execution_result=semantic_result,
++                )
++            self._append_learning_outcome_event(
++                state=state,
++                capability=str(step.capability),
++                success=True,
++                result_payload=result_data if isinstance(result_data, dict) else None,
++                error_text=None,
++            )
+         except Exception as exc:  # noqa: BLE001
+             error_text = str(exc)
+             step.retries += 1
+             execution_record.retry_count = step.retries
++            failed_brain_result = ExecutionResult(
++                call_id=f"brain:{step.step_id}",
++                success=False,
++                status="failed",
++                error=ExecutionError(
++                    code="BRAIN_CAPABILITY_FAILED",
++                    message=error_text,
++                    recoverable=True,
++                    category=ErrorCategory.UNKNOWN,
++                ),
++                result={"capability": str(step.capability), "parameters": dict(step.parameters or {})},
++            )
++            failed_brain_result.mark_completed(success=False)
++            failed_brain_result = self._annotate_execution_result_structural_observation(
++                state=state,
++                execution_result=failed_brain_result,
++                capability=str(step.capability),
++                parameters=dict(step.parameters or {}),
++            )
++            failed_brain_result = self._annotate_execution_result_semantics(
++                state=state,
++                execution_result=failed_brain_result,
++                capability=str(step.capability),
++                parameters=dict(step.parameters or {}),
++            )
++            failed_brain_result = self._annotate_execution_result_structure_representation(
++                execution_result=failed_brain_result,
++            )
++            failed_brain_result = self._annotate_unified_failure_type(
++                state=state,
++                execution_result=failed_brain_result,
++                planner_context=None,
++            )
++            failed_brain_result = self._annotate_execution_result_inferred_schema(
++                execution_result=failed_brain_result,
++            )
++            failed_brain_result = self._annotate_execution_result_drift_report(
++                state=state,
++                execution_result=failed_brain_result,
++                execution_record=execution_record,
++            )
++            execution_record.unified_failure_type = failed_brain_result.unified_failure_type
+             execution_record.mark_completed(success=False, error=error_text)
++            self._append_learning_outcome_event(
++                state=state,
++                capability=str(step.capability),
++                success=False,
++                result_payload={"unified_failure_type": failed_brain_result.unified_failure_type.value},
++                error_text=error_text,
++            )
+ 
+             if step.retries >= step.max_retries:
+                 # Replan on terminal step failure until max plan attempts reached.
+@@ -1246,6 +1419,7 @@ class ExecutorNode:
+         # Success path
+         step.status = StepStatus.COMPLETED
+         step.result = result_data
++        execution_record.unified_failure_type = semantic_result.unified_failure_type if semantic_result else UnifiedFailureType.NONE
+         execution_record.mark_completed(success=True, result=result_data)
+         todo_list, todo_delta = self._mark_todo_status(
+             todo_list,
+@@ -1260,6 +1434,9 @@ class ExecutorNode:
+             {
+                 "step_id": step.step_id,
+                 "success": True,
++                "unified_failure_type": (
++                    semantic_result.unified_failure_type.value if semantic_result else UnifiedFailureType.NONE.value
++                ),
+                 "result": result_data,
+             },
+         )
+@@ -1788,6 +1965,29 @@ class ExecutorNode:
+             result={"capability": step.capability, "parameters": step.parameters},
+         )
+         synthetic_result.mark_completed(success=False)
++        synthetic_result = self._annotate_execution_result_structural_observation(
++            state=state,
++            execution_result=synthetic_result,
++            capability=str(step.capability),
++            parameters=dict(step.parameters or {}),
++        )
++        synthetic_result = self._annotate_execution_result_semantics(
++            state=state,
++            execution_result=synthetic_result,
++            capability=str(step.capability),
++            parameters=dict(step.parameters or {}),
++        )
++        synthetic_result = self._annotate_execution_result_structure_representation(
++            execution_result=synthetic_result,
++        )
++        synthetic_result = self._annotate_unified_failure_type(
++            state=state,
++            execution_result=synthetic_result,
++            planner_context={"planner_error_code": str(validation_error.code or "").lower()},
++        )
++        synthetic_result = self._annotate_execution_result_inferred_schema(
++            execution_result=synthetic_result,
++        )
+         plan_attempts = int(state.get("plan_attempts", 0))
+         max_plan_attempts = int(state.get("max_plan_attempts", 5))
+         should_replan = plan_attempts < max_plan_attempts
+@@ -1855,6 +2055,341 @@ class ExecutorNode:
+             error=result.get("error"),
+         )
+ 
++    @staticmethod
++    def _semantic_eval_state(
++        state: AgentState,
++        *,
++        capability: str,
++        parameters: dict[str, Any],
++        expected_output_keys: list[str] | None = None,
++    ) -> AgentState:
++        semantic_state = dict(state)
++        semantic_state["_semantic_eval_capability"] = str(capability or "")
++        semantic_state["_semantic_eval_parameters"] = dict(parameters or {})
++        semantic_state["_semantic_eval_expected_output_keys"] = list(expected_output_keys or [])
++        return semantic_state  # type: ignore[return-value]
++
++    @staticmethod
++    def _annotate_execution_result_structural_observation(
++        *,
++        state: AgentState,
++        execution_result: Any,  # noqa: ANN401
++        capability: str,
++        parameters: dict[str, Any],
++    ) -> Any:  # noqa: ANN401
++        if not isinstance(execution_result, ExecutionResult):
++            return execution_result
++        try:
++            execution_result.structured_observation = observe_structural_context(
++                {
++                    "capability": str(capability or ""),
++                    "parameters": dict(parameters or {}),
++                    "domain": str(state.get("domain") or "unknown"),
++                    "success": bool(getattr(execution_result, "success", False)),
++                    "result": execution_result.result if isinstance(execution_result.result, dict) else {},
++                    "observation": (
++                        execution_result.observation.model_dump(mode="json")
++                        if hasattr(execution_result.observation, "model_dump")
++                        else (execution_result.observation or {})
++                    ),
++                    "error": (
++                        execution_result.error.model_dump(mode="json")
++                        if hasattr(execution_result.error, "model_dump")
++                        else {}
++                    ),
++                },
++            )
++        except Exception as exc:  # noqa: BLE001
++            logger.debug("Structural observation annotation skipped", capability=capability, error=str(exc))
++        return execution_result
++
++    @staticmethod
++    def _annotate_execution_result_structure_representation(
++        *,
++        execution_result: Any,  # noqa: ANN401
++    ) -> Any:  # noqa: ANN401
++        if not isinstance(execution_result, ExecutionResult):
++            return execution_result
++        try:
++            execution_result.structure_representation = extract_structural_representation(
++                execution_result.structured_observation,
++            )
++        except Exception as exc:  # noqa: BLE001
++            logger.debug("Structure representation annotation skipped", error=str(exc))
++        return execution_result
++
++    @staticmethod
++    def _annotate_execution_result_inferred_schema(
++        *,
++        execution_result: Any,  # noqa: ANN401
++    ) -> Any:  # noqa: ANN401
++        if not isinstance(execution_result, ExecutionResult):
++            return execution_result
++        try:
++            execution_result.inferred_schema = infer_structural_schema(
++                execution_result.structure_representation,
++            )
++        except Exception as exc:  # noqa: BLE001
++            logger.debug("Schema inference annotation skipped", error=str(exc))
++        return execution_result
++
++    @staticmethod
++    def _previous_structure_from_state(state: AgentState) -> dict[str, Any] | None:
++        last_result = state.get("last_result")
++        if not isinstance(last_result, dict):
++            return None
++        structure = last_result.get("structure_representation")
++        if isinstance(structure, dict):
++            return dict(structure)
++        return None
++
++    @classmethod
++    def _annotate_execution_result_drift_report(
++        cls,
++        *,
++        state: AgentState,
++        execution_result: Any,  # noqa: ANN401
++        execution_record: Any | None = None,  # noqa: ANN401
++    ) -> Any:  # noqa: ANN401
++        if not isinstance(execution_result, ExecutionResult):
++            return execution_result
++        current_structure = execution_result.structure_representation
++        if current_structure is None:
++            return execution_result
++        previous_structure = cls._previous_structure_from_state(state)
++        if previous_structure is None:
++            return execution_result
++        try:
++            drift_report = detect_structural_drift(previous_structure, current_structure)
++            execution_result.drift_report = drift_report
++            if execution_record is not None and hasattr(execution_record, "drift_report"):
++                execution_record.drift_report = drift_report
++        except Exception as exc:  # noqa: BLE001
++            logger.debug("Structural drift detection skipped", error=str(exc))
++        return execution_result
++
++    @classmethod
++    def _annotate_execution_result_semantics(
++        cls,
++        *,
++        state: AgentState,
++        execution_result: Any,  # noqa: ANN401
++        capability: str,
++        parameters: dict[str, Any],
++        expected_output_keys: list[str] | None = None,
++    ) -> Any:  # noqa: ANN401
++        if not isinstance(execution_result, ExecutionResult):
++            return execution_result
++        semantic_state = cls._semantic_eval_state(
++            state,
++            capability=capability,
++            parameters=parameters,
++            expected_output_keys=expected_output_keys,
++        )
++        try:
++            return evaluate_semantic_outcome(execution_result, semantic_state)
++        except Exception as exc:  # noqa: BLE001
++            logger.debug(
++                "Semantic outcome annotation skipped",
++                capability=capability,
++                error=str(exc),
++            )
++            return execution_result
++
++    @staticmethod
++    def _annotate_unified_failure_type(
++        *,
++        state: AgentState,
++        execution_result: Any,  # noqa: ANN401
++        planner_context: dict[str, Any] | None,
++    ) -> Any:  # noqa: ANN401
++        if not isinstance(execution_result, ExecutionResult):
++            return execution_result
++        try:
++            execution_result.unified_failure_type = classify_unified_failure(execution_result, planner_context, state)
++        except Exception as exc:  # noqa: BLE001
++            logger.debug("Unified failure classification skipped", error=str(exc))
++            execution_result.unified_failure_type = UnifiedFailureType.NONE
++        return execution_result
++
++    @classmethod
++    def _classify_capability_result_unified_failure(
++        cls,
++        *,
++        state: AgentState,
++        step: Any,  # noqa: ANN401
++        result: CapabilityResult,
++        planner_context: dict[str, Any] | None = None,
++    ) -> UnifiedFailureType:
++        synthetic = ExecutionResult(
++            call_id=f"capability:{getattr(step, 'step_id', 'unknown')}",
++            success=bool(result.success),
++            status="completed" if bool(result.success) else "failed",
++            result=dict(result.data or {}),
++            error=(
++                None
++                if bool(result.success)
++                else ExecutionError(
++                    code="EXECUTION_FAILED",
++                    message=str(result.error or "Capability execution failed"),
++                    recoverable=True,
++                    category=ErrorCategory.UNKNOWN,
++                )
++            ),
++        )
++        synthetic.mark_completed(success=bool(result.success))
++        payload = synthetic.result if isinstance(synthetic.result, dict) else {}
++        existing_unified = str(payload.get("unified_failure_type") or "").strip().lower()
++        semantic_success = payload.get("semantic_success")
++        if isinstance(semantic_success, bool):
++            synthetic.semantic_success = semantic_success
++        semantic_score = payload.get("semantic_score")
++        try:
++            if semantic_score is not None:
++                synthetic.semantic_score = float(semantic_score)
++        except (TypeError, ValueError):
++            pass
++        semantic_reason = payload.get("semantic_reason")
++        if semantic_reason is None or isinstance(semantic_reason, str):
++            synthetic.semantic_reason = semantic_reason
++        summary = payload.get("structured_outcome_summary")
++        if isinstance(summary, dict):
++            synthetic.structured_outcome_summary = dict(summary)
++        structured_observation = payload.get("structured_observation")
++        if isinstance(structured_observation, dict):
++            synthetic.structured_observation = structured_observation
++        structure_representation = payload.get("structure_representation")
++        if isinstance(structure_representation, dict):
++            synthetic.structure_representation = structure_representation
++        inferred_schema = payload.get("inferred_schema")
++        if isinstance(inferred_schema, dict):
++            synthetic.inferred_schema = inferred_schema
++        drift_report = payload.get("drift_report")
++        if isinstance(drift_report, dict):
++            synthetic.drift_report = drift_report
++
++        error_code = str(payload.get("error_code") or "").strip().lower()
++        if existing_unified and existing_unified not in {"", UnifiedFailureType.NONE.value} and not error_code.startswith(
++            "runtime_domain"
++        ):
++            try:
++                return UnifiedFailureType(existing_unified)
++            except ValueError:
++                pass
++        if error_code:
++            if "anti_bot" in error_code:
++                if isinstance(synthetic.result, dict):
++                    synthetic.result["anti_bot_detected"] = True
++            if "runtime_domain" in error_code:
++                synthetic.error = ExecutionError(
++                    code="RUNTIME_DOMAIN_VIOLATION",
++                    message=str(result.error or "Runtime domain violation"),
++                    recoverable=True,
++                    category=ErrorCategory.PERMISSION,
++                )
++            if error_code in {"safety_block", "policy_block"}:
++                synthetic.error = ExecutionError(
++                    code=error_code.upper(),
++                    message=str(result.error or error_code),
++                    recoverable=True,
++                    category=ErrorCategory.PERMISSION,
++                )
++        if synthetic.error is None and not synthetic.success:
++            synthetic.error = ExecutionError(
++                code="EXECUTION_FAILED",
++                message=str(result.error or "Capability execution failed"),
++                recoverable=True,
++                category=ErrorCategory.UNKNOWN,
++            )
++        synthetic = cls._annotate_unified_failure_type(
++            state=state,
++            execution_result=synthetic,
++            planner_context=planner_context,
++        )
++        return synthetic.unified_failure_type
++
++    @staticmethod
++    def _merge_semantic_fields_into_payload(
++        *,
++        payload: dict[str, Any] | None,
++        execution_result: Any,  # noqa: ANN401
++    ) -> dict[str, Any]:
++        data = dict(payload or {})
++        data["semantic_success"] = bool(getattr(execution_result, "semantic_success", True))
++        raw_score = getattr(execution_result, "semantic_score", 1.0)
++        try:
++            data["semantic_score"] = float(raw_score)
++        except (TypeError, ValueError):
++            data["semantic_score"] = 1.0
++        data["semantic_reason"] = getattr(execution_result, "semantic_reason", None)
++        summary = getattr(execution_result, "structured_outcome_summary", None)
++        data["structured_outcome_summary"] = dict(summary) if isinstance(summary, dict) else None
++        unified_failure_type = getattr(execution_result, "unified_failure_type", UnifiedFailureType.NONE)
++        data["unified_failure_type"] = (
++            unified_failure_type.value if hasattr(unified_failure_type, "value") else str(unified_failure_type or "none")
++        )
++        structured_observation = getattr(execution_result, "structured_observation", None)
++        data["structured_observation"] = (
++            structured_observation.model_dump(mode="json")
++            if hasattr(structured_observation, "model_dump")
++            else (dict(structured_observation) if isinstance(structured_observation, dict) else None)
++        )
++        structure_representation = getattr(execution_result, "structure_representation", None)
++        data["structure_representation"] = (
++            structure_representation.model_dump(mode="json")
++            if hasattr(structure_representation, "model_dump")
++            else (dict(structure_representation) if isinstance(structure_representation, dict) else None)
++        )
++        inferred_schema = getattr(execution_result, "inferred_schema", None)
++        data["inferred_schema"] = (
++            inferred_schema.model_dump(mode="json")
++            if hasattr(inferred_schema, "model_dump")
++            else (dict(inferred_schema) if isinstance(inferred_schema, dict) else None)
++        )
++        drift_report = getattr(execution_result, "drift_report", None)
++        data["drift_report"] = (
++            drift_report.model_dump(mode="json")
++            if hasattr(drift_report, "model_dump")
++            else (dict(drift_report) if isinstance(drift_report, dict) else None)
++        )
++        return data
++
++    @staticmethod
++    def _append_learning_outcome_event(
++        *,
++        state: AgentState,
++        capability: str,
++        success: bool,
++        result_payload: dict[str, Any] | None,
++        error_text: str | None,
++    ) -> None:
++        try:
++            from aria.core.learning.lessons import append_learning_event  # noqa: PLC0415
++
++            append_learning_event(
++                path=ExecutorNode._learning_log_path(state),
++                payload={
++                    "type": "capability_outcome",
++                    "action": str(capability),
++                    "success": bool(success),
++                    "error": str(error_text or ""),
++                    "unified_failure_type": str((result_payload or {}).get("unified_failure_type") or "none"),
++                    "semantic_success": (result_payload or {}).get("semantic_success"),
++                    "semantic_reason": (result_payload or {}).get("semantic_reason"),
++                    "structural_observation_domain": ((result_payload or {}).get("structured_observation") or {}).get("domain"),
++                    "structural_top_affinity": (((result_payload or {}).get("structure_representation") or {}).get("summary") or {}).get(
++                        "top_affinity"
++                    ),
++                    "structural_domain_hints": ((result_payload or {}).get("inferred_schema") or {}).get("domain_hints"),
++                    "structural_drift_kind": ((result_payload or {}).get("drift_report") or {}).get("drift_kind"),
++                    "structural_drift_significance": ((result_payload or {}).get("drift_report") or {}).get(
++                        "significance_score"
++                    ),
++                },
++            )
++        except Exception:
++            return
++
+     @staticmethod
+     def _extract_goal_domains(goal: str) -> list[str]:
+         """Extract user-requested domains from goal text for contextual safety checks."""
+diff --git a/src/aria/core/brain/state.py b/src/aria/core/brain/state.py
+index 9e8788b..43c5dd4 100644
+--- a/src/aria/core/brain/state.py
++++ b/src/aria/core/brain/state.py
+@@ -11,7 +11,7 @@ from uuid import uuid4
+ from langgraph.graph import add_messages
+ from pydantic import BaseModel, Field
+ 
+-from aria.core.schemas.execution import ExecutionConfig
++from aria.core.schemas.execution import DriftReport, ExecutionConfig, UnifiedFailureType
+ 
+ 
+ class TaskStatus(str, Enum):
+@@ -91,6 +91,8 @@ class ExecutionRecord(BaseModel):
+     risk_level: str | None = None
+     screenshot_ref: str | None = None
+     observation_ref: str | None = None
++    unified_failure_type: UnifiedFailureType | None = None
++    drift_report: DriftReport | None = None
+ 
+     def mark_completed(
+         self,
+diff --git a/src/aria/core/schemas/execution.py b/src/aria/core/schemas/execution.py
+index 45333a9..a1f1b32 100644
+--- a/src/aria/core/schemas/execution.py
++++ b/src/aria/core/schemas/execution.py
+@@ -30,10 +30,24 @@ class ErrorCategory(str, Enum):
+     PERMISSION = "permission"
+     TRUST_BLOCKED = "trust_blocked"
+     ETAC_REJECTED = "etac_rejected"
++    SEMANTIC_EMPTY_SUCCESS = "semantic_empty_success"
++    SIDE_EFFECT_NOT_OBSERVED = "side_effect_not_observed"
+     SYSTEM = "system"
+     UNKNOWN = "unknown"
+ 
+ 
++class UnifiedFailureType(str, Enum):
++    """Domain-agnostic unified execution/planner outcome classification."""
++
++    NONE = "none"
++    PLAN_ERROR = "plan_error"
++    STRUCTURAL_AMBIGUITY = "structural_ambiguity"
++    ENVIRONMENT_MISMATCH = "environment_mismatch"
++    EXTERNAL_BLOCK = "external_block"
++    SIDE_EFFECT_NOT_OBSERVED = "side_effect_not_observed"
++    SEMANTIC_EMPTY_SUCCESS = "semantic_empty_success"
++
++
+ class ExecutionContext(BaseModel):
+     """Request-scoped context for execution."""
+ 
+@@ -120,6 +134,67 @@ class Observation(BaseModel):
+     process_name: str | None = None
+ 
+ 
++class RawObservation(BaseModel):
++    """Deterministic, domain-agnostic raw signal snapshot for structural modeling."""
++
++    domain: str = "unknown"
++    capability: str | None = None
++    source_kind: str = "execution_result"
++    result_keys: list[str] = Field(default_factory=list)
++    observation_keys: list[str] = Field(default_factory=list)
++    text_tokens: list[str] = Field(default_factory=list)
++    scalar_signals: dict[str, Any] = Field(default_factory=dict)
++    collection_candidates: list[dict[str, Any]] = Field(default_factory=list)
++    linkage_points: list[str] = Field(default_factory=list)
++    affordance_hints: list[str] = Field(default_factory=list)
++    raw_fingerprint: str | None = None
++
++
++class StructureRepresentation(BaseModel):
++    """Normalized structural representation inferred from raw observations."""
++
++    domain: str = "unknown"
++    hierarchy_identifiers: list[str] = Field(default_factory=list)
++    collection_candidates: list[dict[str, Any]] = Field(default_factory=list)
++    affinity_scores: dict[str, float] = Field(default_factory=dict)
++    linkage_points: list[dict[str, Any]] = Field(default_factory=list)
++    interaction_affordances: list[dict[str, Any]] = Field(default_factory=list)
++    representation_fingerprint: str | None = None
++    summary: dict[str, Any] = Field(default_factory=dict)
++
++
++class SchemaModel(BaseModel):
++    """Inferred schema model from structure representation."""
++
++    domain: str = "unknown"
++    inferred_entity_types: list[dict[str, Any]] = Field(default_factory=list)
++    primary_key_candidates: list[str] = Field(default_factory=list)
++    collection_boundaries: list[dict[str, Any]] = Field(default_factory=list)
++    interaction_hypotheses: list[dict[str, Any]] = Field(default_factory=list)
++    confidence_scores: dict[str, float] = Field(default_factory=dict)
++    domain_hints: list[str] = Field(default_factory=list)
++    schema_fingerprint: str | None = None
++
++
++class DriftReport(BaseModel):
++    """Deterministic structural drift comparison report."""
++
++    changed: bool = False
++    drift_kind: str = "none"
++    topology_changed: bool = False
++    schema_changed: bool = False
++    affordance_changed: bool = False
++    topology_change_score: float = Field(default=0.0, ge=0.0, le=1.0)
++    entity_change_score: float = Field(default=0.0, ge=0.0, le=1.0)
++    affordance_change_score: float = Field(default=0.0, ge=0.0, le=1.0)
++    significance_score: float = Field(default=0.0, ge=0.0, le=1.0)
++    added_identifiers: list[str] = Field(default_factory=list)
++    removed_identifiers: list[str] = Field(default_factory=list)
++    changed_collections: list[str] = Field(default_factory=list)
++    changed_affordances: list[str] = Field(default_factory=list)
++    summary: str | None = None
++
++
+ class ExecutionResult(BaseModel):
+     """Execution result from Hand to Brain."""
+ 
+@@ -134,6 +209,15 @@ class ExecutionResult(BaseModel):
+     completed_at: datetime | None = None
+     duration_ms: int | None = None
+     learning_eligible: bool = True
++    semantic_success: bool = True
++    semantic_score: float = Field(default=1.0, ge=0.0, le=1.0)
++    semantic_reason: str | None = None
++    structured_outcome_summary: dict[str, Any] | None = None
++    unified_failure_type: UnifiedFailureType = UnifiedFailureType.NONE
++    structured_observation: RawObservation | None = None
++    structure_representation: StructureRepresentation | None = None
++    inferred_schema: SchemaModel | None = None
++    drift_report: DriftReport | None = None
+ 
+     def mark_completed(self, *, success: bool) -> None:
+         """Finalize timing and success status."""
+diff --git a/tests/unit/core/brain/test_executor_hardening.py b/tests/unit/core/brain/test_executor_hardening.py
+index a385efa..57223e5 100644
+--- a/tests/unit/core/brain/test_executor_hardening.py
++++ b/tests/unit/core/brain/test_executor_hardening.py
+@@ -6,6 +6,7 @@ import aria.core.brain.nodes.executor as executor_module
+ from aria.core.brain.nodes.executor import ExecutorNode
+ from aria.core.brain.state import Plan, Step, TaskStatus, create_initial_state
+ from aria.core.schemas.execution import ExecutionConfig
++from aria.core.schemas.execution import ExecutionResult
+ 
+ 
+ class _DummyError:
+@@ -254,3 +255,298 @@ async def test_executor_runtime_domain_guard_blocks_local_hosts_from_observation
+ 
+     assert update["task_status"] == TaskStatus.FAILED
+     assert "Blocked local/metadata host" in str(update["error"])
++
++
++@pytest.mark.asyncio
++async def test_executor_propagates_semantic_failure_signal_without_changing_success(monkeypatch: pytest.MonkeyPatch) -> None:
++    async def _trust_ok(*_args, **_kwargs):  # noqa: ANN002, ANN003
++        return True, None
++
++    async def _no_policies(*_args, **_kwargs):  # noqa: ANN002, ANN003
++        return None
++
++    from aria.core.trust.integration import TrustGate  # noqa: PLC0415
++
++    monkeypatch.setattr(TrustGate, "check_execution", _trust_ok)
++    node = ExecutorNode()
++    monkeypatch.setattr(node, "_evaluate_policies", _no_policies)
++
++    execution_result = ExecutionResult(
++        call_id="call-semantic-empty",
++        success=True,
++        status="completed",
++        result={"offers": []},
++    )
++    execution_result.mark_completed(success=True)
++
++    hand = _CaptureHandExecutor(execution_result)
++    monkeypatch.setattr(executor_module, "get_hand_executor", lambda: hand)
++    monkeypatch.setattr(executor_module, "get_hand", lambda: None)
++
++    step = Step(
++        step_id="s-semantic",
++        action="Extract",
++        capability="web.extract",
++        parameters={"instruction": "extract offers"},
++        max_retries=1,
++    )
++    plan = Plan(plan_id="p-semantic", goal="Extract offers", steps=[step])
++
++    state = create_initial_state("sess-semantic", "user-semantic", "Extract offers", "job_apply")
++    state["task_status"] = TaskStatus.EXECUTING
++    state["plan"] = plan
++    state["current_observation"] = {"state": "ready", "page_url": "https://example.com"}
++
++    update = await node(state)
++
++    assert update["task_status"] == TaskStatus.COMPLETED
++    assert update["last_result"]["semantic_success"] is False
++    assert update["last_result"]["semantic_reason"] == "structured_output_empty"
++    assert update["last_result"]["semantic_score"] == 0.0
++    assert update["last_result"]["unified_failure_type"] == "semantic_empty_success"
++    assert isinstance(update["last_result"]["structured_observation"], dict)
++    assert isinstance(update["last_result"]["structure_representation"], dict)
++    assert isinstance(update["last_result"]["inferred_schema"], dict)
++
++
++@pytest.mark.asyncio
++async def test_brain_capability_success_can_carry_semantic_failure_signal(monkeypatch: pytest.MonkeyPatch) -> None:
++    node = ExecutorNode()
++
++    async def _dispatch(*_args, **_kwargs):  # noqa: ANN002, ANN003
++        return {"offers": [], "jsonl_path": "data/temp/offers.jsonl"}
++
++    monkeypatch.setattr(node, "_dispatch_brain_capability", _dispatch)
++
++    step = Step(
++        step_id="s-brain-semantic",
++        action="Extract offers",
++        capability="brain.extract_and_persist_offers",
++        parameters={},
++        max_retries=1,
++    )
++    plan = Plan(plan_id="p-brain-semantic", goal="Extract offers", steps=[step])
++    state = create_initial_state("sess-brain-sem", "user-brain-sem", "Extract offers", "generic")
++    state["task_status"] = TaskStatus.EXECUTING
++    state["plan"] = plan
++
++    update = await node._execute_brain_capability(  # noqa: SLF001
++        state=state,
++        plan=plan,
++        step=step,
++        todo_list=[],
++        todo_revision=0,
++    )
++
++    assert update["last_result"]["semantic_success"] is False
++    assert update["last_result"]["semantic_reason"] == "structured_output_empty"
++    assert update["last_result"]["unified_failure_type"] == "semantic_empty_success"
++    assert update["task_status"] == TaskStatus.COMPLETED
++
++
++@pytest.mark.asyncio
++async def test_executor_additively_propagates_unified_failure_to_event_and_learning(monkeypatch: pytest.MonkeyPatch) -> None:
++    async def _trust_ok(*_args, **_kwargs):  # noqa: ANN002, ANN003
++        return True, None
++
++    async def _no_policies(*_args, **_kwargs):  # noqa: ANN002, ANN003
++        return None
++
++    from aria.core.trust.integration import TrustGate  # noqa: PLC0415
++    import aria.core.learning.lessons as lessons_module  # noqa: PLC0415
++
++    monkeypatch.setattr(TrustGate, "check_execution", _trust_ok)
++    node = ExecutorNode()
++    monkeypatch.setattr(node, "_evaluate_policies", _no_policies)
++    monkeypatch.setattr(executor_module, "get_hand", lambda: None)
++
++    captured_events: list[tuple[object, dict]] = []
++    captured_learning: list[dict] = []
++
++    async def _emit(event_type, payload):  # noqa: ANN001
++        captured_events.append((event_type, dict(payload)))
++
++    def _append_learning_event(*, path, payload):  # noqa: ANN001
++        _ = path
++        captured_learning.append(dict(payload))
++
++    monkeypatch.setattr(node, "_emit_event", _emit)
++    monkeypatch.setattr(lessons_module, "append_learning_event", _append_learning_event)
++
++    execution_result = ExecutionResult(
++        call_id="call-unified-event",
++        success=False,
++        status="failed",
++        error=None,
++        result={"anti_bot_detected": True, "status": 403},
++    )
++    execution_result.mark_completed(success=False)
++    hand = _CaptureHandExecutor(execution_result)
++    monkeypatch.setattr(executor_module, "get_hand_executor", lambda: hand)
++    async def _fake_capture_failure_screenshot(*_args, **_kwargs):  # noqa: ANN002, ANN003
++        return None
++
++    monkeypatch.setattr(node, "_capture_failure_screenshot", _fake_capture_failure_screenshot)
++
++    async def _no_sleep(*_args, **_kwargs):  # noqa: ANN002, ANN003
++        return None
++
++    monkeypatch.setattr(executor_module.asyncio, "sleep", _no_sleep)
++
++    step = Step(
++        step_id="s-unified-event",
++        action="Extract",
++        capability="web.extract",
++        parameters={"instruction": "extract"},
++        max_retries=1,
++    )
++    plan = Plan(plan_id="p-unified-event", goal="Extract", steps=[step])
++    state = create_initial_state("sess-unified", "user-unified", "Extract", "job_apply")
++    state["task_status"] = TaskStatus.EXECUTING
++    state["plan"] = plan
++    state["plan_attempts"] = 1
++    state["max_plan_attempts"] = 1
++    state["current_observation"] = {"state": "ready", "page_url": "https://example.com"}
++
++    update = await node(state)
++
++    assert update["task_status"] == TaskStatus.FAILED
++    history = state["execution_history"]
++    assert history[-1].unified_failure_type is not None
++    assert history[-1].unified_failure_type.value == "external_block"
++
++    step_completed_events = [payload for event_type, payload in captured_events if str(event_type).endswith("BRAIN_STEP_COMPLETED")]
++    assert step_completed_events
++    assert step_completed_events[-1]["unified_failure_type"] == "external_block"
++
++    action_events = [p for p in captured_learning if p.get("type") == "action_correlation"]
++    assert action_events
++    assert action_events[-1]["result"]["unified_failure_type"] == "external_block"
++
++
++@pytest.mark.asyncio
++async def test_executor_additively_propagates_structural_fields_and_drift_to_history_and_learning(
++    monkeypatch: pytest.MonkeyPatch,
++) -> None:
++    async def _trust_ok(*_args, **_kwargs):  # noqa: ANN002, ANN003
++        return True, None
++
++    async def _no_policies(*_args, **_kwargs):  # noqa: ANN002, ANN003
++        return None
++
++    from aria.core.brain.structural_intelligence import extract_structure, observe  # noqa: PLC0415
++    from aria.core.trust.integration import TrustGate  # noqa: PLC0415
++    import aria.core.learning.lessons as lessons_module  # noqa: PLC0415
++
++    monkeypatch.setattr(TrustGate, "check_execution", _trust_ok)
++    node = ExecutorNode()
++    monkeypatch.setattr(node, "_evaluate_policies", _no_policies)
++    monkeypatch.setattr(executor_module, "get_hand", lambda: None)
++
++    captured_learning: list[dict] = []
++
++    def _append_learning_event(*, path, payload):  # noqa: ANN001
++        _ = path
++        captured_learning.append(dict(payload))
++
++    monkeypatch.setattr(lessons_module, "append_learning_event", _append_learning_event)
++
++    execution_result = ExecutionResult(
++        call_id="call-structural",
++        success=True,
++        status="completed",
++        result={
++            "offers": [
++                {"sku": "a", "price": 10, "seller": "S1"},
++                {"sku": "b", "price": 12, "seller": "S2"},
++            ],
++        },
++        observation={"visible_ui_refs": ["offers", "cta"]},
++    )
++    execution_result.mark_completed(success=True)
++    hand = _CaptureHandExecutor(execution_result)
++    monkeypatch.setattr(executor_module, "get_hand_executor", lambda: hand)
++
++    step = Step(
++        step_id="s-structural",
++        action="Extract",
++        capability="web.extract",
++        parameters={"instruction": "extract offers"},
++        max_retries=1,
++    )
++    plan = Plan(plan_id="p-structural", goal="Extract offers", steps=[step])
++
++    state = create_initial_state("sess-structural", "user-structural", "Extract offers", "job_apply")
++    state["task_status"] = TaskStatus.EXECUTING
++    state["plan"] = plan
++    state["current_observation"] = {"state": "ready", "page_url": "https://example.com"}
++    prev_raw = observe(
++        {
++            "capability": "web.extract",
++            "domain": "job_apply",
++            "success": True,
++            "result": {"offers": [{"sku": "a", "price": 10}]},
++            "observation": {"visible_ui_refs": ["offers"]},
++        }
++    )
++    prev_structure = extract_structure(prev_raw)
++    state["last_result"] = {"structure_representation": prev_structure.model_dump(mode="json")}
++
++    update = await node(state)
++
++    assert update["task_status"] == TaskStatus.COMPLETED
++    last_result = update["last_result"]
++    assert isinstance(last_result.get("structured_observation"), dict)
++    assert isinstance(last_result.get("structure_representation"), dict)
++    assert isinstance(last_result.get("inferred_schema"), dict)
++    assert isinstance(last_result.get("drift_report"), dict)
++    assert last_result["structured_observation"]["domain"] == "web"
++
++    history = state["execution_history"]
++    assert history[-1].result is not None
++    assert "structure_representation" in history[-1].result
++    assert history[-1].drift_report is not None
++    assert history[-1].drift_report.changed is True
++
++    action_events = [p for p in captured_learning if p.get("type") == "action_correlation"]
++    assert action_events
++    assert isinstance(action_events[-1]["result"]["data"].get("structured_observation"), dict)
++    assert isinstance(action_events[-1]["result"]["data"].get("drift_report"), dict)
++
++
++def test_append_learning_outcome_event_includes_structural_summary_fields(monkeypatch: pytest.MonkeyPatch) -> None:
++    import aria.core.learning.lessons as lessons_module  # noqa: PLC0415
++
++    captured: list[dict] = []
++
++    def _append_learning_event(*, path, payload):  # noqa: ANN001
++        _ = path
++        captured.append(dict(payload))
++
++    monkeypatch.setattr(lessons_module, "append_learning_event", _append_learning_event)
++    state = create_initial_state("sess-learn-struct", "user-learn-struct", "Goal", "generic")
++
++    ExecutorNode._append_learning_outcome_event(  # noqa: SLF001
++        state=state,
++        capability="brain.extract_and_persist_offers",
++        success=True,
++        error_text=None,
++        result_payload={
++            "unified_failure_type": "none",
++            "semantic_success": True,
++            "semantic_reason": None,
++            "structured_observation": {"domain": "web"},
++            "structure_representation": {"summary": {"top_affinity": "list"}},
++            "inferred_schema": {"domain_hints": ["list"]},
++            "drift_report": {"drift_kind": "none", "significance_score": 0.0},
++        },
++    )
++
++    assert captured
++    payload = captured[-1]
++    assert payload["type"] == "capability_outcome"
++    assert payload["structural_observation_domain"] == "web"
++    assert payload["structural_top_affinity"] == "list"
++    assert payload["structural_domain_hints"] == ["list"]
++    assert payload["structural_drift_kind"] == "none"
++    assert payload["structural_drift_significance"] == 0.0

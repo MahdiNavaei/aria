@@ -1,0 +1,36 @@
+{
+  "generated_utc": "2026-02-20T08:32:41Z",
+  "sessions": 25,
+  "terminal_count": 25,
+  "non_terminal_sessions": [],
+  "status_counts": {
+    "completed": 25
+  },
+  "message_counts": {
+    "phase2-conc-00": 4,
+    "phase2-conc-01": 4,
+    "phase2-conc-02": 4,
+    "phase2-conc-03": 4,
+    "phase2-conc-04": 4,
+    "phase2-conc-05": 4,
+    "phase2-conc-06": 4,
+    "phase2-conc-07": 4,
+    "phase2-conc-08": 4,
+    "phase2-conc-09": 4,
+    "phase2-conc-10": 4,
+    "phase2-conc-11": 4,
+    "phase2-conc-12": 4,
+    "phase2-conc-13": 4,
+    "phase2-conc-14": 4,
+    "phase2-conc-15": 4,
+    "phase2-conc-16": 4,
+    "phase2-conc-17": 4,
+    "phase2-conc-18": 4,
+    "phase2-conc-19": 4,
+    "phase2-conc-20": 4,
+    "phase2-conc-21": 4,
+    "phase2-conc-22": 4,
+    "phase2-conc-23": 4,
+    "phase2-conc-24": 4
+  }
+}

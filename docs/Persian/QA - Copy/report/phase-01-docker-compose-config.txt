@@ -1,0 +1,304 @@
+name: workfinder
+services:
+  qdrant:
+    container_name: aria-qdrant
+    environment:
+      API_HOST: 0.0.0.0
+      API_PORT: "8000"
+      ARIA_DEBUG: "true"
+      ARIA_ENV: development
+      ARIA_LOG_LEVEL: debug
+      EMBEDDING_DIMS: "1024"
+      EMBEDDING_MODEL: PartAI/Tooka-SBERT-V2-Large
+      KAFKA_BOOTSTRAP_SERVERS: localhost:9092
+      KAFKA_CONSUMER_GROUP: aria-dev
+      LLM_PROVIDER: ollama
+      OLLAMA_BASE_URL: http://localhost:11434
+      OLLAMA_MODEL_AUDIO: aria-audio
+      OLLAMA_MODEL_BRAIN: aria-brain
+      OLLAMA_MODEL_BRAIN_PERSIAN: aria-persian-chat
+      OLLAMA_MODEL_CODER: aria-coder
+      OLLAMA_MODEL_EYE: aria-eye
+      QDRANT__LOG_LEVEL: INFO
+      QDRANT__SERVICE__GRPC_PORT: "6334"
+      QDRANT_HOST: localhost
+      QDRANT_PORT: "6333"
+      REDIS_DB: "0"
+      REDIS_HOST: localhost
+      REDIS_PORT: "6379"
+      STT_MODEL: nezamisafa/whisper-persian-v4
+      TOGETHER_API_KEY: tgp_v1_Pfydr0wmr1d4sNcOCMFq5y1TYRltw7DjOM9KCkYD_tk
+      UI_HOST: 0.0.0.0
+      UI_PORT: "8501"
+    healthcheck:
+      test:
+        - CMD
+        - /qdrant/qdrant
+        - --version
+      timeout: 5s
+      interval: 10s
+      retries: 10
+      start_period: 20s
+    image: qdrant/qdrant:v1.7.4
+    networks:
+      aria-network: null
+    ports:
+      - mode: ingress
+        target: 6333
+        published: "6333"
+        protocol: tcp
+      - mode: ingress
+        target: 6334
+        published: "6334"
+        protocol: tcp
+    volumes:
+      - type: volume
+        source: qdrant-data
+        target: /qdrant/storage
+        volume: {}
+  redis:
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+    container_name: aria-redis
+    environment:
+      API_HOST: 0.0.0.0
+      API_PORT: "8000"
+      ARIA_DEBUG: "true"
+      ARIA_ENV: development
+      ARIA_LOG_LEVEL: debug
+      EMBEDDING_DIMS: "1024"
+      EMBEDDING_MODEL: PartAI/Tooka-SBERT-V2-Large
+      KAFKA_BOOTSTRAP_SERVERS: localhost:9092
+      KAFKA_CONSUMER_GROUP: aria-dev
+      LLM_PROVIDER: ollama
+      OLLAMA_BASE_URL: http://localhost:11434
+      OLLAMA_MODEL_AUDIO: aria-audio
+      OLLAMA_MODEL_BRAIN: aria-brain
+      OLLAMA_MODEL_BRAIN_PERSIAN: aria-persian-chat
+      OLLAMA_MODEL_CODER: aria-coder
+      OLLAMA_MODEL_EYE: aria-eye
+      QDRANT_HOST: localhost
+      QDRANT_PORT: "6333"
+      REDIS_DB: "0"
+      REDIS_HOST: localhost
+      REDIS_PORT: "6379"
+      STT_MODEL: nezamisafa/whisper-persian-v4
+      TOGETHER_API_KEY: tgp_v1_Pfydr0wmr1d4sNcOCMFq5y1TYRltw7DjOM9KCkYD_tk
+      UI_HOST: 0.0.0.0
+      UI_PORT: "8501"
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      timeout: 5s
+      interval: 10s
+      retries: 10
+      start_period: 10s
+    image: redis:7.2-alpine
+    networks:
+      aria-network: null
+    ports:
+      - mode: ingress
+        target: 6379
+        published: "6379"
+        protocol: tcp
+    volumes:
+      - type: volume
+        source: redis-data
+        target: /data
+        volume: {}
+  redisinsight:
+    container_name: aria-redisinsight
+    depends_on:
+      redis:
+        condition: service_healthy
+        required: true
+    environment:
+      API_HOST: 0.0.0.0
+      API_PORT: "8000"
+      ARIA_DEBUG: "true"
+      ARIA_ENV: development
+      ARIA_LOG_LEVEL: debug
+      EMBEDDING_DIMS: "1024"
+      EMBEDDING_MODEL: PartAI/Tooka-SBERT-V2-Large
+      KAFKA_BOOTSTRAP_SERVERS: localhost:9092
+      KAFKA_CONSUMER_GROUP: aria-dev
+      LLM_PROVIDER: ollama
+      OLLAMA_BASE_URL: http://localhost:11434
+      OLLAMA_MODEL_AUDIO: aria-audio
+      OLLAMA_MODEL_BRAIN: aria-brain
+      OLLAMA_MODEL_BRAIN_PERSIAN: aria-persian-chat
+      OLLAMA_MODEL_CODER: aria-coder
+      OLLAMA_MODEL_EYE: aria-eye
+      QDRANT_HOST: localhost
+      QDRANT_PORT: "6333"
+      REDIS_DB: "0"
+      REDIS_HOST: localhost
+      REDIS_PORT: "6379"
+      RI_LOG_LEVEL: debug
+      STT_MODEL: nezamisafa/whisper-persian-v4
+      TOGETHER_API_KEY: tgp_v1_Pfydr0wmr1d4sNcOCMFq5y1TYRltw7DjOM9KCkYD_tk
+      UI_HOST: 0.0.0.0
+      UI_PORT: "8501"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl -fsS http://localhost:5540/ > /dev/null
+      timeout: 5s
+      interval: 10s
+      retries: 10
+      start_period: 20s
+    image: redis/redisinsight:latest
+    networks:
+      aria-network: null
+    ports:
+      - mode: ingress
+        target: 5540
+        published: "5540"
+        protocol: tcp
+  redpanda:
+    command:
+      - redpanda
+      - start
+      - --smp
+      - "1"
+      - --memory
+      - 1G
+      - --overprovisioned
+      - --node-id
+      - "0"
+      - --check=false
+      - --kafka-addr
+      - PLAINTEXT://0.0.0.0:9092
+      - --advertise-kafka-addr
+      - PLAINTEXT://localhost:9092
+      - --rpc-addr
+      - 0.0.0.0:33145
+      - --advertise-rpc-addr
+      - redpanda:33145
+      - --schema-registry-addr
+      - 0.0.0.0:8081
+    container_name: aria-redpanda
+    environment:
+      API_HOST: 0.0.0.0
+      API_PORT: "8000"
+      ARIA_DEBUG: "true"
+      ARIA_ENV: development
+      ARIA_LOG_LEVEL: debug
+      EMBEDDING_DIMS: "1024"
+      EMBEDDING_MODEL: PartAI/Tooka-SBERT-V2-Large
+      KAFKA_BOOTSTRAP_SERVERS: localhost:9092
+      KAFKA_CONSUMER_GROUP: aria-dev
+      LLM_PROVIDER: ollama
+      OLLAMA_BASE_URL: http://localhost:11434
+      OLLAMA_MODEL_AUDIO: aria-audio
+      OLLAMA_MODEL_BRAIN: aria-brain
+      OLLAMA_MODEL_BRAIN_PERSIAN: aria-persian-chat
+      OLLAMA_MODEL_CODER: aria-coder
+      OLLAMA_MODEL_EYE: aria-eye
+      QDRANT_HOST: localhost
+      QDRANT_PORT: "6333"
+      REDIS_DB: "0"
+      REDIS_HOST: localhost
+      REDIS_PORT: "6379"
+      REDPANDA_LOG_LEVEL: info
+      STT_MODEL: nezamisafa/whisper-persian-v4
+      TOGETHER_API_KEY: tgp_v1_Pfydr0wmr1d4sNcOCMFq5y1TYRltw7DjOM9KCkYD_tk
+      UI_HOST: 0.0.0.0
+      UI_PORT: "8501"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - rpk cluster health --api-urls=localhost:9644 | grep -q Healthy
+      timeout: 5s
+      interval: 10s
+      retries: 10
+      start_period: 20s
+    image: redpandadata/redpanda:v24.1.1
+    networks:
+      aria-network: null
+    ports:
+      - mode: ingress
+        target: 9092
+        published: "9092"
+        protocol: tcp
+      - mode: ingress
+        target: 8081
+        published: "8081"
+        protocol: tcp
+      - mode: ingress
+        target: 9644
+        published: "9644"
+        protocol: tcp
+    volumes:
+      - type: volume
+        source: redpanda-data
+        target: /var/lib/redpanda/data
+        volume: {}
+  redpanda-console:
+    container_name: aria-redpanda-console
+    depends_on:
+      redpanda:
+        condition: service_healthy
+        required: true
+    environment:
+      API_HOST: 0.0.0.0
+      API_PORT: "8000"
+      ARIA_DEBUG: "true"
+      ARIA_ENV: development
+      ARIA_LOG_LEVEL: debug
+      CONSOLE_LOG_LEVEL: debug
+      EMBEDDING_DIMS: "1024"
+      EMBEDDING_MODEL: PartAI/Tooka-SBERT-V2-Large
+      KAFKA_BOOTSTRAP_SERVERS: localhost:9092
+      KAFKA_BROKERS: redpanda:9092
+      KAFKA_CONSUMER_GROUP: aria-dev
+      KAFKA_SCHEMAREGISTRY_ENABLED: "true"
+      KAFKA_SCHEMAREGISTRY_URLS: http://redpanda:8081
+      LLM_PROVIDER: ollama
+      OLLAMA_BASE_URL: http://localhost:11434
+      OLLAMA_MODEL_AUDIO: aria-audio
+      OLLAMA_MODEL_BRAIN: aria-brain
+      OLLAMA_MODEL_BRAIN_PERSIAN: aria-persian-chat
+      OLLAMA_MODEL_CODER: aria-coder
+      OLLAMA_MODEL_EYE: aria-eye
+      QDRANT_HOST: localhost
+      QDRANT_PORT: "6333"
+      REDIS_DB: "0"
+      REDIS_HOST: localhost
+      REDIS_PORT: "6379"
+      REDPANDA_ADMIN_API: redpanda:9644
+      STT_MODEL: nezamisafa/whisper-persian-v4
+      TOGETHER_API_KEY: tgp_v1_Pfydr0wmr1d4sNcOCMFq5y1TYRltw7DjOM9KCkYD_tk
+      UI_HOST: 0.0.0.0
+      UI_PORT: "8501"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl -fsS http://localhost:8080/ > /dev/null
+      timeout: 5s
+      interval: 10s
+      retries: 10
+      start_period: 20s
+    image: redpandadata/console:v2.4.0
+    networks:
+      aria-network: null
+    ports:
+      - mode: ingress
+        target: 8080
+        published: "8080"
+        protocol: tcp
+networks:
+  aria-network:
+    name: workfinder_aria-network
+    driver: bridge
+volumes:
+  qdrant-data:
+    name: workfinder_qdrant-data
+  redis-data:
+    name: workfinder_redis-data
+  redpanda-data:
+    name: workfinder_redpanda-data

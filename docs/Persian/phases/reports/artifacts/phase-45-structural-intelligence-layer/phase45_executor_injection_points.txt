@@ -1,0 +1,22 @@
+775:            execution_result = self._annotate_execution_result_structural_observation(
+790:            execution_result = self._annotate_execution_result_structure_representation(
+798:            execution_result = self._annotate_execution_result_inferred_schema(
+801:            execution_result = self._annotate_execution_result_drift_report(
+820:            result.data = self._merge_semantic_fields_into_payload(
+1249:            semantic_result = self._annotate_execution_result_structural_observation(
+1261:            semantic_result = self._annotate_execution_result_structure_representation(
+1269:            semantic_result = self._annotate_execution_result_inferred_schema(
+1272:            semantic_result = self._annotate_execution_result_drift_report(
+1278:                result_data = self._merge_semantic_fields_into_payload(
+1306:            failed_brain_result = self._annotate_execution_result_structural_observation(
+1318:            failed_brain_result = self._annotate_execution_result_structure_representation(
+1326:            failed_brain_result = self._annotate_execution_result_inferred_schema(
+1329:            failed_brain_result = self._annotate_execution_result_drift_report(
+1968:        synthetic_result = self._annotate_execution_result_structural_observation(
+1980:        synthetic_result = self._annotate_execution_result_structure_representation(
+1988:        synthetic_result = self._annotate_execution_result_inferred_schema(
+2073:    def _annotate_execution_result_structural_observation(
+2107:    def _annotate_execution_result_structure_representation(
+2122:    def _annotate_execution_result_inferred_schema(
+2147:    def _annotate_execution_result_drift_report(
+2312:    def _merge_semantic_fields_into_payload(

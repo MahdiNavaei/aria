@@ -1,0 +1,30 @@
+# Phase55 touched_files.txt
+
+## scope_files
+- src/aria/core/observation/__init__.py | tracked=no | status=??
+- src/aria/core/observation/observation_bundle_models.py | tracked=no | status=??
+- src/aria/core/observation/observation_channels.py | tracked=no | status=??
+- src/aria/core/observation/observation_fabric_config.py | tracked=no | status=??
+- src/aria/core/observation/observation_fabric_engine.py | tracked=no | status=??
+- src/aria/core/observation/observation_integration_helpers.py | tracked=no | status=??
+- src/aria/core/observation/observation_normalization.py | tracked=no | status=??
+- src/aria/core/observation/observation_normalization_helpers.py | tracked=no | status=??
+- src/aria/core/observation/observation_redaction.py | tracked=no | status=??
+- src/aria/core/observation/observation_serialization.py | tracked=no | status=??
+- src/aria/core/observation/observation_stability.py | tracked=no | status=??
+- src/aria/core/brain/nodes/planner.py | tracked=yes | status= M
+- src/aria/core/brain/nodes/executor.py | tracked=yes | status= M
+- src/aria/core/brain/state_sufficiency_engine.py | tracked=no | status=??
+- src/aria/core/brain/state.py | tracked=yes | status= M
+- src/aria/core/schemas/execution.py | tracked=yes | status= M
+- tests/unit/core/observation/test_observation_fabric_config_phase55.py | tracked=no | status=??
+- tests/unit/core/observation/test_observation_bundle_models_phase55.py | tracked=no | status=??
+- tests/unit/core/observation/test_observation_normalization_phase55.py | tracked=no | status=??
+- tests/unit/core/observation/test_observation_serialization_phase55.py | tracked=no | status=??
+- tests/unit/core/observation/test_observation_stability_phase55.py | tracked=no | status=??
+- tests/unit/core/observation/test_observation_redaction_phase55.py | tracked=no | status=??
+- tests/unit/core/observation/test_observation_fabric_engine_phase55.py | tracked=no | status=??
+- tests/unit/core/brain/test_phase55_observation_phase54_handshake.py | tracked=no | status=??
+- tests/unit/core/brain/test_planner_observation_fabric_phase55.py | tracked=no | status=??
+- tests/unit/core/brain/test_executor_observation_fabric_phase55.py | tracked=no | status=??
+- tests/unit/core/hand/test_contracts_observation_fabric_phase55.py | tracked=no | status=??

@@ -1,0 +1,7 @@
+tests/unit/core/brain/test_planner_hierarchical_phase49.py:18:async def test_planner_hierarchical_disabled_preserves_plan(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/unit/core/brain/test_planner_hierarchical_phase49.py:37:async def test_planner_hierarchical_active_records_levels_and_api(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/unit/core/brain/test_simulation_divergence_recovery_phase49.py:11:def test_divergence_evaluator_detects_confident_mismatch() -> None:
+tests/unit/core/hand/test_contracts_hierarchical_phase49.py:8:def test_build_execution_result_from_capability_result_preserves_phase49_hierarchical_defaults() -> None:
+tests/unit/core/brain/test_executor_hierarchical_phase49.py:31:async def test_executor_phase49_attaches_hierarchy_and_divergence_summaries(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/unit/core/brain/test_hierarchical_long_horizon_planner_phase49.py:26:def test_hierarchical_planner_disabled_preserves_plan() -> None:
+tests/unit/core/brain/test_hierarchical_long_horizon_planner_phase49.py:34:def test_hierarchical_planner_builds_levels_and_score_propagation_deterministically() -> None:

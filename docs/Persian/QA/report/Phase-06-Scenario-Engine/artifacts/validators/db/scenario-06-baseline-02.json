@@ -1,0 +1,19 @@
+{
+  "details": {
+    "snapshot": {
+      "artifacts": [
+        "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-06/baseline-02/runtime_output/teacher_judge_audit.json"
+      ],
+      "judge_reviewed_count": 3,
+      "run_id": "scenario-06-baseline-02",
+      "status": "completed",
+      "teacher_invoked_count": 3,
+      "tenant_id": "tenant-default",
+      "terminal_reason": "governance_verified",
+      "updated_at": "2026-02-23T19:32:15.973696+00:00"
+    }
+  },
+  "failures": [],
+  "name": "db",
+  "passed": true
+}

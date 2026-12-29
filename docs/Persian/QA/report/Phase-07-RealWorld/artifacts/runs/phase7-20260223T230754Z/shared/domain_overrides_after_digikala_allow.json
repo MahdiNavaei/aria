@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "allow_domains": [
+    "digikala.com"
+  ],
+  "block_domains": [],
+  "audit_log": [
+    {
+      "ts": "2026-02-24T00:42:53.973887+00:00",
+      "decision": "allow",
+      "domain": "digikala.com",
+      "source": "phase7_scenario2_rerun",
+      "session_id": "",
+      "request_id": ""
+    }
+  ],
+  "updated_at": "2026-02-24T00:42:53.973871+00:00"
+}

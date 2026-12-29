@@ -1,0 +1,13 @@
+flowchart LR
+  User[User/UI] --> API[ARIA API]
+  API --> WS[WebSocket Gateway]
+  API --> HITL[HITL Routes + Timeout Worker]
+  API --> Brain[Brain Planner/Reasoner]
+  Brain --> Hand[Hand Executor + Sandbox + Policy Wall]
+  Brain --> Eye[Eye/Web Observation]
+  Hand --> MCP[MCP Runtime/Sandbox]
+  API --> Redis[(Redis State Store)]
+  API --> Kafka[(Kafka Event Fabric)]
+  Brain --> Learning[Teacher/Judge + Learning Pipeline]
+  Learning --> Artifacts[(Learning Artifacts)]
+  Eye -->|untrusted content| Brain

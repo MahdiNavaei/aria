@@ -1,0 +1,53 @@
+{
+  "reconstruction_status": "partial",
+  "candidate_set_complete": false,
+  "selection_time_candidate_list_persisted": false,
+  "runtime_query": {
+    "target_product_constant": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام",
+    "bridge_derived_query": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام",
+    "matches_target_constant": true
+  },
+  "observed_candidates": [
+    {
+      "label": "selected_candidate_current_run",
+      "source": "scenario2_web_agent_bridge_overrides.json + final_state bridge_meta",
+      "url": "https://www.digikala.com/product/dkp-17580036/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B4%DB%8C%D8%A7%D8%A6%D9%88%D9%85%DB%8C-%D9%85%D8%AF%D9%84-redmi-note-14-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA",
+      "decoded_path": "/product/dkp-17580036/گوشی-موبایل-شیائومی-مدل-redmi-note-14-4g-دو-سیم-کارت-ظرفیت-256-گیگابایت-و-رم-8-گیگابایت",
+      "ui_position": null,
+      "candidate_link_text": null,
+      "manual_match_label": "wrong_target_redmi_xiaomi",
+      "proven_present_in_current_run_candidate_set": true
+    },
+    {
+      "label": "expected_samsung_candidate_historical_proxy",
+      "source": "agent_learning_events.jsonl historical same-scenario run",
+      "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%D8%A7%D8%B1%DA%98%D8%B1-25-%D9%88%D8%A7%D8%AA-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF/",
+      "decoded_path": "/product/dkp-20519609/گوشی-موبایل-سامسونگ-مدل-galaxy-a17-4g-دو-سیم-کارت-ظرفیت-256-گیگابایت-و-رم-8-گیگابایت-ویتنام-به-همراه-شارژر-25-وات-سامسونگ/",
+      "ui_position": null,
+      "candidate_link_text": null,
+      "manual_match_label": "expected_target_samsung_a17_256_8_vietnam",
+      "proven_present_in_current_run_candidate_set": null
+    }
+  ],
+  "historical_variability": {
+    "total_historical_web_agent_attempts_with_url": 6,
+    "samsung_url_count": 3,
+    "redmi_url_count": 2,
+    "samsung_example_lines": [
+      8,
+      9,
+      9
+    ],
+    "redmi_example_lines": [
+      10,
+      10
+    ]
+  },
+  "missing_direct_evidence": [
+    {
+      "artifact": "d:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\runtime\\scenario2_web_agent_bridge_overrides.json",
+      "missing_field": "snapshot_after_search.links[] (raw candidate list)",
+      "impact": "Cannot prove Samsung presence/absence in current-run candidate set at selection time"
+    }
+  ]
+}

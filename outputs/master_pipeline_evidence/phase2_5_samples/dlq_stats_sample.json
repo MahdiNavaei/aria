@@ -1,0 +1,21 @@
+{
+  "pass": true,
+  "records": 3,
+  "groups": 2,
+  "top": [
+    {
+      "fingerprint": "fp-same",
+      "reason_code": "timeout",
+      "failure_class": "TIMEOUT",
+      "count": 2,
+      "sample_event_id": null
+    },
+    {
+      "fingerprint": "fp-other",
+      "reason_code": "invalid_envelope",
+      "failure_class": "VALIDATION",
+      "count": 1,
+      "sample_event_id": null
+    }
+  ]
+}

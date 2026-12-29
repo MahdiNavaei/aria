@@ -1,0 +1,5 @@
+File | Report Claim | GitTracked | In Exported patch/stat | Audit Classification | Evidence
+--- | --- | --- | --- | --- | ---
+src/aria/core/brain/policy_learning_config.py | listed as production update | no | no | mixed: likely changed in Phase 51.2 but file is untracked (git patch export cannot represent it) | phase51_2_true_changed_files.txt (GitTracked=no), scoped status ??, report line refs point into file
+src/aria/core/brain/policy_learning_engine.py | listed as production update | no | no | mixed: likely changed in Phase 51.2 but file is untracked (git patch export cannot represent it) | phase51_2_true_changed_files.txt (GitTracked=no), scoped status ??, report line refs point into file
+src/aria/core/brain/nodes/executor.py | listed as production update | yes | yes | changed in this turn (git-visible tracked delta) | git_diff_stat_phase51_2.txt + patch header + scoped git diff name-only

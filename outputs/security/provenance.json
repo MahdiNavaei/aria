@@ -1,0 +1,33 @@
+{
+  "_type": "https://in-toto.io/Statement/v0.1",
+  "subject": [
+    {
+      "name": "aria",
+      "digest": {
+        "sha1": "dc49127aa53be7f8a7a14dbba00d931509e53491"
+      }
+    }
+  ],
+  "predicateType": "https://slsa.dev/provenance/v1",
+  "predicate": {
+    "builder": {
+      "id": "aria.phase4.local"
+    },
+    "buildType": "aria.phase4.security",
+    "invocation": {
+      "configSource": {
+        "uri": "git+local",
+        "digest": {
+          "sha1": "dc49127aa53be7f8a7a14dbba00d931509e53491"
+        }
+      },
+      "parameters": {
+        "python": "3.13.10"
+      }
+    },
+    "metadata": {
+      "buildStartedOn": "2026-02-28T04:19:14.260980+00:00",
+      "buildFinishedOn": "2026-02-28T04:19:14.260991+00:00"
+    }
+  }
+}

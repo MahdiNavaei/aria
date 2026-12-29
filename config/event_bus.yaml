@@ -1,0 +1,6 @@
+event_bus:
+  backend: "kafka"
+  redis_stream: "aria.events"
+  redis_group: "aria-consumer"
+  redis_consumer: "aria"
+  dlq_stream: "aria.events.dlq"

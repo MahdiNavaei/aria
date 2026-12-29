@@ -1,0 +1,6 @@
+{
+  "acks": "all",
+  "enable_idempotence": true,
+  "publish_retry_default": 3,
+  "source": "src/aria/adapters/kafka/event_bus.py::EventBus.connect/publish_to_topic"
+}

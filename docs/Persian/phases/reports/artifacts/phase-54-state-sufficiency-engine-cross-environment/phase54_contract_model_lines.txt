@@ -1,0 +1,2 @@
+src/aria/core/schemas/execution.py:414:    state_sufficiency_summary: dict[str, Any] | None = None
+src/aria/core/brain/state.py:124:    state_sufficiency_summary: dict[str, Any] | None = None

@@ -1,0 +1,43 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - link "Indeed Home" [ref=e4] [cursor=pointer]:
+        - /url: https://www.indeed.com/
+        - img "Indeed logo" [ref=e5]
+      - list [ref=e6]:
+        - listitem [ref=e7]:
+          - link "Find jobs" [ref=e8] [cursor=pointer]:
+            - /url: https://www.indeed.com/
+        - listitem [ref=e9]:
+          - link "Company Reviews" [ref=e10] [cursor=pointer]:
+            - /url: https://www.indeed.com/companies
+        - listitem [ref=e11]:
+          - link "Find salaries" [ref=e12] [cursor=pointer]:
+            - /url: https://www.indeed.com/career/salaries
+    - list [ref=e14]:
+      - listitem [ref=e15]:
+        - link "Upload your resume" [ref=e16] [cursor=pointer]:
+          - /url: https://www.indeed.com/promo/resume
+      - listitem [ref=e17]:
+        - link "Sign in" [ref=e18] [cursor=pointer]:
+          - /url: https://secure.indeed.com/account/login?hl=en_US&co=US&continue=https%3A%2F%2Fwww.indeed.com
+      - listitem [ref=e19]:
+        - link "Employers / Post Job" [ref=e20] [cursor=pointer]:
+          - /url: https://www.indeed.com/hire?co=US&hl=en&ikw=gnav-header-hire&isid=employerlink-US
+  - main [ref=e21]:
+    - heading "Request Blocked" [level=1] [ref=e22]
+    - paragraph [ref=e23]:
+      - text: "You have been blocked. If you believe this in error, please go to support.indeed.com and reference the following information:"
+      - text: Your Ray ID for this request is 9d2a1cc7785d2115
+      - text: Your current IP for this request is 205.252.135.97
+    - link "Return home →" [ref=e24] [cursor=pointer]:
+      - /url: https://www.indeed.com/
+      - text: Return home
+      - generic [ref=e25]: →
+    - paragraph [ref=e26]:
+      - link "Troubleshooting Cloudflare Errors" [ref=e27] [cursor=pointer]:
+        - /url: https://support.indeed.com/hc/en-us/articles/33465379855501-Troubleshooting-Cloudflare-Errors
+    - paragraph [ref=e28]:
+      - text: Need more help?
+      - link "Contact us" [ref=e29] [cursor=pointer]:
+        - /url: https://www.indeed.com/support/contact

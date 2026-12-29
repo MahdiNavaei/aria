@@ -1,0 +1,67 @@
+[
+  {
+    "Name": "aria-redpanda",
+    "Running": true,
+    "Status": "running",
+    "Health": "healthy",
+    "RestartPolicy": "unless-stopped",
+    "User": "redpanda",
+    "Privileged": false,
+    "ReadonlyRootfs": false,
+    "MemoryLimitBytes": 2147483648,
+    "NanoCpus": 2000000000,
+    "NoNewPrivileges": "no-new-privileges:true"
+  },
+  {
+    "Name": "aria-redpanda-console",
+    "Running": true,
+    "Status": "running",
+    "Health": "healthy",
+    "RestartPolicy": "unless-stopped",
+    "User": "redpandaconsole:redpandaconsole",
+    "Privileged": false,
+    "ReadonlyRootfs": false,
+    "MemoryLimitBytes": 536870912,
+    "NanoCpus": 1000000000,
+    "NoNewPrivileges": "no-new-privileges:true"
+  },
+  {
+    "Name": "aria-redis",
+    "Running": true,
+    "Status": "running",
+    "Health": "healthy",
+    "RestartPolicy": "unless-stopped",
+    "User": "",
+    "Privileged": false,
+    "ReadonlyRootfs": false,
+    "MemoryLimitBytes": 536870912,
+    "NanoCpus": 1000000000,
+    "NoNewPrivileges": "no-new-privileges:true"
+  },
+  {
+    "Name": "aria-redisinsight",
+    "Running": true,
+    "Status": "running",
+    "Health": "healthy",
+    "RestartPolicy": "unless-stopped",
+    "User": "node",
+    "Privileged": false,
+    "ReadonlyRootfs": false,
+    "MemoryLimitBytes": 536870912,
+    "NanoCpus": 1000000000,
+    "NoNewPrivileges": "no-new-privileges:true"
+  },
+  {
+    "Name": "aria-qdrant",
+    "Running": true,
+    "Status": "running",
+    "Health": "healthy",
+    "RestartPolicy": "unless-stopped",
+    "User": "0:0",
+    "Privileged": false,
+    "ReadonlyRootfs": false,
+    "MemoryLimitBytes": 1073741824,
+    "NanoCpus": 2000000000,
+    "NoNewPrivileges": "no-new-privileges:true"
+  }
+]

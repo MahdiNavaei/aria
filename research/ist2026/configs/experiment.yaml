@@ -1,0 +1,5 @@
+experiment_id: ist2026-local-v1
+repeats: 3
+sandbox_only: true
+max_steps: 1
+timeout_seconds: 45

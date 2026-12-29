@@ -1,0 +1,38 @@
+id: desktop_excel_write_v1
+version: "1.0.1"
+min_compatible_version: "1.0.0"
+domain: desktop
+description: Write one row in Excel and save workbook
+tags:
+  - smoke
+  - desktop
+teacher_approved: true
+teacher_feedback_id: fb_desktop_001
+approved_at: "2026-02-05T10:20:00Z"
+approved_by: teacher
+timeout_seconds: 150
+allow_partial_success: false
+steps:
+  - step_index: 0
+    capability: desktop.launch_app
+    parameters:
+      app: excel
+    expected_success: true
+  - step_index: 1
+    capability: desktop.type
+    parameters:
+      text: Candidate,Status
+    expected_success: true
+  - step_index: 2
+    capability: desktop.hotkey
+    parameters:
+      keys:
+        - ctrl
+        - s
+    expected_success: true
+expected_outcomes:
+  - outcome_type: action_performed
+    description: Workbook save command executed
+    verification_key: expected.save_invoked
+    expected_value: true
+    exact_match: true

@@ -1,0 +1,16 @@
+{
+  "source": "phase8+phase9_assets",
+  "generated_at": "2026-02-22T00:00:00Z",
+  "required_signals": {
+    "kafka_lag": true,
+    "retry_tier_depth": true,
+    "dlq_spikes": true,
+    "redis_contention": true,
+    "hitl_pending_timeouts": true,
+    "teacher_judge_latency_cost": true
+  },
+  "refs": [
+    "observability/evidence/phase8/sample_metrics_snapshot.json",
+    "Docs/product/golden_path_telemetry.md"
+  ]
+}

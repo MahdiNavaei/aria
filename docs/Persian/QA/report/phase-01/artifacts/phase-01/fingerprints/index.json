@@ -1,0 +1,83 @@
+{
+  "generated_at": "2026-02-22T14:03:20+00:00",
+  "overall_pass": true,
+  "scenario_count": 5,
+  "scenarios": [
+    {
+      "all_assertions_passed": true,
+      "canonical_scope": "full_lifecycle",
+      "fingerprint_hash": "1ab4f49139bec494f3d14fb288e3bc38c2b8c5cfdc71ac2b07e921a160958e4b",
+      "lifecycle_validation": "full lifecycle canonicalized in this fingerprint",
+      "ordered_event_types": [
+        "session.started",
+        "assistant.message",
+        "session.ended"
+      ],
+      "ordered_state_transitions": [
+        "pending",
+        "completed"
+      ],
+      "scenario": "respond_only_success"
+    },
+    {
+      "all_assertions_passed": true,
+      "canonical_scope": "full_lifecycle",
+      "fingerprint_hash": "e20ee89c1a9e4cd66a7f6b16fab0c8f7c74c540fd25c3548de0b59e70163efee",
+      "lifecycle_validation": "full lifecycle canonicalized in this fingerprint",
+      "ordered_event_types": [
+        "session.started",
+        "session.ended"
+      ],
+      "ordered_state_transitions": [
+        "pending",
+        "failed"
+      ],
+      "scenario": "execution_error"
+    },
+    {
+      "all_assertions_passed": true,
+      "canonical_scope": "hitl_subsequence",
+      "fingerprint_hash": "248ec59dc0c36a1788c5127c3bfbbe1b531383c17c7eb797fb0ca7b7fbc2321b",
+      "lifecycle_validation": "HITL sub-sequence canonicalized here; full lifecycle validated in tests/integration/qa_phase1/test_phase01_lifecycle_invariants.py and tests/integration/qa_phase1/test_phase01_hitl_race_matrix.py",
+      "ordered_event_types": [
+        "hitl.pending",
+        "human.feedback.received"
+      ],
+      "ordered_state_transitions": [
+        "waiting_human",
+        "executing"
+      ],
+      "scenario": "hitl_approve"
+    },
+    {
+      "all_assertions_passed": true,
+      "canonical_scope": "hitl_subsequence",
+      "fingerprint_hash": "c564c4e750fab9a559395c6fc1dbb54a01f4e341336b4172d89b885168fb33af",
+      "lifecycle_validation": "HITL sub-sequence canonicalized here; full lifecycle validated in tests/integration/qa_phase1/test_phase01_lifecycle_invariants.py and tests/integration/qa_phase1/test_phase01_hitl_race_matrix.py",
+      "ordered_event_types": [
+        "hitl.pending",
+        "human.feedback.received"
+      ],
+      "ordered_state_transitions": [
+        "waiting_human",
+        "cancelled"
+      ],
+      "scenario": "hitl_reject"
+    },
+    {
+      "all_assertions_passed": true,
+      "canonical_scope": "hitl_subsequence",
+      "fingerprint_hash": "7fb25e72d8014d8751c3e27ba868e282c896106593c78817ca42d14d04657808",
+      "lifecycle_validation": "HITL sub-sequence canonicalized here; full lifecycle validated in tests/integration/qa_phase1/test_phase01_lifecycle_invariants.py and tests/integration/qa_phase1/test_phase01_hitl_race_matrix.py",
+      "ordered_event_types": [
+        "hitl.pending",
+        "hitl.expired"
+      ],
+      "ordered_state_transitions": [
+        "waiting_human",
+        "failed"
+      ],
+      "scenario": "hitl_expire"
+    }
+  ]
+}

@@ -1,0 +1,2371 @@
+{
+  "cli_tool_settle": {
+    "attempt_index": 0,
+    "bundle_fingerprint": "8c6e5aaf3776ff98e2865a38",
+    "bundle_id": "obs_8c6e5aaf3776ff98e2865a38",
+    "capture_policy_fingerprint": "27990f3c3d9570eeb187546b",
+    "capture_sequence_index": 3,
+    "capture_timestamp": "2026-02-25T14:55:24.037840Z",
+    "channels": [
+      {
+        "channel_fingerprint": "6a5730086b70254dea45ff63",
+        "channel_type": "cli_process_state",
+        "metadata": {
+          "environment_family": "tool"
+        },
+        "omitted_sections": [],
+        "signals": [
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "exit_code",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "cli_process_state",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "int"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "exit_code_present",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "cli_process_state",
+            "stability_class": "unknown",
+            "value": false,
+            "value_type": "bool"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "connector_status",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "cli_process_state",
+            "stability_class": "unknown",
+            "value": "running",
+            "value_type": "str"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "connector_status_terminal",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "cli_process_state",
+            "stability_class": "unknown",
+            "value": false,
+            "value_type": "bool"
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "channel_fingerprint": "593fe79709d66117a7d108bf",
+        "channel_type": "cli_output_state",
+        "metadata": {
+          "environment_family": "tool"
+        },
+        "omitted_sections": [],
+        "signals": [
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "stdout_stable",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "cli_output_state",
+            "stability_class": "unknown",
+            "value": false,
+            "value_type": "bool"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "stdout_hash",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "cli_output_state",
+            "stability_class": "unknown",
+            "value": "h1",
+            "value_type": "str"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "previous_stdout_hash",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "cli_output_state",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "null"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "line_count",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "cli_output_state",
+            "stability_class": "unknown",
+            "value": 12,
+            "value_type": "float"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "artifact_hash_present",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "cli_output_state",
+            "stability_class": "unknown",
+            "value": false,
+            "value_type": "bool"
+          }
+        ],
+        "truncated": false
+      }
+    ],
+    "compact_summary": {
+      "bundle_fingerprint": "8c6e5aaf3776ff98e2865a38",
+      "bundle_id": "obs_8c6e5aaf3776ff98e2865a38",
+      "capture": {
+        "attempt_index": 0,
+        "capture_sequence_index": 3,
+        "capture_timestamp": "2026-02-25T14:55:24.037840+00:00",
+        "repeated_capture_used": true
+      },
+      "capture_policy_fingerprint": "27990f3c3d9570eeb187546b",
+      "channel_count": 2,
+      "channel_set": [
+        "cli_process_state",
+        "cli_output_state"
+      ],
+      "channels": [
+        {
+          "channel_fingerprint": "6a5730086b70254dea45ff63",
+          "channel_type": "cli_process_state",
+          "signal_count": 4,
+          "signals": {
+            "connector_status": "running",
+            "connector_status_terminal": false,
+            "exit_code": null,
+            "exit_code_present": false
+          },
+          "truncated": false
+        },
+        {
+          "channel_fingerprint": "593fe79709d66117a7d108bf",
+          "channel_type": "cli_output_state",
+          "signal_count": 5,
+          "signals": {
+            "artifact_hash_present": false,
+            "line_count": 12,
+            "previous_stdout_hash": null,
+            "stdout_hash": "h1",
+            "stdout_stable": false
+          },
+          "truncated": false
+        }
+      ],
+      "enabled": true,
+      "engine_version": "phase55.observation_fabric_engine.v1",
+      "environment_family": "tool",
+      "redaction_mode": "standard",
+      "rollout_mode": "advisory",
+      "signal_values": {
+        "artifact_hash_present": false,
+        "connector_status": "running",
+        "connector_status_terminal": false,
+        "exit_code": null,
+        "exit_code_present": false,
+        "line_count": 12,
+        "previous_stdout_hash": null,
+        "stdout_hash": "h1",
+        "stdout_stable": false
+      },
+      "stability": {
+        "changed_keys": [
+          "connector_status",
+          "exit_code",
+          "stdout_hash"
+        ],
+        "comparison_fingerprint": "1b576226c4027fe2226cda64",
+        "consistency_score": 0.0,
+        "convergence_verdict": "unstable",
+        "repeated_capture_count": 2,
+        "stabilization_window_ms": 0,
+        "stable_keys": [],
+        "unstable_keys": [
+          "connector_status",
+          "exit_code",
+          "stdout_hash"
+        ]
+      },
+      "summary_compaction": {
+        "max_bytes": 1800,
+        "serialized_bytes": 1710,
+        "truncated": false,
+        "truncated_fields": []
+      },
+      "summary_fingerprint": "ab238a5be29c70f1cc728220",
+      "summary_schema_version": "phase55.observation_fabric.summary.v1",
+      "truncation": {
+        "channel_cap": 8,
+        "payload_max_bytes": 1800,
+        "signal_cap": 12
+      }
+    },
+    "environment_family": "tool",
+    "omitted_sections": [],
+    "redaction_mode": "standard",
+    "schema_version": "phase55.observation_bundle.v1",
+    "source_context": {},
+    "stability_metadata": {
+      "changed_keys": [
+        "connector_status",
+        "exit_code",
+        "stdout_hash"
+      ],
+      "comparison_fingerprint": "1b576226c4027fe2226cda64",
+      "consistency_score": 0.0,
+      "convergence_verdict": "unstable",
+      "repeated_capture_count": 2,
+      "stabilization_window_ms": 0,
+      "stable_keys": [],
+      "unstable_keys": [
+        "connector_status",
+        "exit_code",
+        "stdout_hash"
+      ]
+    },
+    "truncation": {
+      "channel_cap": 8,
+      "payload_max_bytes": 1800,
+      "signal_cap": 12
+    },
+    "verbose_diagnostics": {
+      "attempt_index": 0,
+      "bundle_fingerprint": "8c6e5aaf3776ff98e2865a38",
+      "bundle_id": "obs_8c6e5aaf3776ff98e2865a38",
+      "capture_policy_fingerprint": "27990f3c3d9570eeb187546b",
+      "capture_sequence_index": 3,
+      "capture_timestamp": "2026-02-25T14:55:24.037840Z",
+      "channels": [
+        {
+          "channel_fingerprint": "6a5730086b70254dea45ff63",
+          "channel_type": "cli_process_state",
+          "metadata": {
+            "environment_family": "tool"
+          },
+          "omitted_sections": [],
+          "signals": [
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "exit_code",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "cli_process_state",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "int"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "exit_code_present",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "cli_process_state",
+              "stability_class": "unknown",
+              "value": false,
+              "value_type": "bool"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "connector_status",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "cli_process_state",
+              "stability_class": "unknown",
+              "value": "running",
+              "value_type": "str"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "connector_status_terminal",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "cli_process_state",
+              "stability_class": "unknown",
+              "value": false,
+              "value_type": "bool"
+            }
+          ],
+          "truncated": false
+        },
+        {
+          "channel_fingerprint": "593fe79709d66117a7d108bf",
+          "channel_type": "cli_output_state",
+          "metadata": {
+            "environment_family": "tool"
+          },
+          "omitted_sections": [],
+          "signals": [
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "stdout_stable",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "cli_output_state",
+              "stability_class": "unknown",
+              "value": false,
+              "value_type": "bool"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "stdout_hash",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "cli_output_state",
+              "stability_class": "unknown",
+              "value": "h1",
+              "value_type": "str"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "previous_stdout_hash",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "cli_output_state",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "null"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "line_count",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "cli_output_state",
+              "stability_class": "unknown",
+              "value": 12,
+              "value_type": "float"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "artifact_hash_present",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "cli_output_state",
+              "stability_class": "unknown",
+              "value": false,
+              "value_type": "bool"
+            }
+          ],
+          "truncated": false
+        }
+      ],
+      "compact_summary": null,
+      "engine_version": "phase55.observation_fabric_engine.v1",
+      "environment_family": "tool",
+      "omitted_sections": [],
+      "redaction_mode": "standard",
+      "schema_version": "phase55.observation_bundle.v1",
+      "source_context": {},
+      "stability_metadata": {
+        "changed_keys": [
+          "connector_status",
+          "exit_code",
+          "stdout_hash"
+        ],
+        "comparison_fingerprint": "1b576226c4027fe2226cda64",
+        "consistency_score": 0.0,
+        "convergence_verdict": "unstable",
+        "repeated_capture_count": 2,
+        "stabilization_window_ms": 0,
+        "stable_keys": [],
+        "unstable_keys": [
+          "connector_status",
+          "exit_code",
+          "stdout_hash"
+        ]
+      },
+      "summary_schema_version": "phase55.observation_fabric.summary.v1",
+      "truncation": {
+        "channel_cap": 8,
+        "payload_max_bytes": 1800,
+        "signal_cap": 12
+      },
+      "verbose_diagnostics": null
+    }
+  },
+  "desktop_unstable_to_stable": {
+    "attempt_index": 0,
+    "bundle_fingerprint": "4d8d1bf98be3e5b95ceea10c",
+    "bundle_id": "obs_4d8d1bf98be3e5b95ceea10c",
+    "capture_policy_fingerprint": "27990f3c3d9570eeb187546b",
+    "capture_sequence_index": 4,
+    "capture_timestamp": "2026-02-25T14:55:24.038487Z",
+    "channels": [
+      {
+        "channel_fingerprint": "75618c20aa419fe1af95bf60",
+        "channel_type": "desktop_window_state",
+        "metadata": {
+          "environment_family": "desktop"
+        },
+        "omitted_sections": [],
+        "signals": [
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "window_visible",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "desktop_window_state",
+            "stability_class": "unknown",
+            "value": true,
+            "value_type": "bool"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "window_focus",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "desktop_window_state",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "null"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "process_busy",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "desktop_window_state",
+            "stability_class": "unknown",
+            "value": true,
+            "value_type": "bool"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "window_title",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "desktop_window_state",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "null"
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "channel_fingerprint": "85c4ca8baf28d9115ad29402",
+        "channel_type": "desktop_ui_state",
+        "metadata": {
+          "environment_family": "desktop"
+        },
+        "omitted_sections": [],
+        "signals": [
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "control_tree_count",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "desktop_ui_state",
+            "stability_class": "unknown",
+            "value": 2,
+            "value_type": "float"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "dialog_visible",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "desktop_ui_state",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "null"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "controls_enabled",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "desktop_ui_state",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "null"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "observation_age_ms",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "desktop_ui_state",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "float"
+          }
+        ],
+        "truncated": false
+      }
+    ],
+    "compact_summary": {
+      "bundle_fingerprint": "4d8d1bf98be3e5b95ceea10c",
+      "bundle_id": "obs_4d8d1bf98be3e5b95ceea10c",
+      "capture": {
+        "attempt_index": 0,
+        "capture_sequence_index": 4,
+        "capture_timestamp": "2026-02-25T14:55:24.038487+00:00",
+        "repeated_capture_used": true
+      },
+      "capture_policy_fingerprint": "27990f3c3d9570eeb187546b",
+      "channel_count": 2,
+      "channel_set": [
+        "desktop_window_state",
+        "desktop_ui_state"
+      ],
+      "channels": [
+        {
+          "channel_fingerprint": "75618c20aa419fe1af95bf60",
+          "channel_type": "desktop_window_state",
+          "signal_count": 4,
+          "signals": {
+            "process_busy": true,
+            "window_focus": null,
+            "window_title": null,
+            "window_visible": true
+          },
+          "truncated": false
+        },
+        {
+          "channel_fingerprint": "85c4ca8baf28d9115ad29402",
+          "channel_type": "desktop_ui_state",
+          "signal_count": 4,
+          "signals": {
+            "control_tree_count": 2,
+            "controls_enabled": null,
+            "dialog_visible": null,
+            "observation_age_ms": null
+          },
+          "truncated": false
+        }
+      ],
+      "enabled": true,
+      "engine_version": "phase55.observation_fabric_engine.v1",
+      "environment_family": "desktop",
+      "redaction_mode": "standard",
+      "rollout_mode": "advisory",
+      "signal_values": {
+        "control_tree_count": 2,
+        "controls_enabled": null,
+        "dialog_visible": null,
+        "observation_age_ms": null,
+        "process_busy": true,
+        "window_focus": null,
+        "window_title": null,
+        "window_visible": true
+      },
+      "stability": {
+        "changed_keys": [
+          "control_tree_count",
+          "process_busy",
+          "window_focus"
+        ],
+        "comparison_fingerprint": "630bf157b7a31905a88aa6cb",
+        "consistency_score": 0.0,
+        "convergence_verdict": "unstable",
+        "repeated_capture_count": 3,
+        "stabilization_window_ms": 0,
+        "stable_keys": [],
+        "unstable_keys": [
+          "control_tree_count",
+          "process_busy",
+          "window_focus"
+        ]
+      },
+      "summary_compaction": {
+        "max_bytes": 1800,
+        "serialized_bytes": 1643,
+        "truncated": false,
+        "truncated_fields": []
+      },
+      "summary_fingerprint": "bb3fcc147be124f26b4dd5ca",
+      "summary_schema_version": "phase55.observation_fabric.summary.v1",
+      "truncation": {
+        "channel_cap": 8,
+        "payload_max_bytes": 1800,
+        "signal_cap": 12
+      }
+    },
+    "environment_family": "desktop",
+    "omitted_sections": [],
+    "redaction_mode": "standard",
+    "schema_version": "phase55.observation_bundle.v1",
+    "source_context": {},
+    "stability_metadata": {
+      "changed_keys": [
+        "control_tree_count",
+        "process_busy",
+        "window_focus"
+      ],
+      "comparison_fingerprint": "630bf157b7a31905a88aa6cb",
+      "consistency_score": 0.0,
+      "convergence_verdict": "unstable",
+      "repeated_capture_count": 3,
+      "stabilization_window_ms": 0,
+      "stable_keys": [],
+      "unstable_keys": [
+        "control_tree_count",
+        "process_busy",
+        "window_focus"
+      ]
+    },
+    "truncation": {
+      "channel_cap": 8,
+      "payload_max_bytes": 1800,
+      "signal_cap": 12
+    },
+    "verbose_diagnostics": {
+      "attempt_index": 0,
+      "bundle_fingerprint": "4d8d1bf98be3e5b95ceea10c",
+      "bundle_id": "obs_4d8d1bf98be3e5b95ceea10c",
+      "capture_policy_fingerprint": "27990f3c3d9570eeb187546b",
+      "capture_sequence_index": 4,
+      "capture_timestamp": "2026-02-25T14:55:24.038487Z",
+      "channels": [
+        {
+          "channel_fingerprint": "75618c20aa419fe1af95bf60",
+          "channel_type": "desktop_window_state",
+          "metadata": {
+            "environment_family": "desktop"
+          },
+          "omitted_sections": [],
+          "signals": [
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "window_visible",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "desktop_window_state",
+              "stability_class": "unknown",
+              "value": true,
+              "value_type": "bool"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "window_focus",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "desktop_window_state",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "null"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "process_busy",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "desktop_window_state",
+              "stability_class": "unknown",
+              "value": true,
+              "value_type": "bool"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "window_title",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "desktop_window_state",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "null"
+            }
+          ],
+          "truncated": false
+        },
+        {
+          "channel_fingerprint": "85c4ca8baf28d9115ad29402",
+          "channel_type": "desktop_ui_state",
+          "metadata": {
+            "environment_family": "desktop"
+          },
+          "omitted_sections": [],
+          "signals": [
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "control_tree_count",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "desktop_ui_state",
+              "stability_class": "unknown",
+              "value": 2,
+              "value_type": "float"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "dialog_visible",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "desktop_ui_state",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "null"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "controls_enabled",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "desktop_ui_state",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "null"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "observation_age_ms",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "desktop_ui_state",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "float"
+            }
+          ],
+          "truncated": false
+        }
+      ],
+      "compact_summary": null,
+      "engine_version": "phase55.observation_fabric_engine.v1",
+      "environment_family": "desktop",
+      "omitted_sections": [],
+      "redaction_mode": "standard",
+      "schema_version": "phase55.observation_bundle.v1",
+      "source_context": {},
+      "stability_metadata": {
+        "changed_keys": [
+          "control_tree_count",
+          "process_busy",
+          "window_focus"
+        ],
+        "comparison_fingerprint": "630bf157b7a31905a88aa6cb",
+        "consistency_score": 0.0,
+        "convergence_verdict": "unstable",
+        "repeated_capture_count": 3,
+        "stabilization_window_ms": 0,
+        "stable_keys": [],
+        "unstable_keys": [
+          "control_tree_count",
+          "process_busy",
+          "window_focus"
+        ]
+      },
+      "summary_schema_version": "phase55.observation_fabric.summary.v1",
+      "truncation": {
+        "channel_cap": 8,
+        "payload_max_bytes": 1800,
+        "signal_cap": 12
+      },
+      "verbose_diagnostics": null
+    }
+  },
+  "filesystem_file_write_stabilization": {
+    "attempt_index": 0,
+    "bundle_fingerprint": "c5879932173a311e466ada24",
+    "bundle_id": "obs_c5879932173a311e466ada24",
+    "capture_policy_fingerprint": "27990f3c3d9570eeb187546b",
+    "capture_sequence_index": 2,
+    "capture_timestamp": "2026-02-25T14:55:24.037046Z",
+    "channels": [
+      {
+        "channel_fingerprint": "97814ee984d3994d22a9ef24",
+        "channel_type": "filesystem_state",
+        "metadata": {
+          "environment_family": "filesystem"
+        },
+        "omitted_sections": [],
+        "signals": [
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "file_exists",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "filesystem_state",
+            "stability_class": "unknown",
+            "value": true,
+            "value_type": "bool"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "file_size_stable",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "filesystem_state",
+            "stability_class": "unknown",
+            "value": false,
+            "value_type": "bool"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "file_size",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "filesystem_state",
+            "stability_class": "unknown",
+            "value": 100,
+            "value_type": "float"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "artifact_hash_present",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "filesystem_state",
+            "stability_class": "unknown",
+            "value": false,
+            "value_type": "bool"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "path",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "filesystem_state",
+            "stability_class": "unknown",
+            "value": "D:/tmp/out.xlsx",
+            "value_type": "str"
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "channel_fingerprint": "69798e6a2c75f4980a2d7dff",
+        "channel_type": "document_parse_state",
+        "metadata": {
+          "environment_family": "filesystem"
+        },
+        "omitted_sections": [],
+        "signals": [
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "file_parse_success",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "document_parse_state",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "null"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "sheet_count",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "document_parse_state",
+            "stability_class": "unknown",
+            "value": 0,
+            "value_type": "float"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "expected_columns_present",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "document_parse_state",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "null"
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "channel_fingerprint": "b698a2dfa6c7cf82c354edac",
+        "channel_type": "spreadsheet_schema_state",
+        "metadata": {
+          "environment_family": "filesystem"
+        },
+        "omitted_sections": [],
+        "signals": [
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "sheet_count",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "spreadsheet_schema_state",
+            "stability_class": "unknown",
+            "value": 0,
+            "value_type": "float"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "expected_columns_present",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "spreadsheet_schema_state",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "null"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "required_columns",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "spreadsheet_schema_state",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "null"
+          }
+        ],
+        "truncated": false
+      }
+    ],
+    "compact_summary": {
+      "bundle_fingerprint": "c5879932173a311e466ada24",
+      "bundle_id": "obs_c5879932173a311e466ada24",
+      "capture": {
+        "attempt_index": 0,
+        "capture_sequence_index": 2,
+        "capture_timestamp": "2026-02-25T14:55:24.037046+00:00",
+        "repeated_capture_used": true
+      },
+      "capture_policy_fingerprint": "27990f3c3d9570eeb187546b",
+      "channel_count": 3,
+      "channel_set": [
+        "filesystem_state",
+        "document_parse_state",
+        "spreadsheet_schema_state"
+      ],
+      "enabled": true,
+      "engine_version": "phase55.observation_fabric_engine.v1",
+      "environment_family": "filesystem",
+      "redaction_mode": "standard",
+      "rollout_mode": "advisory",
+      "signal_values": {
+        "artifact_hash_present": false,
+        "expected_columns_present": null,
+        "file_exists": true,
+        "file_parse_success": null,
+        "file_size": 100,
+        "file_size_stable": false,
+        "path": "D:/tmp/out.xlsx",
+        "required_columns": null,
+        "sheet_count": 0
+      },
+      "stability": {
+        "changed_keys": [
+          "file_parse_success",
+          "file_size",
+          "file_size_stable"
+        ],
+        "comparison_fingerprint": "e790e4e1906c5b0c573c5253",
+        "consistency_score": 0.0,
+        "convergence_verdict": "unstable",
+        "repeated_capture_count": 2,
+        "stabilization_window_ms": 0,
+        "stable_keys": [],
+        "unstable_keys": [
+          "file_parse_success",
+          "file_size",
+          "file_size_stable"
+        ]
+      },
+      "summary_compaction": {
+        "max_bytes": 1800,
+        "serialized_bytes": 1253,
+        "truncated": true,
+        "truncated_fields": [
+          "size_budget"
+        ]
+      },
+      "summary_fingerprint": "199d2690e416bb88918e25a3",
+      "summary_schema_version": "phase55.observation_fabric.summary.v1",
+      "truncation": {
+        "channel_cap": 8,
+        "payload_max_bytes": 1800,
+        "signal_cap": 12
+      }
+    },
+    "environment_family": "filesystem",
+    "omitted_sections": [],
+    "redaction_mode": "standard",
+    "schema_version": "phase55.observation_bundle.v1",
+    "source_context": {},
+    "stability_metadata": {
+      "changed_keys": [
+        "file_parse_success",
+        "file_size",
+        "file_size_stable"
+      ],
+      "comparison_fingerprint": "e790e4e1906c5b0c573c5253",
+      "consistency_score": 0.0,
+      "convergence_verdict": "unstable",
+      "repeated_capture_count": 2,
+      "stabilization_window_ms": 0,
+      "stable_keys": [],
+      "unstable_keys": [
+        "file_parse_success",
+        "file_size",
+        "file_size_stable"
+      ]
+    },
+    "truncation": {
+      "channel_cap": 8,
+      "payload_max_bytes": 1800,
+      "signal_cap": 12
+    },
+    "verbose_diagnostics": {
+      "attempt_index": 0,
+      "bundle_fingerprint": "c5879932173a311e466ada24",
+      "bundle_id": "obs_c5879932173a311e466ada24",
+      "capture_policy_fingerprint": "27990f3c3d9570eeb187546b",
+      "capture_sequence_index": 2,
+      "capture_timestamp": "2026-02-25T14:55:24.037046Z",
+      "channels": [
+        {
+          "channel_fingerprint": "97814ee984d3994d22a9ef24",
+          "channel_type": "filesystem_state",
+          "metadata": {
+            "environment_family": "filesystem"
+          },
+          "omitted_sections": [],
+          "signals": [
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "file_exists",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "filesystem_state",
+              "stability_class": "unknown",
+              "value": true,
+              "value_type": "bool"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "file_size_stable",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "filesystem_state",
+              "stability_class": "unknown",
+              "value": false,
+              "value_type": "bool"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "file_size",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "filesystem_state",
+              "stability_class": "unknown",
+              "value": 100,
+              "value_type": "float"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "artifact_hash_present",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "filesystem_state",
+              "stability_class": "unknown",
+              "value": false,
+              "value_type": "bool"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "path",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "filesystem_state",
+              "stability_class": "unknown",
+              "value": "D:/tmp/out.xlsx",
+              "value_type": "str"
+            }
+          ],
+          "truncated": false
+        },
+        {
+          "channel_fingerprint": "69798e6a2c75f4980a2d7dff",
+          "channel_type": "document_parse_state",
+          "metadata": {
+            "environment_family": "filesystem"
+          },
+          "omitted_sections": [],
+          "signals": [
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "file_parse_success",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "document_parse_state",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "null"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "sheet_count",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "document_parse_state",
+              "stability_class": "unknown",
+              "value": 0,
+              "value_type": "float"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "expected_columns_present",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "document_parse_state",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "null"
+            }
+          ],
+          "truncated": false
+        },
+        {
+          "channel_fingerprint": "b698a2dfa6c7cf82c354edac",
+          "channel_type": "spreadsheet_schema_state",
+          "metadata": {
+            "environment_family": "filesystem"
+          },
+          "omitted_sections": [],
+          "signals": [
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "sheet_count",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "spreadsheet_schema_state",
+              "stability_class": "unknown",
+              "value": 0,
+              "value_type": "float"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "expected_columns_present",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "spreadsheet_schema_state",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "null"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "required_columns",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "spreadsheet_schema_state",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "null"
+            }
+          ],
+          "truncated": false
+        }
+      ],
+      "compact_summary": null,
+      "engine_version": "phase55.observation_fabric_engine.v1",
+      "environment_family": "filesystem",
+      "omitted_sections": [],
+      "redaction_mode": "standard",
+      "schema_version": "phase55.observation_bundle.v1",
+      "source_context": {},
+      "stability_metadata": {
+        "changed_keys": [
+          "file_parse_success",
+          "file_size",
+          "file_size_stable"
+        ],
+        "comparison_fingerprint": "e790e4e1906c5b0c573c5253",
+        "consistency_score": 0.0,
+        "convergence_verdict": "unstable",
+        "repeated_capture_count": 2,
+        "stabilization_window_ms": 0,
+        "stable_keys": [],
+        "unstable_keys": [
+          "file_parse_success",
+          "file_size",
+          "file_size_stable"
+        ]
+      },
+      "summary_schema_version": "phase55.observation_fabric.summary.v1",
+      "truncation": {
+        "channel_cap": 8,
+        "payload_max_bytes": 1800,
+        "signal_cap": 12
+      },
+      "verbose_diagnostics": null
+    }
+  },
+  "web_stabilized_capture": {
+    "attempt_index": 0,
+    "bundle_fingerprint": "f3c085767d0dd2e52a0aba0c",
+    "bundle_id": "obs_f3c085767d0dd2e52a0aba0c",
+    "capture_policy_fingerprint": "27990f3c3d9570eeb187546b",
+    "capture_sequence_index": 1,
+    "capture_timestamp": "2026-02-25T14:55:24.036194Z",
+    "channels": [
+      {
+        "channel_fingerprint": "11d9fc1d3103a5cbc205bb71",
+        "channel_type": "web_navigation_state",
+        "metadata": {
+          "environment_family": "web"
+        },
+        "omitted_sections": [],
+        "signals": [
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "current_url",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_navigation_state",
+            "stability_class": "unknown",
+            "value": "https://x/search?q=foo",
+            "value_type": "str"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "title",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_navigation_state",
+            "stability_class": "unknown",
+            "value": "Search",
+            "value_type": "str"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "active_url_stable",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_navigation_state",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "null"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "title_stable",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_navigation_state",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "null"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "observation_age_ms",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_navigation_state",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "float"
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "channel_fingerprint": "974d2f13a248802e8b811568",
+        "channel_type": "web_dom",
+        "metadata": {
+          "environment_family": "web"
+        },
+        "omitted_sections": [],
+        "signals": [
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "result_count",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_dom",
+            "stability_class": "unknown",
+            "value": 12,
+            "value_type": "float"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "link_count",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_dom",
+            "stability_class": "unknown",
+            "value": 20,
+            "value_type": "float"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "skeleton_count",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_dom",
+            "stability_class": "unknown",
+            "value": 0,
+            "value_type": "float"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "dom_mutation_rate",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_dom",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "float"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "repeated_capture_consistency",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_dom",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "float"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "target_keyword_presence",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_dom",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "null"
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "channel_fingerprint": "5841dc208d4a6aac2c4297d3",
+        "channel_type": "web_network_summary",
+        "metadata": {
+          "environment_family": "web"
+        },
+        "omitted_sections": [],
+        "signals": [
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "network_quiet_window_ms",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_network_summary",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "float"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "status_code",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_network_summary",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "int"
+          }
+        ],
+        "truncated": false
+      }
+    ],
+    "compact_summary": {
+      "bundle_fingerprint": "f3c085767d0dd2e52a0aba0c",
+      "bundle_id": "obs_f3c085767d0dd2e52a0aba0c",
+      "capture": {
+        "attempt_index": 0,
+        "capture_sequence_index": 1,
+        "capture_timestamp": "2026-02-25T14:55:24.036194+00:00",
+        "repeated_capture_used": true
+      },
+      "capture_policy_fingerprint": "27990f3c3d9570eeb187546b",
+      "channel_count": 3,
+      "channel_set": [
+        "web_navigation_state",
+        "web_dom",
+        "web_network_summary"
+      ],
+      "enabled": true,
+      "engine_version": "phase55.observation_fabric_engine.v1",
+      "environment_family": "web",
+      "redaction_mode": "standard",
+      "rollout_mode": "advisory",
+      "signal_values": {
+        "active_url_stable": null,
+        "current_url": "https://x/search?q=foo",
+        "dom_mutation_rate": null,
+        "link_count": 20,
+        "network_quiet_window_ms": null,
+        "observation_age_ms": null,
+        "repeated_capture_consistency": null,
+        "result_count": 12,
+        "skeleton_count": 0,
+        "status_code": null,
+        "target_keyword_presence": null,
+        "title": "Search",
+        "title_stable": null
+      },
+      "stability": {
+        "changed_keys": [],
+        "comparison_fingerprint": "7d339d89bc35327bf7b09f9b",
+        "consistency_score": 1.0,
+        "convergence_verdict": "converged",
+        "repeated_capture_count": 3,
+        "stabilization_window_ms": 0,
+        "stable_keys": [
+          "current_url",
+          "link_count",
+          "result_count",
+          "skeleton_count",
+          "title"
+        ],
+        "unstable_keys": []
+      },
+      "summary_compaction": {
+        "max_bytes": 1800,
+        "serialized_bytes": 1306,
+        "truncated": true,
+        "truncated_fields": [
+          "size_budget"
+        ]
+      },
+      "summary_fingerprint": "f3b1fc9a3931f912dbca066d",
+      "summary_schema_version": "phase55.observation_fabric.summary.v1",
+      "truncation": {
+        "channel_cap": 8,
+        "payload_max_bytes": 1800,
+        "signal_cap": 12
+      }
+    },
+    "environment_family": "web",
+    "omitted_sections": [],
+    "redaction_mode": "standard",
+    "schema_version": "phase55.observation_bundle.v1",
+    "source_context": {},
+    "stability_metadata": {
+      "changed_keys": [],
+      "comparison_fingerprint": "7d339d89bc35327bf7b09f9b",
+      "consistency_score": 1.0,
+      "convergence_verdict": "converged",
+      "repeated_capture_count": 3,
+      "stabilization_window_ms": 0,
+      "stable_keys": [
+        "current_url",
+        "link_count",
+        "result_count",
+        "skeleton_count",
+        "title"
+      ],
+      "unstable_keys": []
+    },
+    "truncation": {
+      "channel_cap": 8,
+      "payload_max_bytes": 1800,
+      "signal_cap": 12
+    },
+    "verbose_diagnostics": {
+      "attempt_index": 0,
+      "bundle_fingerprint": "f3c085767d0dd2e52a0aba0c",
+      "bundle_id": "obs_f3c085767d0dd2e52a0aba0c",
+      "capture_policy_fingerprint": "27990f3c3d9570eeb187546b",
+      "capture_sequence_index": 1,
+      "capture_timestamp": "2026-02-25T14:55:24.036194Z",
+      "channels": [
+        {
+          "channel_fingerprint": "11d9fc1d3103a5cbc205bb71",
+          "channel_type": "web_navigation_state",
+          "metadata": {
+            "environment_family": "web"
+          },
+          "omitted_sections": [],
+          "signals": [
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "current_url",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_navigation_state",
+              "stability_class": "unknown",
+              "value": "https://x/search?q=foo",
+              "value_type": "str"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "title",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_navigation_state",
+              "stability_class": "unknown",
+              "value": "Search",
+              "value_type": "str"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "active_url_stable",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_navigation_state",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "null"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "title_stable",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_navigation_state",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "null"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "observation_age_ms",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_navigation_state",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "float"
+            }
+          ],
+          "truncated": false
+        },
+        {
+          "channel_fingerprint": "974d2f13a248802e8b811568",
+          "channel_type": "web_dom",
+          "metadata": {
+            "environment_family": "web"
+          },
+          "omitted_sections": [],
+          "signals": [
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "result_count",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_dom",
+              "stability_class": "unknown",
+              "value": 12,
+              "value_type": "float"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "link_count",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_dom",
+              "stability_class": "unknown",
+              "value": 20,
+              "value_type": "float"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "skeleton_count",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_dom",
+              "stability_class": "unknown",
+              "value": 0,
+              "value_type": "float"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "dom_mutation_rate",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_dom",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "float"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "repeated_capture_consistency",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_dom",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "float"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "target_keyword_presence",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_dom",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "null"
+            }
+          ],
+          "truncated": false
+        },
+        {
+          "channel_fingerprint": "5841dc208d4a6aac2c4297d3",
+          "channel_type": "web_network_summary",
+          "metadata": {
+            "environment_family": "web"
+          },
+          "omitted_sections": [],
+          "signals": [
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "network_quiet_window_ms",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_network_summary",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "float"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "status_code",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_network_summary",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "int"
+            }
+          ],
+          "truncated": false
+        }
+      ],
+      "compact_summary": null,
+      "engine_version": "phase55.observation_fabric_engine.v1",
+      "environment_family": "web",
+      "omitted_sections": [],
+      "redaction_mode": "standard",
+      "schema_version": "phase55.observation_bundle.v1",
+      "source_context": {},
+      "stability_metadata": {
+        "changed_keys": [],
+        "comparison_fingerprint": "7d339d89bc35327bf7b09f9b",
+        "consistency_score": 1.0,
+        "convergence_verdict": "converged",
+        "repeated_capture_count": 3,
+        "stabilization_window_ms": 0,
+        "stable_keys": [
+          "current_url",
+          "link_count",
+          "result_count",
+          "skeleton_count",
+          "title"
+        ],
+        "unstable_keys": []
+      },
+      "summary_schema_version": "phase55.observation_fabric.summary.v1",
+      "truncation": {
+        "channel_cap": 8,
+        "payload_max_bytes": 1800,
+        "signal_cap": 12
+      },
+      "verbose_diagnostics": null
+    }
+  },
+  "web_unstable_capture": {
+    "attempt_index": 0,
+    "bundle_fingerprint": "7ee4e9dad3a214ac5aecf7da",
+    "bundle_id": "obs_7ee4e9dad3a214ac5aecf7da",
+    "capture_policy_fingerprint": "27990f3c3d9570eeb187546b",
+    "capture_sequence_index": 0,
+    "capture_timestamp": "2026-02-25T14:55:24.035072Z",
+    "channels": [
+      {
+        "channel_fingerprint": "11d9fc1d3103a5cbc205bb71",
+        "channel_type": "web_navigation_state",
+        "metadata": {
+          "environment_family": "web"
+        },
+        "omitted_sections": [],
+        "signals": [
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "current_url",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_navigation_state",
+            "stability_class": "unknown",
+            "value": "https://x/search?q=foo",
+            "value_type": "str"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "title",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_navigation_state",
+            "stability_class": "unknown",
+            "value": "Search",
+            "value_type": "str"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "active_url_stable",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_navigation_state",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "null"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "title_stable",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_navigation_state",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "null"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "observation_age_ms",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_navigation_state",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "float"
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "channel_fingerprint": "7abcaef39bdafd0753333c05",
+        "channel_type": "web_dom",
+        "metadata": {
+          "environment_family": "web"
+        },
+        "omitted_sections": [],
+        "signals": [
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "result_count",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_dom",
+            "stability_class": "unknown",
+            "value": 0,
+            "value_type": "float"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "link_count",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_dom",
+            "stability_class": "unknown",
+            "value": 10,
+            "value_type": "float"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "skeleton_count",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_dom",
+            "stability_class": "unknown",
+            "value": 4,
+            "value_type": "float"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "dom_mutation_rate",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_dom",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "float"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "repeated_capture_consistency",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_dom",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "float"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "target_keyword_presence",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_dom",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "null"
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "channel_fingerprint": "3324655f7730b0d74a20e334",
+        "channel_type": "web_network_summary",
+        "metadata": {
+          "environment_family": "web"
+        },
+        "omitted_sections": [],
+        "signals": [
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "network_quiet_window_ms",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_network_summary",
+            "stability_class": "unknown",
+            "value": 200,
+            "value_type": "float"
+          },
+          {
+            "confidence": null,
+            "freshness_ms": null,
+            "key": "status_code",
+            "observation_age_ms": null,
+            "provenance": {},
+            "signal_version": "phase55.signal.v1",
+            "source_channel": "web_network_summary",
+            "stability_class": "unknown",
+            "value": null,
+            "value_type": "int"
+          }
+        ],
+        "truncated": false
+      }
+    ],
+    "compact_summary": {
+      "bundle_fingerprint": "7ee4e9dad3a214ac5aecf7da",
+      "bundle_id": "obs_7ee4e9dad3a214ac5aecf7da",
+      "capture": {
+        "attempt_index": 0,
+        "capture_sequence_index": 0,
+        "capture_timestamp": "2026-02-25T14:55:24.035072+00:00",
+        "repeated_capture_used": true
+      },
+      "capture_policy_fingerprint": "27990f3c3d9570eeb187546b",
+      "channel_count": 3,
+      "channel_set": [
+        "web_navigation_state",
+        "web_dom",
+        "web_network_summary"
+      ],
+      "enabled": true,
+      "engine_version": "phase55.observation_fabric_engine.v1",
+      "environment_family": "web",
+      "redaction_mode": "standard",
+      "rollout_mode": "advisory",
+      "signal_values": {
+        "active_url_stable": null,
+        "current_url": "https://x/search?q=foo",
+        "dom_mutation_rate": null,
+        "link_count": 10,
+        "network_quiet_window_ms": 200,
+        "observation_age_ms": null,
+        "repeated_capture_consistency": null,
+        "result_count": 0,
+        "skeleton_count": 4,
+        "status_code": null,
+        "target_keyword_presence": null,
+        "title": "Search",
+        "title_stable": null
+      },
+      "stability": {
+        "changed_keys": [
+          "link_count",
+          "result_count",
+          "skeleton_count"
+        ],
+        "comparison_fingerprint": "409831001b1d6cd97579e799",
+        "consistency_score": 0.4,
+        "convergence_verdict": "unstable",
+        "repeated_capture_count": 3,
+        "stabilization_window_ms": 0,
+        "stable_keys": [
+          "current_url",
+          "title"
+        ],
+        "unstable_keys": [
+          "link_count",
+          "result_count",
+          "skeleton_count"
+        ]
+      },
+      "summary_compaction": {
+        "max_bytes": 1800,
+        "serialized_bytes": 1346,
+        "truncated": true,
+        "truncated_fields": [
+          "size_budget"
+        ]
+      },
+      "summary_fingerprint": "3e227a70a66c1888437d6252",
+      "summary_schema_version": "phase55.observation_fabric.summary.v1",
+      "truncation": {
+        "channel_cap": 8,
+        "payload_max_bytes": 1800,
+        "signal_cap": 12
+      }
+    },
+    "environment_family": "web",
+    "omitted_sections": [],
+    "redaction_mode": "standard",
+    "schema_version": "phase55.observation_bundle.v1",
+    "source_context": {},
+    "stability_metadata": {
+      "changed_keys": [
+        "link_count",
+        "result_count",
+        "skeleton_count"
+      ],
+      "comparison_fingerprint": "409831001b1d6cd97579e799",
+      "consistency_score": 0.4,
+      "convergence_verdict": "unstable",
+      "repeated_capture_count": 3,
+      "stabilization_window_ms": 0,
+      "stable_keys": [
+        "current_url",
+        "title"
+      ],
+      "unstable_keys": [
+        "link_count",
+        "result_count",
+        "skeleton_count"
+      ]
+    },
+    "truncation": {
+      "channel_cap": 8,
+      "payload_max_bytes": 1800,
+      "signal_cap": 12
+    },
+    "verbose_diagnostics": {
+      "attempt_index": 0,
+      "bundle_fingerprint": "7ee4e9dad3a214ac5aecf7da",
+      "bundle_id": "obs_7ee4e9dad3a214ac5aecf7da",
+      "capture_policy_fingerprint": "27990f3c3d9570eeb187546b",
+      "capture_sequence_index": 0,
+      "capture_timestamp": "2026-02-25T14:55:24.035072Z",
+      "channels": [
+        {
+          "channel_fingerprint": "11d9fc1d3103a5cbc205bb71",
+          "channel_type": "web_navigation_state",
+          "metadata": {
+            "environment_family": "web"
+          },
+          "omitted_sections": [],
+          "signals": [
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "current_url",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_navigation_state",
+              "stability_class": "unknown",
+              "value": "https://x/search?q=foo",
+              "value_type": "str"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "title",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_navigation_state",
+              "stability_class": "unknown",
+              "value": "Search",
+              "value_type": "str"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "active_url_stable",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_navigation_state",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "null"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "title_stable",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_navigation_state",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "null"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "observation_age_ms",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_navigation_state",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "float"
+            }
+          ],
+          "truncated": false
+        },
+        {
+          "channel_fingerprint": "7abcaef39bdafd0753333c05",
+          "channel_type": "web_dom",
+          "metadata": {
+            "environment_family": "web"
+          },
+          "omitted_sections": [],
+          "signals": [
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "result_count",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_dom",
+              "stability_class": "unknown",
+              "value": 0,
+              "value_type": "float"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "link_count",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_dom",
+              "stability_class": "unknown",
+              "value": 10,
+              "value_type": "float"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "skeleton_count",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_dom",
+              "stability_class": "unknown",
+              "value": 4,
+              "value_type": "float"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "dom_mutation_rate",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_dom",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "float"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "repeated_capture_consistency",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_dom",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "float"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "target_keyword_presence",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_dom",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "null"
+            }
+          ],
+          "truncated": false
+        },
+        {
+          "channel_fingerprint": "3324655f7730b0d74a20e334",
+          "channel_type": "web_network_summary",
+          "metadata": {
+            "environment_family": "web"
+          },
+          "omitted_sections": [],
+          "signals": [
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "network_quiet_window_ms",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_network_summary",
+              "stability_class": "unknown",
+              "value": 200,
+              "value_type": "float"
+            },
+            {
+              "confidence": null,
+              "freshness_ms": null,
+              "key": "status_code",
+              "observation_age_ms": null,
+              "provenance": {},
+              "signal_version": "phase55.signal.v1",
+              "source_channel": "web_network_summary",
+              "stability_class": "unknown",
+              "value": null,
+              "value_type": "int"
+            }
+          ],
+          "truncated": false
+        }
+      ],
+      "compact_summary": null,
+      "engine_version": "phase55.observation_fabric_engine.v1",
+      "environment_family": "web",
+      "omitted_sections": [],
+      "redaction_mode": "standard",
+      "schema_version": "phase55.observation_bundle.v1",
+      "source_context": {},
+      "stability_metadata": {
+        "changed_keys": [
+          "link_count",
+          "result_count",
+          "skeleton_count"
+        ],
+        "comparison_fingerprint": "409831001b1d6cd97579e799",
+        "consistency_score": 0.4,
+        "convergence_verdict": "unstable",
+        "repeated_capture_count": 3,
+        "stabilization_window_ms": 0,
+        "stable_keys": [
+          "current_url",
+          "title"
+        ],
+        "unstable_keys": [
+          "link_count",
+          "result_count",
+          "skeleton_count"
+        ]
+      },
+      "summary_schema_version": "phase55.observation_fabric.summary.v1",
+      "truncation": {
+        "channel_cap": 8,
+        "payload_max_bytes": 1800,
+        "signal_cap": 12
+      },
+      "verbose_diagnostics": null
+    }
+  }
+}

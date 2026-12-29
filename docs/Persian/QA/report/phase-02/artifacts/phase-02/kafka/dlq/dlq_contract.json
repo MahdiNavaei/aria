@@ -1,0 +1,6 @@
+{
+  "dlq_topic": "dlq.v1",
+  "generated_at": "2026-02-22T18:49:41.061521+00:00",
+  "routing_expectation": "poison/retry-exhausted events routed with enriched metadata",
+  "source": "src/aria/adapters/kafka/consumer.py"
+}

@@ -1,0 +1,24 @@
+{
+  "details": {
+    "snapshot": {
+      "artifacts": [
+        "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-02/baseline-03/runtime_output/digikala_extraction.json"
+      ],
+      "extracted_fields": [
+        "title",
+        "price",
+        "seller",
+        "url",
+        "timestamp"
+      ],
+      "run_id": "scenario-02-baseline-03",
+      "status": "completed",
+      "tenant_id": "tenant-default",
+      "terminal_reason": "completed",
+      "updated_at": "2026-02-23T19:32:15.632366+00:00"
+    }
+  },
+  "failures": [],
+  "name": "db",
+  "passed": true
+}

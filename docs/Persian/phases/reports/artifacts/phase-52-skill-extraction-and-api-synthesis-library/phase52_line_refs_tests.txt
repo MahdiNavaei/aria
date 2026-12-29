@@ -1,0 +1,40 @@
+tests/unit/core/brain/test_planner_skill_library_phase52.py:10:def _base_state(goal: str) -> dict:
+tests/unit/core/brain/test_planner_skill_library_phase52.py:27:    state = _base_state("Open https://digikala.com and extract seller offers into excel output file")
+tests/unit/core/brain/test_planner_skill_library_phase52.py:76:    state = _base_state("Open https://digikala.com and extract seller offers into excel output file")
+tests/unit/core/hand/test_contracts_skill_library_phase52.py:6:def test_execution_result_contract_phase52_skill_library_fields_additive_defaults() -> None:
+tests/unit/core/brain/test_executor_skill_library_phase52.py:12:class _CaptureHandExecutor:
+tests/unit/core/brain/test_executor_skill_library_phase52.py:83:def test_executor_phase52_payload_merge_and_parseback_contract() -> None:
+tests/unit/core/brain/test_executor_skill_library_phase52.py:105:def test_executor_phase52_execution_record_contract_fields_exist() -> None:
+tests/unit/core/brain/test_skill_library_engine_phase52.py:6:from aria.core.brain.skill_library_engine_phase52 import SkillLibraryPhase52Engine
+tests/unit/core/brain/test_skill_library_engine_phase52.py:10:def _base_state() -> dict:
+tests/unit/core/brain/test_skill_library_engine_phase52.py:51:def _engine(enabled: bool = True, **cfg_overrides):
+tests/unit/core/brain/test_skill_library_engine_phase52.py:56:def test_phase52_extraction_repeated_success_pattern_produces_candidates_and_abstraction() -> None:
+tests/unit/core/brain/test_skill_library_engine_phase52.py:57:    state = _base_state()
+tests/unit/core/brain/test_skill_library_engine_phase52.py:64:    engine = _engine()
+tests/unit/core/brain/test_skill_library_engine_phase52.py:83:def test_phase52_policy_violating_run_not_admitted_active_and_failed_runs_emit_negative_signals() -> None:
+tests/unit/core/brain/test_skill_library_engine_phase52.py:84:    state = _base_state()
+tests/unit/core/brain/test_skill_library_engine_phase52.py:109:    engine = _engine()
+tests/unit/core/brain/test_skill_library_engine_phase52.py:124:def test_phase52_admission_scoring_deterministic_active_shadow_reject() -> None:
+tests/unit/core/brain/test_skill_library_engine_phase52.py:125:    state = _base_state()
+tests/unit/core/brain/test_skill_library_engine_phase52.py:126:    engine = _engine(thresholds={"min_active_success_count": 2, "min_active_quality_score": 0.6, "min_shadow_quality_score": 0.2})
+tests/unit/core/brain/test_skill_library_engine_phase52.py:151:def test_phase52_retrieval_matching_ranking_and_disabled_mode() -> None:
+tests/unit/core/brain/test_skill_library_engine_phase52.py:152:    state = _base_state()
+tests/unit/core/brain/test_skill_library_engine_phase52.py:154:    disabled = _engine(enabled=False)
+tests/unit/core/brain/test_skill_library_engine_phase52.py:158:    engine = _engine(rollout_mode="retrieve_and_rank")
+tests/unit/core/brain/test_skill_library_engine_phase52.py:194:def test_phase52_reuse_binding_success_and_precondition_failure_fallback() -> None:
+tests/unit/core/brain/test_skill_library_engine_phase52.py:195:    engine = _engine(rollout_mode="planner_assisted_skill_reuse")
+tests/unit/core/brain/test_skill_library_engine_phase52.py:243:def test_phase52_composition_validator_compatible_and_incompatible() -> None:
+tests/unit/core/brain/test_skill_library_engine_phase52.py:244:    engine = _engine(rollout_mode="retrieve_and_compose_suggestions", thresholds={"max_composition_length": 3})
+tests/unit/core/brain/test_skill_library_engine_phase52.py:288:def test_phase52_api_synthesis_unknown_contract_and_verified_success() -> None:
+tests/unit/core/brain/test_skill_library_engine_phase52.py:289:    engine = _engine()
+tests/unit/core/brain/test_skill_library_engine_phase52.py:335:def test_phase52_observability_compact_summary_payload_budget_and_determinism() -> None:
+tests/unit/core/brain/test_skill_library_engine_phase52.py:336:    engine = _engine(thresholds={"payload_summary_max_bytes": 600, "payload_summary_max_list_items": 2, "payload_summary_max_str_chars": 40})
+tests/unit/core/brain/test_skill_library_engine_phase52.py:339:        "engine_version": "phase52.skill_library_engine.v1",
+tests/unit/core/brain/test_skill_library_engine_phase52.py:355:def test_phase52_adversarial_malformed_artifacts_conflicting_evidence_near_duplicates() -> None:
+tests/unit/core/brain/test_skill_library_engine_phase52.py:356:    state = _base_state()
+tests/unit/core/brain/test_skill_library_engine_phase52.py:363:    engine = _engine()
+tests/unit/core/brain/test_skill_library_phase52.py:34:def test_phase52_skill_schema_required_fields_and_deterministic_id() -> None:
+tests/unit/core/brain/test_skill_library_phase52.py:45:def test_phase52_skill_registry_list_lookup_filter_and_deprecate() -> None:
+tests/unit/core/brain/test_skill_library_phase52.py:65:def test_phase52_skill_registry_parseback_compat_missing_null_future_fields() -> None:
+tests/unit/core/brain/test_skill_library_phase52.py:91:def test_phase52_skill_record_version_and_deprecation_status_are_explicit() -> None:
+tests/unit/core/brain/test_skill_library_phase52.py:100:def test_phase52_skill_schema_missing_required_fields_raises() -> None:

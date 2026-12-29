@@ -1,0 +1,25 @@
+{
+  "docs_inventory_count": 564,
+  "docs_safety_total_matches": 15713,
+  "keywords": [
+    "hitl",
+    "timeout",
+    "idempot",
+    "sandbox",
+    "allowlist",
+    "tenant",
+    "tenant_id",
+    "websocket",
+    "prompt injection",
+    "policy_wall",
+    "teacher",
+    "judge",
+    "learning",
+    "replay",
+    "rollback"
+  ],
+  "qa_report_inventory_count": 159,
+  "qa_safety_total_matches": 9050,
+  "root_report_count": 33,
+  "root_safety_total_matches": 2151
+}

@@ -1,0 +1,44 @@
+{
+  "all_within_budget": true,
+  "budget_bytes": 1200,
+  "deterministic_repeat_equal": true,
+  "phase": "53",
+  "summaries": [
+    {
+      "budget_bytes": 1200,
+      "serialized_bytes": 475,
+      "summary": "fusion_compact",
+      "within_budget": true
+    },
+    {
+      "budget_bytes": 1200,
+      "serialized_bytes": 737,
+      "summary": "planning_compact",
+      "within_budget": true
+    },
+    {
+      "budget_bytes": 1200,
+      "serialized_bytes": 926,
+      "summary": "policy_compact",
+      "within_budget": true
+    },
+    {
+      "budget_bytes": 1200,
+      "serialized_bytes": 986,
+      "summary": "skill_compact",
+      "within_budget": true
+    },
+    {
+      "budget_bytes": 1200,
+      "serialized_bytes": 850,
+      "summary": "world_compact",
+      "within_budget": true
+    },
+    {
+      "budget_bytes": 1200,
+      "serialized_bytes": 574,
+      "summary": "gongo_compact",
+      "within_budget": true
+    }
+  ]
+}

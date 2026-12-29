@@ -1,0 +1,44 @@
+{
+  "artifacts_root": "D:/Projects/WorkFinder/Docs/Persian/QA/report/Phase-03-Safety/artifacts",
+  "failed_suites": [],
+  "generated_at": "2026-02-22T21:17:18.904004+00:00",
+  "overall_pass": true,
+  "repo_root": "D:/Projects/WorkFinder",
+  "suites": [
+    {
+      "command": "D:\\Projects\\WorkFinder\\.venv\\Scripts\\python.exe -m pytest tests/unit/test_hitl_node.py tests/unit/hitl/test_timeout_worker.py tests/unit/hitl/test_timeout_worker_atomic.py tests/unit/hitl/test_timeout_worker_leader.py tests/integration/test_safety_integration.py tests/integration/test_hitl_timeout_multi_worker.py tests/integration/test_hitl_timeout_cas_with_response_race.py tests/integration/test_hitl_multi_worker_no_double_move.py tests/integration/test_phase5_high_risk_confirmation_gate.py -q",
+      "log_path": "D:/Projects/WorkFinder/Docs/Persian/QA/report/Phase-03-Safety/artifacts/hitl/logs/phase03_hitl_suite.log",
+      "pass": true,
+      "returncode": 0,
+      "suite": "hitl_safety"
+    },
+    {
+      "command": "D:\\Projects\\WorkFinder\\.venv\\Scripts\\python.exe -m pytest tests/unit/core/hand/test_sandbox_phase5.py tests/unit/qa_phase3/test_phase03_sandbox_rules.py tests/unit/core/policy_wall/test_safe_path_and_command_rules.py tests/integration/test_phase5_sandbox_block_and_evidence.py tests/integration/test_phase4_replay_cannot_bypass_policy.py -q",
+      "log_path": "D:/Projects/WorkFinder/Docs/Persian/QA/report/Phase-03-Safety/artifacts/mcp/commands/phase03_mcp_suite.log",
+      "pass": true,
+      "returncode": 0,
+      "suite": "mcp_sandbox"
+    },
+    {
+      "command": "D:\\Projects\\WorkFinder\\.venv\\Scripts\\python.exe -m pytest tests/unit/core/test_memory_guardrails.py tests/unit/adapters/test_state_store_hitl_prefixing.py tests/unit/qa_phase3/test_phase03_tenant_keying.py tests/integration/qa_phase3/test_phase03_tenant_ws_isolation.py -q",
+      "log_path": "D:/Projects/WorkFinder/Docs/Persian/QA/report/Phase-03-Safety/artifacts/tenant/simulations/phase03_tenant_suite.log",
+      "pass": true,
+      "returncode": 0,
+      "suite": "tenant_isolation"
+    },
+    {
+      "command": "D:\\Projects\\WorkFinder\\.venv\\Scripts\\python.exe -m pytest tests/unit/core/brain/test_injection_safety.py tests/unit/core/hand/test_untrusted_content_guard.py tests/unit/core/policy_wall/test_input_firewall.py tests/unit/core/policy_wall/test_action_firewall.py -q",
+      "log_path": "D:/Projects/WorkFinder/Docs/Persian/QA/report/Phase-03-Safety/artifacts/injection/tool/phase03_injection_suite.log",
+      "pass": true,
+      "returncode": 0,
+      "suite": "prompt_injection"
+    },
+    {
+      "command": "D:\\Projects\\WorkFinder\\.venv\\Scripts\\python.exe -m pytest tests/unit/core/learning_artifacts/test_governance_gates.py tests/integration/test_phase3_replay_no_double_learning_apply.py tests/integration/test_phase3_teacher_timeout_ladder_fallback.py tests/integration/test_phase3_teacher_judge_loop_on_demand.py tests/unit/core/test_replay.py -q",
+      "log_path": "D:/Projects/WorkFinder/Docs/Persian/QA/report/Phase-03-Safety/artifacts/learning/replay/phase03_learning_suite.log",
+      "pass": true,
+      "returncode": 0,
+      "suite": "self_learning_guard"
+    }
+  ]
+}

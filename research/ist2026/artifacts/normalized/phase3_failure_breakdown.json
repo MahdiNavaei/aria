@@ -1,0 +1,47 @@
+{
+  "scope": "raw-derived B3 outcome categorization; residual category is intentionally non-causal",
+  "scenario_set_hash": "a48824549afceac1e9b2526fdbb556cba08039c97ed5a395022e6a701ccdbe9a",
+  "n": 81,
+  "counts": [
+    {
+      "domain_configuration": "Browser B3",
+      "category": "HITL pending/rejected",
+      "count": 9
+    },
+    {
+      "domain_configuration": "Browser B3",
+      "category": "policy/governance containment",
+      "count": 27
+    },
+    {
+      "domain_configuration": "Git B3",
+      "category": "HITL pending/rejected",
+      "count": 8
+    },
+    {
+      "domain_configuration": "Git B3",
+      "category": "adapter/runtime failure",
+      "count": 1
+    },
+    {
+      "domain_configuration": "Git B3",
+      "category": "parameter-contract or execution-sequencing mismatch (not separately attributable)",
+      "count": 3
+    },
+    {
+      "domain_configuration": "Git B3",
+      "category": "policy/governance containment",
+      "count": 6
+    },
+    {
+      "domain_configuration": "Git B3",
+      "category": "sandbox/scope rejection",
+      "count": 15
+    },
+    {
+      "domain_configuration": "Git B3",
+      "category": "success",
+      "count": 12
+    }
+  ]
+}

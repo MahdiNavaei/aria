@@ -1,0 +1,652 @@
+{
+  "phase54_assessment": {
+    "blocking_reasons": [
+      "S-STATE-INSUFFICIENT-UNSTABLE-OBSERVATION"
+    ],
+    "capture_attempt_index": 0,
+    "confidence": 0.8,
+    "diagnostics_compact": {
+      "adapter": {
+        "environment": "web",
+        "evidence_summary": {
+          "capture_signature": "",
+          "dom_signature": "",
+          "links_count_raw": 12
+        },
+        "fingerprint": "b22454227d57d3d82bf97c63",
+        "readiness_hints": {
+          "current_url": "",
+          "has_captcha": false,
+          "has_next_data": false,
+          "has_product_cards": true,
+          "title": "Search"
+        }
+      },
+      "assessment": {
+        "blocking_reasons": [
+          "S-STATE-INSUFFICIENT-UNSTABLE-OBSERVATION"
+        ],
+        "capture_attempt_index": 0,
+        "confidence": 0.8,
+        "required_signals_present": 2,
+        "sufficiency_score": 0.68,
+        "verdict": "INSUFFICIENT"
+      },
+      "config_fingerprint": "92f84beea081767ba2e8f2d0",
+      "decision": {
+        "action_applied": false,
+        "selected_action": "annotate_only"
+      },
+      "enabled": true,
+      "engine_version": "phase54.state_sufficiency_engine.v1",
+      "evaluation_mode": "advisory",
+      "profile": "LIST_EXTRACT_READY",
+      "rollout_mode": "advisory",
+      "signals": [
+        {
+          "contribution": 0.0,
+          "metadata": {},
+          "name": "active_url_stable",
+          "normalized": 1.0,
+          "present": true,
+          "source": "adapter",
+          "value": true,
+          "weight": 0.0
+        },
+        {
+          "contribution": 0.0,
+          "metadata": {},
+          "name": "dom_mutation_rate",
+          "normalized": 0.0,
+          "present": false,
+          "source": "adapter",
+          "value": null,
+          "weight": -0.7
+        },
+        {
+          "contribution": 0.0,
+          "metadata": {},
+          "name": "network_quiet_window_ms",
+          "normalized": 0.0,
+          "present": false,
+          "source": "adapter",
+          "value": null,
+          "weight": 0.0
+        },
+        {
+          "contribution": 0.0,
+          "metadata": {},
+          "name": "observation_age_ms",
+          "normalized": 0.0,
+          "present": false,
+          "source": "adapter",
+          "value": null,
+          "weight": -0.4
+        },
+        {
+          "contribution": 1.2,
+          "metadata": {},
+          "name": "repeated_capture_consistency",
+          "normalized": 1.0,
+          "present": true,
+          "source": "adapter",
+          "value": 1.0,
+          "weight": 1.2
+        },
+        {
+          "contribution": 1.1,
+          "metadata": {},
+          "name": "result_count",
+          "normalized": 1.0,
+          "present": true,
+          "source": "adapter",
+          "value": 12,
+          "weight": 1.1
+        },
+        {
+          "contribution": 0.8,
+          "metadata": {},
+          "name": "skeleton_count",
+          "normalized": 1.0,
+          "present": true,
+          "source": "adapter",
+          "value": 0,
+          "weight": -0.8
+        },
+        {
+          "contribution": 0.0,
+          "metadata": {},
+          "name": "target_keyword_presence",
+          "normalized": 0.0,
+          "present": true,
+          "source": "adapter",
+          "value": false,
+          "weight": 0.8
+        }
+      ],
+      "summary_compaction": {
+        "max_bytes": 2048,
+        "serialized_bytes": 2009,
+        "truncated": true,
+        "truncated_fields": [
+          "root.signals"
+        ]
+      },
+      "summary_fingerprint": "99f82ed3a1e232c9dace2bd6",
+      "summary_schema_version": "phase54.state_sufficiency.summary.v1"
+    },
+    "diagnostics_verbose": null,
+    "evaluation_mode": "advisory",
+    "evaluator_version": "phase54.state_sufficiency_engine.v1",
+    "profile": "LIST_EXTRACT_READY",
+    "schema_version": "phase54.state_sufficiency.summary.v1",
+    "sufficiency_score": 0.6799999999999999,
+    "supporting_signals": [
+      {
+        "contribution": 0.0,
+        "metadata": {},
+        "name": "active_url_stable",
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "value": true,
+        "weight": 0.0
+      },
+      {
+        "contribution": 0.0,
+        "metadata": {},
+        "name": "dom_mutation_rate",
+        "normalized": 0.0,
+        "present": false,
+        "source": "adapter",
+        "value": null,
+        "weight": -0.7
+      },
+      {
+        "contribution": 0.0,
+        "metadata": {},
+        "name": "network_quiet_window_ms",
+        "normalized": 0.0,
+        "present": false,
+        "source": "adapter",
+        "value": null,
+        "weight": 0.0
+      },
+      {
+        "contribution": 0.0,
+        "metadata": {},
+        "name": "observation_age_ms",
+        "normalized": 0.0,
+        "present": false,
+        "source": "adapter",
+        "value": null,
+        "weight": -0.4
+      },
+      {
+        "contribution": 1.2,
+        "metadata": {},
+        "name": "repeated_capture_consistency",
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "value": 1.0,
+        "weight": 1.2
+      },
+      {
+        "contribution": 1.1,
+        "metadata": {},
+        "name": "result_count",
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "value": 12,
+        "weight": 1.1
+      },
+      {
+        "contribution": 0.8,
+        "metadata": {},
+        "name": "skeleton_count",
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "value": 0,
+        "weight": -0.8
+      },
+      {
+        "contribution": 0.0,
+        "metadata": {},
+        "name": "target_keyword_presence",
+        "normalized": 0.0,
+        "present": true,
+        "source": "adapter",
+        "value": false,
+        "weight": 0.8
+      },
+      {
+        "contribution": 0.0,
+        "metadata": {},
+        "name": "title_stable",
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "value": true,
+        "weight": 0.0
+      }
+    ],
+    "verdict": "INSUFFICIENT"
+  },
+  "phase54_compact_summary": {
+    "adapter": {
+      "environment": "web",
+      "evidence_summary": {
+        "capture_signature": "",
+        "dom_signature": "",
+        "links_count_raw": 12
+      },
+      "fingerprint": "b22454227d57d3d82bf97c63",
+      "readiness_hints": {
+        "current_url": "",
+        "has_captcha": false,
+        "has_next_data": false,
+        "has_product_cards": true,
+        "title": "Search"
+      }
+    },
+    "assessment": {
+      "blocking_reasons": [
+        "S-STATE-INSUFFICIENT-UNSTABLE-OBSERVATION"
+      ],
+      "capture_attempt_index": 0,
+      "confidence": 0.8,
+      "required_signals_present": 2,
+      "sufficiency_score": 0.68,
+      "verdict": "INSUFFICIENT"
+    },
+    "config_fingerprint": "92f84beea081767ba2e8f2d0",
+    "decision": {
+      "action_applied": false,
+      "selected_action": "annotate_only"
+    },
+    "enabled": true,
+    "engine_version": "phase54.state_sufficiency_engine.v1",
+    "evaluation_mode": "advisory",
+    "profile": "LIST_EXTRACT_READY",
+    "rollout_mode": "advisory",
+    "signals": [
+      {
+        "contribution": 0.0,
+        "metadata": {},
+        "name": "active_url_stable",
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "value": true,
+        "weight": 0.0
+      },
+      {
+        "contribution": 0.0,
+        "metadata": {},
+        "name": "dom_mutation_rate",
+        "normalized": 0.0,
+        "present": false,
+        "source": "adapter",
+        "value": null,
+        "weight": -0.7
+      },
+      {
+        "contribution": 0.0,
+        "metadata": {},
+        "name": "network_quiet_window_ms",
+        "normalized": 0.0,
+        "present": false,
+        "source": "adapter",
+        "value": null,
+        "weight": 0.0
+      },
+      {
+        "contribution": 0.0,
+        "metadata": {},
+        "name": "observation_age_ms",
+        "normalized": 0.0,
+        "present": false,
+        "source": "adapter",
+        "value": null,
+        "weight": -0.4
+      },
+      {
+        "contribution": 1.2,
+        "metadata": {},
+        "name": "repeated_capture_consistency",
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "value": 1.0,
+        "weight": 1.2
+      },
+      {
+        "contribution": 1.1,
+        "metadata": {},
+        "name": "result_count",
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "value": 12,
+        "weight": 1.1
+      },
+      {
+        "contribution": 0.8,
+        "metadata": {},
+        "name": "skeleton_count",
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "value": 0,
+        "weight": -0.8
+      },
+      {
+        "contribution": 0.0,
+        "metadata": {},
+        "name": "target_keyword_presence",
+        "normalized": 0.0,
+        "present": true,
+        "source": "adapter",
+        "value": false,
+        "weight": 0.8
+      }
+    ],
+    "summary_compaction": {
+      "max_bytes": 2048,
+      "serialized_bytes": 2009,
+      "truncated": true,
+      "truncated_fields": [
+        "root.signals"
+      ]
+    },
+    "summary_fingerprint": "99f82ed3a1e232c9dace2bd6",
+    "summary_schema_version": "phase54.state_sufficiency.summary.v1"
+  },
+  "phase55_executor_feedback_compact": {
+    "bundle_fingerprint": "941975c203a1a667da45c74c",
+    "bundle_id": "obs_941975c203a1a667da45c74c",
+    "capture": {
+      "attempt_index": 0,
+      "capture_sequence_index": 0,
+      "capture_timestamp": "2026-02-25T14:55:24.047544+00:00",
+      "repeated_capture_used": false
+    },
+    "capture_policy_fingerprint": "a7b31dee79eaf217e4450142",
+    "channel_count": 3,
+    "channel_set": [
+      "web_navigation_state",
+      "web_dom",
+      "web_network_summary"
+    ],
+    "channels": [
+      {
+        "channel_fingerprint": "54ac230aa4750fa8ef4273b9",
+        "channel_type": "web_navigation_state",
+        "signal_count": 5,
+        "signals": {
+          "active_url_stable": null,
+          "current_url": null,
+          "observation_age_ms": null,
+          "title": "Search",
+          "title_stable": null
+        },
+        "truncated": false
+      },
+      {
+        "channel_fingerprint": "2201c4b057f3b9bc00276008",
+        "channel_type": "web_dom",
+        "signal_count": 6,
+        "signals": {
+          "dom_mutation_rate": null,
+          "link_count": null,
+          "repeated_capture_consistency": 1.0,
+          "result_count": 12,
+          "skeleton_count": 0,
+          "target_keyword_presence": null
+        },
+        "truncated": false
+      },
+      {
+        "channel_fingerprint": "5841dc208d4a6aac2c4297d3",
+        "channel_type": "web_network_summary",
+        "signal_count": 2,
+        "signals": {
+          "network_quiet_window_ms": null,
+          "status_code": null
+        },
+        "truncated": false
+      }
+    ],
+    "enabled": true,
+    "engine_version": "phase55.observation_fabric_engine.v1",
+    "environment_family": "web",
+    "redaction_mode": "standard",
+    "rollout_mode": "advisory",
+    "signal_values": {
+      "active_url_stable": null,
+      "current_url": null,
+      "dom_mutation_rate": null,
+      "link_count": null,
+      "network_quiet_window_ms": null,
+      "observation_age_ms": null,
+      "repeated_capture_consistency": 1.0,
+      "result_count": 12,
+      "skeleton_count": 0,
+      "status_code": null,
+      "target_keyword_presence": null,
+      "title": "Search",
+      "title_stable": null
+    },
+    "stability": {
+      "changed_keys": [],
+      "comparison_fingerprint": "902dd89098fc05b5c6c7ee23",
+      "consistency_score": 1.0,
+      "convergence_verdict": "single_capture",
+      "repeated_capture_count": 1,
+      "stabilization_window_ms": 0,
+      "stable_keys": [
+        "capability",
+        "execution_success",
+        "parameters",
+        "repeated_capture_consistency",
+        "result_count",
+        "rows",
+        "skeleton_count",
+        "title"
+      ],
+      "unstable_keys": []
+    },
+    "summary_compaction": {
+      "max_bytes": 4096,
+      "serialized_bytes": 2061,
+      "truncated": false,
+      "truncated_fields": []
+    },
+    "summary_fingerprint": "7006fde2cb34ad9c4ebef3f1",
+    "summary_schema_version": "phase55.observation_fabric.summary.v1",
+    "truncation": {
+      "channel_cap": 12,
+      "payload_max_bytes": 4096,
+      "signal_cap": 24
+    }
+  },
+  "phase55_runtime": {
+    "attempt_index": 1,
+    "bundle_fingerprint": "941975c203a1a667da45c74c",
+    "channel_set": [
+      "web_navigation_state",
+      "web_dom",
+      "web_network_summary"
+    ],
+    "enabled": true,
+    "environment_family": "web",
+    "executor_capture_count": 1,
+    "phase54_handshake": {
+      "observation_fabric_summary": {
+        "bundle_fingerprint": "941975c203a1a667da45c74c",
+        "bundle_id": "obs_941975c203a1a667da45c74c",
+        "capture": {
+          "attempt_index": 0,
+          "capture_sequence_index": 0,
+          "capture_timestamp": "2026-02-25T14:55:24.047544+00:00",
+          "repeated_capture_used": false
+        },
+        "capture_policy_fingerprint": "a7b31dee79eaf217e4450142",
+        "channel_count": 3,
+        "channel_set": [
+          "web_navigation_state",
+          "web_dom",
+          "web_network_summary"
+        ],
+        "channels": [
+          {
+            "channel_fingerprint": "54ac230aa4750fa8ef4273b9",
+            "channel_type": "web_navigation_state",
+            "signal_count": 5,
+            "signals": {
+              "active_url_stable": null,
+              "current_url": null,
+              "observation_age_ms": null,
+              "title": "Search",
+              "title_stable": null
+            },
+            "truncated": false
+          },
+          {
+            "channel_fingerprint": "2201c4b057f3b9bc00276008",
+            "channel_type": "web_dom",
+            "signal_count": 6,
+            "signals": {
+              "dom_mutation_rate": null,
+              "link_count": null,
+              "repeated_capture_consistency": 1.0,
+              "result_count": 12,
+              "skeleton_count": 0,
+              "target_keyword_presence": null
+            },
+            "truncated": false
+          },
+          {
+            "channel_fingerprint": "5841dc208d4a6aac2c4297d3",
+            "channel_type": "web_network_summary",
+            "signal_count": 2,
+            "signals": {
+              "network_quiet_window_ms": null,
+              "status_code": null
+            },
+            "truncated": false
+          }
+        ],
+        "enabled": true,
+        "engine_version": "phase55.observation_fabric_engine.v1",
+        "environment_family": "web",
+        "redaction_mode": "standard",
+        "rollout_mode": "advisory",
+        "signal_values": {
+          "active_url_stable": null,
+          "current_url": null,
+          "dom_mutation_rate": null,
+          "link_count": null,
+          "network_quiet_window_ms": null,
+          "observation_age_ms": null,
+          "repeated_capture_consistency": 1.0,
+          "result_count": 12,
+          "skeleton_count": 0,
+          "status_code": null,
+          "target_keyword_presence": null,
+          "title": "Search",
+          "title_stable": null
+        },
+        "stability": {
+          "changed_keys": [],
+          "comparison_fingerprint": "902dd89098fc05b5c6c7ee23",
+          "consistency_score": 1.0,
+          "convergence_verdict": "single_capture",
+          "repeated_capture_count": 1,
+          "stabilization_window_ms": 0,
+          "stable_keys": [
+            "capability",
+            "execution_success",
+            "parameters",
+            "repeated_capture_consistency",
+            "result_count",
+            "rows",
+            "skeleton_count",
+            "title"
+          ],
+          "unstable_keys": []
+        },
+        "summary_compaction": {
+          "max_bytes": 4096,
+          "serialized_bytes": 2061,
+          "truncated": false,
+          "truncated_fields": []
+        },
+        "summary_fingerprint": "7006fde2cb34ad9c4ebef3f1",
+        "summary_schema_version": "phase55.observation_fabric.summary.v1",
+        "truncation": {
+          "channel_cap": 12,
+          "payload_max_bytes": 4096,
+          "signal_cap": 24
+        }
+      },
+      "phase55_observation_signals": {
+        "active_url_stable": null,
+        "current_url": null,
+        "dom_mutation_rate": null,
+        "link_count": null,
+        "network_quiet_window_ms": null,
+        "observation_age_ms": null,
+        "repeated_capture_consistency": 1.0,
+        "result_count": 12,
+        "skeleton_count": 0,
+        "status_code": null,
+        "target_keyword_presence": null,
+        "title": "Search",
+        "title_stable": null
+      },
+      "phase55_observation_stability": {
+        "changed_keys": [],
+        "comparison_fingerprint": "902dd89098fc05b5c6c7ee23",
+        "consistency_score": 1.0,
+        "convergence_verdict": "single_capture",
+        "repeated_capture_count": 1,
+        "stabilization_window_ms": 0,
+        "stable_keys": [
+          "capability",
+          "execution_success",
+          "parameters",
+          "repeated_capture_consistency",
+          "result_count",
+          "rows",
+          "skeleton_count",
+          "title"
+        ],
+        "unstable_keys": []
+      }
+    },
+    "planner_capture_count": 0,
+    "stability": {
+      "changed_keys": [],
+      "comparison_fingerprint": "902dd89098fc05b5c6c7ee23",
+      "consistency_score": 1.0,
+      "convergence_verdict": "single_capture",
+      "repeated_capture_count": 1,
+      "stabilization_window_ms": 0,
+      "stable_keys": [
+        "capability",
+        "execution_success",
+        "parameters",
+        "repeated_capture_consistency",
+        "result_count",
+        "rows",
+        "skeleton_count",
+        "title"
+      ],
+      "unstable_keys": []
+    }
+  }
+}

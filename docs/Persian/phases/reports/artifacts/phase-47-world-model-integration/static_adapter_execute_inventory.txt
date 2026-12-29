@@ -1,0 +1,4 @@
+src/aria/adapters\ml\adapter.py:47:    async def execute(
+src/aria/adapters\cursor\adapter.py:48:    async def execute(
+src/aria/adapters\browser\adapter.py:655:    async def execute(
+src/aria/adapters\desktop\adapter.py:92:    async def execute(

@@ -1,0 +1,11 @@
+{
+  "ended_at": "2026-02-22T18:49:48.546307+00:00",
+  "last_event_seq": 2,
+  "run_id": "phase1-execution-error",
+  "scenario": "execution_error",
+  "source": "phase01_fingerprint_state_machine",
+  "started_at": "2026-02-22T18:49:48.546209+00:00",
+  "status": "failed",
+  "terminal_reason": "brain_run_failed",
+  "timestamp_source": "ws_projection_for_redis_equivalent"
+}

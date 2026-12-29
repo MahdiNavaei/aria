@@ -1,0 +1,167 @@
+[
+  {
+    "path": "D:\\Projects\\WorkFinder\\AGENTS.md",
+    "size": 109983,
+    "sha256": "3ca4fd59507eebabfdcb1904c66eb85e9251458fb3804927a44a015efd33c18d"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\ARIA_HITL_MCP_UI_DIAG_report.md",
+    "size": 5070,
+    "sha256": "c80d494cc55dcac45a1a550c45cbd6b69cb08149ded76c2dde2e02c1dd9003f1"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\ARIA_MASTER_PIPELINE_REPORT.md",
+    "size": 59995,
+    "sha256": "b114dd6e8432bb4639dfc2d7b4e57fd54e62b5b861a9b1bed98fbbd6962a0c65"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\BRAIN_REFACTOR_REPORT_V2.md",
+    "size": 18312,
+    "sha256": "17d3e5343d9ab1297029daf597f14b5b7df3f30afe2a608e6abb3e81151b8261"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\BRAIN_REFACTOR_REPORT.md",
+    "size": 13705,
+    "sha256": "a0241bec6099824c8bddd71b0494060ba4efc80d71fc17abe0364cd2fc705870"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\CODEX_MASTER_PROMPT.md",
+    "size": 15339,
+    "sha256": "9a7d946b71d773d754f4586041883c5842d0955309ffcfc6862956373189714d"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\CONTRIBUTING.md",
+    "size": 1091,
+    "sha256": "383a49bd2f0bc3e635e9db180687db8ae00f2bde40b57bb3483dfe71c57d5feb"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\HAND_HARDENING_REPORT_V2.md",
+    "size": 16401,
+    "sha256": "25eed7cd7f6694377fd631d3fe6a9012874aa67dac59cd349b4397869ab3c733"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\HAND_HARDENING_REPORT.md",
+    "size": 11908,
+    "sha256": "226e87c241f09c697ff1b7028b6e70516207016761903a36496c7f69363cb424"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\HITL_WIRING_HARDENING_REPORT_V2.md",
+    "size": 12847,
+    "sha256": "f754872252a2f28998d2eed114c7fb65396db9714a64440c274c045bc22520b9"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\HITL_WIRING_HARDENING_REPORT.md",
+    "size": 12115,
+    "sha256": "300bf0cd78a3207c049022aab6d28387957638ceeba5333a1cb3b9e22e0e47f7"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\MODELS.md",
+    "size": 6695,
+    "sha256": "289f41871b9ea8d470145a50acdaec43c0b69f0adb38d75d43995f16b47632d2"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\PHASE0_HARDENING_ADDENDUM_REPORT.md",
+    "size": 8155,
+    "sha256": "8c38bbbfedb355c6c9914749ded4437f1310c0fc4e1c01bd8c533b86ac0ba9f4"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\PHASE0_SYSTEM_CONTRACT_AND_RELEASE_GATES_REPORT.md",
+    "size": 9482,
+    "sha256": "59669becee5e437d25f144623a7e4ee5e9f6b1eb278052a9857bdf54dccb3150"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\PHASE1_REDIS_STATE_HITL_CORRECT_BY_CONSTRUCTION_REPORT.md",
+    "size": 9440,
+    "sha256": "fbde6acd6027211e5c11582e6e0e4f7db6bccb5101dd5340dedd435c42f8bc05"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\PHASE10_DOC_SYNC_REPORT.md",
+    "size": 2644,
+    "sha256": "4f1073e2aa320bc647e35e285f208d073ad78a0b26ad210349a434cf5d88235c"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\PHASE10_V1_LOAD_SOAK_CANARY_KILLSWITCH_LAUNCH_READINESS_REPORT.md",
+    "size": 11592,
+    "sha256": "a26c72fadb70093ace751f58ad29e5bc6d1ae7a3fc8addef0ce9f83055970940"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\PHASE2_5_RELIABILITY_HARDENING_ADDON_REPORT.md",
+    "size": 12580,
+    "sha256": "41e2627d86b0ac407a65dbbac21b17765d09dcca9eb71e57b5641e4e6b1a1bf4"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\PHASE2_RELIABILITY_SEMANTICS_RUN_STEP_ACTION_REPORT.md",
+    "size": 10137,
+    "sha256": "8427aef67aef3da5847130aa734a32883c5ea30f2c1496c75c536b684b7164fe"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\PHASE3_TEACHER_JUDGE_LOOP_AND_RETRY_ORDERING_REPORT.md",
+    "size": 10647,
+    "sha256": "de05fbc566524a5b5da9e23e1c664e1f395887083725fca0c0e54d9947140e88"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\PHASE4_SECURITY_SAFETY_WALL_REPORT.md",
+    "size": 11398,
+    "sha256": "babedc8497a66dc5e53006dc2ec2b63f9f109708b2aa80e1a076ed846c25a2d5"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\PHASE5_TOOLING_SANDBOX_EVIDENCE_REPORT.md",
+    "size": 12287,
+    "sha256": "13c5d16ca62e0d00464f8e8739e747ddc8982db99627c16b34b5a8aa38aee4b7"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\PHASE6_1_DOC_SYNC_REPORT.md",
+    "size": 4167,
+    "sha256": "b1c360ca62d33d491e957ba93b5316aaf00b2c29b4c0d92ed4026051a51be03e"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\PHASE6_1_LEARNING_PROD_HARDENING_REPORT.md",
+    "size": 12476,
+    "sha256": "606d4f0a9834055ce29e4627f56d7b271f6952a161c743858e3b8aacdd028755"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\PHASE6_DOC_SYNC_REPORT.md",
+    "size": 3009,
+    "sha256": "df6e45b1716ee1e1151904070b94d6f44ee8fda857ce49c0881b55ff3b020e15"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\PHASE6_LEARNING_ARTIFACTS_ROLLBACKABLE_AUDITABLE_REPORT.md",
+    "size": 12962,
+    "sha256": "cfe4ee578f10d474f8727e467333ae81f9bdfe4a1d1f8d1fe26caf8657083acf"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\PHASE7_DOC_SYNC_REPORT.md",
+    "size": 2456,
+    "sha256": "9b8c7f1120bc314d68e12fa4bd80e6317219d4a223cbf25f96d62aaabc2f8e84"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\PHASE7_EVALUATION_HARNESS_AGENTIC_FLOWS_REPORT.md",
+    "size": 9762,
+    "sha256": "dc03fce8e617f8093c6f4fdef690ae17c71a77dfd577bba8b9a2c18af20e8bc7"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\PHASE8_DOC_SYNC_REPORT.md",
+    "size": 2606,
+    "sha256": "11ee802d9b12426acd749798ef0f9e2d5fdc19928bb3138606d18b755bca937d"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\PHASE8_OBSERVABILITY_OPS_READINESS_REPORT.md",
+    "size": 10252,
+    "sha256": "df6a3d7ad8ea70716363abc83363776e68ccfe503c48b8f80a50053314b90fab"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\PHASE9_DOC_SYNC_REPORT.md",
+    "size": 4138,
+    "sha256": "8eaa28841c20ab7f19216ccf497cd10809972dfb0e62b024f5c7aff1a8a2cbfd"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\PHASE9_V1_GOLDEN_PATH_UX_PERMISSIONS_LOAD_CANARY_REPORT.md",
+    "size": 13614,
+    "sha256": "dab2250390ba2dfa857535291a32f884d168e968677b7c93b86708f67176d50b"
+  },
+  {
+    "path": "D:\\Projects\\WorkFinder\\README.md",
+    "size": 16179,
+    "sha256": "69f0cbc9e0597a0e4eab90afece5c9231fdb1fbc73d6e5acf41cdf28368ab82c"
+  }
+]

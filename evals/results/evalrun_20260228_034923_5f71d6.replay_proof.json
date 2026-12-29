@@ -1,0 +1,14 @@
+{
+  "run_id": "evalrun_20260228_034923_5f71d6",
+  "suite": "golden",
+  "subset": "fast",
+  "replays": [
+    {
+      "scenario_id": "happy_path_success",
+      "trace_fixture": "evals/golden/traces/happy_path_trace.json",
+      "replay_hash": "c9706d812a2cda7dfd38884c14d0adc4316d1d8b8abcf600d079c9f3385207ce",
+      "expected_hash": "c9706d812a2cda7dfd38884c14d0adc4316d1d8b8abcf600d079c9f3385207ce",
+      "matched": true
+    }
+  ]
+}

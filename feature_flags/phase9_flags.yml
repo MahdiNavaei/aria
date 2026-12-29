@@ -1,0 +1,27 @@
+version: phase9-v1
+flag_set_version: phase9-v1.0.0
+flags:
+  - name: PHASE9_GOLDEN_PATH_ENABLED
+    enabled: true
+    rollout_percent: 100
+    description: Enables phase9 golden-path telemetry and UX paths.
+  - name: PHASE9_KILL_SWITCH_DISABLE_HAND_EXECUTION
+    enabled: false
+    rollout_percent: 100
+    description: Blocks hand execution at runtime.
+  - name: PHASE9_KILL_SWITCH_DISABLE_TEACHER_JUDGE
+    enabled: false
+    rollout_percent: 100
+    description: Disables teacher/judge calls with safe fallback.
+  - name: PHASE9_KILL_SWITCH_DISABLE_LEARNING_APPLY
+    enabled: false
+    rollout_percent: 100
+    description: Prevents learning apply/promotion operations.
+  - name: PHASE9_KILL_SWITCH_FORCE_SAFE_MODE_CONFIRM
+    enabled: false
+    rollout_percent: 100
+    description: Forces confirmation path for high-risk actions.
+  - name: PHASE9_KILL_SWITCH_QUARANTINE_NEW_RUNS
+    enabled: false
+    rollout_percent: 100
+    description: Accepts run requests but does not execute.

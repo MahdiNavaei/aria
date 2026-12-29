@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workfinder.local/contracts/kafka/schemas/aria.teacher.requests/v1/schema.json",
+  "title": "Kafka Topic Schema - aria.teacher.requests",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "envelope",
+    "payload"
+  ],
+  "properties": {
+    "envelope": {
+      "$ref": "../../../../event_envelope/v1/event_envelope.schema.json"
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}

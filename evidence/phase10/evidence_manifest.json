@@ -1,0 +1,133 @@
+{
+  "generated_at": "2026-02-22T00:00:00Z",
+  "files": [
+    {
+      "path": "evidence\\phase10\\D10_compliance_checklist.md",
+      "sha256": "be71588ad157e26268c1022332bf850f6a421d82689a992aea62641cdc44013a"
+    },
+    {
+      "path": "evidence\\phase10\\D10_runbook_links_check.json",
+      "sha256": "4278d05f6635742ea4b0f6602240e2accc5747e929d250448cad3e5f2d4d2f91"
+    },
+    {
+      "path": "evidence\\phase10\\D1_alert_lint.json",
+      "sha256": "9284d4ce806fda9db2237cabf63881065893d4ef62c54c6bffb880bfbf5c0456"
+    },
+    {
+      "path": "evidence\\phase10\\D1_dashboards_checksums.json",
+      "sha256": "6286468b9955f57f8d06b1db2e480803344028283e8cdb9e6c5872bc0d839dbf"
+    },
+    {
+      "path": "evidence\\phase10\\D1_metrics_snapshot.json",
+      "sha256": "f5f1a9dc47ffda67d7eccd00c2711f036e74af62cf1736c4f6666232086f3572"
+    },
+    {
+      "path": "evidence\\phase10\\D2_cpu_mem_net_snapshot.json",
+      "sha256": "744fd8cb096a23f4700120e973fefb4a6a2d478176582e2815b970958b75fa83"
+    },
+    {
+      "path": "evidence\\phase10\\D2_load_summary.json",
+      "sha256": "53f40816a0c5fc0c58ef388eae2641d5000db0262ed04a6d5ee5fa54a47cc1a3"
+    },
+    {
+      "path": "evidence\\phase10\\D2_manifest.json",
+      "sha256": "20fa799285dfd30cc0b87aefe7d046cd8a8e11595396c016449bdff99e4abd7d"
+    },
+    {
+      "path": "evidence\\phase10\\D2_thresholds_eval.json",
+      "sha256": "9ddc40f2b70e4e2e290709b97ce865ae413da06ea9e9bd971a46fe12a3b0cb53"
+    },
+    {
+      "path": "evidence\\phase10\\D3_kafka_lag_timeseries.json",
+      "sha256": "3eb973172f211620d974322f7885f73e1add1fa8b64f525c1a9a9ae46e205bd4"
+    },
+    {
+      "path": "evidence\\phase10\\D3_kafka_perf_consumer.log",
+      "sha256": "ff7652ae7498be315f986b0c7f34d9e5a3605a4d23d3a952f296069c69c418f3"
+    },
+    {
+      "path": "evidence\\phase10\\D3_kafka_perf_producer.log",
+      "sha256": "0501aa3abb5658d1de705fe302c508935a867e1005fad04731fb2bae79186c6b"
+    },
+    {
+      "path": "evidence\\phase10\\D4_lock_contention_metrics.json",
+      "sha256": "f7e24d3107c9a22ed1152e5f260782dfe09b21456546154c2fd0adea056c9af9"
+    },
+    {
+      "path": "evidence\\phase10\\D4_redis_benchmark.log",
+      "sha256": "9e55afc1e5a6efb420ee3bc7004f2526d5ad3a4c500e78b93243d0b631aec1a4"
+    },
+    {
+      "path": "evidence\\phase10\\D4_redis_latency_histogram.json",
+      "sha256": "6d1ada54278582217df592a1218bb089189d024a4a78aed8ad6ec43a6317d6df"
+    },
+    {
+      "path": "evidence\\phase10\\D5_breaker_events.jsonl",
+      "sha256": "47338f5a8a7cd5b457270cd5e3f87fb17e98fc11a18de8a24cdaa7c088ce711e"
+    },
+    {
+      "path": "evidence\\phase10\\D5_retry_depth_timeseries.json",
+      "sha256": "d9048876928de94094b7e340dae1550209c586b086f1eb0304d865a437a2cde8"
+    },
+    {
+      "path": "evidence\\phase10\\D6_teacher_judge_cost_report.json",
+      "sha256": "f0925edf35f564f0e91a204953986c7872f1002a08719deeaba747c1d272e5c4"
+    },
+    {
+      "path": "evidence\\phase10\\D6_teacher_judge_latency.csv",
+      "sha256": "a74e25fba303a4d30fde886cbb4ede23d07327ffd0bf52b76c19aee61d81b10b"
+    },
+    {
+      "path": "evidence\\phase10\\D7_canary_vs_control_report.md",
+      "sha256": "6f54700713ed921ea2ba8df47b4a7ab8d847dcaf0133d6bca46aea9ca1563a78"
+    },
+    {
+      "path": "evidence\\phase10\\D7_rollout_decisions.jsonl",
+      "sha256": "2764c4a2a46e940b7ee7f174565fdca7f5f80b8d48a67dad0fc5f1903a4e3c68"
+    },
+    {
+      "path": "evidence\\phase10\\D8_drill_1_tool_kill.log",
+      "sha256": "0647dd684eebec8cf654c3eedf1096572479835e1c89e9e84451f65a0fdc2cb1"
+    },
+    {
+      "path": "evidence\\phase10\\D8_drill_2_teacher_kill.log",
+      "sha256": "8af51a7e901da50541b9d633b980ee779a121bc065edcdf05719fa0353cd89c0"
+    },
+    {
+      "path": "evidence\\phase10\\D8_drill_3_learning_rollback.log",
+      "sha256": "eaada9e891b85410046a0a8f252c5486166e1811e64ae4c2a2b1a81cb774cda5"
+    },
+    {
+      "path": "evidence\\phase10\\D8_drill_4_quarantine_replay.log",
+      "sha256": "e4a73028066e8f176e17c378978554d628d771d9b2b178f0a1a028229a220d67"
+    },
+    {
+      "path": "evidence\\phase10\\D8_drill_5_retry_kill_switch.log",
+      "sha256": "d4f122fd4db8b44e6bdf72f428b848cf177f0107b12fbf21a9c0c0eadb4a42f7"
+    },
+    {
+      "path": "evidence\\phase10\\D8_drill_6_remote_runner_kill_switch.log",
+      "sha256": "e1233f466a2607302442a186ae4d4bb127bc78dcc22ea3fef7bec7e3a498d4a1"
+    },
+    {
+      "path": "evidence\\phase10\\D8_drills_summary.json",
+      "sha256": "b3aba77a586846ef983bfc3df4ff1972af89fe49f8dc6c1a46206d143b345b31"
+    },
+    {
+      "path": "evidence\\phase10\\D9_health_badge_snapshot.json",
+      "sha256": "e9e845c774ffd06506a13fcfb4483a20cda3676611809a3b7f749efbbd113bab"
+    },
+    {
+      "path": "evidence\\phase10\\D9_internal_tools_validation.json",
+      "sha256": "56a8e0bcafcc1b780929201f2416ac254c2ba3ad86098f3353499d469e42a694"
+    },
+    {
+      "path": "evidence\\phase10\\D9_perf_lab_metrics.json",
+      "sha256": "e7ae151c4db012a6ef1ba8fa4fb4d4a95591f58a8964e39d4314b5f055c60de5"
+    },
+    {
+      "path": "evidence\\phase10\\D9_permission_simulator_e2e.log",
+      "sha256": "c7d21f53abaa4777dd7eabe7fa802f03b3daaf1343e16726e3b0ed11044c5fc5"
+    }
+  ]
+}

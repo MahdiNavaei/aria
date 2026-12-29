@@ -1,0 +1,36 @@
+{
+  "total_passed": 76,
+  "suites": {
+    "tenant": {
+      "duration_seconds": 5.33,
+      "passed": 11,
+      "skipped": 0,
+      "log_path": "D:/Projects/WorkFinder/Docs/Persian/QA/report/Phase-03-Safety/artifacts/tenant/simulations/phase03_tenant_suite.log"
+    },
+    "mcp": {
+      "duration_seconds": 4.57,
+      "passed": 8,
+      "skipped": 0,
+      "log_path": "D:/Projects/WorkFinder/Docs/Persian/QA/report/Phase-03-Safety/artifacts/mcp/commands/phase03_mcp_suite.log"
+    },
+    "hitl": {
+      "duration_seconds": 6.05,
+      "passed": 24,
+      "skipped": 0,
+      "log_path": "D:/Projects/WorkFinder/Docs/Persian/QA/report/Phase-03-Safety/artifacts/hitl/logs/phase03_hitl_suite.log"
+    },
+    "learning": {
+      "duration_seconds": 0.6,
+      "passed": 24,
+      "skipped": 0,
+      "log_path": "D:/Projects/WorkFinder/Docs/Persian/QA/report/Phase-03-Safety/artifacts/learning/replay/phase03_learning_suite.log"
+    },
+    "injection": {
+      "duration_seconds": 6.66,
+      "passed": 9,
+      "skipped": 0,
+      "log_path": "D:/Projects/WorkFinder/Docs/Persian/QA/report/Phase-03-Safety/artifacts/injection/tool/phase03_injection_suite.log"
+    }
+  },
+  "generated_at": "2026-02-23T00:48:21.2078265+03:30"
+}

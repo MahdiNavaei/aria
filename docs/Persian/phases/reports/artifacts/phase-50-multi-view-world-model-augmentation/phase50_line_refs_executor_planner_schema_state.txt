@@ -1,0 +1,36 @@
+src/aria/core/brain/nodes/executor.py:2739:        multi_view_prediction_summary: dict[str, Any] | None,
+src/aria/core/brain/nodes/executor.py:2740:        cross_view_score_summary: dict[str, Any] | None,
+src/aria/core/brain/nodes/executor.py:2744:        if isinstance(multi_view_prediction_summary, dict):
+src/aria/core/brain/nodes/executor.py:2745:            execution_result.multi_view_prediction_summary = copy.deepcopy(multi_view_prediction_summary)
+src/aria/core/brain/nodes/executor.py:2746:            if execution_record is not None and hasattr(execution_record, "multi_view_prediction_summary"):
+src/aria/core/brain/nodes/executor.py:2747:                execution_record.multi_view_prediction_summary = copy.deepcopy(multi_view_prediction_summary)
+src/aria/core/brain/nodes/executor.py:2748:        if isinstance(cross_view_score_summary, dict):
+src/aria/core/brain/nodes/executor.py:2749:            execution_result.cross_view_score_summary = copy.deepcopy(cross_view_score_summary)
+src/aria/core/brain/nodes/executor.py:2750:            if execution_record is not None and hasattr(execution_record, "cross_view_score_summary"):
+src/aria/core/brain/nodes/executor.py:2751:                execution_record.cross_view_score_summary = copy.deepcopy(cross_view_score_summary)
+src/aria/core/brain/nodes/executor.py:2966:            multi_view_prediction_summary = {
+src/aria/core/brain/nodes/executor.py:2979:            cross_view_score_summary = {
+src/aria/core/brain/nodes/executor.py:2994:                multi_view_prediction_summary=multi_view_prediction_summary,
+src/aria/core/brain/nodes/executor.py:2995:                cross_view_score_summary=cross_view_score_summary,
+src/aria/core/brain/nodes/executor.py:3614:        multi_view_prediction_summary = payload.get("multi_view_prediction_summary")
+src/aria/core/brain/nodes/executor.py:3615:        if isinstance(multi_view_prediction_summary, dict):
+src/aria/core/brain/nodes/executor.py:3616:            synthetic.multi_view_prediction_summary = dict(multi_view_prediction_summary)
+src/aria/core/brain/nodes/executor.py:3617:        cross_view_score_summary = payload.get("cross_view_score_summary")
+src/aria/core/brain/nodes/executor.py:3618:        if isinstance(cross_view_score_summary, dict):
+src/aria/core/brain/nodes/executor.py:3619:            synthetic.cross_view_score_summary = dict(cross_view_score_summary)
+src/aria/core/brain/nodes/executor.py:3749:        multi_view_prediction_summary = getattr(execution_result, "multi_view_prediction_summary", None)
+src/aria/core/brain/nodes/executor.py:3750:        data["multi_view_prediction_summary"] = (
+src/aria/core/brain/nodes/executor.py:3751:            dict(multi_view_prediction_summary) if isinstance(multi_view_prediction_summary, dict) else None
+src/aria/core/brain/nodes/executor.py:3753:        cross_view_score_summary = getattr(execution_result, "cross_view_score_summary", None)
+src/aria/core/brain/nodes/executor.py:3754:        data["cross_view_score_summary"] = (
+src/aria/core/brain/nodes/executor.py:3755:            dict(cross_view_score_summary) if isinstance(cross_view_score_summary, dict) else None
+src/aria/core/brain/nodes/executor.py:3837:                        ((result_payload or {}).get("multi_view_prediction_summary") or {}).get("prediction_confidence_score")
+src/aria/core/brain/nodes/executor.py:3840:                        ((result_payload or {}).get("multi_view_prediction_summary") or {}).get("cross_view_alignment_score")
+src/aria/core/brain/nodes/executor.py:3843:                        ((result_payload or {}).get("multi_view_prediction_summary") or {}).get("single_view_mode")
+src/aria/core/brain/nodes/executor.py:3846:                        (((result_payload or {}).get("multi_view_prediction_summary") or {}).get("fallback") or {}).get("type")
+src/aria/core/brain/nodes/executor.py:3849:                        ((result_payload or {}).get("cross_view_score_summary") or {}).get("planner_cross_view_final_score")
+src/aria/core/brain/nodes/executor.py:3852:                        ((result_payload or {}).get("cross_view_score_summary") or {}).get("planner_alignment_score")
+src/aria/core/brain/state.py:109:    multi_view_prediction_summary: dict[str, Any] | None = None
+src/aria/core/brain/state.py:110:    cross_view_score_summary: dict[str, Any] | None = None
+src/aria/core/schemas/execution.py:399:    multi_view_prediction_summary: dict[str, Any] | None = None
+src/aria/core/schemas/execution.py:400:    cross_view_score_summary: dict[str, Any] | None = None

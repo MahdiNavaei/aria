@@ -1,0 +1,21 @@
+{
+  "run_id": "phase7-20260223T230754Z",
+  "captured_at": "2026-02-23T23:21:03.409884+00:00",
+  "phase7_spec": {
+    "path": "d:\\Projects\\WorkFinder\\docs\\Persian\\QA\\ARIA_QA_Phase_07_RealWorld_Agency_Torture.md",
+    "sha256": "602A5A3879274ECA898020D66AEFC5EB19883263C30A1B61FD0792D81C03D9A5",
+    "line_count": 131
+  },
+  "agents_contract": {
+    "path": "d:\\Projects\\WorkFinder\\Docs\\AGENTS.md",
+    "sha256": "8904338AE0157E28A59D0A4AEB3117CC0398B0B6E46AD0C41028EB95BA3FECD3"
+  },
+  "constitution": {
+    "path": "d:\\Projects\\WorkFinder\\Docs\\AI_ENGINEERING_CONSTITUTION.md",
+    "sha256": "9700505C51C417A0A34DA23AFD5714B339A9472CEB625235DAB631CAA1921D1A"
+  },
+  "ledger": {
+    "path": "d:\\Projects\\WorkFinder\\Docs\\AGENTS_LEDGER.md",
+    "sha256": "72169C20E952118BF8D02548B93A87616CAEBE75ED2D417D6BF8DFE1E77A20F9"
+  }
+}

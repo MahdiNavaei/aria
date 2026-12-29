@@ -1,0 +1,18 @@
+{
+  "id": null,
+  "uid": "aria-overview-golden-signals",
+  "title": "ARIA Overview (Golden Signals)",
+  "tags": ["phase8", "overview", "golden-signals"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": {"from": "now-6h", "to": "now"},
+  "panels": [
+    {"type": "timeseries", "title": "Run Rate", "targets": [{"expr": "sum(rate(aria_tasks_total{status=~\"started|success|failed\"}[5m]))"}]},
+    {"type": "timeseries", "title": "Error Rate", "targets": [{"expr": "sum(rate(aria_errors_total[5m])) / clamp_min(sum(rate(aria_tasks_total{status=~\"success|failed\"}[5m])),1)"}]},
+    {"type": "timeseries", "title": "Latency P95", "targets": [{"expr": "histogram_quantile(0.95, sum by (le) (rate(aria_task_duration_seconds_bucket[5m])))"}]},
+    {"type": "timeseries", "title": "Intervention Rate", "targets": [{"expr": "sum(rate(aria_safety_hitl_requests_total[10m])) / clamp_min(sum(rate(aria_tasks_total{status=~\"success|failed\"}[10m])),1)"}]},
+    {"type": "timeseries", "title": "Regret Proxy", "targets": [{"expr": "sum(rate(aria_reliability_quarantine_events_total{state=\"quarantined\"}[15m]))"}]}
+  ]
+}

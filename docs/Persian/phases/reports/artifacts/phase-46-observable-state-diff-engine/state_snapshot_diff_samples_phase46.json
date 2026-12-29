@@ -1,0 +1,453 @@
+{
+  "web": {
+    "pre": {
+      "domain": "web",
+      "snapshot_type": "web",
+      "state_fingerprint": "5c0d874507a166e6ee27842d26a17aac4401ababf5ac971c4b70c9cfa3b76470",
+      "primary_signature": "020e48222408d85192fe5855997e50df37bef222a9a5db14c63594d3aca0a4e1",
+      "visible_content_hash": "1c7355f4cfa3a87a616d0ac2e4974663357f5f66b843e49fb595a6cfccc57aa4",
+      "affordance_signature": "a3090a7962b591227b8e452b642e49c1d8c0f3bce5931dd83a78d23919ccab39",
+      "metadata": {
+        "stage": "pre_action",
+        "visible_ui_ref_count": 1,
+        "blocker_count": 0,
+        "collection_candidate_count": 1,
+        "result_keys": [
+          "offers",
+          "status"
+        ],
+        "observation_keys": [
+          "current_url",
+          "visible_ui_refs"
+        ]
+      },
+      "url": "https://x",
+      "title": null,
+      "frame_signature": "1caab104d0a64db9a5c1461d69f1d9067c4c7c371839fc949420be22740d0f3a",
+      "dom_tree_signature": "40364968af624275472717120d9e843c00f764643dba3ae865ca77049ee33138",
+      "dom_topology_hash": "23491276bce5874aa1fcebd5570a65a923952220dbac1c3f96aa649c817e1504",
+      "network_signature": "91237e4d50f704baabff9350a00817b5caa8266cc31a2765700ff39be70e7012",
+      "network_response_signature": "82222fa18074c691ecbe3bc6580eae6e2b73d139ce6451b8d1d95feecace6027"
+    },
+    "post": {
+      "domain": "web",
+      "snapshot_type": "web",
+      "state_fingerprint": "f500e40cda0d0a7a83c8a55f3de6763073bddb27c1f66f1be0e52106fd049e27",
+      "primary_signature": "a0c593da2e0a779ee28a23e4c6083801486bea65974a9af5cd20d070833b2f47",
+      "visible_content_hash": "f36635df3dd85209343bf2da490829d731a184b8ca0c75af98f5e0717619a730",
+      "affordance_signature": "a3090a7962b591227b8e452b642e49c1d8c0f3bce5931dd83a78d23919ccab39",
+      "metadata": {
+        "stage": "post_action",
+        "visible_ui_ref_count": 2,
+        "blocker_count": 0,
+        "collection_candidate_count": 1,
+        "result_keys": [
+          "offers",
+          "response_headers",
+          "status"
+        ],
+        "observation_keys": [
+          "current_url",
+          "visible_ui_refs"
+        ]
+      },
+      "url": "https://x",
+      "title": null,
+      "frame_signature": "1caab104d0a64db9a5c1461d69f1d9067c4c7c371839fc949420be22740d0f3a",
+      "dom_tree_signature": "1871506b174b67c644f144a6f91537945bde7f0706b4ebaaff3a96fdb7612f1d",
+      "dom_topology_hash": "5fa88270104ab1d0af7471ffd4c146ae86a8fd40fbead73a28a229400c2d313a",
+      "network_signature": "c3039723b113861088cc39b03fce36c26d65ea0a86e8417423b12f216681d296",
+      "network_response_signature": "251cd65643c1b97a7dba30fafb5c7c0b9c3bcd84552dd1b09706019d8e058b7c"
+    },
+    "diff": {
+      "effect_occurred": true,
+      "changes": {
+        "affordances": {
+          "changed": false
+        },
+        "dom_topology": {
+          "changed": true
+        },
+        "network": {
+          "changed": true
+        },
+        "title": {
+          "after": null,
+          "before": null,
+          "changed": false
+        },
+        "url": {
+          "after": "https://x",
+          "before": "https://x",
+          "changed": false
+        },
+        "visible_content": {
+          "changed": true
+        }
+      },
+      "domain_hint": "web",
+      "diff_fingerprint": "5da5496fcf4c47e51bbb0fe8fe3ede518e5c7255c71438fe0d35fc9672c022fa",
+      "diff_type": "web",
+      "significance_score": 0.75,
+      "summary": "web:significant_observable_change",
+      "dom_topology_changed": true,
+      "network_changed": true,
+      "visible_content_changed": true,
+      "affordance_changed": false
+    }
+  },
+  "ui": {
+    "pre": {
+      "domain": "ui",
+      "snapshot_type": "ui",
+      "state_fingerprint": "7dda6350c7facf7fd7fdee0fe6c9d9c1bf20c5d25ca1a6c5741833d0e0346ad5",
+      "primary_signature": "e6a139f40aa65efd2c90d8d73ccfef3df9022fe2baa0653eccf22ad07e422fae",
+      "visible_content_hash": "df5c7dd13162a5f61c94695835cf460965bed88201b3bfe3c610471b2d79ab7b",
+      "affordance_signature": "f8cd8ad89b33e5463d0901fc8890d987eadc73457202dfecba24cd1a9c8e0528",
+      "metadata": {
+        "stage": "",
+        "control_types": [
+          "textbox"
+        ],
+        "result_keys": [
+          "controls"
+        ],
+        "observation_keys": []
+      },
+      "window_title": null,
+      "ui_tree_signature": "ea0a991cf374979acdd954b32ca93b29088a2121f0106a23be463673cffa704d",
+      "control_hierarchy_signature": "c3ba07e39e899f6b43a1a60024935dc6fb9a284e9411c8d47bb510260b413a2b",
+      "control_count": 1,
+      "label_hash": "df5c7dd13162a5f61c94695835cf460965bed88201b3bfe3c610471b2d79ab7b"
+    },
+    "post": {
+      "domain": "ui",
+      "snapshot_type": "ui",
+      "state_fingerprint": "45be84697d14a58520aaeb40bfb0909b62915e96ddecc5131f9d14aa48c6c6f2",
+      "primary_signature": "934b77ac82e0fb1336f633319a63c9d4555ae9a8da03192696220630c8ff9a4a",
+      "visible_content_hash": "0382bc651ca4116cbfe3c1b54af3fdfb7ababd05ce5e3f5d7dd07319251521eb",
+      "affordance_signature": "664da1d111a45bc813b96b264ddb809e19a2dfe378b922ec80a165a22def98b3",
+      "metadata": {
+        "stage": "",
+        "control_types": [
+          "button",
+          "textbox"
+        ],
+        "result_keys": [
+          "controls"
+        ],
+        "observation_keys": []
+      },
+      "window_title": null,
+      "ui_tree_signature": "b28f648a3b7fcbb2fcc38f788810271827212d63ea5616b105f208df1f6583e6",
+      "control_hierarchy_signature": "3cad776b36873db508eef940b661ee0b3c6c0c47876a880a34408c088c5794ca",
+      "control_count": 2,
+      "label_hash": "0382bc651ca4116cbfe3c1b54af3fdfb7ababd05ce5e3f5d7dd07319251521eb"
+    },
+    "diff": {
+      "effect_occurred": true,
+      "changes": {
+        "affordances": {
+          "changed": true
+        },
+        "control_count": {
+          "after": 2,
+          "before": 1,
+          "changed": true
+        },
+        "controls": {
+          "changed": true
+        },
+        "hierarchy": {
+          "changed": true
+        },
+        "labels": {
+          "changed": true
+        },
+        "window_title": {
+          "after": null,
+          "before": null,
+          "changed": false
+        }
+      },
+      "domain_hint": "ui",
+      "diff_fingerprint": "f3603ea3d94ec79c63af066d5bc6e9765e66f6c50b3d28a9c3a55ce7e87b8af8",
+      "diff_type": "ui",
+      "significance_score": 0.85,
+      "summary": "ui:significant_observable_change",
+      "controls_changed": true,
+      "labels_changed": true,
+      "hierarchy_changed": true,
+      "affordance_changed": true
+    }
+  },
+  "document": {
+    "pre": {
+      "domain": "document",
+      "snapshot_type": "document",
+      "state_fingerprint": "ef122f10a79ecd69acfe2347ac6f7fcb5676e60776c3bf5072c9647d183bf0b2",
+      "primary_signature": "488c4cbe26f367754648ffe801ddde30facf9461d31b5d7322f0b4782a10d1db",
+      "visible_content_hash": "195a2d69fc26dfa105c426b21c5e843e9e9f231af2d58fb40a5e0b02e2437384",
+      "affordance_signature": "cbb415b0efad760c6f4b7948334e2cc1df8d935fd3b9bcb7eb07a27c2c5ffc11",
+      "metadata": {
+        "stage": "",
+        "result_keys": [
+          "sections"
+        ]
+      },
+      "outline_signature": "6cce2e9c3424c6cb7d1baff225a6800866a46f35483917a87d5d03ee12e13004",
+      "section_signature": "f6287b99923746ad86ac872e2ee11ce97fb68bfd0fb57160959d40c12a41cf16",
+      "body_structure_hash": "0eb5b8d6f81bc677da8a08567cc4fa9a06a57e9ec8da85ed73a7f62727996002",
+      "section_count": 1
+    },
+    "post": {
+      "domain": "document",
+      "snapshot_type": "document",
+      "state_fingerprint": "41aeec4bf5aa4587d957e29b385df5f27626a87978c6898a21f1f80248ee2aba",
+      "primary_signature": "5b618255624dc954cb94ebd4acb08154f335aa0093c47d6ba0dd5f8e57fa2603",
+      "visible_content_hash": "db7250b60eee77bfcaa35158220a4b9f5b7acffec7958b547e9c261c3f379f34",
+      "affordance_signature": "cbb415b0efad760c6f4b7948334e2cc1df8d935fd3b9bcb7eb07a27c2c5ffc11",
+      "metadata": {
+        "stage": "",
+        "result_keys": [
+          "sections"
+        ]
+      },
+      "outline_signature": "5b432342511740404bae3c5e62ce24189fc37c20183f46c29fe9d7b959cedd62",
+      "section_signature": "1b8680f428903a3729fe2bfca0832d23c0ad40f187fa066a5062856b9cb9fd4c",
+      "body_structure_hash": "0473ef2dc0d324ab659d3580c1134e9d812035905c4781fdd6d529b0c6860e13",
+      "section_count": 2
+    },
+    "diff": {
+      "effect_occurred": true,
+      "changes": {
+        "body_structure": {
+          "changed": true
+        },
+        "outline": {
+          "changed": true
+        },
+        "section_count": {
+          "after": 2,
+          "before": 1,
+          "changed": true
+        },
+        "sections": {
+          "changed": true
+        }
+      },
+      "domain_hint": "document",
+      "diff_fingerprint": "0dc2fd906394f6e099c11a4e6cbac1c9dfa3a8098ed9401e03880de7aed457d7",
+      "diff_type": "document",
+      "significance_score": 0.85,
+      "summary": "document:significant_observable_change",
+      "outline_changed": true,
+      "sections_changed": true,
+      "body_structure_changed": true
+    }
+  },
+  "cli": {
+    "pre": {
+      "domain": "cli",
+      "snapshot_type": "cli",
+      "state_fingerprint": "786d163d5cd0b67e35bf737c9999bd86c4e40970d6a862cb591c531361d60c34",
+      "primary_signature": "b5154804b0adfac0d82c174d94595d251817b76b0edecee43cc79adda30e88c8",
+      "visible_content_hash": "cb0fae9b38bf87d52a25a0ec682f9859e3728dd080d376f837b8f819edfce91b",
+      "affordance_signature": "1b0a0755fbf22f3a1ff41610eb0d534ecc39ab44eac0d85234683332d43057e1",
+      "metadata": {
+        "stage": "",
+        "stdout_line_count": 1,
+        "stderr_line_count": 0,
+        "result_keys": [
+          "exit_code",
+          "stdout"
+        ]
+      },
+      "stdout_hash": "cb0fae9b38bf87d52a25a0ec682f9859e3728dd080d376f837b8f819edfce91b",
+      "stderr_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "token_pattern_signature": "9103e8eeb4f45394f0c95c5a7e3006f019181d4531e64c2f3006b0f07235d038",
+      "structured_parse_signature": "2ff9cdff091aef6faf5f29ea2e9d90021c8046bb62ad5a5591d615403ad52203",
+      "exit_code": 0
+    },
+    "post": {
+      "domain": "cli",
+      "snapshot_type": "cli",
+      "state_fingerprint": "ffdc47bb84d29abd64536aa4687b86043eeed3c619003af0369de71b4e76efa9",
+      "primary_signature": "e3a5adff691e86495ed2bac7a43a80b0b0270ad44a17907d304533d5cbb395f9",
+      "visible_content_hash": "d2d278666782d90f1a77351743bbc38aa2b6a77e9e9f129445d63e3327f9fb66",
+      "affordance_signature": "38fa468e8ff7fba8d6a4c9e1c0319cb11c9b99372cd62d1aa818733766d71573",
+      "metadata": {
+        "stage": "",
+        "stdout_line_count": 1,
+        "stderr_line_count": 0,
+        "result_keys": [
+          "exit_code",
+          "rows",
+          "stdout"
+        ]
+      },
+      "stdout_hash": "d2d278666782d90f1a77351743bbc38aa2b6a77e9e9f129445d63e3327f9fb66",
+      "stderr_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "token_pattern_signature": "9103e8eeb4f45394f0c95c5a7e3006f019181d4531e64c2f3006b0f07235d038",
+      "structured_parse_signature": "fa453f5e39857b754fe8f241bef5d43cfac18ca1954d9a724155b948c69a1127",
+      "exit_code": 0
+    },
+    "diff": {
+      "effect_occurred": true,
+      "changes": {
+        "exit_code": {
+          "after": 0,
+          "before": 0,
+          "changed": false
+        },
+        "semantic_structure": {
+          "changed": true
+        },
+        "stderr": {
+          "changed": false
+        },
+        "stdout": {
+          "changed": true
+        }
+      },
+      "domain_hint": "cli",
+      "diff_fingerprint": "7eff9bae75aba9f7e763ceaf1e7009f61604ebc2aba0f94b6ec0c5f0ecb2f754",
+      "diff_type": "cli",
+      "significance_score": 0.5,
+      "summary": "cli:moderate_observable_change",
+      "stdout_changed": true,
+      "stderr_changed": false,
+      "exit_code_changed": false,
+      "semantic_structure_changed": true
+    }
+  },
+  "api": {
+    "pre": {
+      "domain": "api",
+      "snapshot_type": "api",
+      "state_fingerprint": "6103f491bf705e9f92aa9b5bbdaa07779c301202107cfc6d3a45308c592122fe",
+      "primary_signature": "8f2313ec1cb8101512e6e9c87d56cfeba79d92fa91c91effcc1d17693997ba31",
+      "visible_content_hash": "d2a4b37cac0a57e42b1fe002a68c2449a7e41646eec1a92a0f0acd39fae589ce",
+      "affordance_signature": "a8d599731b73eaee1f99bedd5b848e63342a465df0f2e69110fe0c8b86f1f8ca",
+      "metadata": {
+        "stage": "",
+        "result_keys": [
+          "json",
+          "status_code"
+        ]
+      },
+      "status_code": 200,
+      "json_schema_signature": "98c7a5ecff87b8bae96196f4163753da3f262b4155751c97ff7fe54f93f94ad2",
+      "payload_entity_signature": "86c34016c36d72342ccacc84a259b370008af1024e4a0fcbda8f6abd56b3dd6f",
+      "payload_hash": "b68ba3731552946dbfd5284e845c3f0756b0d889afb94cbc91f9aab04533d89e",
+      "entity_count": 1
+    },
+    "post": {
+      "domain": "api",
+      "snapshot_type": "api",
+      "state_fingerprint": "211234ce739b3136892a7f52fa4d9071462798ad1be40933e468a26384bd6154",
+      "primary_signature": "65ac7e37b906f1c38c53420c40ebda0ce6ee0e1ec6a236f90765fa2fced2a937",
+      "visible_content_hash": "668bff40c4fc0b221ea0dd3e6935e32ef2540bb4336725ce36bf3f1aa1060515",
+      "affordance_signature": "a8d599731b73eaee1f99bedd5b848e63342a465df0f2e69110fe0c8b86f1f8ca",
+      "metadata": {
+        "stage": "",
+        "result_keys": [
+          "json",
+          "status_code"
+        ]
+      },
+      "status_code": 200,
+      "json_schema_signature": "508d0fd5da45b90c58667bacc0b8cc561d1113170894c38c6c55ff4731ddf236",
+      "payload_entity_signature": "bf4521b28f482424f00b4ff4710e0525b4c4238b730be862e43b5b5341a549a9",
+      "payload_hash": "cbd7520f8964d0f32aae6057d6cf05fd985415c6580c2b2e90817a67be40952c",
+      "entity_count": 2
+    },
+    "diff": {
+      "effect_occurred": true,
+      "changes": {
+        "entity_count": {
+          "after": 2,
+          "before": 1,
+          "changed": true
+        },
+        "payload": {
+          "changed": true
+        },
+        "schema": {
+          "changed": true
+        },
+        "status_code": {
+          "after": 200,
+          "before": 200,
+          "changed": false
+        }
+      },
+      "domain_hint": "api",
+      "diff_fingerprint": "7744b09b9ba6e586126fb826a8a5c1cf1888d6a3ea1ca7bd18923b2035cd3cfa",
+      "diff_type": "api",
+      "significance_score": 0.7,
+      "summary": "api:significant_observable_change",
+      "status_code_changed": false,
+      "schema_changed": true,
+      "entity_count_changed": true,
+      "payload_changed": true
+    }
+  },
+  "effect_detection": {
+    "no_change": {
+      "effect_occurred": false,
+      "changes": {
+        "exit_code": {
+          "after": 0,
+          "before": 0,
+          "changed": false
+        },
+        "semantic_structure": {
+          "changed": false
+        },
+        "stderr": {
+          "changed": false
+        },
+        "stdout": {
+          "changed": false
+        }
+      },
+      "domain_hint": "cli",
+      "diff_fingerprint": "7fd7003dcff126b299cca6706fc319d6023a00ee2c0b63e067785bba0e36a050",
+      "diff_type": "cli",
+      "significance_score": 0.0,
+      "summary": "cli:no_observable_effect",
+      "stdout_changed": false,
+      "stderr_changed": false,
+      "exit_code_changed": false,
+      "semantic_structure_changed": false
+    },
+    "trivial_content_change": {
+      "effect_occurred": true,
+      "changes": {
+        "body_structure": {
+          "changed": true
+        },
+        "outline": {
+          "changed": false
+        },
+        "section_count": {
+          "after": 0,
+          "before": 0,
+          "changed": false
+        },
+        "sections": {
+          "changed": false
+        }
+      },
+      "domain_hint": "document",
+      "diff_fingerprint": "0af893c3748bcfe3742d33098a98f1786a035c5bfced082ecaa311576ade6294",
+      "diff_type": "document",
+      "significance_score": 0.15,
+      "summary": "document:minor_observable_change",
+      "outline_changed": false,
+      "sections_changed": false,
+      "body_structure_changed": true
+    }
+  }
+}

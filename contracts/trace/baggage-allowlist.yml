@@ -1,0 +1,31 @@
+version: 1
+default_action: clear
+
+boundaries:
+  kafka_publish:
+    action: clear
+    allow_keys:
+      - k1
+      - k2
+      - tenant_id
+      - locale
+      - feature_flag
+  kafka_consume:
+    action: clear
+    allow_keys:
+      - k1
+      - k2
+      - tenant_id
+      - locale
+      - feature_flag
+  hand_external_tool:
+    action: clear
+    allow_keys: []
+  mcp_connector:
+    action: clear
+    allow_keys:
+      - tenant_id
+      - locale
+  subprocess_os:
+    action: clear
+    allow_keys: []

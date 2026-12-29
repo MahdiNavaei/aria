@@ -1,0 +1,25 @@
+{
+  "pass": true,
+  "errors": [],
+  "checks": [
+    {
+      "name": "required_phase9_flags",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "name": "flag_set_version",
+      "pass": true
+    },
+    {
+      "name": "canary_doc_tokens",
+      "pass": true,
+      "missing_tokens": []
+    },
+    {
+      "name": "telemetry_attribution_tokens",
+      "pass": true,
+      "missing_tokens": []
+    }
+  ]
+}

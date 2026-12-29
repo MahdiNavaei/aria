@@ -1,0 +1,32 @@
+{
+  "db": 0,
+  "hitl_pending_legacy_fallback": false,
+  "host": "localhost",
+  "key_prefixes": {
+    "cache": "cache",
+    "flag": "flag",
+    "memory": "memory",
+    "session": "session"
+  },
+  "lock_acquire_jitter_ratio": 0.2,
+  "lock_acquire_max_attempts": 3,
+  "lock_acquire_max_backoff_ms": 200,
+  "lock_acquire_min_backoff_ms": 20,
+  "lock_retry_base_delay_seconds": 0.05,
+  "lock_retry_jitter_ratio": 0.0,
+  "lock_retry_max_attempts": 1,
+  "lock_retry_max_delay_seconds": 0.1,
+  "password": null,
+  "port": 6379,
+  "recovery_sweep_limit": 200,
+  "retry_base_delay_seconds": 0.2,
+  "retry_jitter_ratio": 0.1,
+  "retry_max_attempts": 3,
+  "retry_max_delay_seconds": 1.0,
+  "ttl_defaults": {
+    "cache": 3600,
+    "llm_cache": 900,
+    "session_state": 86400,
+    "working_memory": 14400
+  }
+}

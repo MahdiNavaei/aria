@@ -1,0 +1,42 @@
+tests\unit\test_executor.py:46:        lambda: _DummyHandExecutor(_DummyExecutionResult(success=True, result={"ok": True})),
+tests\unit\test_executor.py:96:        lambda: _DummyHandExecutor(_DummyExecutionResult(success=False, result={}, error="failed execution")),
+src\aria\core\brain\nodes\executor.py:1405:            semantic_result = ExecutionResult(
+src\aria\core\brain\nodes\executor.py:1500:            failed_brain_result = ExecutionResult(
+src\aria\core\brain\nodes\executor.py:2205:        synthetic_result = ExecutionResult(
+src\aria\core\brain\nodes\executor.py:3620:        synthetic = ExecutionResult(
+src\aria\core\hand\executor.py:147:            duplicate = ExecutionResult(
+src\aria\core\hand\executor.py:225:        result = ExecutionResult(call_id=call.call_id, success=False, started_at=started_at)
+src\aria\core\hand\executor.py:625:                replay_result = ExecutionResult(
+src\aria\core\hand\executor.py:1072:        temp_result = ExecutionResult(
+src\aria\core\hand\executor.py:1434:        result = ExecutionResult(
+src\aria\core\hand\executor.py:1452:        result = ExecutionResult(
+src\aria\core\hand\contracts.py:66:    result = ExecutionResult(
+src\aria\core\schemas\execution.py:368:class ExecutionResult(BaseModel):
+tests\unit\core\hand\test_evidence_pack_phase5.py:13:    result = ExecutionResult(call_id=call.call_id, success=True, status="completed", result={"ok": True})
+tests\unit\core\hand\test_contracts_policy_learning_phase51.py:7:    result = ExecutionResult(call_id="phase51-c1", success=True)
+tests\unit\core\hand\test_adapter_contract_phase5.py:10:    result = ExecutionResult(call_id="call-1", success=True, status="completed", result={"ok": True})
+tests\unit\core\hand\test_adapter_contract_phase5.py:17:    result = ExecutionResult(
+tests\unit\core\hand\idempotency\test_store_semantics.py:75:    result = ExecutionResult(call_id="call-1", success=True, status="completed", result={"ok": True})
+tests\unit\core\brain\test_unified_failure_classifier_phase44.py:29:    result = ExecutionResult(
+tests\unit\core\brain\test_semantic_outcome_phase43.py:25:    result = ExecutionResult(call_id="call-semantic", success=success, status="completed" if success else "failed", result=payload)
+tests\unit\core\brain\test_observe_before_act.py:111:            return _DummyExecutionResult()
+tests\unit\core\brain\test_executor_policy_learning_phase51.py:45:    resp = ExecutionResult(
+tests\unit\core\brain\test_executor_policy_learning_phase51.py:89:    r = ExecutionResult(call_id="c52", success=True)
+tests\unit\core\brain\test_executor_policy_learning_phase51.py:103:    r = ExecutionResult(call_id="c53", success=True)
+tests\unit\core\brain\test_executor_hierarchical_phase49.py:46:    response = ExecutionResult(
+tests\unit\core\brain\test_executor_hardening.py:65:    hand = _CaptureHandExecutor(_DummyExecutionResult(success=True, result={"ok": True}))
+tests\unit\core\brain\test_executor_hardening.py:173:        _DummyExecutionResult(
+tests\unit\core\brain\test_executor_hardening.py:229:        _DummyExecutionResult(
+tests\unit\core\brain\test_executor_hardening.py:274:    execution_result = ExecutionResult(
+tests\unit\core\brain\test_executor_hardening.py:376:    execution_result = ExecutionResult(
+tests\unit\core\brain\test_executor_hardening.py:454:    execution_result = ExecutionResult(
+tests\unit\core\brain\test_executor_hardening.py:583:    execution_result = ExecutionResult(
+tests\unit\core\brain\test_executor_hardening.py:654:    execution_result = ExecutionResult(
+tests\phase_50_multi_view\test_regression_phase49_coexistence_phase50.py:26:    resp = ExecutionResult(call_id="c1", success=True, status="completed", result={"offers": [{"seller": "A"}]}, observation={"visible_ui_refs": ["offers"]})
+tests\phase_50_multi_view\test_regression_phase49_coexistence_phase50.py:57:    r = ExecutionResult(call_id="c2", success=True)
+tests\phase_50_multi_view\test_regression_phase49_coexistence_phase50.py:86:        merged = ExecutorNode._merge_semantic_fields_into_payload(payload={}, execution_result=ExecutionResult(call_id="c3", success=True))
+tests\phase_50_multi_view\test_regression_phase49_coexistence_phase50.py:101:    r = ExecutionResult(call_id="c4", success=True)
+tests\phase_50_multi_view\test_regression_phase49_coexistence_phase50.py:109:    r = ExecutionResult(call_id="c5", success=True)
+tests\integration\test_brain_hardening_mini_loop.py:98:            return _FakeExecutionResult(success=True, result={"url": "https://example.com", "title": "Example"})
+tests\integration\test_brain_hardening_mini_loop.py:100:            return _FakeExecutionResult(success=True, result={"text": "Example Domain"})
+tests\integration\test_brain_hardening_mini_loop.py:101:        return _FakeExecutionResult(success=True, result={"ok": True})

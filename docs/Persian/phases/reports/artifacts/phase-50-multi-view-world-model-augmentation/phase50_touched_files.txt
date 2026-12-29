@@ -1,0 +1,13 @@
+src/aria/world_model/__init__.py
+src/aria/world_model/multi_view.py
+src/aria/world_model/cross_view_engine.py
+src/aria/world_model/scoring_utils.py
+src/aria/core/brain/nodes/planner.py
+src/aria/core/brain/nodes/executor.py
+src/aria/core/schemas/execution.py
+src/aria/core/brain/state.py
+tests/phase_50_multi_view/test_multi_view_api.py
+tests/phase_50_multi_view/test_cross_view_simulation.py
+tests/phase_50_multi_view/test_score_propagation.py
+tests/phase_50_multi_view/test_planner_integration_phase50.py
+tests/phase_50_multi_view/test_regression_phase49_coexistence_phase50.py

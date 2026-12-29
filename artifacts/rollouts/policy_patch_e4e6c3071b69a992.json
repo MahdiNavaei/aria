@@ -1,0 +1,81 @@
+{
+  "artifact_id": "policy_patch_e4e6c3071b69a992",
+  "version": 1,
+  "state": "shadow",
+  "transitions": [
+    {
+      "transition_id": "judged_02c9276fb0691eec",
+      "from_state": "proposed",
+      "to_state": "judged",
+      "at": "2026-02-26T06:48:47.738712Z",
+      "actor": "judge",
+      "reason_code": "judge_accepted",
+      "notes": "Judge verdict attached",
+      "metrics_snapshot": {
+        "judge_score": 87,
+        "reason_codes": [
+          "runtime_teacher_judge_auto_accept"
+        ]
+      },
+      "attribution": {
+        "slice": {
+          "tool": "learning",
+          "domain": "global",
+          "tenant": "default",
+          "segment": "default"
+        },
+        "trigger_metric": "judge_score",
+        "comparison_window": {
+          "label": "current",
+          "start": "",
+          "end": ""
+        },
+        "contributing_run_ids": [
+          "sess-runtime-check2"
+        ]
+      }
+    },
+    {
+      "transition_id": "shadow_02c9276fb0691eec",
+      "from_state": "judged",
+      "to_state": "shadow",
+      "at": "2026-02-26T06:48:47.759391Z",
+      "actor": "learning-shadow",
+      "reason_code": "shadow_evaluation_completed",
+      "notes": "",
+      "metrics_snapshot": {
+        "artifact_id": "policy_patch_e4e6c3071b69a992",
+        "version": 1,
+        "would_have_fired": true,
+        "false_positive_risk": 0.5,
+        "estimated_benefit": 0.4,
+        "matched_signals": [
+          "policy"
+        ],
+        "context_digest": "sha256:4b4285f0fade1f41760c431b1ac7d9147f4ea0f3ecddf5126012af6a0b273eb9"
+      },
+      "attribution": {
+        "slice": {
+          "tool": "learning",
+          "domain": "global",
+          "tenant": "default",
+          "segment": "default"
+        },
+        "trigger_metric": "shadow_would_have_fired",
+        "comparison_window": {
+          "label": "current",
+          "start": "",
+          "end": ""
+        },
+        "contributing_run_ids": [
+          "sess-runtime-check2"
+        ]
+      }
+    }
+  ],
+  "rollout_percent": 0,
+  "segments": [],
+  "rollback_reasons": [],
+  "latest_eval_report": null,
+  "updated_at": "2026-02-26T06:48:47.759403Z"
+}

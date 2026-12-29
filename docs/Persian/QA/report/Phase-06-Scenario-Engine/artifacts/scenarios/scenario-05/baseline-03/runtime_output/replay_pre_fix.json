@@ -1,0 +1,10 @@
+{
+  "fingerprint": "ccc5134d854f9c499a8ee8331503b6309af07e81d853828f3310989feeafd6a2",
+  "reproduced": true,
+  "run_id": "scenario-05-baseline-03",
+  "source_event_types": [
+    "session.started",
+    "session.ended"
+  ],
+  "source_scenario": "execution_error"
+}

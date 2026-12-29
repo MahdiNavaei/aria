@@ -1,0 +1,19 @@
+required_paths:
+  - src/aria/core/brain/graph.py
+  - src/aria/core/brain/nodes/planner.py
+  - src/aria/core/brain/nodes/reasoner.py
+  - src/aria/core/brain/nodes/executor.py
+  - src/aria/core/brain/nodes/hitl.py
+  - src/aria/core/brain/nodes/observer.py
+  - src/aria/core/eye/eye.py
+  - src/aria/core/hand/hand.py
+  - src/aria/core/hand/executor.py
+  - src/aria/adapters/browser/adapter.py
+  - src/aria/adapters/desktop/adapter.py
+  - src/aria/api/routes/hitl.py
+  - src/aria/hitl/timeout_worker.py
+  - src/aria/core/models/qlora_pipeline.py
+  - src/aria/core/teacher_judge/kafka_contracts.py
+required_entrypoints:
+  - aria.cli.main:cli
+  - aria.hitl.timeout_worker:main

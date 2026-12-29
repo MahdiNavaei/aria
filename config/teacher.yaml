@@ -1,0 +1,19 @@
+teacher:
+  # Provider: mock | together | openai | anthropic
+  provider: mock
+  # Model name (depends on provider)
+  # together example: "Qwen/Qwen3-235B-A22B-Instruct-2507-tput"
+  # openai example: "gpt-4"
+  model: mock
+
+  promotion_rules:
+    min_score_for_promote: 0.7
+    partial_learning_weight: 0.5
+    critical_issue_blocks_all: true
+
+  ui:
+    mode: evidence_first
+    delay_verdict_display_ms: 2000
+    show_counterfactual_risks: true
+    show_disagreement_button: true
+    show_bias_warnings: true

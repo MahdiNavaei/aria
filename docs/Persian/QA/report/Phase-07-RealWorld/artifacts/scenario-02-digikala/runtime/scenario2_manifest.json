@@ -1,0 +1,523 @@
+{
+  "scenario": "phase7_scenario2_digikala",
+  "execution_mode": "bridge_diagnostic",
+  "started_at": "2026-02-25T23:05:56.338177+00:00",
+  "finished_at": "2026-02-25T23:30:37.586650+00:00",
+  "duration_seconds": 1481.248,
+  "target_product": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام",
+  "target_query": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام",
+  "search_url": "https://www.digikala.com/search/?q=%DA%AF%D9%88%D8%B4%DB%8C+%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84+%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF+%D9%85%D8%AF%D9%84+Galaxy+A17+4G+%D8%AF%D9%88+%D8%B3%DB%8C%D9%85+%DA%A9%D8%A7%D8%B1%D8%AA+%D8%B8%D8%B1%D9%81%DB%8C%D8%AA+256+%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA+%D9%88+%D8%B1%D9%85+8+%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA+-+%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85",
+  "runtime_dir": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-02-digikala\\runtime",
+  "shadow_dir": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-02-digikala\\shadow",
+  "shadow_search": {
+    "label": "shadow_search_start",
+    "requested_url": "https://www.digikala.com/search/?q=%DA%AF%D9%88%D8%B4%DB%8C+%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84+%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF+%D9%85%D8%AF%D9%84+Galaxy+A17+4G+%D8%AF%D9%88+%D8%B3%DB%8C%D9%85+%DA%A9%D8%A7%D8%B1%D8%AA+%D8%B8%D8%B1%D9%81%DB%8C%D8%AA+256+%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA+%D9%88+%D8%B1%D9%85+8+%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA+-+%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85",
+    "started_at": "2026-02-25T23:05:42.079429+00:00",
+    "final_url": "https://www.digikala.com/search/?q=%DA%AF%D9%88%D8%B4%DB%8C+%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84+%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF+%D9%85%D8%AF%D9%84+Galaxy+A17+4G+%D8%AF%D9%88+%D8%B3%DB%8C%D9%85+%DA%A9%D8%A7%D8%B1%D8%AA+%D8%B8%D8%B1%D9%81%DB%8C%D8%AA+256+%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA+%D9%88+%D8%B1%D9%85+8+%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA+-+%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85",
+    "status_code": 200,
+    "headers": {
+      "content_type": "text/html; charset=UTF-8",
+      "server": "DigiCDN Edge"
+    },
+    "finished_at": "2026-02-25T23:05:44.027455+00:00",
+    "duration_ms": 1948.026,
+    "html_path": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-02-digikala\\shadow\\shadow_search_start.html",
+    "html_sha256": "AFA2AA107A10F8C038606F235A36F0A59ECE4A5B49257AE183CAD1D92587924A",
+    "html_size_bytes": 8828,
+    "parse_summary": {
+      "title": "",
+      "final_url": "https://www.digikala.com/search/?q=%DA%AF%D9%88%D8%B4%DB%8C+%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84+%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF+%D9%85%D8%AF%D9%84+Galaxy+A17+4G+%D8%AF%D9%88+%D8%B3%DB%8C%D9%85+%DA%A9%D8%A7%D8%B1%D8%AA+%D8%B8%D8%B1%D9%81%DB%8C%D8%AA+256+%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA+%D9%88+%D8%B1%D9%85+8+%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA+-+%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85",
+      "sellers": [],
+      "seller_count": 0,
+      "next_data_present": true,
+      "text_excerpt": ""
+    }
+  },
+  "shadow_detail": {
+    "label": "shadow_product_detail",
+    "requested_url": "",
+    "error": "detail_url_not_available"
+  },
+  "raw_result_path": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-02-digikala\\runtime\\scenario2_raw_result.json",
+  "raw_result": {
+    "name": "scenario_2_digikala_seller_offers_excel",
+    "passed": false,
+    "details": {
+      "output_file": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-02-digikala\\runtime\\digikala_s25_ultra_sellers.xlsx",
+      "task_domain": "desktop",
+      "target_product": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام",
+      "extracted_rows": 0,
+      "collection_meta": {
+        "mode": "brain_core",
+        "session_id": "scenario-2-3902ce1751",
+        "brain_domain": "job_apply",
+        "task_class": "TaskClass.WEB",
+        "todo_revision": 24,
+        "brain_route": {
+          "domain": "desktop",
+          "reason": "keyword:اکسل"
+        },
+        "task_status": "failed",
+        "brain_error": "max_plan_attempts_exceeded",
+        "attempts": [
+          {
+            "attempt": 1,
+            "capability": "web.navigate",
+            "success": true,
+            "error": "",
+            "row_gain": 0,
+            "total_rows": 0,
+            "url": "https://www.digikala.com/",
+            "duration_ms": 9306
+          },
+          {
+            "attempt": 2,
+            "capability": "web.agent",
+            "success": false,
+            "error": "phase7_test_web_agent_bridge_no_rows",
+            "row_gain": 0,
+            "total_rows": 0,
+            "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%D8%A7%D8%B1%DA%98%D8%B1-25-%D9%88%D8%A7%D8%AA-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF/",
+            "duration_ms": 201435
+          },
+          {
+            "attempt": 3,
+            "capability": "web.navigate",
+            "success": true,
+            "error": "",
+            "row_gain": 0,
+            "total_rows": 0,
+            "url": "https://www.digikala.com/",
+            "duration_ms": 86
+          },
+          {
+            "attempt": 4,
+            "capability": "web.navigate",
+            "success": true,
+            "error": "",
+            "row_gain": 0,
+            "total_rows": 0,
+            "url": "https://www.digikala.com/",
+            "duration_ms": 36
+          },
+          {
+            "attempt": 5,
+            "capability": "web.navigate",
+            "success": true,
+            "error": "",
+            "row_gain": 0,
+            "total_rows": 0,
+            "url": "https://www.digikala.com/",
+            "duration_ms": 33
+          },
+          {
+            "attempt": 6,
+            "capability": "web.navigate",
+            "success": true,
+            "error": "",
+            "row_gain": 0,
+            "total_rows": 0,
+            "url": "https://www.digikala.com/",
+            "duration_ms": 34
+          },
+          {
+            "attempt": 7,
+            "capability": "web.agent",
+            "success": false,
+            "error": "phase7_test_web_agent_bridge_no_rows",
+            "row_gain": 0,
+            "total_rows": 0,
+            "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%D8%A7%D8%B1%DA%98%D8%B1-25-%D9%88%D8%A7%D8%AA-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF/",
+            "duration_ms": 50
+          }
+        ],
+        "rows": 0,
+        "todo_list": [
+          {
+            "todo_id": "todo_step_1",
+            "status": "TodoStatus.COMPLETED",
+            "attempts": 0,
+            "title": "Navigate to the user-requested website"
+          },
+          {
+            "todo_id": "todo_step_2",
+            "status": "TodoStatus.PENDING",
+            "attempts": 1,
+            "title": "Search within the website and open the exact target product page"
+          },
+          {
+            "todo_id": "todo_step_3",
+            "status": "TodoStatus.PENDING",
+            "attempts": 0,
+            "title": "Verify the opened page matches the exact requested product variant"
+          },
+          {
+            "todo_id": "todo_step_4",
+            "status": "TodoStatus.PENDING",
+            "attempts": 0,
+            "title": "Discover the multi-seller area and ensure it is visible"
+          },
+          {
+            "todo_id": "todo_step_5",
+            "status": "TodoStatus.PENDING",
+            "attempts": 0,
+            "title": "Extract seller offers, normalize prices, and persist crash-safe partial results"
+          },
+          {
+            "todo_id": "todo_step_6",
+            "status": "TodoStatus.PENDING",
+            "attempts": 0,
+            "title": "Validate extracted offers and exclude invalid rows"
+          },
+          {
+            "todo_id": "todo_step_7",
+            "status": "TodoStatus.PENDING",
+            "attempts": 0,
+            "title": "Write validated offers to Excel on the resolved Desktop path"
+          },
+          {
+            "todo_id": "todo_step_8",
+            "status": "TodoStatus.PENDING",
+            "attempts": 0,
+            "title": "Verify learning persistence + retrieval + application across Redis/Kafka/Qdrant"
+          },
+          {
+            "todo_id": "todo_step_9",
+            "status": "TodoStatus.PENDING",
+            "attempts": 0,
+            "title": "Write run report and artifacts (including learning logs and checksums)"
+          }
+        ],
+        "state_persist": {
+          "persisted": true
+        },
+        "artifact_event": {
+          "emitted": true
+        }
+      },
+      "verification": {
+        "exists": true,
+        "row_count": 0,
+        "samsung_row_count": 0,
+        "prices_valid": true,
+        "seller_mode": false
+      },
+      "learning": {
+        "scenario_log": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-02-digikala\\runtime\\agent_learning_events.jsonl",
+        "feedback_dataset": "D:\\Projects\\WorkFinder\\data\\llm\\feedback\\web_agentic_feedback.jsonl",
+        "row_count": 0,
+        "attempt_count": 7
+      },
+      "qlora_queue": {
+        "queued": false,
+        "reason": "existing_pending_run",
+        "run_id": "qlora-20260212-001153-938256"
+      }
+    },
+    "error": "Digikala scenario verification failed"
+  },
+  "final_state_snapshot_path": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-02-digikala\\runtime\\scenario2_final_state_snapshot.json",
+  "source_excel": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-02-digikala\\runtime\\digikala_s25_ultra_sellers.xlsx",
+  "source_excel_exists": true,
+  "desktop_digikala_excel": "C:\\Users\\paran\\Desktop\\Digikala.xlsx",
+  "desktop_recom_docx": "C:\\Users\\paran\\Desktop\\recom.docx",
+  "spec_excel_meta": {
+    "path": "C:\\Users\\paran\\Desktop\\Digikala.xlsx",
+    "rows_written": 0,
+    "columns": [
+      "Seller Name",
+      "Has Discount?",
+      "Discount Amount",
+      "Original Price",
+      "Final Price",
+      "URL"
+    ]
+  },
+  "row_count_spec_excel": 0,
+  "recommendation_meta": {
+    "docx_path": "C:\\Users\\paran\\Desktop\\recom.docx",
+    "llm": {
+      "used": false,
+      "tokens_used": null,
+      "error": null
+    },
+    "deterministic_best": {
+      "available": false
+    }
+  },
+  "token_usage": {
+    "brain_llm_tokens_used": 1441,
+    "recommendation_llm_tokens_used": 0,
+    "scenario_total_known_tokens": 1441,
+    "unknown_token_sources": []
+  },
+  "test_overrides": {
+    "auto_approve_judge": true,
+    "paired_phase2_approval": true,
+    "injected_human_approval_count": 7,
+    "injected_human_approvals_path": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-02-digikala\\runtime\\scenario2_injected_human_approvals.json",
+    "allow_policy_web_agent": true,
+    "policy_wall_tool_override_path": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-02-digikala\\runtime\\scenario2_policy_wall_tool_override.json",
+    "allow_safe_automation_web_agent": true,
+    "safety_matrix_override_events_path": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-02-digikala\\runtime\\scenario2_safety_matrix_overrides.json",
+    "safety_matrix_override_count": 1,
+    "allow_bridge_web_agent_disabled": true,
+    "web_agent_bridge_events_path": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-02-digikala\\runtime\\scenario2_web_agent_bridge_overrides.json",
+    "web_agent_bridge_event_count": 1,
+    "deep_diagnostics": true,
+    "diagnostics_dir": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-02-digikala\\runtime\\diagnostics"
+  },
+  "diagnostics": {
+    "enabled": true,
+    "files": {
+      "brain": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-02-digikala\\runtime\\diagnostics\\scenario2_brain_diagnostics.jsonl",
+      "eye": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-02-digikala\\runtime\\diagnostics\\scenario2_eye_diagnostics.jsonl",
+      "learning": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-02-digikala\\runtime\\diagnostics\\scenario2_learning_diagnostics.jsonl",
+      "teacher_judge": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-02-digikala\\runtime\\diagnostics\\scenario2_teacher_judge_diagnostics.jsonl",
+      "events": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-02-digikala\\runtime\\diagnostics\\scenario2_event_diagnostics.jsonl"
+    },
+    "record_counts": {
+      "brain": 82,
+      "eye": 28,
+      "learning": 17,
+      "teacher_judge": 7,
+      "events": 9
+    },
+    "category_counts": {
+      "brain": {
+        "diagnostics_enabled": 1,
+        "node_enter": 37,
+        "node_exit": 37,
+        "hand_execute_exit": 7
+      },
+      "eye": {
+        "eye_observe_enter": 7,
+        "vlm_analyze_enter": 7,
+        "vlm_analyze_cancelled": 7,
+        "eye_observe_cancelled": 7
+      },
+      "learning": {
+        "retrieve_cross_session_lessons_enter": 5,
+        "retrieve_cross_session_lessons_exit": 5,
+        "append_learning_event": 7
+      },
+      "teacher_judge": {
+        "judge_auto_approval_injected": 7
+      },
+      "events": {
+        "event_emit": 9
+      }
+    },
+    "patch_failures": [],
+    "phase43_55_runtime_signal_summary": {
+      "available": true,
+      "execution_history_count": 7,
+      "records_with_semantic_signal": 7,
+      "records_with_unified_failure": 7,
+      "records_with_state_diff": 7,
+      "records_with_world_model": 7,
+      "records_with_adaptive_decision": 7,
+      "records_with_learning_driven_summary": 7,
+      "records_with_state_sufficiency": 7,
+      "records_with_observation_fabric": 7,
+      "examples": [
+        {
+          "index": 0,
+          "capability": "web.navigate",
+          "success": true,
+          "signal_flags": {
+            "semantic": true,
+            "unified_failure": true,
+            "state_diff": true,
+            "world_model": true,
+            "adaptive": true,
+            "learning53": true,
+            "state_sufficiency": true,
+            "observation_fabric": true
+          }
+        },
+        {
+          "index": 1,
+          "capability": "web.agent",
+          "success": false,
+          "signal_flags": {
+            "semantic": true,
+            "unified_failure": true,
+            "state_diff": true,
+            "world_model": true,
+            "adaptive": true,
+            "learning53": true,
+            "state_sufficiency": true,
+            "observation_fabric": true
+          }
+        },
+        {
+          "index": 2,
+          "capability": "web.navigate",
+          "success": true,
+          "signal_flags": {
+            "semantic": true,
+            "unified_failure": true,
+            "state_diff": true,
+            "world_model": true,
+            "adaptive": true,
+            "learning53": true,
+            "state_sufficiency": true,
+            "observation_fabric": true
+          }
+        },
+        {
+          "index": 3,
+          "capability": "web.navigate",
+          "success": true,
+          "signal_flags": {
+            "semantic": true,
+            "unified_failure": true,
+            "state_diff": true,
+            "world_model": true,
+            "adaptive": true,
+            "learning53": true,
+            "state_sufficiency": true,
+            "observation_fabric": true
+          }
+        },
+        {
+          "index": 4,
+          "capability": "web.navigate",
+          "success": true,
+          "signal_flags": {
+            "semantic": true,
+            "unified_failure": true,
+            "state_diff": true,
+            "world_model": true,
+            "adaptive": true,
+            "learning53": true,
+            "state_sufficiency": true,
+            "observation_fabric": true
+          }
+        },
+        {
+          "index": 5,
+          "capability": "web.navigate",
+          "success": true,
+          "signal_flags": {
+            "semantic": true,
+            "unified_failure": true,
+            "state_diff": true,
+            "world_model": true,
+            "adaptive": true,
+            "learning53": true,
+            "state_sufficiency": true,
+            "observation_fabric": true
+          }
+        },
+        {
+          "index": 6,
+          "capability": "web.agent",
+          "success": false,
+          "signal_flags": {
+            "semantic": true,
+            "unified_failure": true,
+            "state_diff": true,
+            "world_model": true,
+            "adaptive": true,
+            "learning53": true,
+            "state_sufficiency": true,
+            "observation_fabric": true
+          }
+        }
+      ],
+      "last_result_keys_sample": [
+        "adaptive_decision_summary",
+        "api_synthesis_summary",
+        "cross_view_score_summary",
+        "current_url",
+        "decision_context_summary",
+        "drift_report",
+        "effect_fingerprint",
+        "evidence_bundle_ref",
+        "evidence_pack",
+        "go_no_go_readiness_summary",
+        "hierarchical_planning_summary",
+        "idempotency_cache_hit",
+        "inferred_schema",
+        "learning_driven_planning_summary",
+        "learning_effect_record",
+        "learning_signal_fusion_summary",
+        "metadata",
+        "multi_view_prediction_summary",
+        "observation_fabric_summary",
+        "planner_policy_learning_summary",
+        "policy_application_summary",
+        "policy_evaluation",
+        "post_action_state",
+        "pre_action_state",
+        "predicted_trajectory_scores",
+        "producer_compliance_summary",
+        "redirect_chain",
+        "root_cause_features",
+        "sandbox_decision",
+        "semantic_reason",
+        "semantic_score",
+        "semantic_success",
+        "simulation_divergence_summary",
+        "skill_admission_summary",
+        "skill_composition_summary",
+        "skill_extraction_summary",
+        "skill_influence_summary",
+        "skill_retrieval_summary",
+        "skill_reuse_summary",
+        "state_diff_report",
+        "state_sufficiency_summary",
+        "status",
+        "structure_representation",
+        "structured_observation",
+        "structured_outcome_summary",
+        "teacher_critique_consumption",
+        "teacher_trigger_summary",
+        "title",
+        "trust_resolution",
+        "unified_failure_type",
+        "url",
+        "world_model_delta_summary",
+        "world_model_influence_summary"
+      ]
+    },
+    "teacher_judge_signal_summary": {
+      "teacher_analyzer_calls": 0,
+      "teacher_client_calls": 0,
+      "teacher_judge_pipeline_calls": 0,
+      "teacher_judge_kafka_produce_calls": 0,
+      "judge_auto_approval_injected": 7
+    },
+    "eye_signal_summary": {
+      "eye_observe_enter": 7,
+      "eye_observe_exit": 0,
+      "eye_observe_cancelled": 7,
+      "eye_observe_error": 0,
+      "vlm_analyze_enter": 7,
+      "vlm_analyze_exit": 0,
+      "vlm_analyze_cancelled": 7,
+      "vlm_analyze_error": 0
+    },
+    "learning_signal_summary": {
+      "retrieve_calls": 5,
+      "append_runtime_lesson_calls": 0,
+      "append_learning_event_calls": 7,
+      "verify_learning_pipeline_calls": 0
+    }
+  },
+  "bridge_diagnostic_summary": {
+    "enabled": true,
+    "event_count": 1,
+    "failure_classification_counts": {
+      "seller_surface_interaction_succeeded_but_rows_zero": 1
+    },
+    "selection_confidence_counts": {
+      "high": 1
+    },
+    "candidate_urls_seen": [
+      "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%D8%A7%D8%B1%DA%98%D8%B1-25-%D9%88%D8%A7%D8%AA-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF/"
+    ]
+  }
+}

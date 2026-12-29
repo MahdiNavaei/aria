@@ -1,0 +1,114 @@
+tests\unit\test_executor.py:46:        lambda: _DummyHandExecutor(_DummyExecutionResult(success=True, result={"ok": True})),
+tests\unit\test_executor.py:96:        lambda: _DummyHandExecutor(_DummyExecutionResult(success=False, result={}, error="failed execution")),
+tests\unit\core\hand\test_evidence_pack_phase5.py:13:    result = ExecutionResult(call_id=call.call_id, success=True, status="completed", result={"ok": True})
+tests\unit\core\hand\test_contracts_world_model_phase47.py:18:    assert execution_result.predicted_trajectory_scores == []
+tests\unit\core\hand\test_contracts_world_model_phase47.py:19:    assert execution_result.world_model_delta_summary is None
+tests\unit\core\hand\test_contracts_world_model_phase47.py:21:    assert dumped["predicted_trajectory_scores"] == []
+tests\unit\core\hand\test_contracts_world_model_phase47.py:22:    assert dumped["world_model_delta_summary"] is None
+tests\unit\core\hand\test_contracts_adaptive_phase48.py:18:    assert execution_result.adaptive_decision_summary is None
+tests\unit\core\hand\test_contracts_adaptive_phase48.py:20:    assert dumped["adaptive_decision_summary"] is None
+tests\unit\core\hand\test_adapter_contract_phase5.py:10:    result = ExecutionResult(call_id="call-1", success=True, status="completed", result={"ok": True})
+tests\unit\core\hand\test_adapter_contract_phase5.py:17:    result = ExecutionResult(
+tests\unit\core\hand\idempotency\test_store_semantics.py:75:    result = ExecutionResult(call_id="call-1", success=True, status="completed", result={"ok": True})
+tests\unit\core\brain\test_unified_failure_classifier_phase44.py:29:    result = ExecutionResult(
+tests\unit\core\brain\test_semantic_outcome_phase43.py:25:    result = ExecutionResult(call_id="call-semantic", success=success, status="completed" if success else "failed", result=payload)
+tests\unit\core\brain\test_planner_world_model_phase47.py:53:    assert isinstance(advisory.get("predicted_trajectory_scores"), list)
+tests\unit\core\brain\test_planner_world_model_phase47.py:54:    assert isinstance(advisory.get("world_model_delta_summary"), dict)
+tests\unit\core\brain\test_observe_before_act.py:111:            return _DummyExecutionResult()
+tests\unit\core\brain\test_executor_hardening.py:65:    hand = _CaptureHandExecutor(_DummyExecutionResult(success=True, result={"ok": True}))
+tests\unit\core\brain\test_executor_hardening.py:173:        _DummyExecutionResult(
+tests\unit\core\brain\test_executor_hardening.py:229:        _DummyExecutionResult(
+tests\unit\core\brain\test_executor_hardening.py:274:    execution_result = ExecutionResult(
+tests\unit\core\brain\test_executor_hardening.py:376:    execution_result = ExecutionResult(
+tests\unit\core\brain\test_executor_hardening.py:454:    execution_result = ExecutionResult(
+tests\unit\core\brain\test_executor_hardening.py:583:    execution_result = ExecutionResult(
+tests\unit\core\brain\test_executor_hardening.py:626:    assert isinstance(last_result.get("predicted_trajectory_scores"), list)
+tests\unit\core\brain\test_executor_hardening.py:627:    assert isinstance(last_result.get("world_model_delta_summary"), dict)
+tests\unit\core\brain\test_executor_hardening.py:628:    assert "transition_count" in last_result["world_model_delta_summary"]
+tests\unit\core\brain\test_executor_hardening.py:630:    assert history[-1].world_model_delta_summary is not None
+tests\unit\core\brain\test_executor_hardening.py:631:    assert isinstance(history[-1].predicted_trajectory_scores, list)
+tests\unit\core\brain\test_executor_hardening.py:635:    assert isinstance(runtime_advisory.get("predicted_trajectory_scores"), list)
+tests\unit\core\brain\test_executor_hardening.py:654:    execution_result = ExecutionResult(
+tests\unit\core\brain\test_executor_hardening.py:729:    assert isinstance(update["last_result"].get("adaptive_decision_summary"), dict)
+tests\unit\core\brain\test_executor_hardening.py:730:    assert update["last_result"]["adaptive_decision_summary"]["selected_capability"] in {"web.extract", "web.wait"}
+tests\integration\test_brain_hardening_mini_loop.py:98:            return _FakeExecutionResult(success=True, result={"url": "https://example.com", "title": "Example"})
+tests\integration\test_brain_hardening_mini_loop.py:100:            return _FakeExecutionResult(success=True, result={"text": "Example Domain"})
+tests\integration\test_brain_hardening_mini_loop.py:101:        return _FakeExecutionResult(success=True, result={"ok": True})
+src/aria\core\schemas\execution.py:368:class ExecutionResult(BaseModel):
+src/aria\core\schemas\execution.py:394:    predicted_trajectory_scores: list[ActionSequenceScore] = Field(default_factory=list)
+src/aria\core\schemas\execution.py:395:    world_model_delta_summary: WorldModelSummary | None = None
+src/aria\core\schemas\execution.py:396:    adaptive_decision_summary: dict[str, Any] | None = None
+src/aria\core\brain\state.py:104:    predicted_trajectory_scores: list[ActionSequenceScore] = Field(default_factory=list)
+src/aria\core\brain\state.py:105:    world_model_delta_summary: WorldModelSummary | None = None
+src/aria\core\brain\state.py:106:    adaptive_decision_summary: dict[str, Any] | None = None
+src/aria\core\brain\nodes\planner.py:729:            "world_model_delta_summary": summary.model_dump(mode="json"),
+src/aria\core\brain\nodes\planner.py:730:            "predicted_trajectory_scores": [row.model_dump(mode="json") for row in scores[:5]],
+src/aria\core\brain\nodes\executor.py:705:            adaptive_decision_summary: dict[str, Any] | None = None
+src/aria\core\brain\nodes\executor.py:712:            adaptive_decision_summary = (
+src/aria\core\brain\nodes\executor.py:719:                selected_action = str((adaptive_decision_summary or {}).get("selected_action") or "commit_current_step")
+src/aria\core\brain\nodes\executor.py:731:                        decision_summary=adaptive_decision_summary or {},
+src/aria\core\brain\nodes\executor.py:758:                        if adaptive_decision_summary is not None:
+src/aria\core\brain\nodes\executor.py:759:                            adaptive_decision_summary["branch_applied"] = True
+src/aria\core\brain\nodes\executor.py:760:                    elif adaptive_decision_summary is not None:
+src/aria\core\brain\nodes\executor.py:761:                        adaptive_decision_summary["branch_applied"] = False
+src/aria\core\brain\nodes\executor.py:762:                        adaptive_decision_summary["branch_validation_error"] = {
+src/aria\core\brain\nodes\executor.py:903:            execution_result = self._attach_adaptive_decision_summary(
+src/aria\core\brain\nodes\executor.py:906:                adaptive_decision_summary=adaptive_decision_summary,
+src/aria\core\brain\nodes\executor.py:1366:            semantic_result = ExecutionResult(
+src/aria\core\brain\nodes\executor.py:1412:            semantic_result = self._attach_adaptive_decision_summary(
+src/aria\core\brain\nodes\executor.py:1415:                adaptive_decision_summary=(state.get("memory_context") or {}).get("adaptive_decision")
+src/aria\core\brain\nodes\executor.py:1442:            failed_brain_result = ExecutionResult(
+src/aria\core\brain\nodes\executor.py:1494:            failed_brain_result = self._attach_adaptive_decision_summary(
+src/aria\core\brain\nodes\executor.py:1497:                adaptive_decision_summary=(state.get("memory_context") or {}).get("adaptive_decision")
+src/aria\core\brain\nodes\executor.py:2128:        synthetic_result = ExecutionResult(
+src/aria\core\brain\nodes\executor.py:2624:            execution_result.predicted_trajectory_scores = scored_sequences[:5]
+src/aria\core\brain\nodes\executor.py:2625:            execution_result.world_model_delta_summary = model_summary
+src/aria\core\brain\nodes\executor.py:2627:                if hasattr(execution_record, "predicted_trajectory_scores"):
+src/aria\core\brain\nodes\executor.py:2628:                    execution_record.predicted_trajectory_scores = scored_sequences[:5]
+src/aria\core\brain\nodes\executor.py:2629:                if hasattr(execution_record, "world_model_delta_summary"):
+src/aria\core\brain\nodes\executor.py:2630:                    execution_record.world_model_delta_summary = model_summary
+src/aria\core\brain\nodes\executor.py:2634:                "world_model_delta_summary": model_summary.model_dump(mode="json"),
+src/aria\core\brain\nodes\executor.py:2635:                "predicted_trajectory_scores": [row.model_dump(mode="json") for row in scored_sequences[:5]],
+src/aria\core\brain\nodes\executor.py:2643:    def _attach_adaptive_decision_summary(
+src/aria\core\brain\nodes\executor.py:2647:        adaptive_decision_summary: dict[str, Any] | None,
+src/aria\core\brain\nodes\executor.py:2651:        if isinstance(adaptive_decision_summary, dict):
+src/aria\core\brain\nodes\executor.py:2652:            execution_result.adaptive_decision_summary = copy.deepcopy(adaptive_decision_summary)
+src/aria\core\brain\nodes\executor.py:2653:            if execution_record is not None and hasattr(execution_record, "adaptive_decision_summary"):
+src/aria\core\brain\nodes\executor.py:2654:                execution_record.adaptive_decision_summary = copy.deepcopy(adaptive_decision_summary)
+src/aria\core\brain\nodes\executor.py:2710:            scores = advisory.get("predicted_trajectory_scores")
+src/aria\core\brain\nodes\executor.py:2910:                "error_details": {"adaptive_decision_summary": decision_summary},
+src/aria\core\brain\nodes\executor.py:2930:                "error_details": {"adaptive_decision_summary": decision_summary},
+src/aria\core\brain\nodes\executor.py:2951:                    context={"adaptive_decision_summary": decision_summary},
+src/aria\core\brain\nodes\executor.py:2959:                "error_details": {"adaptive_decision_summary": decision_summary},
+src/aria\core\brain\nodes\executor.py:3019:        synthetic = ExecutionResult(
+src/aria\core\brain\nodes\executor.py:3074:        predicted_scores = payload.get("predicted_trajectory_scores")
+src/aria\core\brain\nodes\executor.py:3076:            synthetic.predicted_trajectory_scores = [dict(x) for x in predicted_scores if isinstance(x, dict)]
+src/aria\core\brain\nodes\executor.py:3077:        world_model_summary = payload.get("world_model_delta_summary")
+src/aria\core\brain\nodes\executor.py:3079:            synthetic.world_model_delta_summary = dict(world_model_summary)
+src/aria\core\brain\nodes\executor.py:3080:        adaptive_decision_summary = payload.get("adaptive_decision_summary")
+src/aria\core\brain\nodes\executor.py:3081:        if isinstance(adaptive_decision_summary, dict):
+src/aria\core\brain\nodes\executor.py:3082:            synthetic.adaptive_decision_summary = dict(adaptive_decision_summary)
+src/aria\core\brain\nodes\executor.py:3186:        predicted_scores = getattr(execution_result, "predicted_trajectory_scores", None)
+src/aria\core\brain\nodes\executor.py:3188:            data["predicted_trajectory_scores"] = [
+src/aria\core\brain\nodes\executor.py:3193:            data["predicted_trajectory_scores"] = []
+src/aria\core\brain\nodes\executor.py:3194:        world_model_summary = getattr(execution_result, "world_model_delta_summary", None)
+src/aria\core\brain\nodes\executor.py:3195:        data["world_model_delta_summary"] = (
+src/aria\core\brain\nodes\executor.py:3200:        adaptive_decision_summary = getattr(execution_result, "adaptive_decision_summary", None)
+src/aria\core\brain\nodes\executor.py:3201:        data["adaptive_decision_summary"] = (
+src/aria\core\brain\nodes\executor.py:3202:            dict(adaptive_decision_summary) if isinstance(adaptive_decision_summary, dict) else None
+src/aria\core\brain\nodes\executor.py:3242:                    "world_model_transition_count": ((result_payload or {}).get("world_model_delta_summary") or {}).get(
+src/aria\core\brain\nodes\executor.py:3246:                        (result_payload or {}).get("world_model_delta_summary") or {}
+src/aria\core\brain\nodes\executor.py:3248:                    "world_model_memory_retrieval_count": ((result_payload or {}).get("world_model_delta_summary") or {}).get(
+src/aria\core\brain\nodes\executor.py:3252:                        ((result_payload or {}).get("predicted_trajectory_scores") or [{}])[0] or {}
+src/aria\core\brain\nodes\executor.py:3255:                        ((result_payload or {}).get("predicted_trajectory_scores") or [{}])[0] or {}
+src/aria\core\brain\nodes\executor.py:3257:                    "adaptive_decision_action": ((result_payload or {}).get("adaptive_decision_summary") or {}).get("selected_action"),
+src/aria\core\brain\nodes\executor.py:3258:                    "adaptive_decision_chosen_rank": ((result_payload or {}).get("adaptive_decision_summary") or {}).get("selected_rank"),
+src/aria\core\brain\nodes\executor.py:3259:                    "adaptive_decision_top_score": ((result_payload or {}).get("adaptive_decision_summary") or {}).get("top_score"),
+src/aria\core\brain\nodes\executor.py:3260:                    "adaptive_decision_score_delta": ((result_payload or {}).get("adaptive_decision_summary") or {}).get(
+src/aria\core\hand\executor.py:147:            duplicate = ExecutionResult(
+src/aria\core\hand\executor.py:225:        result = ExecutionResult(call_id=call.call_id, success=False, started_at=started_at)
+src/aria\core\hand\executor.py:625:                replay_result = ExecutionResult(
+src/aria\core\hand\executor.py:1072:        temp_result = ExecutionResult(
+src/aria\core\hand\executor.py:1434:        result = ExecutionResult(
+src/aria\core\hand\executor.py:1452:        result = ExecutionResult(
+src/aria\core\hand\contracts.py:66:    result = ExecutionResult(

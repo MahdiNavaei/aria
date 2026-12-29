@@ -1,0 +1,14 @@
+{
+  "details": {
+    "count": 4,
+    "event_types": [
+      "session.started",
+      "hand.execution.started",
+      "artifact.created",
+      "session.ended"
+    ]
+  },
+  "failures": [],
+  "name": "kafka",
+  "passed": true
+}

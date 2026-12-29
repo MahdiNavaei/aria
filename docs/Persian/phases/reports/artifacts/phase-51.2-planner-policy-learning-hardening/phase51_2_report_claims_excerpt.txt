@@ -1,0 +1,57 @@
+92:### 4.1 Config + Rollout Safety Hardening (Implemented This Turn)
+116:### 4.2 Policy Update Safety + Drift Guardrails (Implemented This Turn)
+145:### 4.3 Signal Quality Validation Layer (Implemented This Turn)
+170:### 4.4 Observability / Debuggability Hardening (Implemented This Turn)
+201:### 4.5 Deterministic fallback / malformed payload behavior (Implemented This Turn + Verified)
+212:### 4.6 Guardrails and fallback decision flow (text diagram + pseudocode)
+60:- `src/aria/core/brain/policy_learning_config.py`
+61:- `src/aria/core/brain/policy_learning_engine.py`
+62:- `src/aria/core/brain/nodes/executor.py`
+73:  - `src/aria/core/brain/policy_learning_engine.py:61`
+76:  - `src/aria/core/brain/policy_learning_engine.py:156`
+80:  - `src/aria/core/brain/nodes/executor.py:3736`
+81:  - `src/aria/core/brain/nodes/executor.py:3737`
+83:  - `src/aria/core/brain/nodes/executor.py:3879`
+84:  - `src/aria/core/brain/nodes/executor.py:3880`
+96:  - `src/aria/core/brain/policy_learning_config.py:42`
+99:  - `src/aria/core/brain/policy_learning_config.py:48`
+101:  - `src/aria/core/brain/policy_learning_config.py:49`
+103:  - `src/aria/core/brain/policy_learning_config.py:63`
+105:  - `src/aria/core/brain/policy_learning_config.py:69`
+107:  - `src/aria/core/brain/policy_learning_config.py:90`
+108:  - `src/aria/core/brain/policy_learning_config.py:171`
+110:  - `src/aria/core/brain/policy_learning_config.py:181`
+119:  - `src/aria/core/brain/policy_learning_engine.py:67`
+120:  - `src/aria/core/brain/policy_learning_engine.py:81`
+121:  - `src/aria/core/brain/policy_learning_engine.py:88`
+122:  - `src/aria/core/brain/policy_learning_engine.py:94`
+124:  - `src/aria/core/brain/policy_learning_engine.py:97`
+126:  - `src/aria/core/brain/policy_learning_engine.py:1224`
+137:  - refs: `src/aria/core/brain/policy_learning_engine.py:632`, `src/aria/core/brain/policy_learning_engine.py:646`
+139:  - `src/aria/core/brain/policy_learning_engine.py:742`
+142:  - `src/aria/core/brain/policy_learning_engine.py:1608`
+143:  - `src/aria/core/brain/policy_learning_engine.py:1617`
+148:  - `src/aria/core/brain/policy_learning_engine.py:189`
+149:  - `src/aria/core/brain/policy_learning_engine.py:201`
+151:  - `src/aria/core/brain/policy_learning_engine.py:811`
+152:  - `src/aria/core/brain/policy_learning_engine.py:857`
+154:  - `src/aria/core/brain/policy_learning_engine.py:894`
+155:  - `src/aria/core/brain/policy_learning_engine.py:926`
+157:  - `src/aria/core/brain/policy_learning_engine.py:958`
+158:  - `src/aria/core/brain/policy_learning_engine.py:1080`
+159:  - `src/aria/core/brain/policy_learning_engine.py:1099`
+160:  - `src/aria/core/brain/policy_learning_engine.py:1133`
+164:  - `src/aria/core/brain/policy_learning_engine.py:220`
+166:  - `src/aria/core/brain/policy_learning_engine.py:271`
+168:  - `src/aria/core/brain/policy_learning_engine.py:282`
+173:  - `src/aria/core/brain/policy_learning_engine.py:156`
+175:  - `src/aria/core/brain/policy_learning_engine.py:125`
+177:  - `src/aria/core/brain/policy_learning_engine.py:142`
+181:  - `src/aria/core/brain/policy_learning_engine.py:305`
+192:  - `src/aria/core/brain/nodes/executor.py:2823`
+193:  - `src/aria/core/brain/nodes/executor.py:2848`
+194:  - `src/aria/core/brain/nodes/executor.py:2857`
+196:  - `src/aria/core/brain/nodes/executor.py:2779`
+197:  - `src/aria/core/brain/nodes/executor.py:2783`
+199:  - `src/aria/core/brain/nodes/executor.py:3879`
+210:  - `src/aria/core/brain/nodes/executor.py:2790`

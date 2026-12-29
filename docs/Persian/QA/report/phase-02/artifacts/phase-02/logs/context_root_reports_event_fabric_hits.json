@@ -1,0 +1,359 @@
+{
+  "files_scanned": 33,
+  "files_with_hits": 30,
+  "keyword_totals": {
+    "assistant.message": 12,
+    "correlation": 51,
+    "dlq": 105,
+    "hitl": 448,
+    "idempot": 155,
+    "kafka": 328,
+    "orphan": 0,
+    "quarantine": 43,
+    "redis": 192,
+    "replay": 155,
+    "session.ended": 2,
+    "session.started": 1,
+    "ttl": 28,
+    "websocket": 36,
+    "ws": 206
+  },
+  "top_files": [
+    {
+      "keywords": {
+        "assistant.message": 12,
+        "correlation": 7,
+        "dlq": 33,
+        "hitl": 125,
+        "idempot": 33,
+        "kafka": 61,
+        "quarantine": 5,
+        "redis": 59,
+        "replay": 45,
+        "session.ended": 2,
+        "ttl": 6,
+        "websocket": 14,
+        "ws": 30
+      },
+      "matches": 432,
+      "path": "AGENTS.md"
+    },
+    {
+      "keywords": {
+        "correlation": 2,
+        "dlq": 1,
+        "hitl": 29,
+        "idempot": 1,
+        "kafka": 136,
+        "redis": 42,
+        "replay": 2,
+        "ttl": 2,
+        "ws": 16
+      },
+      "matches": 231,
+      "path": "ARIA_MASTER_PIPELINE_REPORT.md"
+    },
+    {
+      "keywords": {
+        "correlation": 20,
+        "hitl": 83,
+        "idempot": 1,
+        "redis": 6,
+        "ttl": 1,
+        "websocket": 12,
+        "ws": 10
+      },
+      "matches": 133,
+      "path": "HITL_WIRING_HARDENING_REPORT.md"
+    },
+    {
+      "keywords": {
+        "correlation": 2,
+        "hitl": 97,
+        "redis": 21,
+        "ttl": 4,
+        "websocket": 1
+      },
+      "matches": 125,
+      "path": "HITL_WIRING_HARDENING_REPORT_V2.md"
+    },
+    {
+      "keywords": {
+        "dlq": 27,
+        "hitl": 1,
+        "idempot": 16,
+        "kafka": 16,
+        "quarantine": 3,
+        "redis": 2,
+        "replay": 22,
+        "ttl": 1,
+        "ws": 3
+      },
+      "matches": 91,
+      "path": "PHASE2_5_RELIABILITY_HARDENING_ADDON_REPORT.md"
+    },
+    {
+      "keywords": {
+        "dlq": 24,
+        "idempot": 15,
+        "kafka": 18,
+        "quarantine": 7,
+        "redis": 4,
+        "replay": 17,
+        "session.started": 1,
+        "ttl": 3,
+        "ws": 2
+      },
+      "matches": 91,
+      "path": "PHASE2_RELIABILITY_SEMANTICS_RUN_STEP_ACTION_REPORT.md"
+    },
+    {
+      "keywords": {
+        "correlation": 1,
+        "hitl": 23,
+        "idempot": 33,
+        "redis": 4,
+        "ttl": 2,
+        "ws": 18
+      },
+      "matches": 81,
+      "path": "BRAIN_REFACTOR_REPORT_V2.md"
+    },
+    {
+      "keywords": {
+        "correlation": 3,
+        "hitl": 6,
+        "idempot": 23,
+        "redis": 1,
+        "ws": 41
+      },
+      "matches": 74,
+      "path": "HAND_HARDENING_REPORT_V2.md"
+    },
+    {
+      "keywords": {
+        "correlation": 3,
+        "idempot": 21,
+        "redis": 2,
+        "ttl": 3,
+        "ws": 27
+      },
+      "matches": 56,
+      "path": "HAND_HARDENING_REPORT.md"
+    },
+    {
+      "keywords": {
+        "hitl": 24,
+        "idempot": 1,
+        "quarantine": 2,
+        "redis": 19,
+        "ttl": 4
+      },
+      "matches": 50,
+      "path": "PHASE1_REDIS_STATE_HITL_CORRECT_BY_CONSTRUCTION_REPORT.md"
+    },
+    {
+      "keywords": {
+        "hitl": 34,
+        "kafka": 1,
+        "redis": 1,
+        "websocket": 6,
+        "ws": 7
+      },
+      "matches": 49,
+      "path": "ARIA_HITL_MCP_UI_DIAG_report.md"
+    },
+    {
+      "keywords": {
+        "dlq": 6,
+        "kafka": 1,
+        "quarantine": 5,
+        "replay": 31,
+        "ws": 3
+      },
+      "matches": 46,
+      "path": "PHASE7_EVALUATION_HARNESS_AGENTIC_FLOWS_REPORT.md"
+    },
+    {
+      "keywords": {
+        "correlation": 3,
+        "dlq": 4,
+        "hitl": 4,
+        "kafka": 11,
+        "quarantine": 10,
+        "redis": 6,
+        "replay": 7,
+        "ws": 1
+      },
+      "matches": 46,
+      "path": "PHASE8_OBSERVABILITY_OPS_READINESS_REPORT.md"
+    },
+    {
+      "keywords": {
+        "dlq": 7,
+        "idempot": 5,
+        "kafka": 13,
+        "redis": 5,
+        "replay": 10
+      },
+      "matches": 40,
+      "path": "PHASE3_TEACHER_JUDGE_LOOP_AND_RETRY_ORDERING_REPORT.md"
+    },
+    {
+      "keywords": {
+        "hitl": 5,
+        "kafka": 9,
+        "redis": 8,
+        "replay": 2,
+        "websocket": 3,
+        "ws": 9
+      },
+      "matches": 36,
+      "path": "README.md"
+    },
+    {
+      "keywords": {
+        "correlation": 1,
+        "dlq": 1,
+        "hitl": 3,
+        "kafka": 28,
+        "ws": 2
+      },
+      "matches": 35,
+      "path": "PHASE0_SYSTEM_CONTRACT_AND_RELEASE_GATES_REPORT.md"
+    },
+    {
+      "keywords": {
+        "dlq": 1,
+        "kafka": 9,
+        "quarantine": 3,
+        "redis": 7,
+        "replay": 3,
+        "ws": 1
+      },
+      "matches": 24,
+      "path": "PHASE10_V1_LOAD_SOAK_CANARY_KILLSWITCH_LAUNCH_READINESS_REPORT.md"
+    },
+    {
+      "keywords": {
+        "correlation": 2,
+        "dlq": 1,
+        "hitl": 1,
+        "kafka": 2,
+        "quarantine": 2,
+        "redis": 4,
+        "ttl": 1,
+        "ws": 3
+      },
+      "matches": 16,
+      "path": "PHASE9_V1_GOLDEN_PATH_UX_PERMISSIONS_LOAD_CANARY_REPORT.md"
+    },
+    {
+      "keywords": {
+        "correlation": 2,
+        "hitl": 9,
+        "idempot": 3,
+        "ws": 1
+      },
+      "matches": 15,
+      "path": "BRAIN_REFACTOR_REPORT.md"
+    },
+    {
+      "keywords": {
+        "correlation": 1,
+        "kafka": 6,
+        "quarantine": 4,
+        "replay": 2,
+        "ws": 2
+      },
+      "matches": 15,
+      "path": "PHASE4_SECURITY_SAFETY_WALL_REPORT.md"
+    },
+    {
+      "keywords": {
+        "kafka": 9,
+        "ws": 5
+      },
+      "matches": 14,
+      "path": "PHASE0_HARDENING_ADDENDUM_REPORT.md"
+    },
+    {
+      "keywords": {
+        "hitl": 3,
+        "kafka": 5,
+        "redis": 1,
+        "ws": 4
+      },
+      "matches": 13,
+      "path": "CODEX_MASTER_PROMPT.md"
+    },
+    {
+      "keywords": {
+        "correlation": 1,
+        "idempot": 3,
+        "replay": 4,
+        "ws": 3
+      },
+      "matches": 11,
+      "path": "PHASE6_LEARNING_ARTIFACTS_ROLLBACKABLE_AUDITABLE_REPORT.md"
+    },
+    {
+      "keywords": {
+        "replay": 9,
+        "ws": 1
+      },
+      "matches": 10,
+      "path": "PHASE7_DOC_SYNC_REPORT.md"
+    },
+    {
+      "keywords": {
+        "correlation": 1,
+        "hitl": 1,
+        "quarantine": 1,
+        "ws": 5
+      },
+      "matches": 8,
+      "path": "PHASE5_TOOLING_SANDBOX_EVIDENCE_REPORT.md"
+    },
+    {
+      "keywords": {
+        "ttl": 1,
+        "ws": 4
+      },
+      "matches": 5,
+      "path": "PHASE6_1_LEARNING_PROD_HARDENING_REPORT.md"
+    },
+    {
+      "keywords": {
+        "kafka": 3,
+        "quarantine": 1,
+        "replay": 1
+      },
+      "matches": 5,
+      "path": "PHASE8_DOC_SYNC_REPORT.md"
+    },
+    {
+      "keywords": {
+        "ws": 4
+      },
+      "matches": 4,
+      "path": "MODELS.md"
+    },
+    {
+      "keywords": {
+        "correlation": 2,
+        "ws": 2
+      },
+      "matches": 4,
+      "path": "PHASE9_DOC_SYNC_REPORT.md"
+    },
+    {
+      "keywords": {
+        "ws": 2
+      },
+      "matches": 2,
+      "path": "PHASE6_DOC_SYNC_REPORT.md"
+    }
+  ],
+  "total_matches": 1762
+}

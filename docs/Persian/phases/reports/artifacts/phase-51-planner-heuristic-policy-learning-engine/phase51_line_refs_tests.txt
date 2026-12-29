@@ -1,0 +1,28 @@
+tests/unit/core/hand/test_contracts_policy_learning_phase51.py:8:    assert hasattr(result, "planner_policy_learning_summary")
+tests/unit/core/hand/test_contracts_policy_learning_phase51.py:9:    assert result.planner_policy_learning_summary is None
+tests/unit/core/brain/test_executor_policy_learning_phase51.py:23:    state["user_preferences"]["planner_policy_learning"] = {"enabled": True, "mode": "advisory"}
+tests/unit/core/brain/test_executor_policy_learning_phase51.py:30:async def test_executor_phase51_attaches_planner_policy_learning_summary(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/unit/core/brain/test_executor_policy_learning_phase51.py:61:        "planner_policy_learning": {
+tests/unit/core/brain/test_executor_policy_learning_phase51.py:83:    assert isinstance(last.get("planner_policy_learning_summary"), dict)
+tests/unit/core/brain/test_executor_policy_learning_phase51.py:84:    assert isinstance(((state.get("memory_context") or {}).get("planner_policy_learning")), dict)
+tests/unit/core/brain/test_executor_policy_learning_phase51.py:85:    assert "executor_feedback_summary" in ((state.get("memory_context") or {}).get("planner_policy_learning") or {})
+tests/unit/core/brain/test_executor_policy_learning_phase51.py:90:    r.planner_policy_learning_summary = {"reward_signal": {"planner_reward_score": 0.7}}
+tests/unit/core/brain/test_executor_policy_learning_phase51.py:92:    assert merged["planner_policy_learning_summary"]["reward_signal"]["planner_reward_score"] == 0.7
+tests/unit/core/brain/test_executor_policy_learning_phase51.py:99:        assert getattr(synthetic, "planner_policy_learning_summary", None)
+tests/unit/core/brain/test_executor_policy_learning_phase51.py:104:    assert r.planner_policy_learning_summary is None
+tests/unit/core/brain/test_executor_policy_learning_phase51.py:112:    assert hasattr(rec, "planner_policy_learning_summary")
+tests/unit/core/brain/test_planner_policy_learning_phase51.py:55:    state["user_preferences"]["planner_policy_learning"] = pll
+tests/unit/core/brain/test_planner_policy_learning_phase51.py:63:    pll = (update.get("memory_context") or {}).get("planner_policy_learning")
+tests/unit/core/brain/test_planner_policy_learning_phase51.py:79:    pll = (update.get("memory_context") or {}).get("planner_policy_learning") or {}
+tests/unit/core/brain/test_planner_policy_learning_phase51.py:106:    pll = (update.get("memory_context") or {}).get("planner_policy_learning") or {}
+tests/unit/core/brain/test_planner_policy_learning_phase51.py:118:    pll = (update.get("memory_context") or {}).get("planner_policy_learning") or {}
+tests/unit/core/brain/test_policy_learning_engine_phase51.py:6:from aria.core.brain.policy_learning_engine import PolicyLearningEngine
+tests/unit/core/brain/test_policy_learning_engine_phase51.py:18:    engine = PolicyLearningEngine(PolicyLearningConfig(enabled=False, mode="disabled"))
+tests/unit/core/brain/test_policy_learning_engine_phase51.py:21:    assert out["reason"] == "planner_policy_learning_disabled"
+tests/unit/core/brain/test_policy_learning_engine_phase51.py:25:    engine = PolicyLearningEngine(PolicyLearningConfig(enabled=True, mode="advisory"))
+tests/unit/core/brain/test_policy_learning_engine_phase51.py:45:    engine = PolicyLearningEngine(PolicyLearningConfig(enabled=True, mode="advisory", qlora_runs_path=str(p)))
+tests/unit/core/brain/test_policy_learning_engine_phase51.py:55:    engine = PolicyLearningEngine(PolicyLearningConfig(enabled=True, mode="advisory"))
+tests/unit/core/brain/test_policy_learning_engine_phase51.py:110:    engine = PolicyLearningEngine(cfg)
+tests/unit/core/brain/test_policy_learning_engine_phase51.py:128:    engine = PolicyLearningEngine(PolicyLearningConfig(enabled=True, mode="advisory"))
+tests/unit/core/brain/test_policy_learning_engine_phase51.py:158:    engine = PolicyLearningEngine(PolicyLearningConfig(enabled=True, mode="advisory"))
+tests/unit/core/brain/test_policy_learning_engine_phase51.py:166:    engine = PolicyLearningEngine(PolicyLearningConfig(enabled=True, mode="advisory"))

@@ -1,0 +1,173 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.10, pytest-9.0.2, pluggy-1.6.0
+rootdir: D:\Projects\WorkFinder
+configfile: pyproject.toml
+plugins: anyio-4.12.1, langsmith-0.7.3, asyncio-1.3.0, cov-7.0.0, mock-3.15.1, timeout-2.4.0, xdist-3.8.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+timeout: 1200.0s
+timeout method: thread
+timeout func_only: False
+collected 1 item
+
+tests\e2e\test_digikala_real_world_scenario.py +++++++++++++++++++++++++++++++++++ Timeout +++++++++++++++++++++++++++++++++++
+~~~~~~~~~~~~~~~~~~~~~~~~~~ Stack of Thread-4 (25408) ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1015, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\watchdog\observers\api.py", line 213, in run
+    self.dispatch_events(self.event_queue)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\watchdog\observers\api.py", line 379, in dispatch_events
+    entry = event_queue.get(block=True)
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\queue.py", line 199, in get
+    self.not_empty.wait()
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 359, in wait
+    waiter.acquire()
+~~~~~~~~~~~~~~~~~~~~~~~~~~ Stack of Thread-5 (23748) ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1015, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\watchdog\observers\api.py", line 158, in run
+    self.queue_events(self.timeout)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\watchdog\observers\read_directory_changes.py", line 70, in queue_events
+    winapi_events = self._read_events()
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\watchdog\observers\read_directory_changes.py", line 67, in _read_events
+    return read_events(self._whandle, self.watch.path, recursive=self.watch.is_recursive)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\watchdog\observers\winapi.py", line 380, in read_events
+    buf, nbytes = read_directory_changes(handle, path, recursive=recursive)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\watchdog\observers\winapi.py", line 326, in read_directory_changes
+    ReadDirectoryChangesW(
+~~~~~~~~~~~~~~~~~~~~~~~~~ Stack of asyncio_2 (23084) ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1015, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 90, in _worker
+    work_item = work_queue.get(block=True)
+~~~~~~~~~~~~~~~~~~~~~~~~~ Stack of asyncio_1 (21636) ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1015, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 90, in _worker
+    work_item = work_queue.get(block=True)
+~~~~~~~~~~~~~~~~~~~~~~~~~ Stack of asyncio_0 (14100) ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1015, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 90, in _worker
+    work_item = work_queue.get(block=True)
+~~~~~~~~~~~~ Stack of Thread-3 (_connection_worker_thread) (21416) ~~~~~~~~~~~~
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1015, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\aiosqlite\core.py", line 59, in _connection_worker_thread
+    future, function = tx.get()
+~~~~~~~~~~~~~~~~~~~~~~~~~~ Stack of Thread-2 (22592) ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1015, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\posthog\consumer.py", line 63, in run
+    self.upload()
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\posthog\consumer.py", line 76, in upload
+    return False
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\posthog\consumer.py", line 124, in next
+    return items
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\queue.py", line 209, in get
+    raise Empty
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 371, in wait
+    self._waiters.remove(waiter)
+~~~~~~~~~~~~~~~~~~~~~~~~~ Stack of MainThread (1796) ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\pytest\__main__.py", line 9, in <module>
+    raise SystemExit(pytest.console_main())
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\_pytest\config\__init__.py", line 223, in console_main
+    code = main()
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\_pytest\config\__init__.py", line 199, in main
+    ret: ExitCode | int = config.hook.pytest_cmdline_main(config=config)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\pluggy\_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\pluggy\_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\pluggy\_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\_pytest\main.py", line 365, in pytest_cmdline_main
+    return wrap_session(config, _main)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\_pytest\main.py", line 318, in wrap_session
+    session.exitstatus = doit(config, session) or 0
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\_pytest\main.py", line 372, in _main
+    config.hook.pytest_runtestloop(session=session)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\pluggy\_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\pluggy\_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\pluggy\_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\_pytest\main.py", line 396, in pytest_runtestloop
+    item.config.hook.pytest_runtest_protocol(item=item, nextitem=nextitem)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\pluggy\_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\pluggy\_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\pluggy\_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\_pytest\runner.py", line 118, in pytest_runtest_protocol
+    runtestprotocol(item, nextitem=nextitem)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\_pytest\runner.py", line 137, in runtestprotocol
+    reports.append(call_and_report(item, "call", log))
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\_pytest\runner.py", line 244, in call_and_report
+    call = CallInfo.from_call(
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\_pytest\runner.py", line 353, in from_call
+    result: TResult | None = func()
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\_pytest\runner.py", line 245, in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\pluggy\_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\pluggy\_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\pluggy\_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\_pytest\runner.py", line 179, in pytest_runtest_call
+    item.runtest()
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\_pytest\python.py", line 1720, in runtest
+    self.ihook.pytest_pyfunc_call(pyfuncitem=self)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\pluggy\_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\pluggy\_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\pluggy\_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "D:\Projects\WorkFinder\.venv\Lib\site-packages\_pytest\python.py", line 166, in pytest_pyfunc_call
+    result = testfunction(**testargs)
+  File "D:\Projects\WorkFinder\tests\e2e\test_digikala_real_world_scenario.py", line 68, in test_digikala_real_world_core_pipeline
+    final_state = get_brain().run(
+  File "D:\Projects\WorkFinder\src\aria\core\brain\graph.py", line 624, in run
+    return asyncio.run(
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 2012, in _run_once
+    event_list = self._selector.select(timeout)
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 446, in select
+    self._poll(timeout)
+  File "C:\Users\paran\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 775, in _poll
+    status = _overlapped.GetQueuedCompletionStatus(self._iocp, ms)
++++++++++++++++++++++++++++++++++++ Timeout +++++++++++++++++++++++++++++++++++

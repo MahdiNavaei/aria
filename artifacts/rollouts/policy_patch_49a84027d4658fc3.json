@@ -1,0 +1,108 @@
+{
+  "artifact_id": "policy_patch_49a84027d4658fc3",
+  "version": 1,
+  "state": "pr_ready",
+  "transitions": [
+    {
+      "transition_id": "judged_707205d6dcd7a97d",
+      "from_state": "proposed",
+      "to_state": "judged",
+      "at": "2026-02-27T21:20:12.216650Z",
+      "actor": "judge",
+      "reason_code": "judge_accepted",
+      "notes": "Judge verdict attached",
+      "metrics_snapshot": {
+        "judge_score": 87,
+        "reason_codes": [
+          "runtime_teacher_judge_auto_accept"
+        ]
+      },
+      "attribution": {
+        "slice": {
+          "tool": "learning",
+          "domain": "global",
+          "tenant": "default",
+          "segment": "default"
+        },
+        "trigger_metric": "judge_score",
+        "comparison_window": {
+          "label": "current",
+          "start": "",
+          "end": ""
+        },
+        "contributing_run_ids": [
+          "mh4dm8gm"
+        ]
+      }
+    },
+    {
+      "transition_id": "shadow_707205d6dcd7a97d",
+      "from_state": "judged",
+      "to_state": "shadow",
+      "at": "2026-02-27T21:20:12.255352Z",
+      "actor": "learning-shadow",
+      "reason_code": "shadow_evaluation_completed",
+      "notes": "",
+      "metrics_snapshot": {
+        "artifact_id": "policy_patch_49a84027d4658fc3",
+        "version": 1,
+        "would_have_fired": true,
+        "false_positive_risk": 0.5,
+        "estimated_benefit": 0.4,
+        "matched_signals": [
+          "policy"
+        ],
+        "context_digest": "sha256:02b69692ec1e1345c422c87f5af98a5db22f9e4e47a33066ce7d26e9edf4bdc8"
+      },
+      "attribution": {
+        "slice": {
+          "tool": "learning",
+          "domain": "global",
+          "tenant": "default",
+          "segment": "default"
+        },
+        "trigger_metric": "shadow_would_have_fired",
+        "comparison_window": {
+          "label": "current",
+          "start": "",
+          "end": ""
+        },
+        "contributing_run_ids": [
+          "mh4dm8gm"
+        ]
+      }
+    },
+    {
+      "transition_id": "pr_ready_707205d6dcd7a97d",
+      "from_state": "shadow",
+      "to_state": "pr_ready",
+      "at": "2026-02-27T21:20:12.281272Z",
+      "actor": "learning-promotion",
+      "reason_code": "manual_pr_required",
+      "notes": "Prepared for manual PR review",
+      "metrics_snapshot": {},
+      "attribution": {
+        "slice": {
+          "tool": "learning",
+          "domain": "global",
+          "tenant": "default",
+          "segment": "default"
+        },
+        "trigger_metric": "manual_review_gate",
+        "comparison_window": {
+          "label": "current",
+          "start": "",
+          "end": ""
+        },
+        "contributing_run_ids": [
+          "mh4dm8gm"
+        ]
+      }
+    }
+  ],
+  "rollout_percent": 0,
+  "segments": [],
+  "rollback_reasons": [],
+  "latest_eval_report": null,
+  "updated_at": "2026-02-27T21:20:12.281284Z"
+}

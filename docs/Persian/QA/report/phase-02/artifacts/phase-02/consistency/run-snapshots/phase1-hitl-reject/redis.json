@@ -1,0 +1,11 @@
+{
+  "ended_at": "2026-02-22T18:49:48.552125+00:00",
+  "last_event_seq": 2,
+  "run_id": "phase1-hitl-reject",
+  "scenario": "hitl_reject",
+  "source": "phase01_fingerprint_state_machine",
+  "started_at": "2026-02-22T18:49:48.552026+00:00",
+  "status": "cancelled",
+  "terminal_reason": "rejected_by_human",
+  "timestamp_source": "ws_projection_for_redis_equivalent"
+}

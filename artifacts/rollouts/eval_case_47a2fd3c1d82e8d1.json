@@ -1,0 +1,11 @@
+{
+  "artifact_id": "eval_case_47a2fd3c1d82e8d1",
+  "version": 1,
+  "state": "proposed",
+  "transitions": [],
+  "rollout_percent": 0,
+  "segments": [],
+  "rollback_reasons": [],
+  "latest_eval_report": null,
+  "updated_at": "2026-02-27T06:31:29.930395Z"
+}

@@ -1,0 +1,15 @@
+﻿api:
+  host: 0.0.0.0
+  port: 8000
+  reload: true
+
+  cors:
+    enabled: true
+    origins:
+      - http://localhost:3000
+      - http://127.0.0.1:3000
+    origin_regex: ^https?://(localhost|127\.0\.0\.1)(:\d+)?$
+
+  websocket:
+    ping_interval: 30
+    max_connections: 100

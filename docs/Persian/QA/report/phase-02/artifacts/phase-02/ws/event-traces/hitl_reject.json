@@ -1,0 +1,71 @@
+{
+  "event_count": 2,
+  "ordered_event_types": [
+    "hitl.pending",
+    "human.feedback.received"
+  ],
+  "ordered_ws_types": [
+    "hitl.pending_created",
+    "event"
+  ],
+  "run_id": "phase1-hitl-reject",
+  "scenario": "hitl_reject",
+  "ws_trace": [
+    {
+      "index": 1,
+      "source_event_type": "human.action.received",
+      "ws_message": {
+        "data": {
+          "action_summary": null,
+          "context": {
+            "action": "submit"
+          },
+          "if_approved": null,
+          "if_rejected": null,
+          "options": null,
+          "reason": "manual_confirmation",
+          "request_id": "req-phase1-reject",
+          "risk_description": null,
+          "risk_level": "medium",
+          "severity": "medium",
+          "task_id": "phase1-hitl-reject",
+          "timeout": 2,
+          "user_explanation": null,
+          "valid_actions": [
+            "done",
+            "skip",
+            "abort",
+            "retry"
+          ]
+        },
+        "event_id": "4a0ad9e6-1115-46ab-a741-65dd7abe0fb3",
+        "event_key": "4a0ad9e6-1115-46ab-a741-65dd7abe0fb3",
+        "event_type": "human.action.received",
+        "session_id": "phase1-hitl-reject",
+        "timestamp": "2026-02-22T18:49:48.552026+00:00",
+        "type": "hitl.pending_created"
+      }
+    },
+    {
+      "index": 2,
+      "source_event_type": "human.feedback.received",
+      "ws_message": {
+        "data": {
+          "request_id": "req-phase1-reject",
+          "response": {
+            "action": "reject",
+            "reason": "unsafe",
+            "request_id": "req-phase1-reject"
+          }
+        },
+        "event_id": "ff2fc2e6-0f94-484a-87ee-eba8e9be1a3a",
+        "event_key": "ff2fc2e6-0f94-484a-87ee-eba8e9be1a3a",
+        "event_type": "human.feedback.received",
+        "session_id": "phase1-hitl-reject",
+        "timestamp": "2026-02-22T18:49:48.552125+00:00",
+        "type": "event"
+      }
+    }
+  ],
+  "ws_trace_count": 2
+}

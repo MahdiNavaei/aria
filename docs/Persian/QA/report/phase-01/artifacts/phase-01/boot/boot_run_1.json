@@ -1,0 +1,175 @@
+{
+  "boot_ready_ms": 1161.885,
+  "dependency_order": [
+    "redis.connected",
+    "redis.ready_write",
+    "kafka.connected",
+    "kafka.consumer.ready",
+    "kafka.producer.ready",
+    "mcp.registry.loaded",
+    "mcp.sandbox.ready"
+  ],
+  "dependency_order_hash": "86ecf7275cfb79acad5b0ed7caa8de8eadba56214e7e8939dcb1403ed7718522",
+  "dependency_readiness": {
+    "kafka_configured_backend": "inmemory",
+    "kafka_consumer_ready": true,
+    "kafka_equivalent_mode": true,
+    "kafka_producer_ready": true,
+    "mcp_noop_probe": {
+      "attempted": false,
+      "available_tool_count": 0,
+      "status": "skipped_no_connected_session"
+    },
+    "mcp_sandbox_ready": true,
+    "mcp_sandbox_reason": "sandbox_probe_not_required_for_env",
+    "mcp_status": "disconnected",
+    "proofs": {
+      "kafka.connected": {
+        "adapter": "InMemoryEventBus",
+        "configured_backend": "inmemory",
+        "equivalent_mode": true,
+        "operation": "get_event_bus",
+        "pass": true
+      },
+      "kafka.consumer.ready": {
+        "operation": "subscribe + consume probe event",
+        "pass": true,
+        "probe_payload": {
+          "event_type": "agent.command",
+          "probe_run_id": "1"
+        },
+        "roundtrip_ms": 0.257
+      },
+      "kafka.producer.ready": {
+        "operation": "publish probe event",
+        "pass": true,
+        "publish_elapsed_ms": 0.185,
+        "roundtrip_ms": 0.257
+      },
+      "mcp.registry.loaded": {
+        "operation": "get_health_snapshot",
+        "pass": true,
+        "status": "disconnected"
+      },
+      "mcp.sandbox.ready": {
+        "noop_probe": {
+          "attempted": false,
+          "available_tool_count": 0,
+          "status": "skipped_no_connected_session"
+        },
+        "operation": "sandbox_enforcement_probe + optional noop tool call",
+        "pass": true,
+        "sandbox_probe_passed": true,
+        "sandbox_probe_reason": "sandbox_probe_not_required_for_env"
+      },
+      "redis.connected": {
+        "backend": "redis",
+        "operation": "get_state_store",
+        "pass": true
+      },
+      "redis.ready_write": {
+        "operation": "cache_set/cache_get/cache_delete",
+        "pass": true,
+        "probe_key": "phase01:boot_probe:1"
+      }
+    },
+    "redis_backend": "redis",
+    "redis_ready_write": true
+  },
+  "hook_order": [
+    "testclient.start",
+    "startup.hardening.checks.completed",
+    "hitl.timeout.worker.start.requested",
+    "lifespan.entered",
+    "health.checked",
+    "api.ready",
+    "hitl.timeout.worker.stop.requested",
+    "lifespan.exited"
+  ],
+  "hook_order_hash": "cfe19306ac0c3656a8de71fa9029462b21c70b3d1e90ed7502fa1ec375647b25",
+  "milestones": [
+    {
+      "name": "testclient.start",
+      "offset_ms": 0.047
+    },
+    {
+      "name": "startup.hardening.checks.completed",
+      "offset_ms": 10.552
+    },
+    {
+      "name": "hitl.timeout.worker.start.requested",
+      "offset_ms": 10.567
+    },
+    {
+      "name": "lifespan.entered",
+      "offset_ms": 10.82
+    },
+    {
+      "name": "health.checked",
+      "offset_ms": 17.654,
+      "status_code": 200
+    },
+    {
+      "backend": "redis",
+      "name": "redis.connected",
+      "offset_ms": 57.933
+    },
+    {
+      "backend": "redis",
+      "name": "redis.ready_write",
+      "offset_ms": 84.942
+    },
+    {
+      "adapter": "InMemoryEventBus",
+      "configured_backend": "inmemory",
+      "equivalent": true,
+      "name": "kafka.connected",
+      "offset_ms": 84.971
+    },
+    {
+      "configured_backend": "inmemory",
+      "equivalent": true,
+      "name": "kafka.consumer.ready",
+      "offset_ms": 85.268,
+      "proof": "probe_event_consumed",
+      "roundtrip_ms": 0.257
+    },
+    {
+      "configured_backend": "inmemory",
+      "equivalent": true,
+      "name": "kafka.producer.ready",
+      "offset_ms": 85.273,
+      "proof": "publish_ack_and_roundtrip",
+      "publish_elapsed_ms": 0.185,
+      "roundtrip_ms": 0.257
+    },
+    {
+      "configured_endpoint": "stdio://cursor-mcp-server",
+      "name": "mcp.registry.loaded",
+      "offset_ms": 1126.826,
+      "status": "disconnected"
+    },
+    {
+      "name": "mcp.sandbox.ready",
+      "noop_attempted": false,
+      "noop_status": "skipped_no_connected_session",
+      "noop_tool": "",
+      "offset_ms": 1126.865,
+      "probe_passed": true,
+      "reason_code": "sandbox_probe_not_required_for_env"
+    },
+    {
+      "name": "api.ready",
+      "offset_ms": 1161.885
+    },
+    {
+      "name": "hitl.timeout.worker.stop.requested",
+      "offset_ms": 1162.255
+    },
+    {
+      "name": "lifespan.exited",
+      "offset_ms": 1163.425
+    }
+  ],
+  "run_id": 1
+}

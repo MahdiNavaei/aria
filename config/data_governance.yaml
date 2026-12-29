@@ -1,0 +1,35 @@
+data_governance:
+  enabled: true
+
+  retention:
+    user_provided:
+      while_active: true
+    credentials_secrets:
+      ttl_based: true
+      default_ttl_hours: 24
+    execution_artifacts:
+      retention_days: 30
+    memory_learned:
+      governed_by_decay_policy: true
+    logs_audit:
+      retention_days: 365
+      redaction_on_user_delete: true
+    system_metadata:
+      retention_days: null
+
+  deletion:
+    hard_delete_enabled: true
+    logical_delete_enabled: true
+    redaction_enabled: true
+    secure_wipe_enabled: false
+    require_confirmation: true
+    grace_period_days: 7
+
+  user_controls:
+    allow_data_deletion: true
+    allow_memory_purge: true
+    allow_credential_revoke: true
+
+  audit:
+    log_all_deletions: true
+    retention_days: 90

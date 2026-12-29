@@ -1,0 +1,22 @@
+{
+  "config_fingerprint": "63f023dcc1b8d0c9182cdf5a",
+  "decision": null,
+  "enabled": true,
+  "engine_version": "phase53.learning_signal_fusion.v1",
+  "mode": "rank_only",
+  "summary_compaction": {
+    "max_bytes": 1200,
+    "serialized_bytes": 360,
+    "truncated": true,
+    "truncated_fields": [
+      "size_budget"
+    ]
+  },
+  "summary_fingerprint": "3ba64a8a64240e0cd0f1f028",
+  "summary_schema_version": "phase53.summary.v1",
+  "totals": {
+    "hierarchical_ranked_low_level_candidates": 2,
+    "plan_step_count": 2,
+    "world_predicted_trajectory_count": 2
+  }
+}

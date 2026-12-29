@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-02-22T18:49:41.061081+00:00",
+  "mode": "deterministic_test_probe",
+  "note": "No live broker lag scrape performed in this script. Lag and recovery are asserted via deterministic integration tests.",
+  "tracked_topics": [
+    "agent.command.v1",
+    "agent.error.v1",
+    "agent.plan.v1",
+    "aria.judge.requests",
+    "aria.judge.verdicts",
+    "aria.learning.eval_cases",
+    "aria.learning.memory_notes",
+    "aria.learning.policy_candidates",
+    "aria.learning.policy_patches",
+    "aria.learning.rollout_events",
+    "aria.retry.t1",
+    "aria.retry.t2",
+    "aria.retry.t3",
+    "aria.runs.events",
+    "aria.teacher.critiques",
+    "aria.teacher.requests",
+    "dlq.v1",
+    "eye.perception.v1",
+    "hand.execution.v1",
+    "hand.observation.v1",
+    "human.action.v1",
+    "learning.artifact.v1",
+    "session.lifecycle.v1"
+  ]
+}

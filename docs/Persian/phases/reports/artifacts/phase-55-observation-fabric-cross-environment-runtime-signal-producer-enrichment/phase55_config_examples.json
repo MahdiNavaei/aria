@@ -1,0 +1,167 @@
+{
+  "active_guarded": {
+    "capture_policy": {
+      "diagnostics_mode": "compact",
+      "enabled": true,
+      "enabled_channels_by_env": {},
+      "payload_max_bytes": 4096,
+      "payload_max_channel_count": 12,
+      "payload_max_list_items": 8,
+      "payload_max_signals_per_channel": 24,
+      "payload_max_str_chars": 256,
+      "redaction_mode": "standard",
+      "repeated_capture_count": 2,
+      "repeated_capture_strategy": "bounded",
+      "repeated_capture_window_ms": 0,
+      "rollout_mode": "active_guarded",
+      "stability_selected_keys": {},
+      "strict_mode": true
+    },
+    "enabled": true,
+    "engine_version": "phase55.observation_fabric_engine.v1",
+    "environment_overrides": {},
+    "rollout_mode": "active_guarded",
+    "schema_version": "phase55.observation_bundle.v1",
+    "summary_schema_version": "phase55.observation_fabric.summary.v1"
+  },
+  "advisory_rich": {
+    "capture_policy": {
+      "diagnostics_mode": "verbose",
+      "enabled": true,
+      "enabled_channels_by_env": {},
+      "payload_max_bytes": 2048,
+      "payload_max_channel_count": 8,
+      "payload_max_list_items": 6,
+      "payload_max_signals_per_channel": 12,
+      "payload_max_str_chars": 128,
+      "redaction_mode": "standard",
+      "repeated_capture_count": 3,
+      "repeated_capture_strategy": "bounded",
+      "repeated_capture_window_ms": 1200,
+      "rollout_mode": "advisory",
+      "stability_selected_keys": {
+        "tool": [
+          "connector_status",
+          "stdout_hash",
+          "exit_code"
+        ],
+        "web": [
+          "result_count",
+          "link_count",
+          "skeleton_count",
+          "title",
+          "current_url"
+        ]
+      },
+      "strict_mode": false
+    },
+    "enabled": true,
+    "engine_version": "phase55.observation_fabric_engine.v1",
+    "environment_overrides": {},
+    "rollout_mode": "advisory",
+    "schema_version": "phase55.observation_bundle.v1",
+    "summary_schema_version": "phase55.observation_fabric.summary.v1"
+  },
+  "default": {
+    "capture_policy": {
+      "diagnostics_mode": "compact",
+      "enabled": false,
+      "enabled_channels_by_env": {},
+      "payload_max_bytes": 4096,
+      "payload_max_channel_count": 12,
+      "payload_max_list_items": 8,
+      "payload_max_signals_per_channel": 24,
+      "payload_max_str_chars": 256,
+      "redaction_mode": "standard",
+      "repeated_capture_count": 1,
+      "repeated_capture_strategy": "disabled",
+      "repeated_capture_window_ms": 0,
+      "rollout_mode": "disabled",
+      "stability_selected_keys": {},
+      "strict_mode": false
+    },
+    "enabled": false,
+    "engine_version": "phase55.observation_fabric_engine.v1",
+    "environment_overrides": {},
+    "rollout_mode": "disabled",
+    "schema_version": "phase55.observation_bundle.v1",
+    "summary_schema_version": "phase55.observation_fabric.summary.v1"
+  },
+  "redaction_modes": {
+    "none": {
+      "capture_policy": {
+        "diagnostics_mode": "compact",
+        "enabled": true,
+        "enabled_channels_by_env": {},
+        "payload_max_bytes": 4096,
+        "payload_max_channel_count": 12,
+        "payload_max_list_items": 8,
+        "payload_max_signals_per_channel": 24,
+        "payload_max_str_chars": 256,
+        "redaction_mode": "none",
+        "repeated_capture_count": 1,
+        "repeated_capture_strategy": "disabled",
+        "repeated_capture_window_ms": 0,
+        "rollout_mode": "advisory",
+        "stability_selected_keys": {},
+        "strict_mode": false
+      },
+      "enabled": true,
+      "engine_version": "phase55.observation_fabric_engine.v1",
+      "environment_overrides": {},
+      "rollout_mode": "advisory",
+      "schema_version": "phase55.observation_bundle.v1",
+      "summary_schema_version": "phase55.observation_fabric.summary.v1"
+    },
+    "standard": {
+      "capture_policy": {
+        "diagnostics_mode": "compact",
+        "enabled": true,
+        "enabled_channels_by_env": {},
+        "payload_max_bytes": 4096,
+        "payload_max_channel_count": 12,
+        "payload_max_list_items": 8,
+        "payload_max_signals_per_channel": 24,
+        "payload_max_str_chars": 256,
+        "redaction_mode": "standard",
+        "repeated_capture_count": 1,
+        "repeated_capture_strategy": "disabled",
+        "repeated_capture_window_ms": 0,
+        "rollout_mode": "advisory",
+        "stability_selected_keys": {},
+        "strict_mode": false
+      },
+      "enabled": true,
+      "engine_version": "phase55.observation_fabric_engine.v1",
+      "environment_overrides": {},
+      "rollout_mode": "advisory",
+      "schema_version": "phase55.observation_bundle.v1",
+      "summary_schema_version": "phase55.observation_fabric.summary.v1"
+    },
+    "strict": {
+      "capture_policy": {
+        "diagnostics_mode": "compact",
+        "enabled": true,
+        "enabled_channels_by_env": {},
+        "payload_max_bytes": 4096,
+        "payload_max_channel_count": 12,
+        "payload_max_list_items": 8,
+        "payload_max_signals_per_channel": 24,
+        "payload_max_str_chars": 256,
+        "redaction_mode": "strict",
+        "repeated_capture_count": 1,
+        "repeated_capture_strategy": "disabled",
+        "repeated_capture_window_ms": 0,
+        "rollout_mode": "advisory",
+        "stability_selected_keys": {},
+        "strict_mode": false
+      },
+      "enabled": true,
+      "engine_version": "phase55.observation_fabric_engine.v1",
+      "environment_overrides": {},
+      "rollout_mode": "advisory",
+      "schema_version": "phase55.observation_bundle.v1",
+      "summary_schema_version": "phase55.observation_fabric.summary.v1"
+    }
+  }
+}

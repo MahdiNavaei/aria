@@ -1,0 +1,59 @@
+[
+  {
+    "correlation_id": "9c928f68bebf41128c61",
+    "event_id": "c7e1c61d8f7b6330",
+    "event_type": "session.started",
+    "idempotency_key": "scenario-02-baseline-02:session.started:1",
+    "payload": {
+      "domain": "web",
+      "status": "running"
+    },
+    "run_id": "scenario-02-baseline-02",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.613046+00:00"
+  },
+  {
+    "correlation_id": "9c928f68bebf41128c61",
+    "event_id": "92d56ed337f1dbd4",
+    "event_type": "eye.fetch.completed",
+    "idempotency_key": "scenario-02-baseline-02:eye.fetch.completed:2",
+    "payload": {
+      "fixture_mode": true,
+      "url": "https://www.digikala.com/product/dkp-123456/"
+    },
+    "run_id": "scenario-02-baseline-02",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.613064+00:00"
+  },
+  {
+    "correlation_id": "9c928f68bebf41128c61",
+    "event_id": "2034f3d215bd2023",
+    "event_type": "eye.extract.completed",
+    "idempotency_key": "scenario-02-baseline-02:eye.extract.completed:3",
+    "payload": {
+      "fields": [
+        "title",
+        "price",
+        "seller",
+        "url",
+        "timestamp"
+      ]
+    },
+    "run_id": "scenario-02-baseline-02",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.613075+00:00"
+  },
+  {
+    "correlation_id": "9c928f68bebf41128c61",
+    "event_id": "fc606486bb38092e",
+    "event_type": "session.ended",
+    "idempotency_key": "scenario-02-baseline-02:session.ended:4",
+    "payload": {
+      "status": "completed",
+      "terminal_reason": "completed"
+    },
+    "run_id": "scenario-02-baseline-02",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.613085+00:00"
+  }
+]

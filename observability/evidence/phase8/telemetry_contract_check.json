@@ -1,0 +1,15 @@
+{
+  "pass": true,
+  "repo_root": "D:\\Projects\\WorkFinder",
+  "checks": {
+    "telemetry_contract_doc": "D:\\Projects\\WorkFinder\\Docs\\observability\\telemetry-contract.md",
+    "source_digests": {
+      "src\\aria\\core\\events\\envelope_contract.py": "c74dd5303794983725b690011bb7d11cedb56c34c99c26f2cbe6aaa341c3eaf2",
+      "src\\aria\\adapters\\kafka\\event_bus.py": "8d608db5b0a609a36ba4325badb3df357122ac8420348d32350058aa5e70a9ea",
+      "src\\aria\\adapters\\kafka\\consumer.py": "f602cfdcc34d25e6375a52e39fefb1c96ea153531ef7606cb676992ed184aee9",
+      "src\\aria\\core\\reliability\\metrics.py": "2faad7c3f97d67f80d97372f51bb9a8a60253b087f98a98ee3b2c3fbe25a4594",
+      "src\\aria\\core\\teacher_judge\\pipeline.py": "c5eb34e1b91407829d453ae3b33272a30c231bfeae44944ed03c26f4ed3df805"
+    }
+  },
+  "errors": []
+}

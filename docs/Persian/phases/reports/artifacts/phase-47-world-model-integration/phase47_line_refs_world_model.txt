@@ -1,0 +1,4 @@
+34:class WorldModelLearner:
+43:    def update_model(self, history: list[dict[str, Any]] | dict[str, Any] | None) -> WorldModelSummary:
+116:    def predict_next_state(
+158:    def simulate_trajectory(

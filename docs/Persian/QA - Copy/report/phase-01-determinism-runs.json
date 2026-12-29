@@ -1,0 +1,66 @@
+{
+  "runs": [
+    {
+      "run": 1,
+      "ready": true,
+      "startup_ms": 8091.5,
+      "markers": {
+        "hitl_worker_started": true,
+        "app_started": true,
+        "uvicorn_running": true
+      }
+    },
+    {
+      "run": 2,
+      "ready": true,
+      "startup_ms": 6559.4,
+      "markers": {
+        "hitl_worker_started": true,
+        "app_started": true,
+        "uvicorn_running": true
+      }
+    },
+    {
+      "run": 3,
+      "ready": true,
+      "startup_ms": 6572.4,
+      "markers": {
+        "hitl_worker_started": true,
+        "app_started": true,
+        "uvicorn_running": true
+      }
+    },
+    {
+      "run": 4,
+      "ready": true,
+      "startup_ms": 6552.2,
+      "markers": {
+        "hitl_worker_started": true,
+        "app_started": true,
+        "uvicorn_running": true
+      }
+    },
+    {
+      "run": 5,
+      "ready": true,
+      "startup_ms": 6561.7,
+      "markers": {
+        "hitl_worker_started": true,
+        "app_started": true,
+        "uvicorn_running": true
+      }
+    }
+  ],
+  "ready_count": 5,
+  "startup_ms_values": [
+    8091.5,
+    6559.4,
+    6572.4,
+    6552.2,
+    6561.7
+  ],
+  "startup_ms_min": 6552.2,
+  "startup_ms_max": 8091.5,
+  "startup_ms_variance": 1539.3000000000002,
+  "markers_consistent": true
+}

@@ -1,0 +1,8 @@
+{
+  "existing_phase7_baseline": {
+    "scenario1_manifest": "d:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-01-indeed\\runtime\\scenario1_manifest.json",
+    "scenario1_verify": "d:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-01-indeed\\verify_scenario1_result.json",
+    "scenario1_logs_dir": "d:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-01-indeed\\logs",
+    "scenario1_playwright_dir": "d:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-01-indeed\\playwright-skill\\.playwright-cli"
+  }
+}

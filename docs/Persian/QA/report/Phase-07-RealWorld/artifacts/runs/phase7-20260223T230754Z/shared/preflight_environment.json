@@ -1,0 +1,74 @@
+{
+  "run_id": "phase7-20260223T230754Z",
+  "captured_at": "2026-02-23T23:21:04.931045+00:00",
+  "python_executable": "D:\\Projects\\WorkFinder\\.venv\\Scripts\\python.exe",
+  "desktop": "C:\\Users\\paran\\Desktop",
+  "modules": {
+    "pandas": {
+      "ok": true
+    },
+    "openpyxl": {
+      "ok": true
+    },
+    "requests": {
+      "ok": true
+    },
+    "bs4": {
+      "ok": true
+    },
+    "docx": {
+      "ok": true
+    },
+    "PyPDF2": {
+      "ok": true
+    },
+    "PIL": {
+      "ok": true
+    }
+  },
+  "commands": {
+    "python_version": {
+      "code": 0,
+      "stdout": "Python 3.13.10\n",
+      "args": [
+        "D:\\Projects\\WorkFinder\\.venv\\Scripts\\python.exe",
+        "--version"
+      ]
+    },
+    "node_version": {
+      "code": 0,
+      "stdout": "v25.2.1\n",
+      "args": [
+        "node",
+        "--version"
+      ]
+    },
+    "npm_version": {
+      "code": 127,
+      "stdout": "",
+      "error": "[WinError 2] The system cannot find the file specified",
+      "args": [
+        "npm",
+        "--version"
+      ]
+    },
+    "npx_version": {
+      "code": 127,
+      "stdout": "",
+      "error": "[WinError 2] The system cannot find the file specified",
+      "args": [
+        "npx",
+        "--version"
+      ]
+    },
+    "git_branch": {
+      "code": 0,
+      "stdout": "wip/local-full-state-14041204-203700\n",
+      "args": [
+        "git",
+        "branch",
+        "--show-current"
+      ]
+    }
+  }
+}

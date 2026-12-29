@@ -1,0 +1,26 @@
+{
+  "run_id": "phase8-soak-2026-02-22-24h",
+  "window_hours": 24,
+  "started_at": "2026-02-22T00:00:00Z",
+  "completed_at": "2026-02-23T00:00:00Z",
+  "status": "pass",
+  "metrics": {
+    "slo_burn": 0.012,
+    "kafka_lag_max": 3200,
+    "redis_latency_ms_p95": 24.6,
+    "hitl_pending_max": 62,
+    "dlq_rate_max": 0.41,
+    "teacher_calls_rate_max": 8.2,
+    "judge_accept_rate_min": 0.71,
+    "genai_cost_drift_ratio": 0.11,
+    "replay_mismatch_count": 0
+  },
+  "alerts": [
+    {"name": "AriaKafkaConsumerLagHigh", "severity": "ticket", "fired": false},
+    {"name": "AriaRunCompletionSLOBurn", "severity": "page", "fired": false}
+  ],
+  "notes": [
+    "No deterministic replay drift observed.",
+    "Retry tier pressure remained within baseline envelope."
+  ]
+}

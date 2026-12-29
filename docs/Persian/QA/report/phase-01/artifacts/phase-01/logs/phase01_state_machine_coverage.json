@@ -1,0 +1,11 @@
+{
+  "route_rules_total": 8,
+  "route_rules_tested": 8,
+  "route_rule_coverage_percent": 100.0,
+  "transition_rows_documented": 8,
+  "evidence_tests": [
+    "tests/unit/qa_phase1/test_phase01_state_machine_exhaustion.py",
+    "tests/unit/core/brain/test_graph_resilience.py",
+    "tests/integration/qa_phase1/test_phase01_lifecycle_invariants.py"
+  ]
+}

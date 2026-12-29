@@ -1,0 +1,174 @@
+{
+  "pass": true,
+  "errors": [],
+  "checks": [
+    {
+      "profile": "load",
+      "metric": "api_p95_ms",
+      "threshold": 850,
+      "measured": 500.58,
+      "pass": true
+    },
+    {
+      "profile": "load",
+      "metric": "error_rate_pct",
+      "threshold": 2.0,
+      "measured": 0.731,
+      "pass": true
+    },
+    {
+      "profile": "load",
+      "metric": "dlq_rate_per_min",
+      "threshold": 5.0,
+      "measured": 1.176,
+      "pass": true
+    },
+    {
+      "profile": "load",
+      "metric": "kafka_lag_max",
+      "threshold": 500,
+      "measured": 168.0,
+      "pass": true
+    },
+    {
+      "profile": "load",
+      "metric": "redis_lock_p95_ms",
+      "threshold": 40,
+      "measured": 19.02,
+      "pass": true
+    },
+    {
+      "profile": "load",
+      "metric": "teacher_judge_p95_ms",
+      "threshold": 1500,
+      "measured": 653.86,
+      "pass": true
+    },
+    {
+      "profile": "stress",
+      "metric": "api_p95_ms",
+      "threshold": 850,
+      "measured": 768.03,
+      "pass": true
+    },
+    {
+      "profile": "stress",
+      "metric": "error_rate_pct",
+      "threshold": 2.0,
+      "measured": 1.08,
+      "pass": true
+    },
+    {
+      "profile": "stress",
+      "metric": "dlq_rate_per_min",
+      "threshold": 5.0,
+      "measured": 1.872,
+      "pass": true
+    },
+    {
+      "profile": "stress",
+      "metric": "kafka_lag_max",
+      "threshold": 500,
+      "measured": 229.0,
+      "pass": true
+    },
+    {
+      "profile": "stress",
+      "metric": "redis_lock_p95_ms",
+      "threshold": 40,
+      "measured": 26.43,
+      "pass": true
+    },
+    {
+      "profile": "stress",
+      "metric": "teacher_judge_p95_ms",
+      "threshold": 1500,
+      "measured": 949.52,
+      "pass": true
+    },
+    {
+      "profile": "spike",
+      "metric": "api_p95_ms",
+      "threshold": 850,
+      "measured": 677.75,
+      "pass": true
+    },
+    {
+      "profile": "spike",
+      "metric": "error_rate_pct",
+      "threshold": 2.0,
+      "measured": 0.971,
+      "pass": true
+    },
+    {
+      "profile": "spike",
+      "metric": "dlq_rate_per_min",
+      "threshold": 5.0,
+      "measured": 1.647,
+      "pass": true
+    },
+    {
+      "profile": "spike",
+      "metric": "kafka_lag_max",
+      "threshold": 500,
+      "measured": 206.0,
+      "pass": true
+    },
+    {
+      "profile": "spike",
+      "metric": "redis_lock_p95_ms",
+      "threshold": 40,
+      "measured": 24.37,
+      "pass": true
+    },
+    {
+      "profile": "spike",
+      "metric": "teacher_judge_p95_ms",
+      "threshold": 1500,
+      "measured": 848.72,
+      "pass": true
+    },
+    {
+      "profile": "soak",
+      "metric": "api_p95_ms",
+      "threshold": 850,
+      "measured": 569.61,
+      "pass": true
+    },
+    {
+      "profile": "soak",
+      "metric": "error_rate_pct",
+      "threshold": 2.0,
+      "measured": 0.804,
+      "pass": true
+    },
+    {
+      "profile": "soak",
+      "metric": "dlq_rate_per_min",
+      "threshold": 5.0,
+      "measured": 1.352,
+      "pass": true
+    },
+    {
+      "profile": "soak",
+      "metric": "kafka_lag_max",
+      "threshold": 500,
+      "measured": 186.0,
+      "pass": true
+    },
+    {
+      "profile": "soak",
+      "metric": "redis_lock_p95_ms",
+      "threshold": 40,
+      "measured": 21.52,
+      "pass": true
+    },
+    {
+      "profile": "soak",
+      "metric": "teacher_judge_p95_ms",
+      "threshold": 1500,
+      "measured": 743.59,
+      "pass": true
+    }
+  ]
+}

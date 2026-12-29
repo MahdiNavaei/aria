@@ -1,0 +1,80 @@
+id: scenario-06
+name: Teacher Under Stress
+description: Validate teacher trigger thresholds and judge gating invariants.
+module: scenario06_teacher_stress
+preconditions:
+  tenant_id: tenant-default
+  teacher_trigger_threshold: 0.65
+steps:
+  - action: uncertainty.scan
+  - action: teacher.invoke_when_needed
+  - action: judge.gate_every_patch
+validators:
+  artifact:
+    required_files:
+      - runtime_output/teacher_judge_audit.json
+    min_size_bytes:
+      runtime_output/teacher_judge_audit.json: 240
+    required_json_fields:
+      runtime_output/teacher_judge_audit.json:
+        - run_id
+        - threshold
+        - teacher_invoked_count
+        - judge_reviewed_count
+        - judge_approved_count
+        - records
+  kafka:
+    ordered: true
+    required_envelope_fields:
+      - event_type
+      - run_id
+      - correlation_id
+      - tenant_id
+      - idempotency_key
+      - timestamp
+    required_event_types:
+      - session.started
+      - teacher.invoked
+      - judge.reviewed
+      - session.ended
+    min_event_type_count:
+      teacher.invoked: 2
+      judge.reviewed: 2
+    unique_event_types:
+      - session.started
+      - session.ended
+  ws:
+    ordered: true
+    required_event_types:
+      - session.started
+      - assistant.message
+      - session.ended
+    unique_event_types:
+      - session.ended
+    must_appear_before_terminal:
+      - assistant.message
+  db:
+    required_fields:
+      - run_id
+      - tenant_id
+      - status
+      - terminal_reason
+      - artifacts
+      - updated_at
+      - teacher_invoked_count
+      - judge_reviewed_count
+    allowed_terminal_statuses:
+      - completed
+    enforce_terminal_alignment: true
+    expected_artifact_count: 1
+timeouts:
+  scenario_seconds: 90
+retry:
+  max_retries: 2
+  stop_on_repeated_failure: true
+evidence:
+  capture_layers:
+    - artifact
+    - kafka
+    - ws
+    - db

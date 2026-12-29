@@ -1,0 +1,28 @@
+[
+  {
+    "run_id": "qlora-20260225-013232-631542",
+    "role": "coder",
+    "base_model": "aria-coder",
+    "adapter_name": "aria-web-agentic-coder",
+    "dataset_paths": [
+      "D:\\Projects\\WorkFinder\\data\\llm\\feedback\\web_agentic_feedback.jsonl"
+    ],
+    "training_backend": "trl",
+    "created_at": "2026-02-25T01:32:32.631975Z",
+    "status": "planned",
+    "priority": 60,
+    "attempts": 0,
+    "next_retry_at": null,
+    "training_metrics": {
+      "target_steps": 300,
+      "completed_steps": 0,
+      "chunk_max_steps": 16,
+      "training_backend": "trl",
+      "user_id": "default",
+      "model_version": "v1"
+    },
+    "eval_result": {},
+    "promoted_model_id": null,
+    "last_error": null
+  }
+]

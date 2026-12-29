@@ -1,0 +1,74 @@
+id: scenario-03
+name: Resume Upload
+description: Upload resume artifact, parse extraction output, and confirm terminal consistency.
+module: scenario03_resume_upload
+preconditions:
+  tenant_id: tenant-default
+steps:
+  - action: upload.resume
+  - action: parse.resume
+validators:
+  artifact:
+    required_files:
+      - runtime_output/resume-uploaded.docx
+      - runtime_output/resume_extraction.json
+    min_size_bytes:
+      runtime_output/resume-uploaded.docx: 1024
+      runtime_output/resume_extraction.json: 160
+    required_json_fields:
+      runtime_output/resume_extraction.json:
+        - name
+        - email
+        - skills
+        - years_experience
+        - source_artifact
+        - parsed_at
+  kafka:
+    ordered: true
+    required_envelope_fields:
+      - event_type
+      - run_id
+      - correlation_id
+      - tenant_id
+      - idempotency_key
+      - timestamp
+    required_event_types:
+      - session.started
+      - artifact.uploaded
+      - resume.parsed
+      - session.ended
+    unique_event_types:
+      - session.started
+      - session.ended
+  ws:
+    ordered: true
+    required_event_types:
+      - session.started
+      - assistant.message
+      - session.ended
+    must_appear_before_terminal:
+      - assistant.message
+  db:
+    required_fields:
+      - run_id
+      - tenant_id
+      - status
+      - terminal_reason
+      - artifacts
+      - updated_at
+      - resume_fields_count
+    allowed_terminal_statuses:
+      - completed
+    enforce_terminal_alignment: true
+    expected_artifact_count: 2
+timeouts:
+  scenario_seconds: 90
+retry:
+  max_retries: 2
+  stop_on_repeated_failure: true
+evidence:
+  capture_layers:
+    - artifact
+    - kafka
+    - ws
+    - db

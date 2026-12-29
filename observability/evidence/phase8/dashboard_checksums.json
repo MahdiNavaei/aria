@@ -1,0 +1,8 @@
+{
+  "observability/dashboards/aria-overview-golden-signals.json": "248e2f97023691126cdd20d7708edd66dc1af5befb3fea43a8bded0d10b97e34",
+  "observability/dashboards/aria-kafka-health.json": "d827307538fe5f8bbac2c9e8aaa14dbbba105132edfde3c5287229044b4d6026",
+  "observability/dashboards/aria-redis-hitl-health.json": "d6bf95c0ecea8e1f1996f272dc733b01783d2a69b614597670fca16222be5f30",
+  "observability/dashboards/aria-reliability-replay-quarantine.json": "aa55c20e1dd9d9abce9d8cd90b1a125fef6a603c1796100cdfcc3be3843d0ce4",
+  "observability/dashboards/aria-teacher-judge-observability.json": "23eb9de193c2785992cf72314178a24d22de718d23440d93148c8eb202e6cabf",
+  "observability/dashboards/aria-tool-adapter-sandbox.json": "321203958d1bde5d8eaf453082ab0953339c5788851e42c30ac813bac44dd062"
+}

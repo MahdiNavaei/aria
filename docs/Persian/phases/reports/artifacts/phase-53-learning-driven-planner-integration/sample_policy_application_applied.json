@@ -1,0 +1,39 @@
+{
+  "config_fingerprint": "7beda5918bee25f8aa4661ad",
+  "decision": {
+    "applied": true,
+    "freeze_reason": null,
+    "guardrail_decision": "update_allowed",
+    "reason": "policy_application_allowed"
+  },
+  "diagnostics": {
+    "threshold_failures": [],
+    "weight_class_allowlist": [
+      "memory_similarity",
+      "observable_effect_confidence",
+      "observable_state_diff_significance",
+      "predicted_effect_value",
+      "semantic_success",
+      "structural_drift_stability",
+      "unified_failure_risk"
+    ],
+    "weight_classes_rejected": [
+      "unknown_weight"
+    ],
+    "weight_classes_selected": [
+      "memory_similarity",
+      "semantic_success"
+    ]
+  },
+  "enabled": true,
+  "engine_version": "phase53.learning_driven_planner.v1",
+  "mode": "selective_apply",
+  "signals": {
+    "policy_update_magnitude": 0.21,
+    "signal_quality": 0.82
+  },
+  "strict_mode": false,
+  "summary_fingerprint": "2b483ffc5b0a3a1fb1e0e2b7",
+  "summary_name": "policy_application_summary",
+  "summary_schema_version": "phase53.summary.v1"
+}

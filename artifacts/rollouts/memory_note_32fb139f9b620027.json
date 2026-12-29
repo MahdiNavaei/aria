@@ -1,0 +1,11 @@
+{
+  "artifact_id": "memory_note_32fb139f9b620027",
+  "version": 1,
+  "state": "proposed",
+  "transitions": [],
+  "rollout_percent": 0,
+  "segments": [],
+  "rollback_reasons": [],
+  "latest_eval_report": null,
+  "updated_at": "2026-02-27T07:31:12.219459Z"
+}

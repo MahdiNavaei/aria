@@ -1,0 +1,29 @@
+{
+  "assertions": {
+    "duplicate_execution": false,
+    "missing_terminal_emit": false,
+    "orphan_decision": false,
+    "stuck": false
+  },
+  "fingerprint_hash": "98a22c08700a52dec4bf2d9287181241999b30c7e1a6df49ce3659f8bd6eb79b",
+  "idempotency_keys": [
+    "h-llm-latency-001"
+  ],
+  "ordered_kafka_events": [],
+  "ordered_state_transitions": [
+    "submitted",
+    "running",
+    "failed_safe"
+  ],
+  "ordered_ws_events": [
+    "session.started",
+    "session.ended"
+  ],
+  "run_id": "h-llm-latency-001",
+  "scenario": "H_llm_latency_spike",
+  "terminal_reason": "llm_timeout_transient_handled",
+  "terminal_state": "failed_safe",
+  "tool_invocation_ids": [
+    "llm.generate"
+  ]
+}

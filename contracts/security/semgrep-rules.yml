@@ -1,0 +1,30 @@
+rules:
+  - id: aria-no-path-traversal-open
+    message: Avoid opening files from untrusted user-controlled paths without validation.
+    severity: ERROR
+    languages: [python]
+    patterns:
+      - pattern: open($PATH, ...)
+      - pattern-not: open(Path($PATH).resolve(), ...)
+    metadata:
+      category: security
+      technology: [python]
+  - id: aria-no-arbitrary-shell-true
+    message: Avoid subprocess with shell=True on untrusted input.
+    severity: ERROR
+    languages: [python]
+    pattern: subprocess.$FUNC(..., shell=True, ...)
+    metadata:
+      category: security
+      technology: [python]
+  - id: aria-no-eval-exec
+    message: Avoid eval/exec on untrusted input.
+    severity: ERROR
+    languages: [python]
+    patterns:
+      - pattern-either:
+          - pattern: eval($X)
+          - pattern: exec($X)
+    metadata:
+      category: security
+      technology: [python]

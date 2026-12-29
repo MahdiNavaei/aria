@@ -1,0 +1,17 @@
+{
+  "first_budget_failure_tier": "run-10",
+  "failed_budgets": [
+    "hitl_resume_under_3s",
+    "ws_under_200ms"
+  ],
+  "supporting_metrics": {
+    "run10_hitl_p95_ms": 6173.471180023624,
+    "run10_ws_p95_ms": 1456.9521499999998,
+    "run50_hitl_p95_ms": 27864.669279998634,
+    "run50_ws_p95_ms": 11155.201199999996
+  },
+  "soak_budget_failures": [
+    "hitl_resume_under_3s",
+    "ws_under_200ms"
+  ]
+}

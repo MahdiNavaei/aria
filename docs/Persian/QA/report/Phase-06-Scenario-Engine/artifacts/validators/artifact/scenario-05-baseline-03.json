@@ -1,0 +1,17 @@
+{
+  "details": {
+    "observed_files": [
+      "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-03/runtime_output/replay_diff.json",
+      "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-03/runtime_output/replay_post_fix.json",
+      "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-03/runtime_output/replay_pre_fix.json"
+    ],
+    "required_files": [
+      "runtime_output/replay_pre_fix.json",
+      "runtime_output/replay_post_fix.json",
+      "runtime_output/replay_diff.json"
+    ]
+  },
+  "failures": [],
+  "name": "artifact",
+  "passed": true
+}

@@ -1,0 +1,25 @@
+{
+  "config_fingerprint": "7ef6486fa793ff7ca5e5df4a",
+  "decision": null,
+  "diagnostics": null,
+  "enabled": true,
+  "engine_version": "phase52.skill_library_engine.v1",
+  "rollout_mode": "planner_assisted_skill_reuse",
+  "summary_compaction": {
+    "max_bytes": 1200,
+    "serialized_bytes": 373,
+    "truncated": true,
+    "truncated_fields": [
+      "root.candidates[].output_schema.required_keys",
+      "root.negative_skill_signals",
+      "size_budget"
+    ]
+  },
+  "summary_fingerprint": "64459f3b54b2928a20a7a472",
+  "summary_schema_version": "phase52.summary.v1",
+  "totals": {
+    "candidate_skill_count": 4,
+    "negative_signal_count": 5,
+    "observed_steps": 4
+  }
+}

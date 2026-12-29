@@ -1,0 +1,5 @@
+{
+  "events_seen": 0,
+  "generated_at": "2026-02-23T06:58:06.328564+00:00",
+  "note": "No external Kafka dependency in this load generator run."
+}

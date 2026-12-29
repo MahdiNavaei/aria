@@ -1,0 +1,15 @@
+2026-02-21 15:29:14 [info     ] StateStore connected           host=localhost port=6379
+{
+  "pass": true,
+  "result": {
+    "mode": "dry-run",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "event_id": "6f6ad812-4e5d-4b3d-ad50-e71b591fd44a",
+    "operation_id": "op_7a3f0470354e5b7b9acdbc13",
+    "action_id": "act-sample",
+    "idempotency_key": "idmp_4aea472818e8c24b6587e0b431275758",
+    "effect_ledger": {}
+  }
+}

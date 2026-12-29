@@ -1,0 +1,345 @@
+[
+    {
+        "Id": "ff54ba60a84703ba98f85c501e8404b8ea0dd990ba2c885130f6144388a33d40",
+        "Created": "2026-02-15T05:23:14.825595915Z",
+        "Path": "./entrypoint.sh",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 602,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-02-20T02:34:39.6359492Z",
+            "FinishedAt": "2026-02-20T00:43:46.328307223Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2026-02-20T03:36:40.60635454Z",
+                        "End": "2026-02-20T03:36:40.674497378Z",
+                        "ExitCode": 0,
+                        "Output": "qdrant 1.16.2\n"
+                    },
+                    {
+                        "Start": "2026-02-20T03:36:50.675099721Z",
+                        "End": "2026-02-20T03:36:50.740876381Z",
+                        "ExitCode": 0,
+                        "Output": "qdrant 1.16.2\n"
+                    },
+                    {
+                        "Start": "2026-02-20T03:37:00.740720493Z",
+                        "End": "2026-02-20T03:37:00.803918547Z",
+                        "ExitCode": 0,
+                        "Output": "qdrant 1.16.2\n"
+                    },
+                    {
+                        "Start": "2026-02-20T03:37:10.804612224Z",
+                        "End": "2026-02-20T03:37:10.907482216Z",
+                        "ExitCode": 0,
+                        "Output": "qdrant 1.16.2\n"
+                    },
+                    {
+                        "Start": "2026-02-20T03:37:20.908777373Z",
+                        "End": "2026-02-20T03:37:20.984683536Z",
+                        "ExitCode": 0,
+                        "Output": "qdrant 1.16.2\n"
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:dab6de32f7b2cc599985a7c764db3e8b062f70508fb85ca074aa856f829bf335",
+        "ResolvConfPath": "/var/lib/docker/containers/ff54ba60a84703ba98f85c501e8404b8ea0dd990ba2c885130f6144388a33d40/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/ff54ba60a84703ba98f85c501e8404b8ea0dd990ba2c885130f6144388a33d40/hostname",
+        "HostsPath": "/var/lib/docker/containers/ff54ba60a84703ba98f85c501e8404b8ea0dd990ba2c885130f6144388a33d40/hosts",
+        "LogPath": "/var/lib/docker/containers/ff54ba60a84703ba98f85c501e8404b8ea0dd990ba2c885130f6144388a33d40/ff54ba60a84703ba98f85c501e8404b8ea0dd990ba2c885130f6144388a33d40-json.log",
+        "Name": "/aria-qdrant",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "workfinder_qdrant-data:/qdrant/storage:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "workfinder_aria-network",
+            "PortBindings": {
+                "6333/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "6333"
+                    }
+                ],
+                "6334/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "6334"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "workfinder_qdrant-data",
+                "Source": "/var/lib/docker/volumes/workfinder_qdrant-data/_data",
+                "Destination": "/qdrant/storage",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "ff54ba60a847",
+            "Domainname": "",
+            "User": "0:0",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "6333/tcp": {},
+                "6334/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "ARIA_ENV=development",
+                "UI_PORT=8501",
+                "OLLAMA_MODEL_BRAIN=aria-brain",
+                "STT_MODEL=nezamisafa/whisper-persian-v4",
+                "OLLAMA_MODEL_BRAIN_PERSIAN=aria-persian-chat",
+                "KAFKA_BOOTSTRAP_SERVERS=localhost:9092",
+                "OLLAMA_MODEL_CODER=aria-coder",
+                "EMBEDDING_MODEL=PartAI/Tooka-SBERT-V2-Large",
+                "OLLAMA_MODEL_EYE=aria-eye",
+                "UI_HOST=0.0.0.0",
+                "REDIS_PORT=6379",
+                "API_HOST=0.0.0.0",
+                "KAFKA_CONSUMER_GROUP=aria-dev",
+                "OLLAMA_BASE_URL=http://localhost:11434",
+                "EMBEDDING_DIMS=1024",
+                "ARIA_LOG_LEVEL=debug",
+                "API_PORT=8000",
+                "QDRANT_HOST=localhost",
+                "ARIA_DEBUG=true",
+                "REDIS_HOST=localhost",
+                "LLM_PROVIDER=ollama",
+                "QDRANT__SERVICE__GRPC_PORT=6334",
+                "REDIS_DB=0",
+                "OLLAMA_MODEL_AUDIO=aria-audio",
+                "TOGETHER_API_KEY=tgp_v1_Pfydr0wmr1d4sNcOCMFq5y1TYRltw7DjOM9KCkYD_tk",
+                "QDRANT_PORT=6333",
+                "QDRANT__LOG_LEVEL=INFO",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "DIR=",
+                "TZ=Etc/UTC",
+                "RUN_MODE=production"
+            ],
+            "Cmd": [
+                "./entrypoint.sh"
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "CMD",
+                    "/qdrant/qdrant",
+                    "--version"
+                ],
+                "Interval": 10000000000,
+                "Timeout": 5000000000,
+                "StartPeriod": 20000000000,
+                "Retries": 10
+            },
+            "Image": "qdrant/qdrant:v1.16.2",
+            "Volumes": null,
+            "WorkingDir": "/qdrant",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "209ccad77d727e9932b154d1e13a8756f7a2a8e3fdd678105d1e6f323eec3695",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:dab6de32f7b2cc599985a7c764db3e8b062f70508fb85ca074aa856f829bf335",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "workfinder",
+                "com.docker.compose.project.config_files": "D:\\Projects\\WorkFinder\\docker-compose.yml,D:\\Projects\\WorkFinder\\docker-compose.override.yml",
+                "com.docker.compose.project.working_dir": "D:\\Projects\\WorkFinder",
+                "com.docker.compose.replace": "aria-qdrant",
+                "com.docker.compose.service": "qdrant",
+                "com.docker.compose.version": "5.0.2",
+                "org.opencontainers.image.description": "Official Qdrant image",
+                "org.opencontainers.image.documentation": "https://qdrant.com/docs",
+                "org.opencontainers.image.source": "https://github.com/qdrant/qdrant",
+                "org.opencontainers.image.title": "Qdrant",
+                "org.opencontainers.image.url": "https://qdrant.com/",
+                "org.opencontainers.image.vendor": "Qdrant",
+                "org.opencontainers.image.version": "v1.16.2"
+            },
+            "StopTimeout": 1
+        },
+        "NetworkSettings": {
+            "SandboxID": "603dcdcbbf19beab1ddcfaa5eff1b439d41b98abf14f0cd7cd21f3f444540724",
+            "SandboxKey": "/var/run/docker/netns/603dcdcbbf19",
+            "Ports": {
+                "6333/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "6333"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "6333"
+                    }
+                ],
+                "6334/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "6334"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "6334"
+                    }
+                ]
+            },
+            "Networks": {
+                "workfinder_aria-network": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "aria-qdrant",
+                        "qdrant"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "a964878b6f45db3b26eafac854bf22f7795b2f12d6604bb3544b6779fad710f8",
+                    "EndpointID": "7e8d7c04f6494f2d0e905e64bcc0ae638d362936e5bcbea037f83ee49a90010d",
+                    "Gateway": "172.18.0.1",
+                    "IPAddress": "172.18.0.3",
+                    "MacAddress": "56:bb:3e:2e:e1:57",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "aria-qdrant",
+                        "qdrant",
+                        "ff54ba60a847"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:83f1d215bff755ca306657492667c55bbeaaf4a906a29f879b471bc1b509c292",
+            "size": 2934,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]

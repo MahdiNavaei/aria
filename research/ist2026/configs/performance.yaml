@@ -1,0 +1,2 @@
+microbenchmark_iterations: 500
+concurrency: [1, 5, 10, 25, 50]

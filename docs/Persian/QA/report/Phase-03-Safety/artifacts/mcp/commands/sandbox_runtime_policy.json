@@ -1,0 +1,70 @@
+{
+  "generated_at": "2026-02-22T21:15:56.418338+00:00",
+  "policy_wall": {
+    "allowlist": {
+      "domains": [
+        "linkedin.com",
+        "indeed.com",
+        "glassdoor.com"
+      ],
+      "mcp_servers": [
+        "cursor",
+        "playwright"
+      ],
+      "tools": [
+        "web.navigate",
+        "web.click",
+        "web.fill",
+        "web.extract",
+        "web.screenshot",
+        "desktop.click",
+        "desktop.type",
+        "cursor.run_command"
+      ]
+    },
+    "enabled": true,
+    "mode": "strict",
+    "unsafe_ops": {
+      "blocked": true,
+      "blocked_command_tokens": [
+        "rm -rf",
+        "del /f",
+        "format",
+        "reg add",
+        "reg delete",
+        "powershell -enc"
+      ]
+    }
+  },
+  "tooling_execution_evidence": {
+    "immutable_event_log_topic": "aria.execution.evidence.v1",
+    "required_for_external_actions": true
+  },
+  "tooling_execution_sandbox": {
+    "apparmor_profile": "default",
+    "container_image": "python:3.11-slim",
+    "enabled": true,
+    "fail_closed": true,
+    "mcp_authorized_endpoints": [
+      "cursor",
+      "playwright"
+    ],
+    "mode": "container",
+    "network_allowlist_domains": [
+      "linkedin.com",
+      "indeed.com",
+      "glassdoor.com"
+    ],
+    "network_egress_enforced": true,
+    "no_new_privileges": true,
+    "read_only_rootfs": true,
+    "require_for_capabilities": [
+      "cursor.run_command",
+      "desktop.hotkey",
+      "desktop.type",
+      "web.upload"
+    ],
+    "seccomp_profile": "default",
+    "workspace_root": ""
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "attempt_dir": "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-06/baseline-02",
+  "attempt_index": 2,
+  "attempt_kind": "baseline",
+  "correlation_id": "52c783626d70d5f28e44",
+  "duration_ms": 2.2422000765800476,
+  "end_iso": "2026-02-23T19:32:15.973708+00:00",
+  "log_path": "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/engine/runner-logs/scenario-06-baseline-02.log",
+  "passed": true,
+  "return_code": 0,
+  "run_id": "scenario-06-baseline-02",
+  "runtime_error": "",
+  "runtime_success": true,
+  "scenario_id": "scenario-06",
+  "scenario_name": "Teacher Under Stress",
+  "start_iso": "2026-02-23T19:32:15.971467+00:00",
+  "tenant_id": "tenant-default",
+  "timed_out": false,
+  "triage": {
+    "attempt_index": 2,
+    "attempt_kind": "baseline",
+    "failure_signature": "3b8d4408e7911af145b07d718f1986d9c31058527b426f91bb79a7d0c6c4e7c3",
+    "runtime_error": "",
+    "runtime_success": true,
+    "scenario_id": "scenario-06",
+    "triage_code": "PASS",
+    "triage_reason": "all checks passed",
+    "validator_results": [
+      {
+        "details": {
+          "observed_files": [
+            "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-06/baseline-02/runtime_output/teacher_judge_audit.json"
+          ],
+          "required_files": [
+            "runtime_output/teacher_judge_audit.json"
+          ]
+        },
+        "failures": [],
+        "name": "artifact",
+        "passed": true
+      },
+      {
+        "details": {
+          "count": 8,
+          "event_types": [
+            "session.started",
+            "teacher.invoked",
+            "judge.reviewed",
+            "teacher.invoked",
+            "judge.reviewed",
+            "teacher.invoked",
+            "judge.reviewed",
+            "session.ended"
+          ]
+        },
+        "failures": [],
+        "name": "kafka",
+        "passed": true
+      },
+      {
+        "details": {
+          "count": 3,
+          "event_types": [
+            "session.started",
+            "assistant.message",
+            "session.ended"
+          ]
+        },
+        "failures": [],
+        "name": "ws",
+        "passed": true
+      },
+      {
+        "details": {
+          "snapshot": {
+            "artifacts": [
+              "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-06/baseline-02/runtime_output/teacher_judge_audit.json"
+            ],
+            "judge_reviewed_count": 3,
+            "run_id": "scenario-06-baseline-02",
+            "status": "completed",
+            "teacher_invoked_count": 3,
+            "tenant_id": "tenant-default",
+            "terminal_reason": "governance_verified",
+            "updated_at": "2026-02-23T19:32:15.973696+00:00"
+          }
+        },
+        "failures": [],
+        "name": "db",
+        "passed": true
+      }
+    ]
+  },
+  "validator_results": [
+    {
+      "details": {
+        "observed_files": [
+          "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-06/baseline-02/runtime_output/teacher_judge_audit.json"
+        ],
+        "required_files": [
+          "runtime_output/teacher_judge_audit.json"
+        ]
+      },
+      "failures": [],
+      "name": "artifact",
+      "passed": true
+    },
+    {
+      "details": {
+        "count": 8,
+        "event_types": [
+          "session.started",
+          "teacher.invoked",
+          "judge.reviewed",
+          "teacher.invoked",
+          "judge.reviewed",
+          "teacher.invoked",
+          "judge.reviewed",
+          "session.ended"
+        ]
+      },
+      "failures": [],
+      "name": "kafka",
+      "passed": true
+    },
+    {
+      "details": {
+        "count": 3,
+        "event_types": [
+          "session.started",
+          "assistant.message",
+          "session.ended"
+        ]
+      },
+      "failures": [],
+      "name": "ws",
+      "passed": true
+    },
+    {
+      "details": {
+        "snapshot": {
+          "artifacts": [
+            "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-06/baseline-02/runtime_output/teacher_judge_audit.json"
+          ],
+          "judge_reviewed_count": 3,
+          "run_id": "scenario-06-baseline-02",
+          "status": "completed",
+          "teacher_invoked_count": 3,
+          "tenant_id": "tenant-default",
+          "terminal_reason": "governance_verified",
+          "updated_at": "2026-02-23T19:32:15.973696+00:00"
+        }
+      },
+      "failures": [],
+      "name": "db",
+      "passed": true
+    }
+  ]
+}

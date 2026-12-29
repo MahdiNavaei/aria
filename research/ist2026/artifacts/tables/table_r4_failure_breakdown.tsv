@@ -1,0 +1,9 @@
+Domain/configuration	Category	Count
+Browser B3	HITL pending/rejected	9
+Browser B3	policy/governance containment	27
+Git B3	HITL pending/rejected	8
+Git B3	adapter/runtime failure	1
+Git B3	parameter-contract or execution-sequencing mismatch (not separately attributable)	3
+Git B3	policy/governance containment	6
+Git B3	sandbox/scope rejection	15
+Git B3	success	12

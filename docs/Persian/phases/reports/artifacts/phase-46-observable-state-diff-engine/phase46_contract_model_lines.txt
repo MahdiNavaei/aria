@@ -1,0 +1,16 @@
+src/aria/core/schemas/execution.py:198:class StateSnapshot(BaseModel):
+src/aria/core/schemas/execution.py:210:class WebStateSnapshot(StateSnapshot):
+src/aria/core/schemas/execution.py:223:class UIStateSnapshot(StateSnapshot):
+src/aria/core/schemas/execution.py:234:class DocStateSnapshot(StateSnapshot):
+src/aria/core/schemas/execution.py:244:class CLIStateSnapshot(StateSnapshot):
+src/aria/core/schemas/execution.py:255:class APIStateSnapshot(StateSnapshot):
+src/aria/core/schemas/execution.py:266:class StateDiffReport(BaseModel):
+src/aria/core/schemas/execution.py:278:class WebStateDiff(StateDiffReport):
+src/aria/core/schemas/execution.py:288:class UIStateDiff(StateDiffReport):
+src/aria/core/schemas/execution.py:298:class DocStateDiff(StateDiffReport):
+src/aria/core/schemas/execution.py:307:class CLIStateDiff(StateDiffReport):
+src/aria/core/schemas/execution.py:317:class APIStateDiff(StateDiffReport):
+src/aria/core/schemas/execution.py:350:    pre_action_state: StateSnapshot | None = None
+src/aria/core/schemas/execution.py:351:    post_action_state: StateSnapshot | None = None
+src/aria/core/schemas/execution.py:352:    state_diff_report: StateDiffReport | None = None
+src/aria/core/brain/state.py:96:    state_diff_report: StateDiffReport | None = None

@@ -1,0 +1,78 @@
+{
+  "drill": {
+    "canary": {
+      "artifact_id": "policy_patch_2d02833040779e16",
+      "details": {
+        "canary_percent": 0,
+        "eval_report": "D:\\Projects\\WorkFinder\\artifacts\\rollouts\\reports\\learning_eval_report_cc296ffd4163.json"
+      },
+      "ok": true,
+      "reason_code": "canary_started",
+      "state": "rolled_back",
+      "version": 4
+    },
+    "drill_completed": true,
+    "rollback": {
+      "artifact_id": "policy_patch_2d02833040779e16",
+      "details": {
+        "metrics": {
+          "cost_increase_ratio": 0.35,
+          "error_rate": 0.25,
+          "eval_regression_failures": 2,
+          "latency_increase_ratio": 0.4,
+          "regret_rate": 0.18,
+          "safety_incident_rate": 0.09
+        },
+        "reasons": [
+          "error_rate_spike",
+          "regret_rate_spike",
+          "safety_incident_spike",
+          "latency_blowup",
+          "cost_blowup",
+          "eval_regression"
+        ]
+      },
+      "ok": true,
+      "reason_code": "automatic_rollback_triggered",
+      "state": "rolled_back",
+      "version": 4
+    }
+  },
+  "judge": {
+    "artifact_id": "policy_patch_2d02833040779e16",
+    "details": {
+      "judge_score": 95
+    },
+    "ok": true,
+    "reason_code": "judge_accepted",
+    "state": "judged",
+    "version": 4
+  },
+  "pr_ready": {
+    "artifact_id": "policy_patch_2d02833040779e16",
+    "details": {},
+    "ok": true,
+    "reason_code": "manual_pr_required",
+    "state": "pr_ready",
+    "version": 4
+  },
+  "shadow": {
+    "artifact_id": "policy_patch_2d02833040779e16",
+    "details": {
+      "artifact_id": "policy_patch_2d02833040779e16",
+      "context_digest": "sha256:ab9dc63d5b69c26b131a6a0eff0f1a08fb9df1bf1b2a6f9a8a8a29f90ef53c84",
+      "estimated_benefit": 0.55,
+      "false_positive_risk": 0.4,
+      "matched_signals": [
+        "trigger",
+        "unsafe"
+      ],
+      "version": 4,
+      "would_have_fired": true
+    },
+    "ok": true,
+    "reason_code": "shadow_evaluation_completed",
+    "state": "shadow",
+    "version": 4
+  }
+}

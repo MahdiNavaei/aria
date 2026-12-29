@@ -1,0 +1,71 @@
+﻿{
+  "dashboard": {
+    "title": "ARIA Performance",
+    "uid": "aria-performance",
+    "tags": ["aria", "performance"],
+    "timezone": "browser",
+    "schemaVersion": 39,
+    "version": 1,
+    "refresh": "15s",
+    "time": { "from": "now-3h", "to": "now" },
+    "panels": [
+      {
+        "title": "Execution Throughput",
+        "type": "timeseries",
+        "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+        "targets": [
+          {
+            "expr": "sum(rate(aria_execution_total[1m]))",
+            "legendFormat": "exec/sec"
+          }
+        ]
+      },
+      {
+        "title": "Execution Errors",
+        "type": "timeseries",
+        "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+        "targets": [
+          {
+            "expr": "sum(rate(aria_execution_errors_total[1m]))",
+            "legendFormat": "errors/sec"
+          }
+        ]
+      },
+      {
+        "title": "LLM Latency",
+        "type": "timeseries",
+        "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 },
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, rate(aria_llm_latency_seconds_bucket[5m]))",
+            "legendFormat": "p95"
+          },
+          {
+            "expr": "histogram_quantile(0.50, rate(aria_llm_latency_seconds_bucket[5m]))",
+            "legendFormat": "p50"
+          }
+        ]
+      },
+      {
+        "title": "Resource Pressure",
+        "type": "timeseries",
+        "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 },
+        "targets": [
+          {
+            "expr": "aria_vram_usage_bytes / clamp_min(aria_vram_total_bytes, 1) * 100",
+            "legendFormat": "VRAM %"
+          },
+          {
+            "expr": "aria_ram_usage_bytes / clamp_min(aria_ram_total_bytes, 1) * 100",
+            "legendFormat": "RAM %"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "unit": "percent"
+          }
+        }
+      }
+    ]
+  }
+}

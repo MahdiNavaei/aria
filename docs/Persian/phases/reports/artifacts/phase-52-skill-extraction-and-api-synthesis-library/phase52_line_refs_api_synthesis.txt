@@ -1,0 +1,24 @@
+tests/unit/core/brain/test_skill_library_engine_phase52.py:288:def test_phase52_api_synthesis_unknown_contract_and_verified_success() -> None:
+tests/unit/core/brain/test_skill_library_engine_phase52.py:314:    assert blocked["synthesis_applied"] is False
+tests/unit/core/brain/test_skill_library_engine_phase52.py:315:    assert blocked["synthesis_block_reason"] == "unknown_contract"
+tests/unit/core/brain/test_skill_library_engine_phase52.py:316:    assert blocked["contract_verification_status"] == "unknown_contract"
+tests/unit/core/brain/test_skill_library_engine_phase52.py:330:    assert ok["synthesis_applied"] is True
+tests/unit/core/brain/test_skill_library_engine_phase52.py:331:    assert ok["contract_verification_status"] == "verified"
+tests/unit/core/brain/test_skill_library_engine_phase52.py:332:    assert synthesized and synthesized[0]["skill_type"] == "api_synthesized"
+src/aria/core/brain/skill_library_engine_phase52.py:868:    def _synthesize_api_skill(self, *, registry_store: dict[str, Any], admitted_skills: list[dict[str, Any]]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+src/aria/core/brain/skill_library_engine_phase52.py:873:            "synthesis_applied": False,
+src/aria/core/brain/skill_library_engine_phase52.py:875:            "contract_verification_status": "not_attempted",
+src/aria/core/brain/skill_library_engine_phase52.py:880:            summary["contract_verification_status"] = "disabled"
+src/aria/core/brain/skill_library_engine_phase52.py:892:            summary["synthesis_block_reason"] = "unknown_contract"
+src/aria/core/brain/skill_library_engine_phase52.py:893:            summary["contract_verification_status"] = "unknown_contract"
+src/aria/core/brain/skill_library_engine_phase52.py:898:            summary["contract_verification_status"] = "verified_contract_insufficient_evidence"
+src/aria/core/brain/skill_library_engine_phase52.py:903:            summary["contract_verification_status"] = "verified_contract_unstable_schema"
+src/aria/core/brain/skill_library_engine_phase52.py:907:            skill_type="api_synthesized",
+src/aria/core/brain/skill_library_engine_phase52.py:909:            intent_signature=f"api_synthesized:{candidate.get('intent_signature')}"[:240],
+src/aria/core/brain/skill_library_engine_phase52.py:910:            preconditions={"requires_policy_wall_allow": True, "requires_trust_gate_allow": True, "contract_verification_status": "verified", "source_skill_id": str(candidate.get("skill_id") or "")},
+src/aria/core/brain/skill_library_engine_phase52.py:919:            evidence_refs=[{"source": "phase52_api_synthesis", "source_skill_id": str(candidate.get("skill_id") or ""), "schema_fingerprint": str(out_schema.get("schema_fingerprint") or ""), "contract_verification_status": "verified"}],
+src/aria/core/brain/skill_library_engine_phase52.py:924:            admission_reason="api_synthesized_shadow_until_runtime_validation",
+src/aria/core/brain/skill_library_engine_phase52.py:925:            tags=sorted(set([*list(candidate.get("tags") or []), "api_synthesized"]))[:16],
+src/aria/core/brain/skill_library_engine_phase52.py:929:                "synthesis_applied": True,
+src/aria/core/brain/skill_library_engine_phase52.py:931:                "contract_verification_status": "verified",
+src/aria/core/brain/skill_library_engine_phase52.py:1041:                "api_synthesized_count": len(api_skills),

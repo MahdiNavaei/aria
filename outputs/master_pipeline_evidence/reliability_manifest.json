@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-02-21T12:51:09.621324+00:00",
+  "git_sha": "58c7269fc939719a6ff2a503ab74ddf80db2f781",
+  "required_tests": [
+    "tests/unit/core/reliability/test_effect_ledger.py",
+    "tests/unit/core/reliability/test_idempotency.py",
+    "tests/unit/core/reliability/test_retry_policy.py",
+    "tests/unit/core/reliability/test_circuit_bulkhead.py",
+    "tests/unit/core/reliability/test_backpressure.py",
+    "tests/unit/core/reliability/test_dlq_router.py",
+    "tests/unit/core/reliability/test_otel_messaging.py",
+    "tests/unit/core/reliability/test_retry_budget_and_quarantine.py",
+    "tests/unit/events/test_envelope_operation_id_enforcement.py",
+    "tests/unit/scripts/test_replay_cli.py",
+    "tests/unit/scripts/test_replay_cli_modes.py",
+    "tests/unit/scripts/test_dlq_stats.py",
+    "tests/unit/scripts/test_phase2_5_reliability_gates.py",
+    "tests/integration/test_slice_brain_kafka_worker_redis_idempotent.py",
+    "tests/integration/test_slice_dlq_replay_no_double_effect.py",
+    "tests/integration/test_slice_backpressure_pause_resume.py",
+    "tests/integration/test_dlq_poison_pill_routes_and_triage_groups.py",
+    "tests/integration/test_replay_dry_run_then_apply_no_double_effect.py",
+    "tests/integration/test_kafka_trace_context_policy.py",
+    "tests/integration/test_reliability_chaos_lite_tool_adapter.py",
+    "tests/integration/test_kafka_consumer_rebalance_duplicate_effect_dedupe.py"
+  ],
+  "missing_tests": [],
+  "dlq_stats_sample": "outputs/master_pipeline_evidence/phase2_5_samples/dlq_stats_sample.json",
+  "replay_dry_run_sample": "outputs/master_pipeline_evidence/phase2_5_samples/replay_dry_run_sample.json",
+  "pass": true
+}

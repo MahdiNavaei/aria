@@ -1,0 +1,7 @@
+{
+  "artifact": "ARIA IST 2026 bounded local pilot",
+  "scenario_hash": "e01302f95a22e2128a418d8bcfe60865d9f0f93a3dc2b8304ba88b5064a371ea",
+  "valid_raw_run": "research/ist2026/artifacts/raw/runs_20260811T012846Z.jsonl",
+  "excluded_raw": "research/ist2026/artifacts/raw/integrity_exclusions.json",
+  "limitations": ["one-step simulator", "single model", "no production adapter execution", "no replay fault benchmark"]
+}

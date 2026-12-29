@@ -1,0 +1,4 @@
+327:class PredictedTrajectory(BaseModel):
+340:class ActionSequenceScore(BaseModel):
+354:class WorldModelSummary(BaseModel):
+396:    adaptive_decision_summary: dict[str, Any] | None = None

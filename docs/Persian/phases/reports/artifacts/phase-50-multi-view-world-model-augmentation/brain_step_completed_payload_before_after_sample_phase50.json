@@ -1,0 +1,36 @@
+{
+  "before": {
+    "ok": true
+  },
+  "after": {
+    "ok": true,
+    "semantic_success": true,
+    "semantic_score": 1.0,
+    "semantic_reason": null,
+    "structured_outcome_summary": null,
+    "unified_failure_type": "none",
+    "structured_observation": null,
+    "structure_representation": null,
+    "inferred_schema": null,
+    "drift_report": null,
+    "pre_action_state": null,
+    "post_action_state": null,
+    "state_diff_report": null,
+    "predicted_trajectory_scores": [],
+    "world_model_delta_summary": null,
+    "adaptive_decision_summary": null,
+    "hierarchical_planning_summary": null,
+    "simulation_divergence_summary": null,
+    "multi_view_prediction_summary": {
+      "enabled": true,
+      "prediction_confidence_score": 0.73,
+      "cross_view_alignment_score": 0.61,
+      "single_view_mode": false
+    },
+    "cross_view_score_summary": {
+      "planner_cross_view_final_score": 0.78,
+      "planner_alignment_score": 0.61,
+      "planner_prediction_confidence_score": 0.73
+    }
+  }
+}

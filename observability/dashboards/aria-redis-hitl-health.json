@@ -1,0 +1,18 @@
+{
+  "id": null,
+  "uid": "aria-redis-hitl-health",
+  "title": "ARIA Redis & HITL Health",
+  "tags": ["phase8", "redis", "hitl"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": {"from": "now-6h", "to": "now"},
+  "panels": [
+    {"type": "timeseries", "title": "Redis Command Latency", "targets": [{"expr": "rate(redis_commands_duration_seconds_sum[5m]) / clamp_min(rate(redis_commands_duration_seconds_count[5m]),1)"}]},
+    {"type": "timeseries", "title": "Redis Blocked Clients", "targets": [{"expr": "redis_blocked_clients"}]},
+    {"type": "timeseries", "title": "Lock Contention (HITL)", "targets": [{"expr": "sum(rate(aria_reliability_quarantine_events_total[5m]))"}]},
+    {"type": "timeseries", "title": "HITL Pending Count", "targets": [{"expr": "aria_hitl_pending_sessions"}]},
+    {"type": "timeseries", "title": "HITL Expired Events", "targets": [{"expr": "sum(rate(aria_hitl_expired_total[5m]))"}]}
+  ]
+}

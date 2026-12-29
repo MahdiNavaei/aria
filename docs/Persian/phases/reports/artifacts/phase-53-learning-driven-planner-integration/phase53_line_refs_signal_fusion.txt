@@ -1,0 +1,5 @@
+49:class LearningSignalFusionPhase53Engine:
+59:    def sanitize_summary(value: Any) -> dict[str, Any] | None:
+81:    def compact_summary_for_payload(self, summary: dict[str, Any] | None) -> dict[str, Any] | None:
+137:    def fuse(
+267:        compact = self.compact_summary_for_payload(summary)

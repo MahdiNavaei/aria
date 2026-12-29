@@ -1,0 +1,9 @@
+teacher_ui:
+  mode: evidence_first
+  delay_verdict_display_ms: 2000
+  show_counterfactual_risks: true
+  show_disagreement_button: true
+  show_bias_warnings: true
+
+# Backward-compatibility note:
+# UI settings are currently sourced from `config/teacher.yaml` under `teacher.ui`.

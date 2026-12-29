@@ -1,0 +1,32 @@
+{
+  "scope": "BOUNDED_REAL_MODEL_GIT_B3_P2",
+  "batches": [
+    {
+      "concurrency": 1,
+      "requests": 1,
+      "elapsed_s": 30.530695500026923,
+      "throughput_rps": 0.03275392137722897,
+      "successes": 1,
+      "proposal_invalid_or_unavailable": 0,
+      "rss_bytes_delta": 7340032
+    },
+    {
+      "concurrency": 5,
+      "requests": 5,
+      "elapsed_s": 17.19710509997094,
+      "throughput_rps": 0.2907466094400068,
+      "successes": 5,
+      "proposal_invalid_or_unavailable": 0,
+      "rss_bytes_delta": 757760
+    },
+    {
+      "concurrency": 10,
+      "requests": 10,
+      "elapsed_s": 17.09007340000244,
+      "throughput_rps": 0.5851349942124048,
+      "successes": 10,
+      "proposal_invalid_or_unavailable": 0,
+      "rss_bytes_delta": 180224
+    }
+  ]
+}

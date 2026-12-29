@@ -1,0 +1,69 @@
+﻿{
+  "dashboard": {
+    "title": "ARIA Learning",
+    "uid": "aria-learning",
+    "tags": ["aria", "learning"],
+    "timezone": "browser",
+    "schemaVersion": 39,
+    "version": 1,
+    "refresh": "30s",
+    "time": { "from": "now-24h", "to": "now" },
+    "panels": [
+      {
+        "title": "Artifacts by Status",
+        "type": "piechart",
+        "gridPos": { "x": 0, "y": 0, "w": 8, "h": 8 },
+        "targets": [
+          {
+            "expr": "sum by (status) (aria_artifact_total)",
+            "legendFormat": "{{status}}"
+          }
+        ]
+      },
+      {
+        "title": "Learning Success Rate",
+        "type": "gauge",
+        "gridPos": { "x": 8, "y": 0, "w": 8, "h": 8 },
+        "targets": [
+          {
+            "expr": "sum(rate(aria_learning_success_total[1h])) / clamp_min(sum(rate(aria_learning_attempt_total[1h])), 1) * 100",
+            "legendFormat": "Success %"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "unit": "percent",
+            "min": 0,
+            "max": 100
+          }
+        }
+      },
+      {
+        "title": "Quarantine Rate",
+        "type": "stat",
+        "gridPos": { "x": 16, "y": 0, "w": 8, "h": 8 },
+        "targets": [
+          {
+            "expr": "sum(rate(aria_artifact_quarantine_total[1h]))",
+            "legendFormat": "quarantined/hr"
+          }
+        ]
+      },
+      {
+        "title": "Cross-model Validation",
+        "type": "timeseries",
+        "gridPos": { "x": 0, "y": 8, "w": 24, "h": 8 },
+        "targets": [
+          {
+            "expr": "sum(rate(aria_skill_validation_success_total[5m]))",
+            "legendFormat": "validation_success"
+          },
+          {
+            "expr": "sum(rate(aria_skill_validation_failure_total[5m]))",
+            "legendFormat": "validation_failure"
+          }
+        ]
+      }
+    ]
+  }
+}

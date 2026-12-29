@@ -1,0 +1,611 @@
+{
+  "api_wiring": [
+    {
+      "line": 102,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.add_middleware("
+    },
+    {
+      "line": 111,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.add_middleware(CorrelationMiddleware)"
+    },
+    {
+      "line": 112,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.add_middleware(MetricsMiddleware)"
+    },
+    {
+      "line": 133,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.include_router(health.router, prefix=\"/health\", tags=[\"Health\"])"
+    },
+    {
+      "line": 134,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.include_router(tasks.router, prefix=\"/api/tasks\", tags=[\"Tasks\"])"
+    },
+    {
+      "line": 135,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.include_router(profiles.router, prefix=\"/api/profiles\", tags=[\"Profiles\"])"
+    },
+    {
+      "line": 136,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.include_router(jobs.router, prefix=\"/api/jobs\", tags=[\"Jobs\"])"
+    },
+    {
+      "line": 137,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.include_router(metrics.router, prefix=\"/api/metrics\", tags=[\"Metrics\"])"
+    },
+    {
+      "line": 138,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.include_router(features.router, prefix=\"/api\", tags=[\"Feature Flags\"])"
+    },
+    {
+      "line": 139,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.include_router(analytics.router, prefix=\"/api/analytics\", tags=[\"Analytics\"])"
+    },
+    {
+      "line": 140,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.include_router(alerts.router, prefix=\"/api\", tags=[\"Alerts\"])"
+    },
+    {
+      "line": 141,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.include_router(data_governance_routes.router, prefix=\"/api\", tags=[\"Data Governance\"])"
+    },
+    {
+      "line": 142,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.include_router(latency_routes.router, prefix=\"/api\", tags=[\"Latency Budget\"])"
+    },
+    {
+      "line": 143,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.include_router(inspector_routes.router, prefix=\"/api\", tags=[\"Why NOT Inspector\"])"
+    },
+    {
+      "line": 144,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.include_router(replay_routes.router, prefix=\"/api\", tags=[\"Replay\"])"
+    },
+    {
+      "line": 145,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.include_router(failure_routes.router, prefix=\"/api\", tags=[\"Failures\"])"
+    },
+    {
+      "line": 146,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.include_router(artifacts.router, prefix=\"/api\", tags=[\"Artifacts\"])"
+    },
+    {
+      "line": 149,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.include_router(audit_routes.router, prefix=\"/api\", tags=[\"Audit Trail\"])"
+    },
+    {
+      "line": 152,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.include_router(outcome_routes.router, prefix=\"/api\", tags=[\"Outcomes\"])"
+    },
+    {
+      "line": 155,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.include_router(user_context_routes.router, prefix=\"/api\", tags=[\"User Context\"])"
+    },
+    {
+      "line": 156,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.include_router(teacher_routes.router, prefix=\"/api\", tags=[\"Teacher\"])"
+    },
+    {
+      "line": 157,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.include_router(stt.router, prefix=\"/api\", tags=[\"STT\"])"
+    },
+    {
+      "line": 158,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.include_router(mcp.router, prefix=\"/api\", tags=[\"MCP\"])"
+    },
+    {
+      "line": 159,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.include_router(warmup.router, prefix=\"/api/warmup\", tags=[\"Warmup\"])"
+    },
+    {
+      "line": 160,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.include_router(hitl.router, prefix=\"/api/hitl\", tags=[\"HITL\"])"
+    },
+    {
+      "line": 162,
+      "path": "src/aria/api/main.py",
+      "snippet": "app.mount(\"/ws\", ws_app)"
+    }
+  ],
+  "env_dependencies": [
+    {
+      "line": 88,
+      "path": "src/aria/config/llm.py",
+      "snippet": "class OllamaSettings(BaseModel):"
+    },
+    {
+      "line": 98,
+      "path": "src/aria/config/llm.py",
+      "snippet": "class AdaptiveRoutingSettings(BaseModel):"
+    },
+    {
+      "line": 16,
+      "path": "src/aria/config/memory.py",
+      "snippet": "class VectorStoreSettings(BaseModel):"
+    },
+    {
+      "line": 39,
+      "path": "src/aria/config/memory.py",
+      "snippet": "class EmbedderSettings(BaseModel):"
+    },
+    {
+      "line": 54,
+      "path": "src/aria/config/memory.py",
+      "snippet": "class LLMSettings(BaseModel):"
+    },
+    {
+      "line": 61,
+      "path": "src/aria/config/memory.py",
+      "snippet": "class Mem0Settings(BaseModel):"
+    },
+    {
+      "line": 97,
+      "path": "src/aria/config/settings.py",
+      "snippet": "env_name = os.getenv(\"ARIA_ENV\", \"development\")"
+    },
+    {
+      "line": 140,
+      "path": "src/aria/config/settings.py",
+      "snippet": "if \"ARIA_ENV\" in env:"
+    },
+    {
+      "line": 141,
+      "path": "src/aria/config/settings.py",
+      "snippet": "data[\"env\"] = env[\"ARIA_ENV\"]"
+    },
+    {
+      "line": 142,
+      "path": "src/aria/config/settings.py",
+      "snippet": "if \"ARIA_DEBUG\" in env:"
+    },
+    {
+      "line": 143,
+      "path": "src/aria/config/settings.py",
+      "snippet": "data[\"debug\"] = _parse_bool(env[\"ARIA_DEBUG\"])"
+    },
+    {
+      "line": 144,
+      "path": "src/aria/config/settings.py",
+      "snippet": "if \"ARIA_EVENT_BUS_BACKEND\" in env:"
+    },
+    {
+      "line": 145,
+      "path": "src/aria/config/settings.py",
+      "snippet": "data.setdefault(\"event_bus\", {})[\"backend\"] = env[\"ARIA_EVENT_BUS_BACKEND\"]"
+    },
+    {
+      "line": 421,
+      "path": "src/aria/config/settings.py",
+      "snippet": "\"ARIA_MCP_ENDPOINT\","
+    },
+    {
+      "line": 422,
+      "path": "src/aria/config/settings.py",
+      "snippet": "\"ARIA_MCP_TRANSPORT\","
+    },
+    {
+      "line": 423,
+      "path": "src/aria/config/settings.py",
+      "snippet": "\"ARIA_MCP_PORT\","
+    },
+    {
+      "line": 424,
+      "path": "src/aria/config/settings.py",
+      "snippet": "\"ARIA_MCP_CMD\","
+    },
+    {
+      "line": 425,
+      "path": "src/aria/config/settings.py",
+      "snippet": "\"ARIA_MCP_ARGS\","
+    },
+    {
+      "line": 426,
+      "path": "src/aria/config/settings.py",
+      "snippet": "\"ARIA_MCP_CONNECT_TIMEOUT_MS\","
+    },
+    {
+      "line": 427,
+      "path": "src/aria/config/settings.py",
+      "snippet": "\"ARIA_MCP_CONNECT_TIMEOUT_SECONDS\","
+    },
+    {
+      "line": 428,
+      "path": "src/aria/config/settings.py",
+      "snippet": "\"ARIA_MCP_TOOL_TIMEOUT_MS\","
+    },
+    {
+      "line": 429,
+      "path": "src/aria/config/settings.py",
+      "snippet": "\"ARIA_MCP_NAV_TIMEOUT_MS\","
+    },
+    {
+      "line": 430,
+      "path": "src/aria/config/settings.py",
+      "snippet": "\"ARIA_MCP_SCREENSHOT_TIMEOUT_MS\","
+    },
+    {
+      "line": 434,
+      "path": "src/aria/config/settings.py",
+      "snippet": "if \"ARIA_MCP_ENDPOINT\" in env:"
+    },
+    {
+      "line": 435,
+      "path": "src/aria/config/settings.py",
+      "snippet": "mcp[\"endpoint\"] = env[\"ARIA_MCP_ENDPOINT\"]"
+    },
+    {
+      "line": 436,
+      "path": "src/aria/config/settings.py",
+      "snippet": "if \"ARIA_MCP_TRANSPORT\" in env:"
+    },
+    {
+      "line": 437,
+      "path": "src/aria/config/settings.py",
+      "snippet": "mcp[\"transport\"] = env[\"ARIA_MCP_TRANSPORT\"].strip().lower()"
+    },
+    {
+      "line": 438,
+      "path": "src/aria/config/settings.py",
+      "snippet": "if \"ARIA_MCP_PORT\" in env:"
+    },
+    {
+      "line": 439,
+      "path": "src/aria/config/settings.py",
+      "snippet": "mcp[\"port\"] = _parse_int(env[\"ARIA_MCP_PORT\"], 8931)"
+    },
+    {
+      "line": 440,
+      "path": "src/aria/config/settings.py",
+      "snippet": "if \"ARIA_MCP_CMD\" in env:"
+    },
+    {
+      "line": 441,
+      "path": "src/aria/config/settings.py",
+      "snippet": "mcp[\"cmd\"] = env[\"ARIA_MCP_CMD\"].strip() or None"
+    },
+    {
+      "line": 442,
+      "path": "src/aria/config/settings.py",
+      "snippet": "if \"ARIA_MCP_ARGS\" in env:"
+    },
+    {
+      "line": 444,
+      "path": "src/aria/config/settings.py",
+      "snippet": "mcp[\"args\"] = shlex.split(env[\"ARIA_MCP_ARGS\"])"
+    },
+    {
+      "line": 448,
+      "path": "src/aria/config/settings.py",
+      "snippet": "for item in env[\"ARIA_MCP_ARGS\"].split(\" \")"
+    },
+    {
+      "line": 451,
+      "path": "src/aria/config/settings.py",
+      "snippet": "if \"ARIA_MCP_CONNECT_TIMEOUT_MS\" in env:"
+    },
+    {
+      "line": 453,
+      "path": "src/aria/config/settings.py",
+      "snippet": "env[\"ARIA_MCP_CONNECT_TIMEOUT_MS\"],"
+    },
+    {
+      "line": 456,
+      "path": "src/aria/config/settings.py",
+      "snippet": "if \"ARIA_MCP_CONNECT_TIMEOUT_SECONDS\" in env:"
+    },
+    {
+      "line": 458,
+      "path": "src/aria/config/settings.py",
+      "snippet": "env[\"ARIA_MCP_CONNECT_TIMEOUT_SECONDS\"],"
+    },
+    {
+      "line": 461,
+      "path": "src/aria/config/settings.py",
+      "snippet": "if \"ARIA_MCP_TOOL_TIMEOUT_MS\" in env:"
+    },
+    {
+      "line": 462,
+      "path": "src/aria/config/settings.py",
+      "snippet": "mcp[\"tool_timeout_ms\"] = _parse_int(env[\"ARIA_MCP_TOOL_TIMEOUT_MS\"], 20000)"
+    },
+    {
+      "line": 463,
+      "path": "src/aria/config/settings.py",
+      "snippet": "if \"ARIA_MCP_NAV_TIMEOUT_MS\" in env:"
+    },
+    {
+      "line": 464,
+      "path": "src/aria/config/settings.py",
+      "snippet": "mcp[\"nav_timeout_ms\"] = _parse_int(env[\"ARIA_MCP_NAV_TIMEOUT_MS\"], 30000)"
+    },
+    {
+      "line": 465,
+      "path": "src/aria/config/settings.py",
+      "snippet": "if \"ARIA_MCP_SCREENSHOT_TIMEOUT_MS\" in env:"
+    },
+    {
+      "line": 466,
+      "path": "src/aria/config/settings.py",
+      "snippet": "mcp[\"screenshot_timeout_ms\"] = _parse_int(env[\"ARIA_MCP_SCREENSHOT_TIMEOUT_MS\"], 30000)"
+    },
+    {
+      "line": 713,
+      "path": "src/aria/config/settings.py",
+      "snippet": "class ARIASettings(BaseSettings):"
+    },
+    {
+      "line": 775,
+      "path": "src/aria/config/settings.py",
+      "snippet": "return ARIASettings()"
+    }
+  ],
+  "generated_at": "2026-02-21T01:32:15+00:00",
+  "main_guards": [
+    {
+      "line": 74,
+      "path": "scripts/capability_smoke_check.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 61,
+      "path": "scripts/ci/check-safety-bypass.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 97,
+      "path": "scripts/ci/check-ui-execution.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 90,
+      "path": "scripts/ci/check-ui-imports.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 65,
+      "path": "scripts/ci/check_capability_presence.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 73,
+      "path": "scripts/ci/check_domain_hardcoding.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 78,
+      "path": "scripts/ci/check_forbidden_strings.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 74,
+      "path": "scripts/ci/check_report_evidence.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 65,
+      "path": "scripts/ci/check_scenario_integrity.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 72,
+      "path": "scripts/ci/check_selector_leakage.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 82,
+      "path": "scripts/ci/check_topic_ownership.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 52,
+      "path": "scripts/ci/check_trace_ids.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 29,
+      "path": "scripts/ci/check_ui_contract.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 97,
+      "path": "scripts/ci/validate-artifacts.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 290,
+      "path": "scripts/download_models.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 512,
+      "path": "scripts/e2e/run_resume_germany_apply_scenario.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 1442,
+      "path": "scripts/e2e/run_windows_real_world_scenarios.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 797,
+      "path": "scripts/generate_aria_codebase_report.py",
+      "snippet": "if __name__ == '__main__':"
+    },
+    {
+      "line": 951,
+      "path": "scripts/generate_aria_master_pipeline_report.py",
+      "snippet": "if __name__ == '__main__':"
+    },
+    {
+      "line": 217,
+      "path": "scripts/generate_test_badge.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 109,
+      "path": "scripts/hitl_verification_test.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 8,
+      "path": "scripts/init-topics.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 106,
+      "path": "scripts/llm/apply_benchmark_feedback.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 258,
+      "path": "scripts/llm/benchmark_runtime_models.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 121,
+      "path": "scripts/llm/manage_qlora_pipeline.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 299,
+      "path": "scripts/llm/qlora_background_worker.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 191,
+      "path": "scripts/schema_check.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 153,
+      "path": "scripts/schema_register_dry_run.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 74,
+      "path": "scripts/smoke_test_respond_only.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 50,
+      "path": "src/aria/adapters/kafka/init_topics.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 53,
+      "path": "src/aria/cli/main.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 229,
+      "path": "src/aria/core/llm/warmup.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 563,
+      "path": "src/aria/hitl/timeout_worker.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 104,
+      "path": "src/aria/testing/golden/cli.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 5,
+      "path": "src/aria/testing/prr/__main__.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 71,
+      "path": "src/aria/testing/prr/cli.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 1213,
+      "path": "src/aria/ui/app.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 344,
+      "path": "src/aria/ui/pages/1_Dashboard.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 393,
+      "path": "src/aria/ui/pages/2_Jobs.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 224,
+      "path": "src/aria/ui/pages/3_Settings.py",
+      "snippet": "if __name__ == \"__main__\":"
+    },
+    {
+      "line": 487,
+      "path": "src/aria/ui/pages/4_Analytics.py",
+      "snippet": "if __name__ == \"__main__\":"
+    }
+  ],
+  "scripts": [
+    {
+      "name": "aria",
+      "target": "aria.cli.main:cli"
+    },
+    {
+      "name": "aria-hitl-worker",
+      "target": "aria.hitl.timeout_worker:main"
+    }
+  ],
+  "startup_tasks": [
+    {
+      "line": 24,
+      "path": "src/aria/api/main.py",
+      "snippet": "from aria.hitl.timeout_worker import start_hitl_timeout_worker, stop_hitl_timeout_worker"
+    },
+    {
+      "line": 72,
+      "path": "src/aria/api/main.py",
+      "snippet": "async def _lifespan(app: FastAPI):"
+    },
+    {
+      "line": 74,
+      "path": "src/aria/api/main.py",
+      "snippet": "worker_task = start_hitl_timeout_worker(run_mode=\"api\")"
+    },
+    {
+      "line": 78,
+      "path": "src/aria/api/main.py",
+      "snippet": "stop_hitl_timeout_worker()"
+    },
+    {
+      "line": 93,
+      "path": "src/aria/api/main.py",
+      "snippet": "lifespan=_lifespan,"
+    }
+  ]
+}

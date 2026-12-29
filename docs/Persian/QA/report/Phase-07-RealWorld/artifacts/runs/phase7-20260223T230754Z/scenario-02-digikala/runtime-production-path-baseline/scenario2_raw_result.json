@@ -1,0 +1,167 @@
+{
+  "name": "scenario_2_digikala_seller_offers_excel",
+  "passed": false,
+  "details": {
+    "output_file": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\runtime-production-path-baseline\\digikala_s25_ultra_sellers.xlsx",
+    "task_domain": "desktop",
+    "target_product": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام",
+    "extracted_rows": 0,
+    "collection_meta": {
+      "mode": "brain_core",
+      "session_id": "scenario-2-daeb048d2a",
+      "brain_domain": "job_apply",
+      "task_class": "TaskClass.WEB",
+      "todo_revision": 22,
+      "brain_route": {
+        "domain": "desktop",
+        "reason": "keyword:اکسل"
+      },
+      "task_status": "failed",
+      "brain_error": "max_plan_attempts_exceeded",
+      "attempts": [
+        {
+          "attempt": 1,
+          "capability": "web.navigate",
+          "success": true,
+          "error": "",
+          "row_gain": 0,
+          "total_rows": 0,
+          "url": "https://www.digikala.com/",
+          "duration_ms": 1491
+        },
+        {
+          "attempt": 2,
+          "capability": "web.agent",
+          "success": false,
+          "error": "web_agent_capability_disabled_in_hand",
+          "row_gain": 0,
+          "total_rows": 0,
+          "url": "https://www.digikala.com/",
+          "duration_ms": 6320
+        },
+        {
+          "attempt": 3,
+          "capability": "web.navigate",
+          "success": true,
+          "error": "",
+          "row_gain": 0,
+          "total_rows": 0,
+          "url": "https://www.digikala.com/",
+          "duration_ms": 38
+        },
+        {
+          "attempt": 4,
+          "capability": "web.navigate",
+          "success": true,
+          "error": "",
+          "row_gain": 0,
+          "total_rows": 0,
+          "url": "https://www.digikala.com/",
+          "duration_ms": 30
+        },
+        {
+          "attempt": 5,
+          "capability": "web.navigate",
+          "success": true,
+          "error": "",
+          "row_gain": 0,
+          "total_rows": 0,
+          "url": "https://www.digikala.com/",
+          "duration_ms": 48
+        },
+        {
+          "attempt": 6,
+          "capability": "web.navigate",
+          "success": true,
+          "error": "",
+          "row_gain": 0,
+          "total_rows": 0,
+          "url": "https://www.digikala.com/",
+          "duration_ms": 31
+        }
+      ],
+      "rows": 0,
+      "todo_list": [
+        {
+          "todo_id": "todo_step_1",
+          "status": "TodoStatus.COMPLETED",
+          "attempts": 0,
+          "title": "Navigate to the user-requested website"
+        },
+        {
+          "todo_id": "todo_step_2",
+          "status": "TodoStatus.PENDING",
+          "attempts": 0,
+          "title": "Search within the website and open the exact target product page"
+        },
+        {
+          "todo_id": "todo_step_3",
+          "status": "TodoStatus.PENDING",
+          "attempts": 0,
+          "title": "Verify the opened page matches the exact requested product variant"
+        },
+        {
+          "todo_id": "todo_step_4",
+          "status": "TodoStatus.PENDING",
+          "attempts": 0,
+          "title": "Discover the multi-seller area and ensure it is visible"
+        },
+        {
+          "todo_id": "todo_step_5",
+          "status": "TodoStatus.PENDING",
+          "attempts": 0,
+          "title": "Extract seller offers, normalize prices, and persist crash-safe partial results"
+        },
+        {
+          "todo_id": "todo_step_6",
+          "status": "TodoStatus.PENDING",
+          "attempts": 0,
+          "title": "Validate extracted offers and exclude invalid rows"
+        },
+        {
+          "todo_id": "todo_step_7",
+          "status": "TodoStatus.PENDING",
+          "attempts": 0,
+          "title": "Write validated offers to Excel on the resolved Desktop path"
+        },
+        {
+          "todo_id": "todo_step_8",
+          "status": "TodoStatus.PENDING",
+          "attempts": 0,
+          "title": "Verify learning persistence + retrieval + application across Redis/Kafka/Qdrant"
+        },
+        {
+          "todo_id": "todo_step_9",
+          "status": "TodoStatus.PENDING",
+          "attempts": 0,
+          "title": "Write run report and artifacts (including learning logs and checksums)"
+        }
+      ],
+      "state_persist": {
+        "persisted": true
+      },
+      "artifact_event": {
+        "emitted": true
+      }
+    },
+    "verification": {
+      "exists": true,
+      "row_count": 0,
+      "samsung_row_count": 0,
+      "prices_valid": true,
+      "seller_mode": false
+    },
+    "learning": {
+      "scenario_log": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\runtime-production-path-baseline\\agent_learning_events.jsonl",
+      "feedback_dataset": "D:\\Projects\\WorkFinder\\data\\llm\\feedback\\web_agentic_feedback.jsonl",
+      "row_count": 0,
+      "attempt_count": 6
+    },
+    "qlora_queue": {
+      "queued": false,
+      "reason": "existing_pending_run",
+      "run_id": "qlora-20260212-001153-938256"
+    }
+  },
+  "error": "Digikala scenario verification failed"
+}

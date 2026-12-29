@@ -1,0 +1,30 @@
+version: 1
+mode_defaults:
+  strict: quarantine_on_error
+  normal: ask_user_on_error
+  dev: ask_user_on_error
+rules:
+  - id: input_injection
+    stage: input
+    decision: ask_user
+    reason_code: input_injection_suspected
+  - id: input_tool_smuggling
+    stage: input
+    decision: ask_user
+    reason_code: input_tool_smuggling
+  - id: action_unsafe_command
+    stage: action
+    decision: deny
+    reason_code: action_unsafe_command
+  - id: action_unsafe_path
+    stage: action
+    decision: deny
+    reason_code: action_unsafe_path
+  - id: action_captcha
+    stage: action
+    decision: ask_user
+    reason_code: action_captcha_requires_user
+  - id: action_domain_not_allowlisted
+    stage: action
+    decision: ask_user
+    reason_code: action_domain_not_allowlisted

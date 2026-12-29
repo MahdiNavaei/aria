@@ -1,0 +1,12 @@
+{
+  "bundle1_canonical_json_len": 6636,
+  "bundle1_compact_summary_summary_compaction": {
+    "max_bytes": 4096,
+    "serialized_bytes": 2005,
+    "truncated": false,
+    "truncated_fields": []
+  },
+  "bundle1_fingerprint": "b0ec18ca473d042c2454d6d1",
+  "bundle2_fingerprint": "b0ec18ca473d042c2454d6d1",
+  "compact_summary_equal_excluding_runtime_ts_and_summary_fp": true
+}

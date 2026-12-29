@@ -1,0 +1,12 @@
+{
+  "ended_at": "2026-02-22T18:49:48.546307+00:00",
+  "last_event_seq": 2,
+  "run_id": "phase1-execution-error",
+  "scenario": "execution_error",
+  "started_at": "2026-02-22T18:49:48.546209+00:00",
+  "status": "failed",
+  "status_messages_count": 2,
+  "terminal_reason": "brain_run_failed",
+  "timestamp_source": "ws_trace",
+  "trace_events_count": 2
+}

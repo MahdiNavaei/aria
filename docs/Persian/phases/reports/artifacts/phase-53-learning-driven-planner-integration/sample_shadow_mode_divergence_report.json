@@ -1,0 +1,19 @@
+{
+  "actual_plan": {
+    "plan_fingerprint": "813244d5e02cf0f67bfdb571",
+    "plan_id": "p53-sample"
+  },
+  "diverged": false,
+  "divergence_reason": "shadow_mode_computed_no_structural_apply",
+  "enabled": true,
+  "engine_version": "phase53.learning_driven_planner.v1",
+  "mode": "rank_only",
+  "shadow_recommended_plan": {
+    "top_low_candidate": {
+      "plan_id": "p53-sample",
+      "score": 0.88
+    }
+  },
+  "summary_fingerprint": "65832aca43522172ade34b06",
+  "summary_schema_version": "phase53.summary.v1"
+}

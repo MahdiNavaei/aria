@@ -1,0 +1,107 @@
+openapi: 3.1.0
+info:
+  title: ARIA Phase9 Golden Path API
+  version: 1.0.0
+paths:
+  /api/tasks/:
+    post:
+      operationId: createTask
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [goal]
+              properties:
+                goal:
+                  type: string
+                domain:
+                  type: string
+                auto_execute:
+                  type: boolean
+                user_id:
+                  type: string
+                golden_path_journey_id:
+                  type: string
+      responses:
+        '200':
+          description: Task created
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [task_id, session_id, status]
+                properties:
+                  task_id: {type: string}
+                  session_id: {type: string}
+                  goal: {type: string}
+                  domain: {type: string}
+                  status: {type: string}
+                  golden_path_journey_id: {type: string}
+  /api/tasks/{task_id}:
+    get:
+      operationId: getTask
+      parameters:
+        - in: path
+          name: task_id
+          required: true
+          schema: {type: string}
+      responses:
+        '200':
+          description: Task state
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: {type: string}
+                  goal: {type: string}
+                  domain: {type: string}
+                  golden_path_journey_id: {type: string}
+  /api/tasks/{task_id}/share:
+    get:
+      operationId: getTaskShareLink
+      parameters:
+        - in: path
+          name: task_id
+          required: true
+          schema: {type: string}
+      responses:
+        '200':
+          description: Share payload
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [task_id, share_url, share_token, golden_path_journey_id]
+                properties:
+                  task_id: {type: string}
+                  share_url: {type: string}
+                  share_token: {type: string}
+                  golden_path_journey_id: {type: string}
+  /api/integrations/states:
+    get:
+      operationId: getIntegrationStates
+      responses:
+        '200':
+          description: Integration states
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  integrations:
+                    type: array
+                    items:
+                      type: object
+                      required: [integration_id, state, reason_code, reauth_required]
+                      properties:
+                        integration_id: {type: string}
+                        state: {type: string}
+                        reason_code: {type: string}
+                        missing_scopes:
+                          type: array
+                          items: {type: string}
+                        reauth_required: {type: boolean}
+                        updated_at: {type: string}

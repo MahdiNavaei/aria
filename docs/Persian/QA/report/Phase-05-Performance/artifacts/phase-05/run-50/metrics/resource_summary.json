@@ -1,0 +1,21 @@
+{
+  "duration_seconds": 87.34493669995572,
+  "num_fds_max": 0,
+  "num_handles_max": 413,
+  "open_files_max": 3,
+  "process_cpu_max": 94.1,
+  "process_cpu_p50": 82.0,
+  "process_cpu_p95": 93.05499999999999,
+  "process_cpu_p99": 93.891,
+  "rss_delta_bytes": 9445376,
+  "rss_end_bytes": 360353792,
+  "rss_slope_bytes_per_sec": 69712.19595476957,
+  "rss_start_bytes": 350908416,
+  "sample_count": 12,
+  "sustained_cpu_over_80_ratio": 0.0,
+  "system_cpu_max": 75.3,
+  "system_cpu_p50": 67.30000000000001,
+  "system_cpu_p95": 74.58500000000001,
+  "system_cpu_p99": 75.157,
+  "threads_max": 15
+}

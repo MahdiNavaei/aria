@@ -1,0 +1,91 @@
+src/aria/core/brain/policy_learning_engine.py:61:    SUMMARY_SCHEMA_VERSION = "phase51.2.summary.v1"
+src/aria/core/brain/policy_learning_engine.py:67:    def _effective_rollout_mode(self) -> str:
+src/aria/core/brain/policy_learning_engine.py:81:    def _rollout_allows_planner_learning(self) -> bool:
+src/aria/core/brain/policy_learning_engine.py:82:        return bool(self.config.enabled) and self._effective_rollout_mode() in {
+src/aria/core/brain/policy_learning_engine.py:88:    def _rollout_allows_planner_weight_overrides(self) -> bool:
+src/aria/core/brain/policy_learning_engine.py:89:        return bool(self.config.enabled) and self._effective_rollout_mode() in {
+src/aria/core/brain/policy_learning_engine.py:94:    def _rollout_allows_executor_feedback_loop(self) -> bool:
+src/aria/core/brain/policy_learning_engine.py:95:        return bool(self.config.enabled) and self._effective_rollout_mode() == "planner_and_executor_feedback_loop"
+src/aria/core/brain/policy_learning_engine.py:97:    def _base_disabled_summary(self, *, reason: str) -> dict[str, Any]:
+src/aria/core/brain/policy_learning_engine.py:99:            "summary_schema_version": self.SUMMARY_SCHEMA_VERSION,
+src/aria/core/brain/policy_learning_engine.py:103:            "rollout_mode": self._effective_rollout_mode(),
+src/aria/core/brain/policy_learning_engine.py:113:            "signal_quality_summary": {},
+src/aria/core/brain/policy_learning_engine.py:125:    def _finalize_summary_views(self, summary: dict[str, Any]) -> dict[str, Any]:
+src/aria/core/brain/policy_learning_engine.py:126:        verbose = self._redact_and_truncate_summary(
+src/aria/core/brain/policy_learning_engine.py:133:        compact = self._redact_and_truncate_summary(
+src/aria/core/brain/policy_learning_engine.py:142:    def compact_summary_for_payload(self, summary: dict[str, Any] | None) -> dict[str, Any] | None:
+src/aria/core/brain/policy_learning_engine.py:148:        return self._redact_and_truncate_summary(
+src/aria/core/brain/policy_learning_engine.py:156:    def _ensure_summary_metadata(self, summary: dict[str, Any]) -> dict[str, Any]:
+src/aria/core/brain/policy_learning_engine.py:158:        out["summary_schema_version"] = self.SUMMARY_SCHEMA_VERSION
+src/aria/core/brain/policy_learning_engine.py:161:        out["rollout_mode"] = str(self._effective_rollout_mode())
+src/aria/core/brain/policy_learning_engine.py:176:            "quality_summary": {
+src/aria/core/brain/policy_learning_engine.py:189:    def _disabled_quality_summary(source_name: str, *, source_enabled: bool) -> dict[str, Any]:
+src/aria/core/brain/policy_learning_engine.py:201:    def _extract_quality_summary(self, source_summary: dict[str, Any] | None) -> dict[str, Any]:
+src/aria/core/brain/policy_learning_engine.py:203:            return self._disabled_quality_summary("unknown", source_enabled=False)
+src/aria/core/brain/policy_learning_engine.py:204:        q = source_summary.get("quality_summary")
+src/aria/core/brain/policy_learning_engine.py:220:    def _compute_signal_conflict_diagnostics(
+src/aria/core/brain/policy_learning_engine.py:271:    def _build_confidence_trace(inputs: list[tuple[str, float]], final_confidence: float) -> dict[str, Any]:
+src/aria/core/brain/policy_learning_engine.py:282:    def _build_reward_trace(inputs: list[tuple[str, Any, float]], final_reward: float, *, stage: str) -> dict[str, Any]:
+src/aria/core/brain/policy_learning_engine.py:305:    def _redact_and_truncate_summary(
+src/aria/core/brain/policy_learning_engine.py:343:            "signal_quality_summary": payload.get("signal_quality_summary"),
+src/aria/core/brain/policy_learning_engine.py:386:                "signal_quality_summary",
+src/aria/core/brain/policy_learning_engine.py:438:                "signal_quality_summary",
+src/aria/core/brain/policy_learning_engine.py:550:    def prepare_preplan_context(
+src/aria/core/brain/policy_learning_engine.py:557:        if not self._rollout_allows_planner_learning():
+src/aria/core/brain/policy_learning_engine.py:558:            return self._base_disabled_summary(reason="planner_policy_learning_disabled")
+src/aria/core/brain/policy_learning_engine.py:581:        signal_quality_summary = {
+src/aria/core/brain/policy_learning_engine.py:582:            "teacher_feedback": self._extract_quality_summary(teacher_summary),
+src/aria/core/brain/policy_learning_engine.py:583:            "qlora_feedback": self._extract_quality_summary(qlora_summary),
+src/aria/core/brain/policy_learning_engine.py:584:            "runtime_outcomes": self._extract_quality_summary(runtime_summary),
+src/aria/core/brain/policy_learning_engine.py:585:            "simulation_feedback": self._disabled_quality_summary(
+src/aria/core/brain/policy_learning_engine.py:608:        conflict = self._compute_signal_conflict_diagnostics(
+src/aria/core/brain/policy_learning_engine.py:620:        updated_state, td_diag = self._update_policy_weights(
+src/aria/core/brain/policy_learning_engine.py:632:        if not self._rollout_allows_planner_weight_overrides():
+src/aria/core/brain/policy_learning_engine.py:646:                if self._rollout_allows_planner_weight_overrides()
+src/aria/core/brain/policy_learning_engine.py:653:            "confidence_aggregation_trace": self._build_confidence_trace(confidence_inputs, planner_feedback_confidence),
+src/aria/core/brain/policy_learning_engine.py:655:            "reward_shaping_trace": self._build_reward_trace(reward_inputs, reward_score, stage="preplan"),
+src/aria/core/brain/policy_learning_engine.py:656:            "signal_quality_summary": signal_quality_summary,
+src/aria/core/brain/policy_learning_engine.py:661:        out = self._ensure_summary_metadata(out)
+src/aria/core/brain/policy_learning_engine.py:662:        out["summary_views"] = self._finalize_summary_views(out)
+src/aria/core/brain/policy_learning_engine.py:665:    def finalize_planner_cycle(
+src/aria/core/brain/policy_learning_engine.py:678:            return pre if pre else self._base_disabled_summary(reason="planner_policy_learning_disabled")
+src/aria/core/brain/policy_learning_engine.py:686:        signal_quality_summary = dict(pre.get("signal_quality_summary") or {})
+src/aria/core/brain/policy_learning_engine.py:687:        signal_quality_summary["simulation_feedback"] = self._extract_quality_summary(simulation_summary)
+src/aria/core/brain/policy_learning_engine.py:705:        conflict = self._compute_signal_conflict_diagnostics(
+src/aria/core/brain/policy_learning_engine.py:719:        updated_state, td_diag = self._update_policy_weights(
+src/aria/core/brain/policy_learning_engine.py:742:                if self._rollout_allows_planner_weight_overrides()
+src/aria/core/brain/policy_learning_engine.py:749:            "signal_quality_summary": signal_quality_summary,
+src/aria/core/brain/policy_learning_engine.py:756:            "confidence_aggregation_trace": self._build_confidence_trace(confidence_inputs, planner_feedback_confidence),
+src/aria/core/brain/policy_learning_engine.py:761:            "reward_shaping_trace": self._build_reward_trace(reward_inputs, reward_score, stage="planner_cycle"),
+src/aria/core/brain/policy_learning_engine.py:773:        out = self._ensure_summary_metadata(out)
+src/aria/core/brain/policy_learning_engine.py:775:        out["summary_views"] = self._finalize_summary_views(out)
+src/aria/core/brain/policy_learning_engine.py:811:                "quality_summary": self._disabled_quality_summary("teacher_feedback", source_enabled=True),
+src/aria/core/brain/policy_learning_engine.py:857:        quality_summary = {
+src/aria/core/brain/policy_learning_engine.py:880:            "quality_summary": quality_summary,
+src/aria/core/brain/policy_learning_engine.py:894:                "quality_summary": self._disabled_quality_summary("qlora_feedback", source_enabled=True),
+src/aria/core/brain/policy_learning_engine.py:926:        quality_summary = {
+src/aria/core/brain/policy_learning_engine.py:945:            "quality_summary": quality_summary,
+src/aria/core/brain/policy_learning_engine.py:958:                "quality_summary": self._disabled_quality_summary("runtime_outcomes", source_enabled=True),
+src/aria/core/brain/policy_learning_engine.py:991:                "quality_summary": {
+src/aria/core/brain/policy_learning_engine.py:1018:            "quality_summary": {
+src/aria/core/brain/policy_learning_engine.py:1080:            "quality_summary": {
+src/aria/core/brain/policy_learning_engine.py:1099:                "quality_summary": {
+src/aria/core/brain/policy_learning_engine.py:1133:            "quality_summary": {
+src/aria/core/brain/policy_learning_engine.py:1224:    def _update_policy_weights(
+src/aria/core/brain/policy_learning_engine.py:1597:    def finalize_execution_feedback(
+src/aria/core/brain/policy_learning_engine.py:1607:            return self._base_disabled_summary(reason="planner_policy_learning_disabled")
+src/aria/core/brain/policy_learning_engine.py:1608:        if not self._rollout_allows_executor_feedback_loop():
+src/aria/core/brain/policy_learning_engine.py:1610:            base = self._ensure_summary_metadata(base if base else {"enabled": True})
+src/aria/core/brain/policy_learning_engine.py:1617:            base["summary_views"] = self._finalize_summary_views(base)
+src/aria/core/brain/policy_learning_engine.py:1622:        signal_quality_summary = dict(summary.get("signal_quality_summary") or {})
+src/aria/core/brain/policy_learning_engine.py:1623:        signal_quality_summary["runtime_outcomes"] = self._extract_quality_summary(runtime_reward)
+src/aria/core/brain/policy_learning_engine.py:1640:        conflict = self._compute_signal_conflict_diagnostics(
+src/aria/core/brain/policy_learning_engine.py:1650:        updated_state, td_diag = self._update_policy_weights(
+src/aria/core/brain/policy_learning_engine.py:1669:                if self._rollout_allows_planner_weight_overrides()
+src/aria/core/brain/policy_learning_engine.py:1673:            "signal_quality_summary": signal_quality_summary,
+src/aria/core/brain/policy_learning_engine.py:1679:            "confidence_aggregation_trace": self._build_confidence_trace(confidence_inputs, planner_feedback_confidence),
+src/aria/core/brain/policy_learning_engine.py:1684:            "reward_shaping_trace": self._build_reward_trace(reward_inputs, reward_score, stage="executor_feedback"),
+src/aria/core/brain/policy_learning_engine.py:1687:        out = self._ensure_summary_metadata(out)
+src/aria/core/brain/policy_learning_engine.py:1689:        out["summary_views"] = self._finalize_summary_views(out)
+src/aria/core/brain/nodes/executor.py:2841:            updated = engine.finalize_execution_feedback(
+src/aria/core/brain/nodes/executor.py:2847:            compact_summary = engine.compact_summary_for_payload(updated if isinstance(updated, dict) else None)

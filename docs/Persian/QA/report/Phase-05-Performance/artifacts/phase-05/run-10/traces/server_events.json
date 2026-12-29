@@ -1,0 +1,5019 @@
+[
+  {
+    "emit_ns": 602972702451500,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-warmup-000",
+    "ts": "2026-02-23T06:57:21.685654+00:00"
+  },
+  {
+    "emit_ns": 602972893384100,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-warmup-000",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-warmup-000",
+    "ts": "2026-02-23T06:57:21.876586+00:00"
+  },
+  {
+    "emit_ns": 602972893427800,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-warmup-000",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-warmup-000",
+    "ts": "2026-02-23T06:57:21.876624+00:00"
+  },
+  {
+    "emit_ns": 602973243518700,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-warmup-001",
+    "ts": "2026-02-23T06:57:22.226719+00:00"
+  },
+  {
+    "emit_ns": 602973484730800,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-warmup-001",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-warmup-001",
+    "ts": "2026-02-23T06:57:22.467931+00:00"
+  },
+  {
+    "emit_ns": 602973484764500,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-warmup-001",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-warmup-001",
+    "ts": "2026-02-23T06:57:22.467960+00:00"
+  },
+  {
+    "emit_ns": 602973831305400,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-warmup-002",
+    "ts": "2026-02-23T06:57:22.814507+00:00"
+  },
+  {
+    "emit_ns": 602973969192100,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-warmup-002",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-warmup-002",
+    "ts": "2026-02-23T06:57:22.952393+00:00"
+  },
+  {
+    "emit_ns": 602973969230800,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-warmup-002",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-warmup-002",
+    "ts": "2026-02-23T06:57:22.952427+00:00"
+  },
+  {
+    "emit_ns": 602974319455300,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-warmup-003",
+    "ts": "2026-02-23T06:57:23.302656+00:00"
+  },
+  {
+    "emit_ns": 602974521970700,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-warmup-003",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-warmup-003",
+    "ts": "2026-02-23T06:57:23.505171+00:00"
+  },
+  {
+    "emit_ns": 602974522166300,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-warmup-003",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-warmup-003",
+    "ts": "2026-02-23T06:57:23.505858+00:00"
+  },
+  {
+    "emit_ns": 602974917333900,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-warmup-004",
+    "ts": "2026-02-23T06:57:23.900554+00:00"
+  },
+  {
+    "emit_ns": 602975120643300,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-warmup-004",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-warmup-004",
+    "ts": "2026-02-23T06:57:24.103844+00:00"
+  },
+  {
+    "emit_ns": 602975120681900,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-warmup-004",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-warmup-004",
+    "ts": "2026-02-23T06:57:24.103878+00:00"
+  },
+  {
+    "emit_ns": 602975470186300,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00001",
+    "ts": "2026-02-23T06:57:24.453389+00:00"
+  },
+  {
+    "emit_ns": 602975470545600,
+    "event_type": "human.action.received",
+    "metadata": {},
+    "payload": {
+      "action_summary": null,
+      "context": {
+        "flow": "hitl_resume",
+        "source": "phase5"
+      },
+      "created_at": "2026-02-23T06:57:24.453542Z",
+      "if_approved": null,
+      "if_rejected": null,
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "reason": "performance_probe",
+      "request_id": "req-3813caa956e64bbc9b65d8c23a3c94c2",
+      "risk_description": null,
+      "timeout_seconds": 3,
+      "user_explanation": null
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:24.453746+00:00"
+  },
+  {
+    "emit_ns": 602975823438600,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00003",
+    "ts": "2026-02-23T06:57:24.806640+00:00"
+  },
+  {
+    "emit_ns": 602976185434400,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00004",
+    "ts": "2026-02-23T06:57:25.168636+00:00"
+  },
+  {
+    "emit_ns": 602976548819600,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00005",
+    "ts": "2026-02-23T06:57:25.532022+00:00"
+  },
+  {
+    "emit_ns": 602976956990500,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00006",
+    "ts": "2026-02-23T06:57:25.940192+00:00"
+  },
+  {
+    "emit_ns": 602977309051300,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00007",
+    "ts": "2026-02-23T06:57:26.292252+00:00"
+  },
+  {
+    "emit_ns": 602977649397400,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00008",
+    "ts": "2026-02-23T06:57:26.632599+00:00"
+  },
+  {
+    "emit_ns": 602978061385300,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00009",
+    "ts": "2026-02-23T06:57:27.044599+00:00"
+  },
+  {
+    "emit_ns": 602978438139800,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00010",
+    "ts": "2026-02-23T06:57:27.421340+00:00"
+  },
+  {
+    "emit_ns": 602978618552600,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00001",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00001",
+    "ts": "2026-02-23T06:57:27.601754+00:00"
+  },
+  {
+    "emit_ns": 602978618747700,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00001",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00001",
+    "ts": "2026-02-23T06:57:27.601948+00:00"
+  },
+  {
+    "emit_ns": 602978619086500,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00003",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00003",
+    "ts": "2026-02-23T06:57:27.602286+00:00"
+  },
+  {
+    "emit_ns": 602978619123800,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00003",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00003",
+    "ts": "2026-02-23T06:57:27.602320+00:00"
+  },
+  {
+    "emit_ns": 602978619420300,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00004",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00004",
+    "ts": "2026-02-23T06:57:27.602619+00:00"
+  },
+  {
+    "emit_ns": 602978619450200,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00004",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00004",
+    "ts": "2026-02-23T06:57:27.602646+00:00"
+  },
+  {
+    "emit_ns": 602978619682800,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00005",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00005",
+    "ts": "2026-02-23T06:57:27.602880+00:00"
+  },
+  {
+    "emit_ns": 602978619704400,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00005",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00005",
+    "ts": "2026-02-23T06:57:27.602900+00:00"
+  },
+  {
+    "emit_ns": 602978619922700,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00006",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00006",
+    "ts": "2026-02-23T06:57:27.603121+00:00"
+  },
+  {
+    "emit_ns": 602978619950900,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00006",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00006",
+    "ts": "2026-02-23T06:57:27.603147+00:00"
+  },
+  {
+    "emit_ns": 602978620222400,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00007",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00007",
+    "ts": "2026-02-23T06:57:27.603422+00:00"
+  },
+  {
+    "emit_ns": 602978620253500,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00007",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00007",
+    "ts": "2026-02-23T06:57:27.603449+00:00"
+  },
+  {
+    "emit_ns": 602978620478700,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00008",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00008",
+    "ts": "2026-02-23T06:57:27.603676+00:00"
+  },
+  {
+    "emit_ns": 602978620498800,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00008",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00008",
+    "ts": "2026-02-23T06:57:27.603694+00:00"
+  },
+  {
+    "emit_ns": 602978620736800,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00009",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00009",
+    "ts": "2026-02-23T06:57:27.603934+00:00"
+  },
+  {
+    "emit_ns": 602978620756800,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00009",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00009",
+    "ts": "2026-02-23T06:57:27.603952+00:00"
+  },
+  {
+    "emit_ns": 602979037500500,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00011",
+    "ts": "2026-02-23T06:57:28.020701+00:00"
+  },
+  {
+    "emit_ns": 602979420169200,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00012",
+    "ts": "2026-02-23T06:57:28.403370+00:00"
+  },
+  {
+    "emit_ns": 602979819062800,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00013",
+    "ts": "2026-02-23T06:57:28.802265+00:00"
+  },
+  {
+    "emit_ns": 602979819498800,
+    "event_type": "human.action.received",
+    "metadata": {},
+    "payload": {
+      "action_summary": null,
+      "context": {
+        "flow": "hitl_resume",
+        "source": "phase5"
+      },
+      "created_at": "2026-02-23T06:57:28.802541Z",
+      "if_approved": null,
+      "if_rejected": null,
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "reason": "performance_probe",
+      "request_id": "req-a024fffd292b4e7fb0ee9ec9d4e4e90e",
+      "risk_description": null,
+      "timeout_seconds": 3,
+      "user_explanation": null
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:28.802699+00:00"
+  },
+  {
+    "emit_ns": 602980185720200,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00015",
+    "ts": "2026-02-23T06:57:29.168921+00:00"
+  },
+  {
+    "emit_ns": 602980525515700,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00016",
+    "ts": "2026-02-23T06:57:29.508717+00:00"
+  },
+  {
+    "emit_ns": 602980893887000,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00017",
+    "ts": "2026-02-23T06:57:29.877108+00:00"
+  },
+  {
+    "emit_ns": 602981276429100,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00018",
+    "ts": "2026-02-23T06:57:30.259630+00:00"
+  },
+  {
+    "emit_ns": 602981276941200,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00010",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00010",
+    "ts": "2026-02-23T06:57:30.260139+00:00"
+  },
+  {
+    "emit_ns": 602981276970000,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00010",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00010",
+    "ts": "2026-02-23T06:57:30.260166+00:00"
+  },
+  {
+    "emit_ns": 602981620424800,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00019",
+    "ts": "2026-02-23T06:57:30.603625+00:00"
+  },
+  {
+    "emit_ns": 602981755070900,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00011",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00011",
+    "ts": "2026-02-23T06:57:30.738270+00:00"
+  },
+  {
+    "emit_ns": 602981755102600,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00011",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00011",
+    "ts": "2026-02-23T06:57:30.738298+00:00"
+  },
+  {
+    "emit_ns": 602981755316500,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00012",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00012",
+    "ts": "2026-02-23T06:57:30.738513+00:00"
+  },
+  {
+    "emit_ns": 602981755335300,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00012",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00012",
+    "ts": "2026-02-23T06:57:30.738531+00:00"
+  },
+  {
+    "emit_ns": 602981755648600,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00013",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00013",
+    "ts": "2026-02-23T06:57:30.738848+00:00"
+  },
+  {
+    "emit_ns": 602981755739000,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00013",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00013",
+    "ts": "2026-02-23T06:57:30.738938+00:00"
+  },
+  {
+    "emit_ns": 602981755992000,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00015",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00015",
+    "ts": "2026-02-23T06:57:30.739189+00:00"
+  },
+  {
+    "emit_ns": 602981756013900,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00015",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00015",
+    "ts": "2026-02-23T06:57:30.739230+00:00"
+  },
+  {
+    "emit_ns": 602981756287900,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00016",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00016",
+    "ts": "2026-02-23T06:57:30.739485+00:00"
+  },
+  {
+    "emit_ns": 602981756310000,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00016",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00016",
+    "ts": "2026-02-23T06:57:30.739506+00:00"
+  },
+  {
+    "emit_ns": 602981756612500,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00017",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00017",
+    "ts": "2026-02-23T06:57:30.739810+00:00"
+  },
+  {
+    "emit_ns": 602981756652000,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00017",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00017",
+    "ts": "2026-02-23T06:57:30.739850+00:00"
+  },
+  {
+    "emit_ns": 602982117751600,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00020",
+    "ts": "2026-02-23T06:57:31.100952+00:00"
+  },
+  {
+    "emit_ns": 602982462537100,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00021",
+    "ts": "2026-02-23T06:57:31.445739+00:00"
+  },
+  {
+    "emit_ns": 602982806894700,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00022",
+    "ts": "2026-02-23T06:57:31.790097+00:00"
+  },
+  {
+    "emit_ns": 602983147243800,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00023",
+    "ts": "2026-02-23T06:57:32.130444+00:00"
+  },
+  {
+    "emit_ns": 602983535616300,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00024",
+    "ts": "2026-02-23T06:57:32.518817+00:00"
+  },
+  {
+    "emit_ns": 602983535879800,
+    "event_type": "human.action.received",
+    "metadata": {},
+    "payload": {
+      "action_summary": null,
+      "context": {
+        "flow": "hitl_resume",
+        "source": "phase5"
+      },
+      "created_at": "2026-02-23T06:57:32.518952Z",
+      "if_approved": null,
+      "if_rejected": null,
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "reason": "performance_probe",
+      "request_id": "req-f20d0e83367640eeb6373f2ca83a39d3",
+      "risk_description": null,
+      "timeout_seconds": 3,
+      "user_explanation": null
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:32.519078+00:00"
+  },
+  {
+    "emit_ns": 602983536241100,
+    "event_type": "human.feedback.received",
+    "metadata": {},
+    "payload": {
+      "request_id": "req-3813caa956e64bbc9b65d8c23a3c94c2",
+      "response": {
+        "action": "approve",
+        "reason": "phase5-auto-approve",
+        "request_id": "req-3813caa956e64bbc9b65d8c23a3c94c2"
+      }
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:32.519439+00:00"
+  },
+  {
+    "emit_ns": 602983536505800,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00018",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00018",
+    "ts": "2026-02-23T06:57:32.519703+00:00"
+  },
+  {
+    "emit_ns": 602983536527500,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00018",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00018",
+    "ts": "2026-02-23T06:57:32.519724+00:00"
+  },
+  {
+    "emit_ns": 602983887178600,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00026",
+    "ts": "2026-02-23T06:57:32.870380+00:00"
+  },
+  {
+    "emit_ns": 602983887439900,
+    "event_type": "human.action.received",
+    "metadata": {},
+    "payload": {
+      "action_summary": null,
+      "context": {
+        "flow": "hitl_resume",
+        "source": "phase5"
+      },
+      "created_at": "2026-02-23T06:57:32.870514Z",
+      "if_approved": null,
+      "if_rejected": null,
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "reason": "performance_probe",
+      "request_id": "req-6d9ffea7fee14825b23c42f8f2639b92",
+      "risk_description": null,
+      "timeout_seconds": 3,
+      "user_explanation": null
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:32.870639+00:00"
+  },
+  {
+    "emit_ns": 602983887668100,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00019",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00019",
+    "ts": "2026-02-23T06:57:32.870865+00:00"
+  },
+  {
+    "emit_ns": 602983887698400,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00019",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00019",
+    "ts": "2026-02-23T06:57:32.870895+00:00"
+  },
+  {
+    "emit_ns": 602983887887800,
+    "event_type": "human.feedback.received",
+    "metadata": {},
+    "payload": {
+      "request_id": "req-a024fffd292b4e7fb0ee9ec9d4e4e90e",
+      "response": {
+        "action": "approve",
+        "reason": "phase5-auto-approve",
+        "request_id": "req-a024fffd292b4e7fb0ee9ec9d4e4e90e"
+      }
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:32.871086+00:00"
+  },
+  {
+    "emit_ns": 602984043544300,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00020",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00020",
+    "ts": "2026-02-23T06:57:33.026745+00:00"
+  },
+  {
+    "emit_ns": 602984043580500,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00020",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00020",
+    "ts": "2026-02-23T06:57:33.026776+00:00"
+  },
+  {
+    "emit_ns": 602984043801400,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00021",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00021",
+    "ts": "2026-02-23T06:57:33.026998+00:00"
+  },
+  {
+    "emit_ns": 602984043820500,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00021",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00021",
+    "ts": "2026-02-23T06:57:33.027016+00:00"
+  },
+  {
+    "emit_ns": 602984044007500,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00022",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00022",
+    "ts": "2026-02-23T06:57:33.027204+00:00"
+  },
+  {
+    "emit_ns": 602984044025700,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00022",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00022",
+    "ts": "2026-02-23T06:57:33.027221+00:00"
+  },
+  {
+    "emit_ns": 602984044197800,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00023",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00023",
+    "ts": "2026-02-23T06:57:33.027394+00:00"
+  },
+  {
+    "emit_ns": 602984044215700,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00023",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00023",
+    "ts": "2026-02-23T06:57:33.027411+00:00"
+  },
+  {
+    "emit_ns": 602984409143500,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00028",
+    "ts": "2026-02-23T06:57:33.392346+00:00"
+  },
+  {
+    "emit_ns": 602984409525600,
+    "event_type": "human.action.received",
+    "metadata": {},
+    "payload": {
+      "action_summary": null,
+      "context": {
+        "flow": "hitl_resume",
+        "source": "phase5"
+      },
+      "created_at": "2026-02-23T06:57:33.392535Z",
+      "if_approved": null,
+      "if_rejected": null,
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "reason": "performance_probe",
+      "request_id": "req-837a83831ad64377aea871bd62583c43",
+      "risk_description": null,
+      "timeout_seconds": 3,
+      "user_explanation": null
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:33.392727+00:00"
+  },
+  {
+    "emit_ns": 602984767740700,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00030",
+    "ts": "2026-02-23T06:57:33.750942+00:00"
+  },
+  {
+    "emit_ns": 602985109179300,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00031",
+    "ts": "2026-02-23T06:57:34.092380+00:00"
+  },
+  {
+    "emit_ns": 602985516034300,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00032",
+    "ts": "2026-02-23T06:57:34.499235+00:00"
+  },
+  {
+    "emit_ns": 602985866286100,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00033",
+    "ts": "2026-02-23T06:57:34.849486+00:00"
+  },
+  {
+    "emit_ns": 602985866772500,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00024",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00024",
+    "ts": "2026-02-23T06:57:34.849970+00:00"
+  },
+  {
+    "emit_ns": 602985866800800,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00024",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00024",
+    "ts": "2026-02-23T06:57:34.849997+00:00"
+  },
+  {
+    "emit_ns": 602986220586000,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00034",
+    "ts": "2026-02-23T06:57:35.203787+00:00"
+  },
+  {
+    "emit_ns": 602986356626400,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00026",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00026",
+    "ts": "2026-02-23T06:57:35.339827+00:00"
+  },
+  {
+    "emit_ns": 602986356664500,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00026",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00026",
+    "ts": "2026-02-23T06:57:35.339860+00:00"
+  },
+  {
+    "emit_ns": 602986356946100,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00028",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00028",
+    "ts": "2026-02-23T06:57:35.340145+00:00"
+  },
+  {
+    "emit_ns": 602986356971500,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00028",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00028",
+    "ts": "2026-02-23T06:57:35.340167+00:00"
+  },
+  {
+    "emit_ns": 602986357217200,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00030",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00030",
+    "ts": "2026-02-23T06:57:35.340415+00:00"
+  },
+  {
+    "emit_ns": 602986357240100,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00030",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00030",
+    "ts": "2026-02-23T06:57:35.340437+00:00"
+  },
+  {
+    "emit_ns": 602986357573200,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00031",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00031",
+    "ts": "2026-02-23T06:57:35.340773+00:00"
+  },
+  {
+    "emit_ns": 602986357601200,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00031",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00031",
+    "ts": "2026-02-23T06:57:35.340797+00:00"
+  },
+  {
+    "emit_ns": 602986357833800,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00032",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00032",
+    "ts": "2026-02-23T06:57:35.341031+00:00"
+  },
+  {
+    "emit_ns": 602986357854500,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00032",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00032",
+    "ts": "2026-02-23T06:57:35.341050+00:00"
+  },
+  {
+    "emit_ns": 602986727769800,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00035",
+    "ts": "2026-02-23T06:57:35.710997+00:00"
+  },
+  {
+    "emit_ns": 602986728092700,
+    "event_type": "human.action.received",
+    "metadata": {},
+    "payload": {
+      "action_summary": null,
+      "context": {
+        "flow": "hitl_resume",
+        "source": "phase5"
+      },
+      "created_at": "2026-02-23T06:57:35.711147Z",
+      "if_approved": null,
+      "if_rejected": null,
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "reason": "performance_probe",
+      "request_id": "req-68eca2f32616498eb64b33b7765892be",
+      "risk_description": null,
+      "timeout_seconds": 3,
+      "user_explanation": null
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:35.711291+00:00"
+  },
+  {
+    "emit_ns": 602987087790800,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00037",
+    "ts": "2026-02-23T06:57:36.070992+00:00"
+  },
+  {
+    "emit_ns": 602987442152600,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00038",
+    "ts": "2026-02-23T06:57:36.425354+00:00"
+  },
+  {
+    "emit_ns": 602987442408900,
+    "event_type": "human.action.received",
+    "metadata": {},
+    "payload": {
+      "action_summary": null,
+      "context": {
+        "flow": "hitl_resume",
+        "source": "phase5"
+      },
+      "created_at": "2026-02-23T06:57:36.425485Z",
+      "if_approved": null,
+      "if_rejected": null,
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "reason": "performance_probe",
+      "request_id": "req-b21e14b766a14e6fa77e4417aababf94",
+      "risk_description": null,
+      "timeout_seconds": 3,
+      "user_explanation": null
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:36.425607+00:00"
+  },
+  {
+    "emit_ns": 602987442733100,
+    "event_type": "human.feedback.received",
+    "metadata": {},
+    "payload": {
+      "request_id": "req-f20d0e83367640eeb6373f2ca83a39d3",
+      "response": {
+        "action": "approve",
+        "reason": "phase5-auto-approve",
+        "request_id": "req-f20d0e83367640eeb6373f2ca83a39d3"
+      }
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:36.425931+00:00"
+  },
+  {
+    "emit_ns": 602987442880000,
+    "event_type": "human.feedback.received",
+    "metadata": {},
+    "payload": {
+      "request_id": "req-6d9ffea7fee14825b23c42f8f2639b92",
+      "response": {
+        "action": "approve",
+        "reason": "phase5-auto-approve",
+        "request_id": "req-6d9ffea7fee14825b23c42f8f2639b92"
+      }
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:36.426077+00:00"
+  },
+  {
+    "emit_ns": 602987443098000,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00033",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00033",
+    "ts": "2026-02-23T06:57:36.426295+00:00"
+  },
+  {
+    "emit_ns": 602987443118100,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00033",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00033",
+    "ts": "2026-02-23T06:57:36.426314+00:00"
+  },
+  {
+    "emit_ns": 602987443308500,
+    "event_type": "human.feedback.received",
+    "metadata": {},
+    "payload": {
+      "request_id": "req-837a83831ad64377aea871bd62583c43",
+      "response": {
+        "action": "approve",
+        "reason": "phase5-auto-approve",
+        "request_id": "req-837a83831ad64377aea871bd62583c43"
+      }
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:36.426506+00:00"
+  },
+  {
+    "emit_ns": 602987856604500,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00040",
+    "ts": "2026-02-23T06:57:36.839806+00:00"
+  },
+  {
+    "emit_ns": 602988216091700,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00041",
+    "ts": "2026-02-23T06:57:37.199292+00:00"
+  },
+  {
+    "emit_ns": 602988216347600,
+    "event_type": "human.action.received",
+    "metadata": {},
+    "payload": {
+      "action_summary": null,
+      "context": {
+        "flow": "hitl_resume",
+        "source": "phase5"
+      },
+      "created_at": "2026-02-23T06:57:37.199423Z",
+      "if_approved": null,
+      "if_rejected": null,
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "reason": "performance_probe",
+      "request_id": "req-cbbbe1002a934319bf74556385500953",
+      "risk_description": null,
+      "timeout_seconds": 3,
+      "user_explanation": null
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:37.199546+00:00"
+  },
+  {
+    "emit_ns": 602988216575500,
+    "event_type": "human.action.received",
+    "metadata": {},
+    "payload": {
+      "action_summary": null,
+      "context": {
+        "flow": "hitl_resume",
+        "source": "phase5"
+      },
+      "created_at": "2026-02-23T06:57:37.199678Z",
+      "if_approved": null,
+      "if_rejected": null,
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "reason": "performance_probe",
+      "request_id": "req-c73fecf483334c318faba81e3aa33256",
+      "risk_description": null,
+      "timeout_seconds": 3,
+      "user_explanation": null
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:37.199773+00:00"
+  },
+  {
+    "emit_ns": 602988216794800,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00034",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00034",
+    "ts": "2026-02-23T06:57:37.199992+00:00"
+  },
+  {
+    "emit_ns": 602988216814200,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00034",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00034",
+    "ts": "2026-02-23T06:57:37.200011+00:00"
+  },
+  {
+    "emit_ns": 602988358181100,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00035",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00035",
+    "ts": "2026-02-23T06:57:37.341403+00:00"
+  },
+  {
+    "emit_ns": 602988358248200,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00035",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00035",
+    "ts": "2026-02-23T06:57:37.341446+00:00"
+  },
+  {
+    "emit_ns": 602988358742900,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00037",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00037",
+    "ts": "2026-02-23T06:57:37.341943+00:00"
+  },
+  {
+    "emit_ns": 602988358781600,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00037",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00037",
+    "ts": "2026-02-23T06:57:37.341978+00:00"
+  },
+  {
+    "emit_ns": 602988707629000,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00044",
+    "ts": "2026-02-23T06:57:37.690832+00:00"
+  },
+  {
+    "emit_ns": 602989100149000,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00045",
+    "ts": "2026-02-23T06:57:38.083351+00:00"
+  },
+  {
+    "emit_ns": 602989510078900,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00046",
+    "ts": "2026-02-23T06:57:38.493280+00:00"
+  },
+  {
+    "emit_ns": 602989510663800,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00038",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00038",
+    "ts": "2026-02-23T06:57:38.493863+00:00"
+  },
+  {
+    "emit_ns": 602989510701300,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00038",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00038",
+    "ts": "2026-02-23T06:57:38.493898+00:00"
+  },
+  {
+    "emit_ns": 602989510938300,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00040",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00040",
+    "ts": "2026-02-23T06:57:38.494137+00:00"
+  },
+  {
+    "emit_ns": 602989510992000,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00040",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00040",
+    "ts": "2026-02-23T06:57:38.494190+00:00"
+  },
+  {
+    "emit_ns": 602989511298600,
+    "event_type": "human.feedback.received",
+    "metadata": {},
+    "payload": {
+      "request_id": "req-68eca2f32616498eb64b33b7765892be",
+      "response": {
+        "action": "approve",
+        "reason": "phase5-auto-approve",
+        "request_id": "req-68eca2f32616498eb64b33b7765892be"
+      }
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:38.494497+00:00"
+  },
+  {
+    "emit_ns": 602989511489800,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00041",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00041",
+    "ts": "2026-02-23T06:57:38.494688+00:00"
+  },
+  {
+    "emit_ns": 602989511515500,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00041",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00041",
+    "ts": "2026-02-23T06:57:38.494712+00:00"
+  },
+  {
+    "emit_ns": 602989918056900,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00047",
+    "ts": "2026-02-23T06:57:38.901258+00:00"
+  },
+  {
+    "emit_ns": 602990268849800,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00048",
+    "ts": "2026-02-23T06:57:39.252050+00:00"
+  },
+  {
+    "emit_ns": 602990620064500,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00049",
+    "ts": "2026-02-23T06:57:39.603265+00:00"
+  },
+  {
+    "emit_ns": 602990997666000,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00050",
+    "ts": "2026-02-23T06:57:39.980867+00:00"
+  },
+  {
+    "emit_ns": 602990998032100,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00044",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00044",
+    "ts": "2026-02-23T06:57:39.981230+00:00"
+  },
+  {
+    "emit_ns": 602990998053900,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00044",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00044",
+    "ts": "2026-02-23T06:57:39.981250+00:00"
+  },
+  {
+    "emit_ns": 602991128881000,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00045",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00045",
+    "ts": "2026-02-23T06:57:40.112081+00:00"
+  },
+  {
+    "emit_ns": 602991128914600,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00045",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00045",
+    "ts": "2026-02-23T06:57:40.112111+00:00"
+  },
+  {
+    "emit_ns": 602991478559800,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00051",
+    "ts": "2026-02-23T06:57:40.461761+00:00"
+  },
+  {
+    "emit_ns": 602991478823400,
+    "event_type": "human.action.received",
+    "metadata": {},
+    "payload": {
+      "action_summary": null,
+      "context": {
+        "flow": "hitl_resume",
+        "source": "phase5"
+      },
+      "created_at": "2026-02-23T06:57:40.461899Z",
+      "if_approved": null,
+      "if_rejected": null,
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "reason": "performance_probe",
+      "request_id": "req-8a43a4b1fc3940deab5c3044aa673c49",
+      "risk_description": null,
+      "timeout_seconds": 3,
+      "user_explanation": null
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:40.462022+00:00"
+  },
+  {
+    "emit_ns": 602991479111100,
+    "event_type": "human.feedback.received",
+    "metadata": {},
+    "payload": {
+      "request_id": "req-b21e14b766a14e6fa77e4417aababf94",
+      "response": {
+        "action": "approve",
+        "reason": "phase5-auto-approve",
+        "request_id": "req-b21e14b766a14e6fa77e4417aababf94"
+      }
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:40.462309+00:00"
+  },
+  {
+    "emit_ns": 602991479253400,
+    "event_type": "human.feedback.received",
+    "metadata": {},
+    "payload": {
+      "request_id": "req-cbbbe1002a934319bf74556385500953",
+      "response": {
+        "action": "approve",
+        "reason": "phase5-auto-approve",
+        "request_id": "req-cbbbe1002a934319bf74556385500953"
+      }
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:40.462451+00:00"
+  },
+  {
+    "emit_ns": 602991479386500,
+    "event_type": "human.feedback.received",
+    "metadata": {},
+    "payload": {
+      "request_id": "req-c73fecf483334c318faba81e3aa33256",
+      "response": {
+        "action": "approve",
+        "reason": "phase5-auto-approve",
+        "request_id": "req-c73fecf483334c318faba81e3aa33256"
+      }
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:40.462584+00:00"
+  },
+  {
+    "emit_ns": 602991479537800,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00046",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00046",
+    "ts": "2026-02-23T06:57:40.462735+00:00"
+  },
+  {
+    "emit_ns": 602991479557400,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00046",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00046",
+    "ts": "2026-02-23T06:57:40.462753+00:00"
+  },
+  {
+    "emit_ns": 602991479749800,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00047",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00047",
+    "ts": "2026-02-23T06:57:40.462946+00:00"
+  },
+  {
+    "emit_ns": 602991479768500,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00047",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00047",
+    "ts": "2026-02-23T06:57:40.462964+00:00"
+  },
+  {
+    "emit_ns": 602991479941700,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00048",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00048",
+    "ts": "2026-02-23T06:57:40.463138+00:00"
+  },
+  {
+    "emit_ns": 602991479959100,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00048",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00048",
+    "ts": "2026-02-23T06:57:40.463154+00:00"
+  },
+  {
+    "emit_ns": 602991480123100,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00049",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00049",
+    "ts": "2026-02-23T06:57:40.463320+00:00"
+  },
+  {
+    "emit_ns": 602991480140700,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00049",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00049",
+    "ts": "2026-02-23T06:57:40.463336+00:00"
+  },
+  {
+    "emit_ns": 602991480440300,
+    "event_type": "human.action.received",
+    "metadata": {},
+    "payload": {
+      "action_summary": null,
+      "context": {
+        "flow": "hitl_resume",
+        "source": "phase5"
+      },
+      "created_at": "2026-02-23T06:57:40.463538Z",
+      "if_approved": null,
+      "if_rejected": null,
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "reason": "performance_probe",
+      "request_id": "req-b6995d720a3341aebbeae904039d3d16",
+      "risk_description": null,
+      "timeout_seconds": 3,
+      "user_explanation": null
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:40.463638+00:00"
+  },
+  {
+    "emit_ns": 602991844496500,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00054",
+    "ts": "2026-02-23T06:57:40.827698+00:00"
+  },
+  {
+    "emit_ns": 602992240637200,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00055",
+    "ts": "2026-02-23T06:57:41.223843+00:00"
+  },
+  {
+    "emit_ns": 602992586900000,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00056",
+    "ts": "2026-02-23T06:57:41.570101+00:00"
+  },
+  {
+    "emit_ns": 602992587160900,
+    "event_type": "human.action.received",
+    "metadata": {},
+    "payload": {
+      "action_summary": null,
+      "context": {
+        "flow": "hitl_resume",
+        "source": "phase5"
+      },
+      "created_at": "2026-02-23T06:57:41.570233Z",
+      "if_approved": null,
+      "if_rejected": null,
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "reason": "performance_probe",
+      "request_id": "req-7bc57c3cf59b4f119fb4284a941cb758",
+      "risk_description": null,
+      "timeout_seconds": 3,
+      "user_explanation": null
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:41.570359+00:00"
+  },
+  {
+    "emit_ns": 602992940233900,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00058",
+    "ts": "2026-02-23T06:57:41.923438+00:00"
+  },
+  {
+    "emit_ns": 602993277348800,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00059",
+    "ts": "2026-02-23T06:57:42.260549+00:00"
+  },
+  {
+    "emit_ns": 602993277578600,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00050",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00050",
+    "ts": "2026-02-23T06:57:42.260776+00:00"
+  },
+  {
+    "emit_ns": 602993277600300,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00050",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00050",
+    "ts": "2026-02-23T06:57:42.260796+00:00"
+  },
+  {
+    "emit_ns": 602993618528900,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00060",
+    "ts": "2026-02-23T06:57:42.601730+00:00"
+  },
+  {
+    "emit_ns": 602993618997200,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00051",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00051",
+    "ts": "2026-02-23T06:57:42.602195+00:00"
+  },
+  {
+    "emit_ns": 602993619023200,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00051",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00051",
+    "ts": "2026-02-23T06:57:42.602219+00:00"
+  },
+  {
+    "emit_ns": 602993758628100,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00054",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00054",
+    "ts": "2026-02-23T06:57:42.741828+00:00"
+  },
+  {
+    "emit_ns": 602993758660500,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00054",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00054",
+    "ts": "2026-02-23T06:57:42.741857+00:00"
+  },
+  {
+    "emit_ns": 602993758877400,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00055",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00055",
+    "ts": "2026-02-23T06:57:42.742074+00:00"
+  },
+  {
+    "emit_ns": 602993758897700,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00055",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00055",
+    "ts": "2026-02-23T06:57:42.742093+00:00"
+  },
+  {
+    "emit_ns": 602993759129300,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00056",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00056",
+    "ts": "2026-02-23T06:57:42.742326+00:00"
+  },
+  {
+    "emit_ns": 602993759149800,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00056",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00056",
+    "ts": "2026-02-23T06:57:42.742345+00:00"
+  },
+  {
+    "emit_ns": 602993759323500,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00058",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00058",
+    "ts": "2026-02-23T06:57:42.742520+00:00"
+  },
+  {
+    "emit_ns": 602993759342000,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00058",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00058",
+    "ts": "2026-02-23T06:57:42.742537+00:00"
+  },
+  {
+    "emit_ns": 602994198910000,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00061",
+    "ts": "2026-02-23T06:57:43.182112+00:00"
+  },
+  {
+    "emit_ns": 602994584481700,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00062",
+    "ts": "2026-02-23T06:57:43.567683+00:00"
+  },
+  {
+    "emit_ns": 602994979030600,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00063",
+    "ts": "2026-02-23T06:57:43.962232+00:00"
+  },
+  {
+    "emit_ns": 602995470126200,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00064",
+    "ts": "2026-02-23T06:57:44.453328+00:00"
+  },
+  {
+    "emit_ns": 602995936772100,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00065",
+    "ts": "2026-02-23T06:57:44.919976+00:00"
+  },
+  {
+    "emit_ns": 602995937176700,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00059",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00059",
+    "ts": "2026-02-23T06:57:44.920375+00:00"
+  },
+  {
+    "emit_ns": 602995937200100,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00059",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00059",
+    "ts": "2026-02-23T06:57:44.920396+00:00"
+  },
+  {
+    "emit_ns": 602996450126100,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00066",
+    "ts": "2026-02-23T06:57:45.433327+00:00"
+  },
+  {
+    "emit_ns": 602996450422200,
+    "event_type": "human.feedback.received",
+    "metadata": {},
+    "payload": {
+      "request_id": "req-8a43a4b1fc3940deab5c3044aa673c49",
+      "response": {
+        "action": "approve",
+        "reason": "phase5-auto-approve",
+        "request_id": "req-8a43a4b1fc3940deab5c3044aa673c49"
+      }
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:45.433623+00:00"
+  },
+  {
+    "emit_ns": 602996450601100,
+    "event_type": "human.feedback.received",
+    "metadata": {},
+    "payload": {
+      "request_id": "req-b6995d720a3341aebbeae904039d3d16",
+      "response": {
+        "action": "approve",
+        "reason": "phase5-auto-approve",
+        "request_id": "req-b6995d720a3341aebbeae904039d3d16"
+      }
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:45.433800+00:00"
+  },
+  {
+    "emit_ns": 602996894754000,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00067",
+    "ts": "2026-02-23T06:57:45.877955+00:00"
+  },
+  {
+    "emit_ns": 602997273374400,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00068",
+    "ts": "2026-02-23T06:57:46.256577+00:00"
+  },
+  {
+    "emit_ns": 602997273729900,
+    "event_type": "human.feedback.received",
+    "metadata": {},
+    "payload": {
+      "request_id": "req-7bc57c3cf59b4f119fb4284a941cb758",
+      "response": {
+        "action": "approve",
+        "reason": "phase5-auto-approve",
+        "request_id": "req-7bc57c3cf59b4f119fb4284a941cb758"
+      }
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:46.256931+00:00"
+  },
+  {
+    "emit_ns": 602997274142600,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00060",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00060",
+    "ts": "2026-02-23T06:57:46.257344+00:00"
+  },
+  {
+    "emit_ns": 602997274177200,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00060",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00060",
+    "ts": "2026-02-23T06:57:46.257374+00:00"
+  },
+  {
+    "emit_ns": 602997403692400,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00061",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00061",
+    "ts": "2026-02-23T06:57:46.386893+00:00"
+  },
+  {
+    "emit_ns": 602997403729000,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00061",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00061",
+    "ts": "2026-02-23T06:57:46.386925+00:00"
+  },
+  {
+    "emit_ns": 602997404063400,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00062",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00062",
+    "ts": "2026-02-23T06:57:46.387262+00:00"
+  },
+  {
+    "emit_ns": 602997404093400,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00062",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00062",
+    "ts": "2026-02-23T06:57:46.387290+00:00"
+  },
+  {
+    "emit_ns": 602997404658700,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00063",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00063",
+    "ts": "2026-02-23T06:57:46.387859+00:00"
+  },
+  {
+    "emit_ns": 602997404690600,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00063",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00063",
+    "ts": "2026-02-23T06:57:46.387887+00:00"
+  },
+  {
+    "emit_ns": 602997404949000,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00064",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00064",
+    "ts": "2026-02-23T06:57:46.388147+00:00"
+  },
+  {
+    "emit_ns": 602997404972800,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00064",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00064",
+    "ts": "2026-02-23T06:57:46.388168+00:00"
+  },
+  {
+    "emit_ns": 602997797459600,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00069",
+    "ts": "2026-02-23T06:57:46.780662+00:00"
+  },
+  {
+    "emit_ns": 602998169063200,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00070",
+    "ts": "2026-02-23T06:57:47.152264+00:00"
+  },
+  {
+    "emit_ns": 602998579945500,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00071",
+    "ts": "2026-02-23T06:57:47.563147+00:00"
+  },
+  {
+    "emit_ns": 602998981278000,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00072",
+    "ts": "2026-02-23T06:57:47.964479+00:00"
+  },
+  {
+    "emit_ns": 602999372212900,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00073",
+    "ts": "2026-02-23T06:57:48.355414+00:00"
+  },
+  {
+    "emit_ns": 602999372709200,
+    "event_type": "human.action.received",
+    "metadata": {},
+    "payload": {
+      "action_summary": null,
+      "context": {
+        "flow": "hitl_resume",
+        "source": "phase5"
+      },
+      "created_at": "2026-02-23T06:57:48.355549Z",
+      "if_approved": null,
+      "if_rejected": null,
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "reason": "performance_probe",
+      "request_id": "req-047ad1eec9664b6ca20fbc0480e29e52",
+      "risk_description": null,
+      "timeout_seconds": 3,
+      "user_explanation": null
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:48.355913+00:00"
+  },
+  {
+    "emit_ns": 602999373059600,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00065",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00065",
+    "ts": "2026-02-23T06:57:48.356259+00:00"
+  },
+  {
+    "emit_ns": 602999373087700,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00065",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00065",
+    "ts": "2026-02-23T06:57:48.356284+00:00"
+  },
+  {
+    "emit_ns": 602999780830200,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00075",
+    "ts": "2026-02-23T06:57:48.764031+00:00"
+  },
+  {
+    "emit_ns": 602999781070300,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00066",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00066",
+    "ts": "2026-02-23T06:57:48.764268+00:00"
+  },
+  {
+    "emit_ns": 602999781092600,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00066",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00066",
+    "ts": "2026-02-23T06:57:48.764289+00:00"
+  },
+  {
+    "emit_ns": 602999781284700,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00067",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00067",
+    "ts": "2026-02-23T06:57:48.764481+00:00"
+  },
+  {
+    "emit_ns": 602999781304200,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00067",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00067",
+    "ts": "2026-02-23T06:57:48.764500+00:00"
+  },
+  {
+    "emit_ns": 602999781478600,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00068",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00068",
+    "ts": "2026-02-23T06:57:48.764675+00:00"
+  },
+  {
+    "emit_ns": 602999781496500,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00068",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00068",
+    "ts": "2026-02-23T06:57:48.764692+00:00"
+  },
+  {
+    "emit_ns": 603000160513200,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00076",
+    "ts": "2026-02-23T06:57:49.143715+00:00"
+  },
+  {
+    "emit_ns": 603000160803800,
+    "event_type": "human.action.received",
+    "metadata": {},
+    "payload": {
+      "action_summary": null,
+      "context": {
+        "flow": "hitl_resume",
+        "source": "phase5"
+      },
+      "created_at": "2026-02-23T06:57:49.143867Z",
+      "if_approved": null,
+      "if_rejected": null,
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "reason": "performance_probe",
+      "request_id": "req-3232f16af92946e49ee57017e6569c8b",
+      "risk_description": null,
+      "timeout_seconds": 3,
+      "user_explanation": null
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:49.144003+00:00"
+  },
+  {
+    "emit_ns": 603000525921100,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00078",
+    "ts": "2026-02-23T06:57:49.509122+00:00"
+  },
+  {
+    "emit_ns": 603000841705600,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00069",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00069",
+    "ts": "2026-02-23T06:57:49.824907+00:00"
+  },
+  {
+    "emit_ns": 603000841820400,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00069",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00069",
+    "ts": "2026-02-23T06:57:49.825020+00:00"
+  },
+  {
+    "emit_ns": 603000842113100,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00070",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00070",
+    "ts": "2026-02-23T06:57:49.825311+00:00"
+  },
+  {
+    "emit_ns": 603000842134200,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00070",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00070",
+    "ts": "2026-02-23T06:57:49.825330+00:00"
+  },
+  {
+    "emit_ns": 603000842368800,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00071",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00071",
+    "ts": "2026-02-23T06:57:49.825566+00:00"
+  },
+  {
+    "emit_ns": 603000842390200,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00071",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00071",
+    "ts": "2026-02-23T06:57:49.825586+00:00"
+  },
+  {
+    "emit_ns": 603000842598200,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00072",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00072",
+    "ts": "2026-02-23T06:57:49.825796+00:00"
+  },
+  {
+    "emit_ns": 603000842618700,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00072",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00072",
+    "ts": "2026-02-23T06:57:49.825814+00:00"
+  },
+  {
+    "emit_ns": 603001232228000,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00079",
+    "ts": "2026-02-23T06:57:50.215429+00:00"
+  },
+  {
+    "emit_ns": 603001605375900,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00080",
+    "ts": "2026-02-23T06:57:50.588577+00:00"
+  },
+  {
+    "emit_ns": 603001977005000,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00081",
+    "ts": "2026-02-23T06:57:50.960206+00:00"
+  },
+  {
+    "emit_ns": 603001977269700,
+    "event_type": "human.action.received",
+    "metadata": {},
+    "payload": {
+      "action_summary": null,
+      "context": {
+        "flow": "hitl_resume",
+        "source": "phase5"
+      },
+      "created_at": "2026-02-23T06:57:50.960340Z",
+      "if_approved": null,
+      "if_rejected": null,
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "reason": "performance_probe",
+      "request_id": "req-d960ac5033184b7bbac00428907e182c",
+      "risk_description": null,
+      "timeout_seconds": 3,
+      "user_explanation": null
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:50.960468+00:00"
+  },
+  {
+    "emit_ns": 603001977614200,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00073",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00073",
+    "ts": "2026-02-23T06:57:50.960811+00:00"
+  },
+  {
+    "emit_ns": 603001977634300,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00073",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00073",
+    "ts": "2026-02-23T06:57:50.960830+00:00"
+  },
+  {
+    "emit_ns": 603002349579000,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00083",
+    "ts": "2026-02-23T06:57:51.332780+00:00"
+  },
+  {
+    "emit_ns": 603002349850800,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00075",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00075",
+    "ts": "2026-02-23T06:57:51.333048+00:00"
+  },
+  {
+    "emit_ns": 603002349875400,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00075",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00075",
+    "ts": "2026-02-23T06:57:51.333071+00:00"
+  },
+  {
+    "emit_ns": 603002350193300,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00076",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00076",
+    "ts": "2026-02-23T06:57:51.333391+00:00"
+  },
+  {
+    "emit_ns": 603002350219000,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00076",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00076",
+    "ts": "2026-02-23T06:57:51.333415+00:00"
+  },
+  {
+    "emit_ns": 603002350432300,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00078",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00078",
+    "ts": "2026-02-23T06:57:51.333629+00:00"
+  },
+  {
+    "emit_ns": 603002350453100,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00078",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00078",
+    "ts": "2026-02-23T06:57:51.333649+00:00"
+  },
+  {
+    "emit_ns": 603002721891600,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00084",
+    "ts": "2026-02-23T06:57:51.705092+00:00"
+  },
+  {
+    "emit_ns": 603003120533400,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00085",
+    "ts": "2026-02-23T06:57:52.103734+00:00"
+  },
+  {
+    "emit_ns": 603003484357100,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00086",
+    "ts": "2026-02-23T06:57:52.467566+00:00"
+  },
+  {
+    "emit_ns": 603003484669000,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00079",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00079",
+    "ts": "2026-02-23T06:57:52.467866+00:00"
+  },
+  {
+    "emit_ns": 603003484690300,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00079",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00079",
+    "ts": "2026-02-23T06:57:52.467886+00:00"
+  },
+  {
+    "emit_ns": 603003624889500,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00080",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00080",
+    "ts": "2026-02-23T06:57:52.608091+00:00"
+  },
+  {
+    "emit_ns": 603003624929300,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00080",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00080",
+    "ts": "2026-02-23T06:57:52.608126+00:00"
+  },
+  {
+    "emit_ns": 603003989587100,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00087",
+    "ts": "2026-02-23T06:57:52.972791+00:00"
+  },
+  {
+    "emit_ns": 603004391432900,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00088",
+    "ts": "2026-02-23T06:57:53.374636+00:00"
+  },
+  {
+    "emit_ns": 603004391848200,
+    "event_type": "human.feedback.received",
+    "metadata": {},
+    "payload": {
+      "request_id": "req-047ad1eec9664b6ca20fbc0480e29e52",
+      "response": {
+        "action": "approve",
+        "reason": "phase5-auto-approve",
+        "request_id": "req-047ad1eec9664b6ca20fbc0480e29e52"
+      }
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:53.375050+00:00"
+  },
+  {
+    "emit_ns": 603004392332500,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00081",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00081",
+    "ts": "2026-02-23T06:57:53.375532+00:00"
+  },
+  {
+    "emit_ns": 603004392364100,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00081",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00081",
+    "ts": "2026-02-23T06:57:53.375560+00:00"
+  },
+  {
+    "emit_ns": 603004761443000,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00089",
+    "ts": "2026-02-23T06:57:53.744647+00:00"
+  },
+  {
+    "emit_ns": 603005168714000,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00090",
+    "ts": "2026-02-23T06:57:54.152054+00:00"
+  },
+  {
+    "emit_ns": 603005169886700,
+    "event_type": "human.feedback.received",
+    "metadata": {},
+    "payload": {
+      "request_id": "req-3232f16af92946e49ee57017e6569c8b",
+      "response": {
+        "action": "approve",
+        "reason": "phase5-auto-approve",
+        "request_id": "req-3232f16af92946e49ee57017e6569c8b"
+      }
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:54.153089+00:00"
+  },
+  {
+    "emit_ns": 603005170548000,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00083",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00083",
+    "ts": "2026-02-23T06:57:54.153749+00:00"
+  },
+  {
+    "emit_ns": 603005170614500,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00083",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00083",
+    "ts": "2026-02-23T06:57:54.153813+00:00"
+  },
+  {
+    "emit_ns": 603005170889200,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00084",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00084",
+    "ts": "2026-02-23T06:57:54.154087+00:00"
+  },
+  {
+    "emit_ns": 603005170922900,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00084",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00084",
+    "ts": "2026-02-23T06:57:54.154119+00:00"
+  },
+  {
+    "emit_ns": 603005171154000,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00085",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00085",
+    "ts": "2026-02-23T06:57:54.154351+00:00"
+  },
+  {
+    "emit_ns": 603005171175800,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00085",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00085",
+    "ts": "2026-02-23T06:57:54.154372+00:00"
+  },
+  {
+    "emit_ns": 603005593477600,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00091",
+    "ts": "2026-02-23T06:57:54.576678+00:00"
+  },
+  {
+    "emit_ns": 603005964142400,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00092",
+    "ts": "2026-02-23T06:57:54.947344+00:00"
+  },
+  {
+    "emit_ns": 603006342726900,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00093",
+    "ts": "2026-02-23T06:57:55.325928+00:00"
+  },
+  {
+    "emit_ns": 603006748227500,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00094",
+    "ts": "2026-02-23T06:57:55.731429+00:00"
+  },
+  {
+    "emit_ns": 603006748481700,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00086",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00086",
+    "ts": "2026-02-23T06:57:55.731680+00:00"
+  },
+  {
+    "emit_ns": 603006748505700,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00086",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00086",
+    "ts": "2026-02-23T06:57:55.731702+00:00"
+  },
+  {
+    "emit_ns": 603006748723900,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00087",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00087",
+    "ts": "2026-02-23T06:57:55.731922+00:00"
+  },
+  {
+    "emit_ns": 603006748745800,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00087",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00087",
+    "ts": "2026-02-23T06:57:55.731942+00:00"
+  },
+  {
+    "emit_ns": 603007303154400,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00095",
+    "ts": "2026-02-23T06:57:56.286355+00:00"
+  },
+  {
+    "emit_ns": 603007677192000,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00096",
+    "ts": "2026-02-23T06:57:56.660395+00:00"
+  },
+  {
+    "emit_ns": 603007677426700,
+    "event_type": "human.feedback.received",
+    "metadata": {},
+    "payload": {
+      "request_id": "req-d960ac5033184b7bbac00428907e182c",
+      "response": {
+        "action": "approve",
+        "reason": "phase5-auto-approve",
+        "request_id": "req-d960ac5033184b7bbac00428907e182c"
+      }
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:56.660625+00:00"
+  },
+  {
+    "emit_ns": 603007677607700,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00088",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00088",
+    "ts": "2026-02-23T06:57:56.660805+00:00"
+  },
+  {
+    "emit_ns": 603007677628100,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00088",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00088",
+    "ts": "2026-02-23T06:57:56.660824+00:00"
+  },
+  {
+    "emit_ns": 603007677832400,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00089",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00089",
+    "ts": "2026-02-23T06:57:56.661029+00:00"
+  },
+  {
+    "emit_ns": 603007677862200,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00089",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00089",
+    "ts": "2026-02-23T06:57:56.661058+00:00"
+  },
+  {
+    "emit_ns": 603008047875900,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00097",
+    "ts": "2026-02-23T06:57:57.031079+00:00"
+  },
+  {
+    "emit_ns": 603008048197900,
+    "event_type": "human.action.received",
+    "metadata": {},
+    "payload": {
+      "action_summary": null,
+      "context": {
+        "flow": "hitl_resume",
+        "source": "phase5"
+      },
+      "created_at": "2026-02-23T06:57:57.031250Z",
+      "if_approved": null,
+      "if_rejected": null,
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "reason": "performance_probe",
+      "request_id": "req-d91dbf5344f04280a9101e2e0cf91a14",
+      "risk_description": null,
+      "timeout_seconds": 3,
+      "user_explanation": null
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:57:57.031397+00:00"
+  },
+  {
+    "emit_ns": 603008414078200,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00099",
+    "ts": "2026-02-23T06:57:57.397291+00:00"
+  },
+  {
+    "emit_ns": 603008414331800,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00090",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00090",
+    "ts": "2026-02-23T06:57:57.397530+00:00"
+  },
+  {
+    "emit_ns": 603008414355400,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00090",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00090",
+    "ts": "2026-02-23T06:57:57.397551+00:00"
+  },
+  {
+    "emit_ns": 603008414562700,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00091",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00091",
+    "ts": "2026-02-23T06:57:57.397760+00:00"
+  },
+  {
+    "emit_ns": 603008414582900,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00091",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00091",
+    "ts": "2026-02-23T06:57:57.397778+00:00"
+  },
+  {
+    "emit_ns": 603008414775100,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00092",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00092",
+    "ts": "2026-02-23T06:57:57.397972+00:00"
+  },
+  {
+    "emit_ns": 603008414797100,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00092",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00092",
+    "ts": "2026-02-23T06:57:57.397993+00:00"
+  },
+  {
+    "emit_ns": 603008415009900,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00093",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00093",
+    "ts": "2026-02-23T06:57:57.398207+00:00"
+  },
+  {
+    "emit_ns": 603008415029000,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00093",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00093",
+    "ts": "2026-02-23T06:57:57.398224+00:00"
+  },
+  {
+    "emit_ns": 603008415216000,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00094",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00094",
+    "ts": "2026-02-23T06:57:57.398413+00:00"
+  },
+  {
+    "emit_ns": 603008415234400,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00094",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00094",
+    "ts": "2026-02-23T06:57:57.398430+00:00"
+  },
+  {
+    "emit_ns": 603008804380200,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00100",
+    "ts": "2026-02-23T06:57:57.787582+00:00"
+  },
+  {
+    "emit_ns": 603009259457200,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00101",
+    "ts": "2026-02-23T06:57:58.242703+00:00"
+  },
+  {
+    "emit_ns": 603009677408200,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00102",
+    "ts": "2026-02-23T06:57:58.660609+00:00"
+  },
+  {
+    "emit_ns": 603010057984500,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00103",
+    "ts": "2026-02-23T06:57:59.041187+00:00"
+  },
+  {
+    "emit_ns": 603010417631900,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00104",
+    "ts": "2026-02-23T06:57:59.400832+00:00"
+  },
+  {
+    "emit_ns": 603010563141000,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00095",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00095",
+    "ts": "2026-02-23T06:57:59.546341+00:00"
+  },
+  {
+    "emit_ns": 603010563173900,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00095",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00095",
+    "ts": "2026-02-23T06:57:59.546370+00:00"
+  },
+  {
+    "emit_ns": 603010959939000,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00105",
+    "ts": "2026-02-23T06:57:59.943142+00:00"
+  },
+  {
+    "emit_ns": 603010960253500,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00096",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00096",
+    "ts": "2026-02-23T06:57:59.943453+00:00"
+  },
+  {
+    "emit_ns": 603010960280000,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00096",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00096",
+    "ts": "2026-02-23T06:57:59.943476+00:00"
+  },
+  {
+    "emit_ns": 603010960965900,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00097",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00097",
+    "ts": "2026-02-23T06:57:59.944165+00:00"
+  },
+  {
+    "emit_ns": 603010960994100,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00097",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00097",
+    "ts": "2026-02-23T06:57:59.944190+00:00"
+  },
+  {
+    "emit_ns": 603011335810100,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00106",
+    "ts": "2026-02-23T06:58:00.319011+00:00"
+  },
+  {
+    "emit_ns": 603011336144600,
+    "event_type": "human.action.received",
+    "metadata": {},
+    "payload": {
+      "action_summary": null,
+      "context": {
+        "flow": "hitl_resume",
+        "source": "phase5"
+      },
+      "created_at": "2026-02-23T06:58:00.319153Z",
+      "if_approved": null,
+      "if_rejected": null,
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "reason": "performance_probe",
+      "request_id": "req-0ba1b674098b4e3ab0866fbcdec3c484",
+      "risk_description": null,
+      "timeout_seconds": 3,
+      "user_explanation": null
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:58:00.319346+00:00"
+  },
+  {
+    "emit_ns": 603011336483900,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00099",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00099",
+    "ts": "2026-02-23T06:58:00.319681+00:00"
+  },
+  {
+    "emit_ns": 603011336505000,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00099",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00099",
+    "ts": "2026-02-23T06:58:00.319701+00:00"
+  },
+  {
+    "emit_ns": 603011336709600,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00100",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00100",
+    "ts": "2026-02-23T06:58:00.319907+00:00"
+  },
+  {
+    "emit_ns": 603011336728900,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00100",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00100",
+    "ts": "2026-02-23T06:58:00.319924+00:00"
+  },
+  {
+    "emit_ns": 603011336909800,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00101",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00101",
+    "ts": "2026-02-23T06:58:00.320106+00:00"
+  },
+  {
+    "emit_ns": 603011336928500,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00101",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00101",
+    "ts": "2026-02-23T06:58:00.320124+00:00"
+  },
+  {
+    "emit_ns": 603011337105400,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00102",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00102",
+    "ts": "2026-02-23T06:58:00.320302+00:00"
+  },
+  {
+    "emit_ns": 603011337123400,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00102",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00102",
+    "ts": "2026-02-23T06:58:00.320319+00:00"
+  },
+  {
+    "emit_ns": 603011337293600,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00103",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00103",
+    "ts": "2026-02-23T06:58:00.320490+00:00"
+  },
+  {
+    "emit_ns": 603011337310800,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00103",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00103",
+    "ts": "2026-02-23T06:58:00.320506+00:00"
+  },
+  {
+    "emit_ns": 603011337478900,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00104",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00104",
+    "ts": "2026-02-23T06:58:00.320675+00:00"
+  },
+  {
+    "emit_ns": 603011337496400,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00104",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00104",
+    "ts": "2026-02-23T06:58:00.320692+00:00"
+  },
+  {
+    "emit_ns": 603011749038500,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00108",
+    "ts": "2026-02-23T06:58:00.732241+00:00"
+  },
+  {
+    "emit_ns": 603012145590700,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00109",
+    "ts": "2026-02-23T06:58:01.128792+00:00"
+  },
+  {
+    "emit_ns": 603012501909500,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00110",
+    "ts": "2026-02-23T06:58:01.485110+00:00"
+  },
+  {
+    "emit_ns": 603012869815600,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00111",
+    "ts": "2026-02-23T06:58:01.853017+00:00"
+  },
+  {
+    "emit_ns": 603013233973500,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00112",
+    "ts": "2026-02-23T06:58:02.217175+00:00"
+  },
+  {
+    "emit_ns": 603013620252100,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00113",
+    "ts": "2026-02-23T06:58:02.603453+00:00"
+  },
+  {
+    "emit_ns": 603013620591900,
+    "event_type": "human.feedback.received",
+    "metadata": {},
+    "payload": {
+      "request_id": "req-d91dbf5344f04280a9101e2e0cf91a14",
+      "response": {
+        "action": "approve",
+        "reason": "phase5-auto-approve",
+        "request_id": "req-d91dbf5344f04280a9101e2e0cf91a14"
+      }
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:58:02.603790+00:00"
+  },
+  {
+    "emit_ns": 603013767052000,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00105",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00105",
+    "ts": "2026-02-23T06:58:02.750272+00:00"
+  },
+  {
+    "emit_ns": 603013767114900,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00105",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00105",
+    "ts": "2026-02-23T06:58:02.750311+00:00"
+  },
+  {
+    "emit_ns": 603014136842400,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00114",
+    "ts": "2026-02-23T06:58:03.120043+00:00"
+  },
+  {
+    "emit_ns": 603014544447700,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00115",
+    "ts": "2026-02-23T06:58:03.527648+00:00"
+  },
+  {
+    "emit_ns": 603014544858700,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00106",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00106",
+    "ts": "2026-02-23T06:58:03.528057+00:00"
+  },
+  {
+    "emit_ns": 603014544883400,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00106",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00106",
+    "ts": "2026-02-23T06:58:03.528079+00:00"
+  },
+  {
+    "emit_ns": 603014545150900,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00108",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00108",
+    "ts": "2026-02-23T06:58:03.528348+00:00"
+  },
+  {
+    "emit_ns": 603014545175100,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00108",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00108",
+    "ts": "2026-02-23T06:58:03.528371+00:00"
+  },
+  {
+    "emit_ns": 603014545374400,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00109",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00109",
+    "ts": "2026-02-23T06:58:03.528571+00:00"
+  },
+  {
+    "emit_ns": 603014545393100,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00109",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00109",
+    "ts": "2026-02-23T06:58:03.528589+00:00"
+  },
+  {
+    "emit_ns": 603014545577400,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00110",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00110",
+    "ts": "2026-02-23T06:58:03.528774+00:00"
+  },
+  {
+    "emit_ns": 603014545595500,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00110",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00110",
+    "ts": "2026-02-23T06:58:03.528791+00:00"
+  },
+  {
+    "emit_ns": 603014545771500,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00111",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00111",
+    "ts": "2026-02-23T06:58:03.528968+00:00"
+  },
+  {
+    "emit_ns": 603014545789400,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00111",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00111",
+    "ts": "2026-02-23T06:58:03.528985+00:00"
+  },
+  {
+    "emit_ns": 603014545976600,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00112",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00112",
+    "ts": "2026-02-23T06:58:03.529173+00:00"
+  },
+  {
+    "emit_ns": 603014545995100,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00112",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00112",
+    "ts": "2026-02-23T06:58:03.529190+00:00"
+  },
+  {
+    "emit_ns": 603014928404000,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00116",
+    "ts": "2026-02-23T06:58:03.911605+00:00"
+  },
+  {
+    "emit_ns": 603015289734900,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00117",
+    "ts": "2026-02-23T06:58:04.272938+00:00"
+  },
+  {
+    "emit_ns": 603015660933100,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00118",
+    "ts": "2026-02-23T06:58:04.644164+00:00"
+  },
+  {
+    "emit_ns": 603016103465600,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00119",
+    "ts": "2026-02-23T06:58:05.086667+00:00"
+  },
+  {
+    "emit_ns": 603016493972300,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00120",
+    "ts": "2026-02-23T06:58:05.477174+00:00"
+  },
+  {
+    "emit_ns": 603016494220800,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00113",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00113",
+    "ts": "2026-02-23T06:58:05.477419+00:00"
+  },
+  {
+    "emit_ns": 603016494244100,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00113",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00113",
+    "ts": "2026-02-23T06:58:05.477440+00:00"
+  },
+  {
+    "emit_ns": 603016494574400,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00114",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00114",
+    "ts": "2026-02-23T06:58:05.477771+00:00"
+  },
+  {
+    "emit_ns": 603016494597300,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00114",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00114",
+    "ts": "2026-02-23T06:58:05.477793+00:00"
+  },
+  {
+    "emit_ns": 603016641636300,
+    "event_type": "human.feedback.received",
+    "metadata": {},
+    "payload": {
+      "request_id": "req-0ba1b674098b4e3ab0866fbcdec3c484",
+      "response": {
+        "action": "approve",
+        "reason": "phase5-auto-approve",
+        "request_id": "req-0ba1b674098b4e3ab0866fbcdec3c484"
+      }
+    },
+    "run_id": "",
+    "ts": "2026-02-23T06:58:05.624840+00:00"
+  },
+  {
+    "emit_ns": 603016642059500,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00115",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00115",
+    "ts": "2026-02-23T06:58:05.625259+00:00"
+  },
+  {
+    "emit_ns": 603016642090400,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00115",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00115",
+    "ts": "2026-02-23T06:58:05.625287+00:00"
+  },
+  {
+    "emit_ns": 603016642341100,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00116",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00116",
+    "ts": "2026-02-23T06:58:05.625539+00:00"
+  },
+  {
+    "emit_ns": 603016642363300,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00116",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00116",
+    "ts": "2026-02-23T06:58:05.625559+00:00"
+  },
+  {
+    "emit_ns": 603016642579300,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00117",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00117",
+    "ts": "2026-02-23T06:58:05.625776+00:00"
+  },
+  {
+    "emit_ns": 603016642600300,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00117",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00117",
+    "ts": "2026-02-23T06:58:05.625796+00:00"
+  },
+  {
+    "emit_ns": 603016642823000,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00118",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00118",
+    "ts": "2026-02-23T06:58:05.626022+00:00"
+  },
+  {
+    "emit_ns": 603016642855000,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00118",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00118",
+    "ts": "2026-02-23T06:58:05.626051+00:00"
+  },
+  {
+    "emit_ns": 603016643236100,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00119",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00119",
+    "ts": "2026-02-23T06:58:05.626434+00:00"
+  },
+  {
+    "emit_ns": 603016643262800,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00119",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00119",
+    "ts": "2026-02-23T06:58:05.626459+00:00"
+  },
+  {
+    "emit_ns": 603016704167600,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00120",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00120",
+    "ts": "2026-02-23T06:58:05.687368+00:00"
+  },
+  {
+    "emit_ns": 603016704205800,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "run-10-final4-20260223-respond_only-00120",
+      "status": "completed"
+    },
+    "run_id": "run-10-final4-20260223-respond_only-00120",
+    "ts": "2026-02-23T06:58:05.687402+00:00"
+  }
+]

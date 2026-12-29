@@ -1,0 +1,12 @@
+Docs/AGENTS_LEDGER.md
+src/aria/core/brain/state.py
+src/aria/core/brain/nodes/executor.py
+src/aria/core/brain/nodes/planner.py
+src/aria/core/brain/world_memory.py
+src/aria/core/brain/world_model.py
+src/aria/core/brain/predictive_planner.py
+tests/unit/core/brain/test_executor_hardening.py
+tests/unit/core/brain/test_world_model_phase47.py
+tests/unit/core/brain/test_planner_world_model_phase47.py
+tests/unit/core/hand/test_contracts_world_model_phase47.py
+docs/Persian/phases/reports/phase-47-world-model-integration.md

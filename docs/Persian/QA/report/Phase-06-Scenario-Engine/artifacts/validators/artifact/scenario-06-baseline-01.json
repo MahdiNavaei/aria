@@ -1,0 +1,13 @@
+{
+  "details": {
+    "observed_files": [
+      "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-06/baseline-01/runtime_output/teacher_judge_audit.json"
+    ],
+    "required_files": [
+      "runtime_output/teacher_judge_audit.json"
+    ]
+  },
+  "failures": [],
+  "name": "artifact",
+  "passed": true
+}

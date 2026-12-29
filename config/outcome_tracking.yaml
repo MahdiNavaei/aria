@@ -1,0 +1,53 @@
+outcome_tracking:
+  enabled: true
+
+  # Storage
+  storage_path: data/outcomes
+
+  # State transitions
+  no_reply_after_days: 30
+
+  # Email parsing
+  email:
+    enabled: false
+    check_interval_hours: 6
+    imap_server: "imap.gmail.com"
+    imap_port: 993
+    address: ""
+    password: ""
+    check_folder: "INBOX"
+    interview_keywords:
+      - "schedule a call"
+      - "phone screen"
+      - "interview"
+      - "speak with you"
+      - "meet the team"
+      - "next steps"
+    rejection_keywords:
+      - "unfortunately"
+      - "not moving forward"
+      - "decided to pursue"
+      - "other candidates"
+      - "not a fit"
+      - "position has been filled"
+
+  # Calendar integration
+  calendar:
+    enabled: false
+    check_interval_hours: 1
+    interview_keywords:
+      - "interview"
+      - "call"
+      - "meeting"
+
+  # Calibration
+  calibration:
+    min_samples: 50
+    target_interview_rate: 0.30
+    analysis_window_days: 90
+
+  # Reports
+  reports:
+    weekly_enabled: true
+    monthly_enabled: true
+    output_path: data/outcomes/reports

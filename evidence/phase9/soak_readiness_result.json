@@ -1,0 +1,16 @@
+{
+  "pass": true,
+  "errors": [],
+  "checks": [
+    {
+      "name": "required_files",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "name": "soak_snapshot_keys",
+      "pass": true,
+      "missing_keys": []
+    }
+  ]
+}

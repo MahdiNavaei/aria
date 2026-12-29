@@ -1,0 +1,15 @@
+{
+  "skills": [],
+  "summary": {
+    "candidate_skill_id": "skill_unknown_contract_demo",
+    "contract_verification_status": "unknown_contract",
+    "enabled": true,
+    "engine_version": "phase52.skill_library_engine.v1",
+    "summary_schema_version": "phase52.summary.v1",
+    "synthesis_applied": false,
+    "synthesis_block_reason": "unknown_contract",
+    "unknown_capabilities": [
+      "api.unknown"
+    ]
+  }
+}

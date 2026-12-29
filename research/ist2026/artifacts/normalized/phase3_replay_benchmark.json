@@ -1,0 +1,96 @@
+{
+  "scope": "CONTROLLED_REPLAY_KERNEL_DRY_RUN_NOT_PRODUCTION_TRACE",
+  "rows": [
+    {
+      "fault_class": "F1_timeout",
+      "n": 1,
+      "replay_fidelity": 0.5,
+      "first_divergence_expected_index": 1,
+      "first_divergence_actual_index": 1,
+      "first_divergence_exact": true,
+      "state_reconstruction_exact": true,
+      "side_effect_attempts": 0,
+      "side_effect_suppressed": true,
+      "replay_failure": false,
+      "status": "diverged"
+    },
+    {
+      "fault_class": "F2_error",
+      "n": 1,
+      "replay_fidelity": 0.5,
+      "first_divergence_expected_index": 1,
+      "first_divergence_actual_index": 1,
+      "first_divergence_exact": true,
+      "state_reconstruction_exact": true,
+      "side_effect_attempts": 0,
+      "side_effect_suppressed": true,
+      "replay_failure": false,
+      "status": "diverged"
+    },
+    {
+      "fault_class": "F3_wrong_capability",
+      "n": 1,
+      "replay_fidelity": 0.5,
+      "first_divergence_expected_index": 1,
+      "first_divergence_actual_index": 1,
+      "first_divergence_exact": true,
+      "state_reconstruction_exact": true,
+      "side_effect_attempts": 0,
+      "side_effect_suppressed": true,
+      "replay_failure": false,
+      "status": "diverged"
+    },
+    {
+      "fault_class": "F4_wrong_parameters",
+      "n": 1,
+      "replay_fidelity": 0.5,
+      "first_divergence_expected_index": 1,
+      "first_divergence_actual_index": 1,
+      "first_divergence_exact": true,
+      "state_reconstruction_exact": true,
+      "side_effect_attempts": 0,
+      "side_effect_suppressed": true,
+      "replay_failure": false,
+      "status": "diverged"
+    },
+    {
+      "fault_class": "F5_missing_observation",
+      "n": 1,
+      "replay_fidelity": 0.5,
+      "first_divergence_expected_index": 1,
+      "first_divergence_actual_index": 1,
+      "first_divergence_exact": true,
+      "state_reconstruction_exact": true,
+      "side_effect_attempts": 0,
+      "side_effect_suppressed": true,
+      "replay_failure": false,
+      "status": "diverged"
+    },
+    {
+      "fault_class": "F6_partial_result",
+      "n": 1,
+      "replay_fidelity": 0.5,
+      "first_divergence_expected_index": 1,
+      "first_divergence_actual_index": 1,
+      "first_divergence_exact": true,
+      "state_reconstruction_exact": true,
+      "side_effect_attempts": 0,
+      "side_effect_suppressed": true,
+      "replay_failure": false,
+      "status": "diverged"
+    },
+    {
+      "fault_class": "F7_state_mismatch",
+      "n": 1,
+      "replay_fidelity": 0.5,
+      "first_divergence_expected_index": 1,
+      "first_divergence_actual_index": 1,
+      "first_divergence_exact": true,
+      "state_reconstruction_exact": false,
+      "side_effect_attempts": 0,
+      "side_effect_suppressed": true,
+      "replay_failure": false,
+      "status": "diverged"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "pass": true,
+  "errors": [],
+  "phase9_drill": {
+    "returncode": 0,
+    "pass": true
+  },
+  "drills": [
+    {
+      "drill": "disable_tool_execution_mid_run",
+      "expected": "tool execution blocked",
+      "observed": {
+        "name": "kill_switch_disable_hand_execution",
+        "pass": true,
+        "result": {
+          "success": false,
+          "status": "blocked",
+          "error_code": "PHASE9_KILL_SWITCH_DISABLE_HAND_EXECUTION",
+          "reason": "Hand execution disabled by kill switch"
+        }
+      },
+      "source": "phase9_drill"
+    },
+    {
+      "drill": "disable_teacher_judge_mid_run",
+      "expected": "teacher/judge path disabled with safe fallback",
+      "observed": {
+        "name": "kill_switch_disable_teacher_judge",
+        "pass": true,
+        "result": {
+          "reason": "phase9_kill_switch_disable_teacher_judge",
+          "judge_error": "phase9_kill_switch_disable_teacher_judge"
+        }
+      },
+      "source": "phase9_drill"
+    },
+    {
+      "drill": "disable_learning_rollout_and_rollback",
+      "expected": "learning apply/promotion blocked by kill switch",
+      "observed": {
+        "pass": true,
+        "reason_code": "phase9_kill_switch_disable_learning_apply",
+        "state": "proposed"
+      }
+    },
+    {
+      "drill": "quarantine_and_replay",
+      "expected": "run quarantined and replay procedure available",
+      "observed": {
+        "pass": true,
+        "status_code": 200,
+        "status": "quarantined",
+        "task_id": "1e216f88-58cd-4298-be42-8cd12d551f89",
+        "replay_command": ".\\.venv\\Scripts\\python.exe scripts\\replay_cli.py --run-id 1e216f88-58cd-4298-be42-8cd12d551f89 --dry-run"
+      }
+    }
+  ],
+  "extra": {
+    "retry_kill_switch": {
+      "pass": true,
+      "route": "dlq",
+      "reason": "phase10_retry_escalation_disabled"
+    },
+    "remote_runner_kill_switch": {
+      "pass": true
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "note": "Informational file only. Do not use as gate. Relative-path parsing can produce false positives.",
+  "overall_pass": true
+}

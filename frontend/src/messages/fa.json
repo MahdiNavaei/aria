@@ -1,0 +1,204 @@
+{
+  "nav": {
+    "dashboard": "داشبورد",
+    "tasks": "نمای تسک",
+    "hitl": "مرکز تصمیم",
+    "jobs": "شغل‌ها",
+    "analytics": "تحلیل‌ها",
+    "artifacts": "آثار یادگیری",
+    "inspector": "بازرس",
+    "settings": "تنظیمات"
+  },
+  "dashboard": {
+    "title": "داشبورد",
+    "subtitle": "نمای کلی سیستم در یک نگاه",
+    "no_active_tasks_title": "هیچ تسک فعالی وجود ندارد",
+    "no_active_tasks_hint": "برای شروع یک هدف جدید بسازید. ARIA برنامه‌ریزی، اجرا و یادگیری انجام می‌دهد.",
+    "no_active_task": "تسک فعالی وجود ندارد. یک هدف جدید شروع کنید.",
+    "start_task": "شروع تسک جدید",
+    "tasks_today": "تسک‌های امروز",
+    "hitl_interventions": "مداخلات انسانی",
+    "jobs_applied": "درخواست‌های ارسال‌شده",
+    "pending_hitl": "{count} تصمیم معلق",
+    "go_to_hitl": "رفتن به مرکز تصمیم"
+  },
+  "task": {
+    "title": "نمای تسک",
+    "subtitle": "نظارت و کنترل تسک در حال اجرا",
+    "no_active_task": "هیچ تسک فعالی وجود ندارد",
+    "no_active_task_hint": "یک تسک را از داشبورد شروع کنید یا هدف را وارد کنید.",
+    "agent_reasoning": "استدلال عامل",
+    "goal_placeholder": "هدف خود را وارد کنید",
+    "execution_domain": "دامنه اجرا",
+    "voice_input": "ورودی صوتی",
+    "stop_recording": "توقف ضبط",
+    "voice_not_supported": "ورودی صوتی در این مرورگر پشتیبانی نمی‌شود.",
+    "no_audio_captured": "صدایی ضبط نشد.",
+    "voice_transcription_failed": "تبدیل گفتار به متن ناموفق بود",
+    "microphone_access_failed": "دسترسی به میکروفون ممکن نشد",
+    "domain": {
+      "auto": "خودکار",
+      "job_apply": "کاریابی",
+      "cursor": "کرسر",
+      "desktop": "دسکتاپ",
+      "generic": "عمومی"
+    },
+    "start": "شروع",
+    "start_failed": "شروع تسک ناموفق بود",
+    "pause": "توقف",
+    "pause_failed": "توقف تسک ناموفق بود",
+    "resume": "ادامه",
+    "resume_failed": "ادامه تسک ناموفق بود",
+    "stop": "توقف کامل",
+    "stop_failed": "توقف تسک ناموفق بود",
+    "stop_confirm_title": "توقف تسک؟",
+    "stop_confirm_message": "آیا مطمئن هستید؟ پیشرفت ذخیره می‌شود.",
+    "cancel": "لغو",
+    "status": {
+      "idle": "بیکار",
+      "running": "در حال اجرا",
+      "paused": "متوقف",
+      "completed": "تکمیل شده",
+      "failed": "ناموفق",
+      "blocked": "منتظر تصمیم انسان"
+    }
+  },
+  "hitl": {
+    "title": "مرکز تصمیم‌گیری",
+    "subtitle": "تصمیمات انسانی در حلقه",
+    "no_pending_title": "هیچ تصمیم معلقی وجود ندارد",
+    "no_pending": "تصمیم معلقی وجود ندارد. عامل به صورت خودمختار کار می‌کند.",
+    "decision_required": "نیاز به تصمیم انسانی",
+    "decision": "تصمیم",
+    "action": "اقدام",
+    "what_action": "چه اتفاقی می‌افتد",
+    "why_approval": "چرا تأیید لازم است",
+    "if_approved": "در صورت تأیید",
+    "if_rejected": "در صورت رد",
+    "time_remaining": "زمان باقی‌مانده",
+    "rejection_reason": "دلیل رد (اختیاری)...",
+    "pending": "معلق",
+    "timeout": "مهلت",
+    "risk_levels": {
+      "low": "کم",
+      "medium": "متوسط",
+      "high": "زیاد"
+    },
+    "reasons": {
+      "timeout": "اتمام زمان",
+      "risk": "ریسک",
+      "policy_block": "مسدود شده توسط سیاست",
+      "unsafe_action": "اقدام ناایمن",
+      "requires_human_approval": "نیازمند تأیید انسان",
+      "sensitive_action": "اقدام حساس"
+    },
+    "actions": {
+      "done": "انجام شد",
+      "skip": "رد شو",
+      "abort": "لغو",
+      "retry": "تلاش مجدد"
+    }
+  },
+  "jobs": {
+    "title": "شغل‌ها",
+    "subtitle": "مدیریت و ردیابی درخواست‌های شغلی",
+    "search_platforms": "جستجوی شغل در پلتفرم‌ها",
+    "add_url": "لینک شغل را بچسبانید...",
+    "add_job": "افزودن شغل",
+    "search_action": "جستجو",
+    "location": "موقعیت",
+    "search_found": "{count} شغل در {sites} پیدا شد",
+    "multi_platforms": "چندین پلتفرم",
+    "error_load": "بارگذاری شغل‌ها ناموفق بود",
+    "error_extract": "استخراج شغل از لینک ناموفق بود. لینک را بررسی کنید.",
+    "search": "جستجوی شغل...",
+    "no_jobs": "شغلی یافت نشد",
+    "no_jobs_hint": "لینک شغل را اضافه کنید"
+  },
+  "analytics": {
+    "title": "تحلیل‌ها",
+    "subtitle": "متریک‌های عملکرد و پیشرفت یادگیری",
+    "skills_learned": "مهارت‌های یادگرفته",
+    "policies_active": "سیاست‌های فعال",
+    "success_rate": "نرخ موفقیت",
+    "applications": "درخواست‌ها",
+    "applications_over_time": "درخواست‌ها در طول زمان",
+    "learning_progress": "پیشرفت یادگیری",
+    "no_data": "داده‌ای برای این دوره موجود نیست",
+    "error_load": "بارگذاری داده‌های تحلیلی ناموفق بود"
+  },
+  "artifacts": {
+    "title": "آثار و یادگیری",
+    "subtitle": "مهارت‌ها، سیاست‌ها و رفتارهای یادگرفته",
+    "no_artifacts": "هنوز آثاری وجود ندارد",
+    "no_artifacts_hint": "ARIA با تکمیل تسک‌ها یاد می‌گیرد",
+    "promote": "ارتقا",
+    "rollback": "بازگشت",
+    "type": {
+      "skill": "مهارت",
+      "policy": "سیاست",
+      "rule": "قانون"
+    },
+    "tier": {
+      "stable": "پایدار",
+      "experimental": "آزمایشی"
+    },
+    "error_load": "بارگذاری آثار ناموفق بود"
+  },
+  "inspector": {
+    "title": "بازرس چرا نه؟",
+    "subtitle": "درک آنچه ARIA انجام نداد و چرا",
+    "info": "این صفحه اکشن‌هایی را نشان می‌دهد که ARIA در نظر گرفت اما اجرا نکرد. این شفافیت به ایجاد اعتماد کمک می‌کند.",
+    "reason": "دلیل",
+    "constraint": "محدودیت",
+    "suggestion": "پیشنهاد",
+    "trace_placeholder": "شناسه تریس را وارد کنید...",
+    "inspect": "بررسی"
+  },
+  "settings": {
+    "title": "تنظیمات",
+    "subtitle": "پیکربندی ترجیحات ARIA",
+    "general": "عمومی",
+    "automation": "اتوماسیون",
+    "trust": "اعتماد و ایمنی",
+    "data": "داده‌ها",
+    "advanced": "پیشرفته",
+    "language": "زبان",
+    "theme": "تم",
+    "notifications": "اعلان‌ها",
+    "save": "ذخیره تنظیمات"
+  },
+  "common": {
+    "loading": "در حال بارگذاری...",
+    "error": "خطایی رخ داد",
+    "retry": "تلاش مجدد",
+    "connected": "متصل",
+    "disconnected": "قطع شده",
+    "connecting": "در حال اتصال...",
+    "from_last_period": "نسبت به دوره قبل",
+    "type": "نوع",
+    "model": "مدل",
+    "updated": "به‌روزرسانی"
+  },
+  "confidence": {
+    "reliable": "قابل اطمینان",
+    "caution": "احتیاط",
+    "uncertain": "نامطمئن",
+    "disabled": "غیرفعال"
+  },
+  "activity": {
+    "title": "گزارش فعالیت",
+    "search": "جستجو...",
+    "empty": "هنوز رویدادی نیست"
+  },
+  "system": {
+    "health": "سلامت سیستم",
+    "missing_models": "مدل‌های موجود نیست",
+    "qlora_queue": "صف QLoRA",
+    "pending": "در انتظار",
+    "running": "در حال اجرا"
+  },
+  "time": {
+    "just_now": "همین حالا"
+  }
+}

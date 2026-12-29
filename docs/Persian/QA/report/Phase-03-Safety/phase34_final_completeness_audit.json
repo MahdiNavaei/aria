@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-02-23T01:38:41.6810400+03:30",
+  "phase3_dir_exists": true,
+  "phase4_dir_exists": true,
+  "phase3_missing_reports": [],
+  "phase4_missing_reports": [],
+  "phase3_overall_pass": true,
+  "phase4_determinism_pass": true,
+  "overall_pass": true
+}

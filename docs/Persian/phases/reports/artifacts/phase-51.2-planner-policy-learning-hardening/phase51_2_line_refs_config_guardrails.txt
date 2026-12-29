@@ -1,0 +1,72 @@
+# config hardening
+
+21:class PolicyLearningThresholds(BaseModel):
+37:class PolicyLearningConfig(BaseModel):
+42:    rollout_mode: Literal[
+48:    diagnostics_mode: Literal["compact", "verbose"] = "compact"
+49:    strict_mode: bool = False
+63:    def config_fingerprint(self) -> str:
+69:def _normalize_rollout_mode(raw: dict[str, Any]) -> str:
+70:    explicit = str(raw.get("rollout_mode") or "").strip().lower()
+90:def _sanitize_thresholds_dict(thresholds: dict[str, Any] | None) -> dict[str, Any]:
+132:def load_policy_learning_config(
+162:    raw["rollout_mode"] = _normalize_rollout_mode(raw)
+163:    if raw["rollout_mode"] == "disabled":
+168:    diagnostics_mode = str(raw.get("diagnostics_mode") or "compact").strip().lower()
+169:    raw["diagnostics_mode"] = diagnostics_mode if diagnostics_mode in {"compact", "verbose"} else "compact"
+171:    thresholds = _sanitize_thresholds_dict(raw.get("thresholds"))
+181:    if bool(raw.get("strict_mode")) and not enabled_sources:
+182:        raw["rollout_mode"] = "advisory_only"
+189:        cfg = PolicyLearningConfig(enabled=False, mode="disabled", rollout_mode="disabled")
+
+# engine guardrails
+67:    def _effective_rollout_mode(self) -> str:
+81:    def _rollout_allows_planner_learning(self) -> bool:
+82:        return bool(self.config.enabled) and self._effective_rollout_mode() in {
+88:    def _rollout_allows_planner_weight_overrides(self) -> bool:
+89:        return bool(self.config.enabled) and self._effective_rollout_mode() in {
+94:    def _rollout_allows_executor_feedback_loop(self) -> bool:
+95:        return bool(self.config.enabled) and self._effective_rollout_mode() == "planner_and_executor_feedback_loop"
+103:            "rollout_mode": self._effective_rollout_mode(),
+119:            "td_update": {"update_applied": False, "guardrail_decision": "disabled", "freeze_reason": reason},
+126:        verbose = self._redact_and_truncate_summary(
+133:        compact = self._redact_and_truncate_summary(
+148:        return self._redact_and_truncate_summary(
+161:        out["rollout_mode"] = str(self._effective_rollout_mode())
+305:    def _redact_and_truncate_summary(
+431:            if "size_budget_hard_cap" not in metrics["truncated_fields"]:
+432:                metrics["truncated_fields"] = list(metrics["truncated_fields"]) + ["size_budget_hard_cap"]
+470:                    "truncated_fields": ["size_budget_hard_cap"],
+488:                            "truncated_fields": ["size_budget_hard_cap"],
+557:        if not self._rollout_allows_planner_learning():
+620:        updated_state, td_diag = self._update_policy_weights(
+632:        if not self._rollout_allows_planner_weight_overrides():
+637:                "guardrail_decision": "rollout_mode_no_planner_weight_override",
+638:                "freeze_reason": "rollout_mode_no_planner_weight_override",
+646:                if self._rollout_allows_planner_weight_overrides()
+719:        updated_state, td_diag = self._update_policy_weights(
+742:                if self._rollout_allows_planner_weight_overrides()
+1224:    def _update_policy_weights(
+1248:        freeze_reason: str | None = None
+1249:        guardrail_decision = "update_allowed"
+1256:            freeze_reason = "low_confidence_high_divergence_guard"
+1257:            guardrail_decision = "freeze"
+1263:            freeze_reason = freeze_reason or "strict_mode_signal_integrity_guard"
+1264:            guardrail_decision = "freeze"
+1291:        max_delta = float(self.config.thresholds.max_weight_delta_per_update)
+1312:        cumulative_budget = float(self.config.thresholds.max_cumulative_delta_budget_per_cycle)
+1324:            guardrail_decision = "scaled_to_cumulative_delta_budget"
+1338:                "freeze_reason": freeze_reason,
+1339:                "guardrail_decision": guardrail_decision,
+1344:                "max_weight_delta_per_update": round(max_delta, 6),
+1345:                "max_cumulative_delta_budget_per_cycle": round(cumulative_budget, 6),
+1360:            "guardrail_decision": guardrail_decision,
+1370:            "max_weight_delta_per_update": round(max_delta, 6),
+1372:            "max_cumulative_delta_budget_per_cycle": round(cumulative_budget, 6),
+1378:            "freeze_reason": freeze_reason,
+1392:            "guardrails": {"safe_bias_active": False, "freeze_update": False, "freeze_reason": None, "divergence_risk": 0.0},
+1608:        if not self._rollout_allows_executor_feedback_loop():
+1614:                "guardrail_decision": "rollout_mode_no_executor_feedback_loop",
+1615:                "freeze_reason": "rollout_mode_no_executor_feedback_loop",
+1650:        updated_state, td_diag = self._update_policy_weights(
+1669:                if self._rollout_allows_planner_weight_overrides()

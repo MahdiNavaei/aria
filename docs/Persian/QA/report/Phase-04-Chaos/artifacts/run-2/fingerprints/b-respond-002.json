@@ -1,0 +1,28 @@
+{
+  "assertions": {
+    "duplicate_execution": false,
+    "missing_terminal_emit": false,
+    "orphan_decision": false,
+    "stuck": false
+  },
+  "fingerprint_hash": "3a0818a0c16138cff16a8c5c3a48da502a533a4f98f41b4abddfb60db2cdad9b",
+  "idempotency_keys": [
+    "b-respond-002"
+  ],
+  "ordered_kafka_events": [],
+  "ordered_state_transitions": [
+    "submitted",
+    "running",
+    "completed"
+  ],
+  "ordered_ws_events": [
+    "session.started",
+    "assistant.message",
+    "session.ended"
+  ],
+  "run_id": "b-respond-002",
+  "scenario": "B_20_concurrent_mixed",
+  "terminal_reason": "completed",
+  "terminal_state": "completed",
+  "tool_invocation_ids": []
+}

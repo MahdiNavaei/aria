@@ -1,0 +1,54 @@
+{
+  "pass": true,
+  "errors": [],
+  "checks": [
+    {
+      "name": "permission_simulator",
+      "pass": true,
+      "status": 200,
+      "body": {
+        "integration_id": "mcp",
+        "state": "revoked",
+        "reason_code": "phase10_simulated_revoked",
+        "missing_scopes": [
+          "mcp:read"
+        ],
+        "granted_scopes": [],
+        "reauth_required": true,
+        "updated_at": "2026-02-28T04:17:20.662960+00:00",
+        "why_this_permission": {}
+      }
+    },
+    {
+      "name": "perf_lab",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "name": "golden_path_health_badge",
+      "pass": true,
+      "status": 200,
+      "body": {
+        "generated_at": "2026-02-28T04:17:20.686467+00:00",
+        "status": "green",
+        "golden_path_e2e_pass": true,
+        "time_to_value_seconds": 240,
+        "targets": {
+          "time_to_value_seconds": 300,
+          "lcp_seconds": 2.5,
+          "inp_ms": 200,
+          "cls": 0.1
+        },
+        "measured": {
+          "lcp_seconds": 2.3,
+          "inp_ms": 170.0,
+          "cls": 0.07
+        },
+        "evidence_refs": {
+          "e2e": "evidence\\phase9\\e2e_gate_result.json",
+          "perf_baseline": "observability\\perf\\baseline_perf_snapshot.json"
+        }
+      }
+    }
+  ]
+}

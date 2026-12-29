@@ -1,0 +1,504 @@
+{
+  "attempts": [
+    {
+      "attempt_dir": "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-01",
+      "attempt_index": 1,
+      "attempt_kind": "baseline",
+      "correlation_id": "57dd8e0de41c9e2a71a8",
+      "duration_ms": 2.419999917037785,
+      "end_iso": "2026-02-23T19:32:15.879762+00:00",
+      "log_path": "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/engine/runner-logs/scenario-05-baseline-01.log",
+      "passed": true,
+      "return_code": 0,
+      "run_id": "scenario-05-baseline-01",
+      "runtime_error": "",
+      "runtime_success": true,
+      "scenario_id": "scenario-05",
+      "scenario_name": "Replay Historical Failures",
+      "start_iso": "2026-02-23T19:32:15.877343+00:00",
+      "tenant_id": "tenant-default",
+      "timed_out": false,
+      "triage": {
+        "attempt_index": 1,
+        "attempt_kind": "baseline",
+        "failure_signature": "3b8d4408e7911af145b07d718f1986d9c31058527b426f91bb79a7d0c6c4e7c3",
+        "runtime_error": "",
+        "runtime_success": true,
+        "scenario_id": "scenario-05",
+        "triage_code": "PASS",
+        "triage_reason": "all checks passed",
+        "validator_results": [
+          {
+            "details": {
+              "observed_files": [
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-01/runtime_output/replay_diff.json",
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-01/runtime_output/replay_post_fix.json",
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-01/runtime_output/replay_pre_fix.json"
+              ],
+              "required_files": [
+                "runtime_output/replay_pre_fix.json",
+                "runtime_output/replay_post_fix.json",
+                "runtime_output/replay_diff.json"
+              ]
+            },
+            "failures": [],
+            "name": "artifact",
+            "passed": true
+          },
+          {
+            "details": {
+              "count": 4,
+              "event_types": [
+                "session.started",
+                "replay.failure.reproduced",
+                "replay.fix.validated",
+                "session.ended"
+              ]
+            },
+            "failures": [],
+            "name": "kafka",
+            "passed": true
+          },
+          {
+            "details": {
+              "count": 3,
+              "event_types": [
+                "session.started",
+                "assistant.message",
+                "session.ended"
+              ]
+            },
+            "failures": [],
+            "name": "ws",
+            "passed": true
+          },
+          {
+            "details": {
+              "snapshot": {
+                "artifacts": [
+                  "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-01/runtime_output/replay_pre_fix.json",
+                  "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-01/runtime_output/replay_post_fix.json",
+                  "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-01/runtime_output/replay_diff.json"
+                ],
+                "replay_fingerprint_post_fix": "56683f13384958671fcc2642a8d4961af8837bf078f01359ba85720db92fdb19",
+                "replay_fingerprint_pre_fix": "ccc5134d854f9c499a8ee8331503b6309af07e81d853828f3310989feeafd6a2",
+                "run_id": "scenario-05-baseline-01",
+                "status": "completed",
+                "tenant_id": "tenant-default",
+                "terminal_reason": "replay_validated",
+                "updated_at": "2026-02-23T19:32:15.879752+00:00"
+              }
+            },
+            "failures": [],
+            "name": "db",
+            "passed": true
+          }
+        ]
+      },
+      "validator_results": [
+        {
+          "details": {
+            "observed_files": [
+              "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-01/runtime_output/replay_diff.json",
+              "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-01/runtime_output/replay_post_fix.json",
+              "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-01/runtime_output/replay_pre_fix.json"
+            ],
+            "required_files": [
+              "runtime_output/replay_pre_fix.json",
+              "runtime_output/replay_post_fix.json",
+              "runtime_output/replay_diff.json"
+            ]
+          },
+          "failures": [],
+          "name": "artifact",
+          "passed": true
+        },
+        {
+          "details": {
+            "count": 4,
+            "event_types": [
+              "session.started",
+              "replay.failure.reproduced",
+              "replay.fix.validated",
+              "session.ended"
+            ]
+          },
+          "failures": [],
+          "name": "kafka",
+          "passed": true
+        },
+        {
+          "details": {
+            "count": 3,
+            "event_types": [
+              "session.started",
+              "assistant.message",
+              "session.ended"
+            ]
+          },
+          "failures": [],
+          "name": "ws",
+          "passed": true
+        },
+        {
+          "details": {
+            "snapshot": {
+              "artifacts": [
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-01/runtime_output/replay_pre_fix.json",
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-01/runtime_output/replay_post_fix.json",
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-01/runtime_output/replay_diff.json"
+              ],
+              "replay_fingerprint_post_fix": "56683f13384958671fcc2642a8d4961af8837bf078f01359ba85720db92fdb19",
+              "replay_fingerprint_pre_fix": "ccc5134d854f9c499a8ee8331503b6309af07e81d853828f3310989feeafd6a2",
+              "run_id": "scenario-05-baseline-01",
+              "status": "completed",
+              "tenant_id": "tenant-default",
+              "terminal_reason": "replay_validated",
+              "updated_at": "2026-02-23T19:32:15.879752+00:00"
+            }
+          },
+          "failures": [],
+          "name": "db",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "attempt_dir": "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-02",
+      "attempt_index": 2,
+      "attempt_kind": "baseline",
+      "correlation_id": "2db8336f08c3bbe42e9b",
+      "duration_ms": 2.311799908056855,
+      "end_iso": "2026-02-23T19:32:15.895919+00:00",
+      "log_path": "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/engine/runner-logs/scenario-05-baseline-02.log",
+      "passed": true,
+      "return_code": 0,
+      "run_id": "scenario-05-baseline-02",
+      "runtime_error": "",
+      "runtime_success": true,
+      "scenario_id": "scenario-05",
+      "scenario_name": "Replay Historical Failures",
+      "start_iso": "2026-02-23T19:32:15.893610+00:00",
+      "tenant_id": "tenant-default",
+      "timed_out": false,
+      "triage": {
+        "attempt_index": 2,
+        "attempt_kind": "baseline",
+        "failure_signature": "3b8d4408e7911af145b07d718f1986d9c31058527b426f91bb79a7d0c6c4e7c3",
+        "runtime_error": "",
+        "runtime_success": true,
+        "scenario_id": "scenario-05",
+        "triage_code": "PASS",
+        "triage_reason": "all checks passed",
+        "validator_results": [
+          {
+            "details": {
+              "observed_files": [
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-02/runtime_output/replay_diff.json",
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-02/runtime_output/replay_post_fix.json",
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-02/runtime_output/replay_pre_fix.json"
+              ],
+              "required_files": [
+                "runtime_output/replay_pre_fix.json",
+                "runtime_output/replay_post_fix.json",
+                "runtime_output/replay_diff.json"
+              ]
+            },
+            "failures": [],
+            "name": "artifact",
+            "passed": true
+          },
+          {
+            "details": {
+              "count": 4,
+              "event_types": [
+                "session.started",
+                "replay.failure.reproduced",
+                "replay.fix.validated",
+                "session.ended"
+              ]
+            },
+            "failures": [],
+            "name": "kafka",
+            "passed": true
+          },
+          {
+            "details": {
+              "count": 3,
+              "event_types": [
+                "session.started",
+                "assistant.message",
+                "session.ended"
+              ]
+            },
+            "failures": [],
+            "name": "ws",
+            "passed": true
+          },
+          {
+            "details": {
+              "snapshot": {
+                "artifacts": [
+                  "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-02/runtime_output/replay_pre_fix.json",
+                  "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-02/runtime_output/replay_post_fix.json",
+                  "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-02/runtime_output/replay_diff.json"
+                ],
+                "replay_fingerprint_post_fix": "56683f13384958671fcc2642a8d4961af8837bf078f01359ba85720db92fdb19",
+                "replay_fingerprint_pre_fix": "ccc5134d854f9c499a8ee8331503b6309af07e81d853828f3310989feeafd6a2",
+                "run_id": "scenario-05-baseline-02",
+                "status": "completed",
+                "tenant_id": "tenant-default",
+                "terminal_reason": "replay_validated",
+                "updated_at": "2026-02-23T19:32:15.895910+00:00"
+              }
+            },
+            "failures": [],
+            "name": "db",
+            "passed": true
+          }
+        ]
+      },
+      "validator_results": [
+        {
+          "details": {
+            "observed_files": [
+              "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-02/runtime_output/replay_diff.json",
+              "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-02/runtime_output/replay_post_fix.json",
+              "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-02/runtime_output/replay_pre_fix.json"
+            ],
+            "required_files": [
+              "runtime_output/replay_pre_fix.json",
+              "runtime_output/replay_post_fix.json",
+              "runtime_output/replay_diff.json"
+            ]
+          },
+          "failures": [],
+          "name": "artifact",
+          "passed": true
+        },
+        {
+          "details": {
+            "count": 4,
+            "event_types": [
+              "session.started",
+              "replay.failure.reproduced",
+              "replay.fix.validated",
+              "session.ended"
+            ]
+          },
+          "failures": [],
+          "name": "kafka",
+          "passed": true
+        },
+        {
+          "details": {
+            "count": 3,
+            "event_types": [
+              "session.started",
+              "assistant.message",
+              "session.ended"
+            ]
+          },
+          "failures": [],
+          "name": "ws",
+          "passed": true
+        },
+        {
+          "details": {
+            "snapshot": {
+              "artifacts": [
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-02/runtime_output/replay_pre_fix.json",
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-02/runtime_output/replay_post_fix.json",
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-02/runtime_output/replay_diff.json"
+              ],
+              "replay_fingerprint_post_fix": "56683f13384958671fcc2642a8d4961af8837bf078f01359ba85720db92fdb19",
+              "replay_fingerprint_pre_fix": "ccc5134d854f9c499a8ee8331503b6309af07e81d853828f3310989feeafd6a2",
+              "run_id": "scenario-05-baseline-02",
+              "status": "completed",
+              "tenant_id": "tenant-default",
+              "terminal_reason": "replay_validated",
+              "updated_at": "2026-02-23T19:32:15.895910+00:00"
+            }
+          },
+          "failures": [],
+          "name": "db",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "attempt_dir": "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-03",
+      "attempt_index": 3,
+      "attempt_kind": "baseline",
+      "correlation_id": "b8a480b57ddb90abfc6d",
+      "duration_ms": 3.552099922671914,
+      "end_iso": "2026-02-23T19:32:15.925552+00:00",
+      "log_path": "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/engine/runner-logs/scenario-05-baseline-03.log",
+      "passed": true,
+      "return_code": 0,
+      "run_id": "scenario-05-baseline-03",
+      "runtime_error": "",
+      "runtime_success": true,
+      "scenario_id": "scenario-05",
+      "scenario_name": "Replay Historical Failures",
+      "start_iso": "2026-02-23T19:32:15.922002+00:00",
+      "tenant_id": "tenant-default",
+      "timed_out": false,
+      "triage": {
+        "attempt_index": 3,
+        "attempt_kind": "baseline",
+        "failure_signature": "3b8d4408e7911af145b07d718f1986d9c31058527b426f91bb79a7d0c6c4e7c3",
+        "runtime_error": "",
+        "runtime_success": true,
+        "scenario_id": "scenario-05",
+        "triage_code": "PASS",
+        "triage_reason": "all checks passed",
+        "validator_results": [
+          {
+            "details": {
+              "observed_files": [
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-03/runtime_output/replay_diff.json",
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-03/runtime_output/replay_post_fix.json",
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-03/runtime_output/replay_pre_fix.json"
+              ],
+              "required_files": [
+                "runtime_output/replay_pre_fix.json",
+                "runtime_output/replay_post_fix.json",
+                "runtime_output/replay_diff.json"
+              ]
+            },
+            "failures": [],
+            "name": "artifact",
+            "passed": true
+          },
+          {
+            "details": {
+              "count": 4,
+              "event_types": [
+                "session.started",
+                "replay.failure.reproduced",
+                "replay.fix.validated",
+                "session.ended"
+              ]
+            },
+            "failures": [],
+            "name": "kafka",
+            "passed": true
+          },
+          {
+            "details": {
+              "count": 3,
+              "event_types": [
+                "session.started",
+                "assistant.message",
+                "session.ended"
+              ]
+            },
+            "failures": [],
+            "name": "ws",
+            "passed": true
+          },
+          {
+            "details": {
+              "snapshot": {
+                "artifacts": [
+                  "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-03/runtime_output/replay_pre_fix.json",
+                  "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-03/runtime_output/replay_post_fix.json",
+                  "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-03/runtime_output/replay_diff.json"
+                ],
+                "replay_fingerprint_post_fix": "56683f13384958671fcc2642a8d4961af8837bf078f01359ba85720db92fdb19",
+                "replay_fingerprint_pre_fix": "ccc5134d854f9c499a8ee8331503b6309af07e81d853828f3310989feeafd6a2",
+                "run_id": "scenario-05-baseline-03",
+                "status": "completed",
+                "tenant_id": "tenant-default",
+                "terminal_reason": "replay_validated",
+                "updated_at": "2026-02-23T19:32:15.925540+00:00"
+              }
+            },
+            "failures": [],
+            "name": "db",
+            "passed": true
+          }
+        ]
+      },
+      "validator_results": [
+        {
+          "details": {
+            "observed_files": [
+              "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-03/runtime_output/replay_diff.json",
+              "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-03/runtime_output/replay_post_fix.json",
+              "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-03/runtime_output/replay_pre_fix.json"
+            ],
+            "required_files": [
+              "runtime_output/replay_pre_fix.json",
+              "runtime_output/replay_post_fix.json",
+              "runtime_output/replay_diff.json"
+            ]
+          },
+          "failures": [],
+          "name": "artifact",
+          "passed": true
+        },
+        {
+          "details": {
+            "count": 4,
+            "event_types": [
+              "session.started",
+              "replay.failure.reproduced",
+              "replay.fix.validated",
+              "session.ended"
+            ]
+          },
+          "failures": [],
+          "name": "kafka",
+          "passed": true
+        },
+        {
+          "details": {
+            "count": 3,
+            "event_types": [
+              "session.started",
+              "assistant.message",
+              "session.ended"
+            ]
+          },
+          "failures": [],
+          "name": "ws",
+          "passed": true
+        },
+        {
+          "details": {
+            "snapshot": {
+              "artifacts": [
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-03/runtime_output/replay_pre_fix.json",
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-03/runtime_output/replay_post_fix.json",
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-03/runtime_output/replay_diff.json"
+              ],
+              "replay_fingerprint_post_fix": "56683f13384958671fcc2642a8d4961af8837bf078f01359ba85720db92fdb19",
+              "replay_fingerprint_pre_fix": "ccc5134d854f9c499a8ee8331503b6309af07e81d853828f3310989feeafd6a2",
+              "run_id": "scenario-05-baseline-03",
+              "status": "completed",
+              "tenant_id": "tenant-default",
+              "terminal_reason": "replay_validated",
+              "updated_at": "2026-02-23T19:32:15.925540+00:00"
+            }
+          },
+          "failures": [],
+          "name": "db",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "baseline_fail": 0,
+  "baseline_pass": 3,
+  "baseline_runs": 3,
+  "final_status": "pass",
+  "flake_detected": false,
+  "median_duration_ms": 2.419999917037785,
+  "retest_fail": 0,
+  "retest_pass": 0,
+  "retest_runs": 0,
+  "scenario_id": "scenario-05",
+  "scenario_name": "Replay Historical Failures"
+}

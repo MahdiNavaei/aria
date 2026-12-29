@@ -1,0 +1,23 @@
+eye:
+  screenshot:
+    dir: data/screenshots
+    format: png
+    quality: 85
+    max_storage_mb: 500
+
+  vlm:
+    model: aria-eye
+    max_tokens: 1000
+    temperature: 0.05
+
+    # Optional OCR override for Persian/Arabic workloads.
+    # Keep aligned with a vision-capable model alias.
+    ocr_persian:
+      model: aria-eye
+
+    fallback:
+      model: gemma3:4b
+
+  uiref:
+    storage_dir: data/artifacts/uirefs
+    confidence_threshold: 0.3

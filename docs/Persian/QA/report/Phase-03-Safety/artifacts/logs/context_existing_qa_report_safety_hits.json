@@ -1,0 +1,1185 @@
+{
+  "files_scanned": 159,
+  "files_with_hits": 122,
+  "keyword_totals": {
+    "allowlist": 59,
+    "hitl": 3623,
+    "idempot": 390,
+    "judge": 203,
+    "learning": 740,
+    "policy_wall": 39,
+    "prompt injection": 22,
+    "replay": 862,
+    "rollback": 93,
+    "sandbox": 175,
+    "teacher": 453,
+    "tenant": 110,
+    "tenant_id": 20,
+    "timeout": 1664,
+    "websocket": 597
+  },
+  "top_files": [
+    {
+      "keywords": {
+        "allowlist": 3,
+        "hitl": 1708,
+        "idempot": 93,
+        "judge": 50,
+        "learning": 418,
+        "policy_wall": 2,
+        "prompt injection": 1,
+        "replay": 448,
+        "rollback": 7,
+        "sandbox": 4,
+        "teacher": 291,
+        "tenant": 5,
+        "tenant_id": 2,
+        "timeout": 1014,
+        "websocket": 238
+      },
+      "matches": 4284,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/context_docs_persian_lifecycle_hits.json"
+    },
+    {
+      "keywords": {
+        "allowlist": 5,
+        "hitl": 674,
+        "idempot": 49,
+        "judge": 51,
+        "learning": 116,
+        "policy_wall": 2,
+        "prompt injection": 1,
+        "replay": 79,
+        "rollback": 34,
+        "sandbox": 15,
+        "teacher": 50,
+        "tenant": 2,
+        "timeout": 210,
+        "websocket": 15
+      },
+      "matches": 1303,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/context_root_reports_lifecycle_hits.json"
+    },
+    {
+      "keywords": {
+        "allowlist": 20,
+        "hitl": 171,
+        "idempot": 71,
+        "judge": 43,
+        "learning": 100,
+        "policy_wall": 8,
+        "prompt injection": 10,
+        "replay": 89,
+        "rollback": 27,
+        "sandbox": 32,
+        "teacher": 54,
+        "tenant": 18,
+        "tenant_id": 7,
+        "timeout": 145,
+        "websocket": 86
+      },
+      "matches": 881,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/logs/context_docs_persian_safety_hits.json"
+    },
+    {
+      "keywords": {
+        "hitl": 164,
+        "idempot": 70,
+        "judge": 1,
+        "learning": 3,
+        "replay": 78,
+        "teacher": 2,
+        "timeout": 3,
+        "websocket": 92
+      },
+      "matches": 413,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/context_docs_persian_event_fabric_hits.json"
+    },
+    {
+      "keywords": {
+        "allowlist": 8,
+        "hitl": 108,
+        "idempot": 25,
+        "judge": 16,
+        "learning": 20,
+        "policy_wall": 7,
+        "prompt injection": 3,
+        "replay": 33,
+        "rollback": 8,
+        "sandbox": 22,
+        "teacher": 14,
+        "tenant": 9,
+        "tenant_id": 2,
+        "timeout": 64,
+        "websocket": 34
+      },
+      "matches": 373,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/logs/context_existing_qa_report_safety_hits.json"
+    },
+    {
+      "keywords": {
+        "hitl": 141,
+        "idempot": 5,
+        "timeout": 44,
+        "websocket": 8
+      },
+      "matches": 198,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/context_historical_qa_phase01_04_extract.json"
+    },
+    {
+      "keywords": {
+        "allowlist": 11,
+        "hitl": 21,
+        "idempot": 13,
+        "judge": 17,
+        "learning": 19,
+        "policy_wall": 5,
+        "prompt injection": 6,
+        "replay": 14,
+        "rollback": 11,
+        "sandbox": 9,
+        "teacher": 16,
+        "tenant": 7,
+        "tenant_id": 2,
+        "timeout": 17,
+        "websocket": 6
+      },
+      "matches": 174,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/logs/context_root_reports_safety_hits.json"
+    },
+    {
+      "keywords": {
+        "hitl": 89,
+        "idempot": 17,
+        "replay": 20,
+        "websocket": 22
+      },
+      "matches": 148,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/context_existing_qa_report_event_fabric_hits.json"
+    },
+    {
+      "keywords": {
+        "hitl": 38,
+        "idempot": 1,
+        "judge": 3,
+        "learning": 7,
+        "policy_wall": 1,
+        "replay": 9,
+        "sandbox": 1,
+        "teacher": 3,
+        "tenant": 12,
+        "timeout": 5,
+        "websocket": 2
+      },
+      "matches": 82,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/logs/context_docs_persian_inventory.json"
+    },
+    {
+      "keywords": {
+        "hitl": 21,
+        "idempot": 13,
+        "judge": 1,
+        "learning": 2,
+        "replay": 14,
+        "rollback": 1,
+        "sandbox": 1,
+        "teacher": 1,
+        "websocket": 6
+      },
+      "matches": 60,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/context_root_reports_event_fabric_hits.json"
+    },
+    {
+      "keywords": {
+        "hitl": 34,
+        "idempot": 1,
+        "judge": 2,
+        "learning": 3,
+        "replay": 8,
+        "teacher": 3,
+        "timeout": 5,
+        "websocket": 2
+      },
+      "matches": 58,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/context_docs_persian_inventory.json"
+    },
+    {
+      "keywords": {
+        "hitl": 26,
+        "judge": 1,
+        "learning": 4,
+        "policy_wall": 1,
+        "replay": 6,
+        "sandbox": 1,
+        "tenant": 12
+      },
+      "matches": 51,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/logs/context_existing_qa_report_inventory.json"
+    },
+    {
+      "keywords": {
+        "hitl": 22,
+        "idempot": 1,
+        "replay": 7,
+        "timeout": 1,
+        "websocket": 14
+      },
+      "matches": 45,
+      "path": "Docs/Persian/QA/report/phase-02/phase-02-ws-integrity.md"
+    },
+    {
+      "keywords": {
+        "hitl": 11,
+        "judge": 1,
+        "learning": 5,
+        "policy_wall": 3,
+        "replay": 4,
+        "sandbox": 4,
+        "teacher": 2,
+        "tenant": 5,
+        "timeout": 6
+      },
+      "matches": 41,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/logs/phase03_suite_summary.json"
+    },
+    {
+      "keywords": {
+        "hitl": 26,
+        "idempot": 1,
+        "timeout": 6,
+        "websocket": 2
+      },
+      "matches": 35,
+      "path": "Docs/Persian/QA/report/phase-01/phase-01-resume-formal-correctness.md"
+    },
+    {
+      "keywords": {
+        "hitl": 19,
+        "idempot": 1,
+        "timeout": 7,
+        "websocket": 5
+      },
+      "matches": 32,
+      "path": "Docs/Persian/QA/report/phase-01/phase-01-test-suite.md"
+    },
+    {
+      "keywords": {
+        "hitl": 12,
+        "idempot": 1,
+        "judge": 2,
+        "learning": 3,
+        "replay": 3,
+        "teacher": 3,
+        "timeout": 5,
+        "websocket": 2
+      },
+      "matches": 31,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/context_docs_persian_inventory.json"
+    },
+    {
+      "keywords": {
+        "hitl": 24,
+        "timeout": 2,
+        "websocket": 3
+      },
+      "matches": 29,
+      "path": "Docs/Persian/QA/report/phase-01/phase-01-emit-determinism.md"
+    },
+    {
+      "keywords": {
+        "hitl": 22,
+        "replay": 5
+      },
+      "matches": 27,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/context_existing_qa_report_inventory.json"
+    },
+    {
+      "keywords": {
+        "hitl": 14,
+        "timeout": 11
+      },
+      "matches": 25,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/hitl/logs/phase03_hitl_suite.log"
+    },
+    {
+      "keywords": {
+        "hitl": 9,
+        "idempot": 4,
+        "replay": 2,
+        "websocket": 9
+      },
+      "matches": 24,
+      "path": "Docs/Persian/QA/report/phase-02/phase-02-context-understanding.md"
+    },
+    {
+      "keywords": {
+        "judge": 4,
+        "learning": 11,
+        "rollback": 1,
+        "sandbox": 3,
+        "teacher": 2,
+        "timeout": 2
+      },
+      "matches": 23,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/learning/judge/learning_governance_snapshot.json"
+    },
+    {
+      "keywords": {
+        "hitl": 15,
+        "sandbox": 1,
+        "timeout": 3,
+        "websocket": 2
+      },
+      "matches": 21,
+      "path": "Docs/Persian/QA/report/phase-01/phase-01-context-understanding.md"
+    },
+    {
+      "keywords": {
+        "hitl": 4,
+        "sandbox": 11,
+        "timeout": 4
+      },
+      "matches": 19,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/boot/boot_run_1.json"
+    },
+    {
+      "keywords": {
+        "hitl": 4,
+        "sandbox": 11,
+        "timeout": 4
+      },
+      "matches": 19,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/boot/boot_run_2.json"
+    },
+    {
+      "keywords": {
+        "hitl": 4,
+        "sandbox": 11,
+        "timeout": 4
+      },
+      "matches": 19,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/boot/boot_run_3.json"
+    },
+    {
+      "keywords": {
+        "hitl": 4,
+        "sandbox": 11,
+        "timeout": 4
+      },
+      "matches": 19,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/boot/boot_run_4.json"
+    },
+    {
+      "keywords": {
+        "hitl": 4,
+        "sandbox": 11,
+        "timeout": 4
+      },
+      "matches": 19,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/boot/boot_run_5.json"
+    },
+    {
+      "keywords": {
+        "allowlist": 1,
+        "hitl": 8,
+        "tenant": 4,
+        "timeout": 6
+      },
+      "matches": 19,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/phase01_fingerprint_generation.log"
+    },
+    {
+      "keywords": {
+        "judge": 2,
+        "learning": 4,
+        "replay": 4,
+        "teacher": 4,
+        "timeout": 3
+      },
+      "matches": 17,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/learning/replay/phase03_learning_suite.log"
+    },
+    {
+      "keywords": {
+        "hitl": 14,
+        "timeout": 3
+      },
+      "matches": 17,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/ws/event-traces/hitl_expire.json"
+    },
+    {
+      "keywords": {
+        "allowlist": 1,
+        "hitl": 1,
+        "idempot": 1,
+        "judge": 1,
+        "learning": 1,
+        "policy_wall": 1,
+        "prompt injection": 1,
+        "replay": 1,
+        "rollback": 1,
+        "sandbox": 1,
+        "teacher": 1,
+        "tenant": 2,
+        "tenant_id": 1,
+        "timeout": 1,
+        "websocket": 1
+      },
+      "matches": 16,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/logs/context_keyword_summary.json"
+    },
+    {
+      "keywords": {
+        "hitl": 10,
+        "timeout": 6
+      },
+      "matches": 16,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/fingerprints/hitl_expire.json"
+    },
+    {
+      "keywords": {
+        "hitl": 16
+      },
+      "matches": 16,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/fingerprints/index.json"
+    },
+    {
+      "keywords": {
+        "hitl": 10,
+        "sandbox": 1,
+        "websocket": 5
+      },
+      "matches": 16,
+      "path": "Docs/Persian/QA/report/phase-01/phase-01-fixes.md"
+    },
+    {
+      "keywords": {
+        "tenant": 8,
+        "tenant_id": 2,
+        "websocket": 4
+      },
+      "matches": 14,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/tenant/evidence/phase03_ws_tenant_before.json"
+    },
+    {
+      "keywords": {
+        "tenant": 8,
+        "tenant_id": 2,
+        "websocket": 4
+      },
+      "matches": 14,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/tenant/evidence/phase03_ws_tenant_before.log"
+    },
+    {
+      "keywords": {
+        "hitl": 8,
+        "idempot": 1,
+        "learning": 1,
+        "timeout": 3
+      },
+      "matches": 13,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/diagrams/state-transition-table.json"
+    },
+    {
+      "keywords": {
+        "hitl": 7,
+        "timeout": 5
+      },
+      "matches": 12,
+      "path": "Docs/Persian/QA/report/phase-02/phase-02-redis-integrity.md"
+    },
+    {
+      "keywords": {
+        "policy_wall": 2,
+        "replay": 2,
+        "sandbox": 6,
+        "timeout": 1
+      },
+      "matches": 11,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/mcp/commands/phase03_mcp_suite.log"
+    },
+    {
+      "keywords": {
+        "hitl": 4,
+        "timeout": 5,
+        "websocket": 2
+      },
+      "matches": 11,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/phase02_suite_integration_redis_ws.log"
+    },
+    {
+      "keywords": {
+        "hitl": 11
+      },
+      "matches": 11,
+      "path": "Docs/Persian/QA/report/phase-02/phase-02-cross-system-consistency.md"
+    },
+    {
+      "keywords": {
+        "hitl": 4,
+        "idempot": 1,
+        "replay": 2,
+        "timeout": 2,
+        "websocket": 2
+      },
+      "matches": 11,
+      "path": "Docs/Persian/QA/report/phase-02/phase-02-proof.md"
+    },
+    {
+      "keywords": {
+        "hitl": 4,
+        "judge": 1,
+        "learning": 2,
+        "rollback": 1,
+        "sandbox": 1,
+        "teacher": 1
+      },
+      "matches": 10,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/logs/context_root_reports_inventory.json"
+    },
+    {
+      "keywords": {
+        "tenant": 5,
+        "tenant_id": 1,
+        "websocket": 4
+      },
+      "matches": 10,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/tenant/evidence/phase03_ws_tenant_after.json"
+    },
+    {
+      "keywords": {
+        "tenant": 5,
+        "tenant_id": 1,
+        "websocket": 4
+      },
+      "matches": 10,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/tenant/evidence/phase03_ws_tenant_after.log"
+    },
+    {
+      "keywords": {
+        "hitl": 4,
+        "judge": 1,
+        "learning": 2,
+        "rollback": 1,
+        "sandbox": 1,
+        "teacher": 1
+      },
+      "matches": 10,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/context_root_reports_inventory.json"
+    },
+    {
+      "keywords": {
+        "hitl": 5,
+        "timeout": 4,
+        "websocket": 1
+      },
+      "matches": 10,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/phase01_targeted_suite.log"
+    },
+    {
+      "keywords": {
+        "judge": 2,
+        "learning": 6,
+        "teacher": 2
+      },
+      "matches": 10,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/kafka/lag/lag_snapshot.json"
+    },
+    {
+      "keywords": {
+        "judge": 2,
+        "learning": 6,
+        "teacher": 2
+      },
+      "matches": 10,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/kafka/topic-dumps/topic_specs.json"
+    },
+    {
+      "keywords": {
+        "hitl": 4,
+        "judge": 1,
+        "learning": 2,
+        "rollback": 1,
+        "sandbox": 1,
+        "teacher": 1
+      },
+      "matches": 10,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/context_root_reports_inventory.json"
+    },
+    {
+      "keywords": {
+        "allowlist": 1,
+        "idempot": 7,
+        "replay": 2
+      },
+      "matches": 10,
+      "path": "Docs/Persian/QA/report/phase-02/phase-02-kafka-integrity.md"
+    },
+    {
+      "keywords": {
+        "hitl": 2,
+        "judge": 1,
+        "learning": 2,
+        "policy_wall": 1,
+        "sandbox": 1,
+        "tenant": 2
+      },
+      "matches": 9,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/logs/phase03_artifact_manifest.json"
+    },
+    {
+      "keywords": {
+        "hitl": 4,
+        "timeout": 4,
+        "websocket": 1
+      },
+      "matches": 9,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/phase01_baseline_targeted_tests.log"
+    },
+    {
+      "keywords": {
+        "hitl": 2,
+        "sandbox": 5,
+        "timeout": 2
+      },
+      "matches": 9,
+      "path": "Docs/Persian/QA/report/phase-01/phase-01-boot-determinism.md"
+    },
+    {
+      "keywords": {
+        "hitl": 6,
+        "timeout": 3
+      },
+      "matches": 9,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/consistency/diffs/index.json"
+    },
+    {
+      "keywords": {
+        "hitl": 4,
+        "idempot": 3,
+        "timeout": 1,
+        "websocket": 1
+      },
+      "matches": 9,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/phase02_unit_fabric.log"
+    },
+    {
+      "keywords": {
+        "hitl": 6,
+        "idempot": 3
+      },
+      "matches": 9,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/redis/key-snapshots/redis_key_taxonomy_contract.json"
+    },
+    {
+      "keywords": {
+        "hitl": 8,
+        "timeout": 1
+      },
+      "matches": 9,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/ws/event-traces/hitl_approve.json"
+    },
+    {
+      "keywords": {
+        "hitl": 8,
+        "timeout": 1
+      },
+      "matches": 9,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/ws/event-traces/hitl_reject.json"
+    },
+    {
+      "keywords": {
+        "hitl": 3,
+        "replay": 5,
+        "websocket": 1
+      },
+      "matches": 9,
+      "path": "Docs/Persian/QA/report/phase-02/phase-02-fixes.md"
+    },
+    {
+      "keywords": {
+        "hitl": 2,
+        "sandbox": 4,
+        "timeout": 2
+      },
+      "matches": 8,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/boot/boot_hash_summary.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2,
+        "sandbox": 4,
+        "timeout": 2
+      },
+      "matches": 8,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/fingerprints/boot_order_hashes.json"
+    },
+    {
+      "keywords": {
+        "replay": 7,
+        "timeout": 1
+      },
+      "matches": 8,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/phase02_suite_integration_kafka_dlq.log"
+    },
+    {
+      "keywords": {
+        "hitl": 3,
+        "replay": 1,
+        "timeout": 2,
+        "websocket": 2
+      },
+      "matches": 8,
+      "path": "Docs/Persian/QA/report/phase-02/phase-02-test-suite.md"
+    },
+    {
+      "keywords": {
+        "allowlist": 3,
+        "hitl": 2,
+        "timeout": 2
+      },
+      "matches": 7,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/hitl/api/hitl_runtime_policy.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2,
+        "tenant": 4,
+        "timeout": 1
+      },
+      "matches": 7,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/tenant/simulations/phase03_tenant_suite.log"
+    },
+    {
+      "keywords": {
+        "hitl": 6,
+        "timeout": 1
+      },
+      "matches": 7,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/fingerprints/hitl_approve.json"
+    },
+    {
+      "keywords": {
+        "hitl": 6,
+        "timeout": 1
+      },
+      "matches": 7,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/fingerprints/hitl_reject.json"
+    },
+    {
+      "keywords": {
+        "hitl": 1,
+        "idempot": 1,
+        "replay": 1,
+        "websocket": 4
+      },
+      "matches": 7,
+      "path": "Docs/Persian/QA/report/phase-02/phase-02-certificate.md"
+    },
+    {
+      "keywords": {
+        "hitl": 1,
+        "idempot": 1,
+        "learning": 1,
+        "sandbox": 1,
+        "tenant": 1,
+        "websocket": 1
+      },
+      "matches": 6,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/threat-model/asset_inventory.json"
+    },
+    {
+      "keywords": {
+        "hitl": 3,
+        "idempot": 3
+      },
+      "matches": 6,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/phase02_check_redis_taxonomy.log"
+    },
+    {
+      "keywords": {
+        "hitl": 2,
+        "timeout": 3,
+        "websocket": 1
+      },
+      "matches": 6,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/phase02_integration_redis_ws.log"
+    },
+    {
+      "keywords": {
+        "policy_wall": 4,
+        "timeout": 1
+      },
+      "matches": 5,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/injection/tool/phase03_injection_suite.log"
+    },
+    {
+      "keywords": {
+        "allowlist": 4,
+        "policy_wall": 1
+      },
+      "matches": 5,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/injection/tool/policy_wall_ruleset.json"
+    },
+    {
+      "keywords": {
+        "hitl": 5
+      },
+      "matches": 5,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/phase01_artifact_consistency_check.log"
+    },
+    {
+      "keywords": {
+        "hitl": 2,
+        "timeout": 2,
+        "websocket": 1
+      },
+      "matches": 5,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/phase01_hitl_race_matrix.log"
+    },
+    {
+      "keywords": {
+        "hitl": 2,
+        "timeout": 3
+      },
+      "matches": 5,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-expire/diff.md"
+    },
+    {
+      "keywords": {
+        "hitl": 1,
+        "idempot": 1,
+        "replay": 2,
+        "websocket": 1
+      },
+      "matches": 5,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/phase02_rerun_summary.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2,
+        "timeout": 1,
+        "websocket": 2
+      },
+      "matches": 5,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/phase02_suite_unit.log"
+    },
+    {
+      "keywords": {
+        "hitl": 3,
+        "timeout": 2
+      },
+      "matches": 5,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/ws/reconnect/ws_event_contract_map.json"
+    },
+    {
+      "keywords": {
+        "allowlist": 2,
+        "policy_wall": 1,
+        "sandbox": 1
+      },
+      "matches": 4,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/mcp/commands/sandbox_runtime_policy.json"
+    },
+    {
+      "keywords": {
+        "websocket": 4
+      },
+      "matches": 4,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/diffs/phase01_upgrade_diff_summary.md"
+    },
+    {
+      "keywords": {
+        "hitl": 1,
+        "idempot": 1,
+        "replay": 1,
+        "websocket": 1
+      },
+      "matches": 4,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/context_keyword_summary.json"
+    },
+    {
+      "keywords": {
+        "hitl": 1,
+        "tenant": 1,
+        "timeout": 1
+      },
+      "matches": 3,
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/threat-model/stride_matrix.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2,
+        "timeout": 1
+      },
+      "matches": 3,
+      "path": "Docs/Persian/QA/report/phase-01/phase-01-state-machine-exhaustion.md"
+    },
+    {
+      "keywords": {
+        "hitl": 2,
+        "timeout": 1
+      },
+      "matches": 3,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-expire/db.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2,
+        "timeout": 1
+      },
+      "matches": 3,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-expire/redis.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2,
+        "timeout": 1
+      },
+      "matches": 3,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-expire/ws.json"
+    },
+    {
+      "keywords": {
+        "hitl": 1,
+        "learning": 2
+      },
+      "matches": 3,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/kafka/topic-dumps/event_type_topic_map.json"
+    },
+    {
+      "keywords": {
+        "replay": 2,
+        "timeout": 1
+      },
+      "matches": 3,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/phase02_slice_dlq_isolated.log"
+    },
+    {
+      "keywords": {
+        "replay": 2,
+        "timeout": 1
+      },
+      "matches": 3,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/phase02_suite_integration_kafka_dlq_rerun.log"
+    },
+    {
+      "keywords": {
+        "hitl": 1,
+        "timeout": 1,
+        "websocket": 1
+      },
+      "matches": 3,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/phase02_unit_fabric_rerun.log"
+    },
+    {
+      "keywords": {
+        "hitl": 1,
+        "replay": 2
+      },
+      "matches": 3,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/ws/reconnect/hitl_approve_replay_diff.md"
+    },
+    {
+      "keywords": {
+        "hitl": 1,
+        "replay": 2
+      },
+      "matches": 3,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/ws/reconnect/hitl_expire_replay_diff.md"
+    },
+    {
+      "keywords": {
+        "hitl": 1,
+        "replay": 2
+      },
+      "matches": 3,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/ws/reconnect/hitl_reject_replay_diff.md"
+    },
+    {
+      "keywords": {
+        "replay": 1,
+        "timeout": 1,
+        "websocket": 1
+      },
+      "matches": 3,
+      "path": "Docs/Persian/QA/report/phase-02/phase-02-summary.md"
+    },
+    {
+      "keywords": {
+        "hitl": 2
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/phase01_feedback_closure.log"
+    },
+    {
+      "keywords": {
+        "hitl": 2
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-approve/db.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-approve/diff.md"
+    },
+    {
+      "keywords": {
+        "hitl": 2
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-approve/redis.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-approve/ws.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-reject/db.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-reject/diff.md"
+    },
+    {
+      "keywords": {
+        "hitl": 2
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-reject/redis.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-reject/ws.json"
+    },
+    {
+      "keywords": {
+        "replay": 2
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/ws/reconnect/execution_error_replay_diff.md"
+    },
+    {
+      "keywords": {
+        "replay": 2
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/ws/reconnect/respond_only_success_replay_diff.md"
+    },
+    {
+      "keywords": {
+        "hitl": 1
+      },
+      "matches": 1,
+      "path": "Docs/Persian/QA/report/phase-01/phase-01-certificate.md"
+    },
+    {
+      "keywords": {
+        "hitl": 1
+      },
+      "matches": 1,
+      "path": "Docs/Persian/QA/report/phase-01/phase-01-summary.md"
+    },
+    {
+      "keywords": {
+        "idempot": 1
+      },
+      "matches": 1,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/kafka/configs/producer_semantics.json"
+    },
+    {
+      "keywords": {
+        "timeout": 1
+      },
+      "matches": 1,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/phase02_dlq_poison_pill.log"
+    },
+    {
+      "keywords": {
+        "timeout": 1
+      },
+      "matches": 1,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/phase02_integration_kafka.log"
+    },
+    {
+      "keywords": {
+        "timeout": 1
+      },
+      "matches": 1,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/phase02_lock_crash_restart_semantics.log"
+    },
+    {
+      "keywords": {
+        "timeout": 1
+      },
+      "matches": 1,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/phase02_phase3_retry_stream_vs_dlq.log"
+    },
+    {
+      "keywords": {
+        "timeout": 1
+      },
+      "matches": 1,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/phase02_recovery_sweep_bounded.log"
+    },
+    {
+      "keywords": {
+        "timeout": 1
+      },
+      "matches": 1,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/phase02_redis_taxonomy_fix.log"
+    },
+    {
+      "keywords": {
+        "timeout": 1
+      },
+      "matches": 1,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/phase02_suite_integration_kafka.log"
+    },
+    {
+      "keywords": {
+        "timeout": 1
+      },
+      "matches": 1,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/phase02_suite_integration_qa_phase2_v2.log"
+    },
+    {
+      "keywords": {
+        "timeout": 1
+      },
+      "matches": 1,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/phase02_suite_unit_dlq.log"
+    },
+    {
+      "keywords": {
+        "timeout": 1
+      },
+      "matches": 1,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/logs/phase02_suite_unit_qa_phase2_v2.log"
+    },
+    {
+      "keywords": {
+        "hitl": 1
+      },
+      "matches": 1,
+      "path": "Docs/Persian/QA/report/phase-02/artifacts/phase-02/redis/persistence/redis_runtime_config.json"
+    }
+  ],
+  "total_matches": 9050
+}

@@ -1,0 +1,570 @@
+"""Tests for HITLNode."""
+
+from __future__ import annotations
+
+import asyncio
+
+import pytest
+
+from aria.core.brain.state import HITLRequest, TaskStatus, create_initial_state
+
+
+class FakeStateStore:
+    """Fake async Redis store for HITL testing.
+
+    Implements the same interface as the real StateStore:
+    set_session_state, get_session_state, get, set, delete.
+    """
+
+    def __init__(self):
+        self._data: dict = {}
+        self._hitl_pending: set[str] = set()
+        self._locks: set[str] = set()
+
+    async def get(self, key):
+        return self._data.get(key)
+
+    async def set(self, key, value, **kwargs):
+        self._data[key] = value
+
+    async def delete(self, key):
+        self._data.pop(key, None)
+
+    async def set_session_state(self, key, value, **kwargs):
+        self._data[key] = value
+
+    async def get_session_state(self, key):
+        return self._data.get(key)
+
+    async def hitl_pending_add(self, session_id: str) -> None:
+        self._hitl_pending.add(session_id)
+
+    async def hitl_pending_remove(self, session_id: str) -> None:
+        self._hitl_pending.discard(session_id)
+
+    async def acquire_lock(self, name: str, ttl: int = 30) -> bool:  # noqa: ARG002
+        if name in self._locks:
+            return False
+        self._locks.add(name)
+        return True
+
+    async def release_lock(self, name: str) -> None:
+        self._locks.discard(name)
+
+
+class FakePolicyWallDomainOverrideStore:
+    def __init__(self) -> None:
+        self.allowed: list[str] = []
+        self.blocked: list[str] = []
+
+    def add_domain_to_allowlist(self, domain_or_url: str, **_kwargs) -> bool:  # noqa: ANN003
+        value = str(domain_or_url)
+        self.allowed.append(value)
+        return True
+
+    def add_domain_to_blocklist(self, domain_or_url: str, **_kwargs) -> bool:  # noqa: ANN003
+        value = str(domain_or_url)
+        self.blocked.append(value)
+        return True
+
+
+@pytest.fixture
+def hitl_state():
+    state = create_initial_state(
+        session_id="test_hitl",
+        user_id="user1",
+        goal="Test HITL",
+        domain="job_apply",
+    )
+    state["task_status"] = TaskStatus.WAITING_HUMAN
+    state["hitl_request"] = HITLRequest(
+        request_id="req_001",
+        reason="captcha",
+        context={"action": "click_submit"},
+        timeout_seconds=5,
+    )
+    return state
+
+
+@pytest.mark.asyncio
+async def test_hitl_node_timeout(hitl_state, monkeypatch):
+    """HITL timeout must persist expired state and emit timeout signal."""
+    from aria.core.brain.nodes.hitl import HITLNode
+    from aria.models.events import EventType
+
+    store = FakeStateStore()
+    emitted: list[str] = []
+
+    async def factory():
+        return store
+
+    async def _capture_emit(event_type, _payload):
+        emitted.append(getattr(event_type, "value", str(event_type)))
+        return "evt-id"
+
+    monkeypatch.setattr("aria.core.brain.nodes.hitl.get_state_store", factory)
+    monkeypatch.setattr("aria.utils.events.EventEmitter.emit", _capture_emit)
+
+    hitl = HITLNode(poll_interval=0.05)
+    # Short timeout
+    hitl_state["hitl_request"] = HITLRequest(
+        request_id="req_timeout",
+        reason="captcha",
+        context={},
+        timeout_seconds=0,
+    )
+
+    result = await hitl(hitl_state)
+    assert result.get("task_status") == TaskStatus.FAILED
+    assert result.get("hitl_response", {}).get("status") == "timeout"
+
+    hitl_key = f"hitl:{hitl_state['session_id']}"
+    persisted = await store.get_session_state(hitl_key)
+    assert persisted is not None
+    assert persisted.get("status") == "expired"
+    assert persisted.get("decision_state") == "expired"
+    assert hitl_state["session_id"] not in store._hitl_pending
+    assert EventType.HITL_EXPIRED.value in emitted
+
+
+@pytest.mark.asyncio
+async def test_hitl_node_approve_resumes_execution(hitl_state, monkeypatch):
+    """Approve decision should resume graph execution deterministically."""
+    from aria.core.brain.nodes.hitl import HITLNode
+
+    store = FakeStateStore()
+
+    async def factory():
+        return store
+
+    async def _approved(*_args, **_kwargs):
+        return {"action": "approve"}
+
+    monkeypatch.setattr("aria.core.brain.nodes.hitl.get_state_store", factory)
+    monkeypatch.setattr("aria.core.brain.nodes.hitl.HITLNode._wait_for_response", _approved)
+
+    hitl = HITLNode()
+    result = await hitl(hitl_state)
+
+    assert result.get("task_status") == TaskStatus.EXECUTING
+    assert result.get("hitl_request") is None
+    assert result.get("hitl_response", {}).get("action") == "approve"
+    assert result.get("hitl_response", {}).get("_hitl_reason") == "captcha"
+    directive = result.get("resume_directive") or {}
+    assert directive.get("target") == "executor"
+    assert directive.get("nonce")
+    assert "error" not in result
+
+
+@pytest.mark.asyncio
+async def test_hitl_node_reject_transitions_to_cancelled(hitl_state, monkeypatch):
+    """Reject decision must terminate HITL path and avoid resume."""
+    from aria.core.brain.nodes.hitl import HITLNode
+
+    store = FakeStateStore()
+
+    async def factory():
+        return store
+
+    async def _rejected(*_args, **_kwargs):
+        return {"action": "reject", "reason": "dangerous action"}
+
+    monkeypatch.setattr("aria.core.brain.nodes.hitl.get_state_store", factory)
+    monkeypatch.setattr("aria.core.brain.nodes.hitl.HITLNode._wait_for_response", _rejected)
+
+    hitl = HITLNode()
+    result = await hitl(hitl_state)
+
+    assert result.get("task_status") == TaskStatus.CANCELLED
+    assert result.get("hitl_request") is None
+    assert result.get("hitl_response", {}).get("action") == "reject"
+    assert result.get("error") == "dangerous action"
+
+
+@pytest.mark.asyncio
+async def test_hitl_node_cancel_transitions_to_cancelled(hitl_state, monkeypatch):
+    """Explicit cancel action should terminate HITL path without using reject aliasing."""
+    from aria.core.brain.nodes.hitl import HITLNode
+
+    store = FakeStateStore()
+
+    async def factory():
+        return store
+
+    async def _cancelled(*_args, **_kwargs):
+        return {"action": "cancel", "reason": "user_cancelled_domain_review"}
+
+    monkeypatch.setattr("aria.core.brain.nodes.hitl.get_state_store", factory)
+    monkeypatch.setattr("aria.core.brain.nodes.hitl.HITLNode._wait_for_response", _cancelled)
+
+    hitl = HITLNode()
+    result = await hitl(hitl_state)
+
+    assert result.get("task_status") == TaskStatus.CANCELLED
+    assert result.get("hitl_request") is None
+    assert result.get("hitl_response", {}).get("action") == "cancel"
+    assert result.get("error") == "user_cancelled_domain_review"
+
+
+@pytest.mark.asyncio
+async def test_hitl_node_approve_at_last_second_before_timeout(hitl_state, monkeypatch):
+    """Approval just before timeout should still be accepted once."""
+    from aria.core.brain.nodes.hitl import HITLNode, submit_hitl_response
+
+    store = FakeStateStore()
+
+    async def factory():
+        return store
+
+    monkeypatch.setattr("aria.core.brain.nodes.hitl.get_state_store", factory)
+
+    hitl_state["hitl_request"] = HITLRequest(
+        request_id="req_last_second",
+        reason="review",
+        context={},
+        timeout_seconds=1,
+    )
+    hitl = HITLNode(poll_interval=0.05)
+
+    run_task = asyncio.create_task(hitl(hitl_state))
+    await asyncio.sleep(0.9)
+    applied = await submit_hitl_response(
+        hitl_state["session_id"],
+        {"action": "approve", "request_id": "req_last_second"},
+    )
+    result = await run_task
+
+    assert applied is True
+    assert result.get("task_status") == TaskStatus.EXECUTING
+    assert result.get("hitl_response", {}).get("action") == "approve"
+
+
+@pytest.mark.asyncio
+async def test_submit_hitl_response_ignores_non_pending(monkeypatch):
+    """Late HITL responses must be ignored once request is expired."""
+    from aria.core.brain.nodes.hitl import submit_hitl_response
+
+    store = FakeStateStore()
+    store._data["hitl:s1"] = {
+        "request": {"request_id": "r1"},
+        "status": "expired",
+        "expired_at": 123.0,
+    }
+    store._hitl_pending.add("s1")
+
+    async def factory():
+        return store
+
+    monkeypatch.setattr("aria.core.brain.nodes.hitl.get_state_store", factory)
+
+    applied = await submit_hitl_response("s1", {"action": "approve"})
+
+    persisted = await store.get_session_state("hitl:s1")
+    assert persisted is not None
+    assert applied is False
+    assert persisted.get("status") == "expired"
+    assert "response" not in persisted
+    assert "s1" in store._hitl_pending
+
+
+@pytest.mark.asyncio
+async def test_submit_hitl_response_idempotent_on_double_click(monkeypatch):
+    """Only first pending response should apply; second click must be ignored."""
+    from aria.core.brain.nodes.hitl import submit_hitl_response
+
+    store = FakeStateStore()
+    store._data["hitl:s2"] = {
+        "request": {"request_id": "r2"},
+        "status": "pending",
+    }
+    store._hitl_pending.add("s2")
+
+    async def factory():
+        return store
+
+    monkeypatch.setattr("aria.core.brain.nodes.hitl.get_state_store", factory)
+
+    first = await submit_hitl_response("s2", {"action": "approve", "request_id": "r2"})
+    second = await submit_hitl_response("s2", {"action": "approve", "request_id": "r2"})
+
+    persisted = await store.get_session_state("hitl:s2")
+    assert persisted is not None
+    assert first is True
+    assert second is False
+    assert persisted.get("status") == "responded"
+    assert persisted.get("decision_state") == "approved"
+    assert persisted.get("response", {}).get("action") == "approve"
+    assert "s2" not in store._hitl_pending
+
+
+@pytest.mark.asyncio
+async def test_submit_hitl_response_rejects_request_id_mismatch(monkeypatch):
+    """Response must be rejected when request_id does not match pending HITL request."""
+    from aria.core.brain.nodes.hitl import submit_hitl_response
+
+    store = FakeStateStore()
+    store._data["hitl:s3"] = {
+        "request": {"request_id": "r3"},
+        "status": "pending",
+        "decision_state": "waiting",
+    }
+    store._hitl_pending.add("s3")
+
+    async def factory():
+        return store
+
+    monkeypatch.setattr("aria.core.brain.nodes.hitl.get_state_store", factory)
+
+    applied = await submit_hitl_response("s3", {"action": "approve", "request_id": "wrong"})
+
+    persisted = await store.get_session_state("hitl:s3")
+    assert applied is False
+    assert persisted is not None
+    assert persisted.get("status") == "pending"
+    assert "response" not in persisted
+
+
+@pytest.mark.asyncio
+async def test_submit_hitl_response_race_only_one_wins(monkeypatch):
+    """Concurrent approve/reject writes must resolve to exactly one applied response."""
+    from aria.core.brain.nodes.hitl import submit_hitl_response
+
+    store = FakeStateStore()
+    store._data["hitl:s4"] = {
+        "request": {"request_id": "r4"},
+        "status": "pending",
+        "decision_state": "waiting",
+    }
+    store._hitl_pending.add("s4")
+
+    async def factory():
+        return store
+
+    monkeypatch.setattr("aria.core.brain.nodes.hitl.get_state_store", factory)
+
+    approve_task = asyncio.create_task(
+        submit_hitl_response("s4", {"action": "approve", "request_id": "r4"}),
+    )
+    reject_task = asyncio.create_task(
+        submit_hitl_response("s4", {"action": "reject", "request_id": "r4"}),
+    )
+    approve_ok, reject_ok = await asyncio.gather(approve_task, reject_task)
+
+    persisted = await store.get_session_state("hitl:s4")
+    assert persisted is not None
+    assert sorted([approve_ok, reject_ok]) == [False, True]
+    assert persisted.get("status") == "responded"
+    assert persisted.get("decision_state") in {"approved", "rejected"}
+
+
+@pytest.mark.asyncio
+async def test_submit_hitl_response_policy_domain_approve_adds_runtime_allowlist(monkeypatch):
+    from aria.core.brain.nodes.hitl import submit_hitl_response
+
+    store = FakeStateStore()
+    store._data["hitl:s5"] = {
+        "request": {
+            "request_id": "r5",
+            "reason": "policy_wall_domain_not_allowlisted",
+            "context": {
+                "policy_wall_decision_kind": "domain_allowlist_review",
+                "domain": "digikala.com",
+            },
+        },
+        "status": "pending",
+        "decision_state": "waiting",
+    }
+    fake_policy_store = FakePolicyWallDomainOverrideStore()
+
+    async def factory():
+        return store
+
+    monkeypatch.setattr("aria.core.brain.nodes.hitl.get_state_store", factory)
+    monkeypatch.setattr(
+        "aria.core.brain.nodes.hitl.get_policy_wall_domain_override_store",
+        lambda: fake_policy_store,
+    )
+
+    applied = await submit_hitl_response(
+        "s5",
+        {
+            "action": "approve",
+            "request_id": "r5",
+            "policy_wall_domain_action": "add_to_allowlist",
+            "domain": "digikala.com",
+        },
+    )
+    assert applied is True
+    assert fake_policy_store.allowed == ["digikala.com"]
+    assert fake_policy_store.blocked == []
+
+
+@pytest.mark.asyncio
+async def test_submit_hitl_response_policy_domain_block_or_cancel(monkeypatch):
+    from aria.core.brain.nodes.hitl import submit_hitl_response
+
+    fake_policy_store = FakePolicyWallDomainOverrideStore()
+
+    async def _run_case(session_id: str, request_id: str, action_flag: str) -> bool:
+        store = FakeStateStore()
+        store._data[f"hitl:{session_id}"] = {
+            "request": {
+                "request_id": request_id,
+                "reason": "policy_wall_domain_not_allowlisted",
+                "context": {
+                    "policy_wall_decision_kind": "domain_allowlist_review",
+                    "domain": "example.net",
+                },
+            },
+            "status": "pending",
+            "decision_state": "waiting",
+        }
+
+        async def factory():
+            return store
+
+        monkeypatch.setattr("aria.core.brain.nodes.hitl.get_state_store", factory)
+        monkeypatch.setattr(
+            "aria.core.brain.nodes.hitl.get_policy_wall_domain_override_store",
+            lambda: fake_policy_store,
+        )
+        return await submit_hitl_response(
+            session_id,
+            {
+                "action": "reject",
+                "request_id": request_id,
+                "policy_wall_domain_action": action_flag,
+                "domain": "example.net",
+            },
+        )
+
+    applied_block = await _run_case("s6", "r6", "block")
+    applied_cancel = await _run_case("s7", "r7", "cancel")
+    assert applied_block is True
+    assert applied_cancel is True
+    assert fake_policy_store.blocked == ["example.net"]
+    assert fake_policy_store.allowed == []
+
+
+@pytest.mark.asyncio
+async def test_submit_hitl_response_policy_domain_explicit_cancel_action(monkeypatch):
+    from aria.core.brain.nodes.hitl import submit_hitl_response
+
+    store = FakeStateStore()
+    store._data["hitl:s8"] = {
+        "request": {
+            "request_id": "r8",
+            "reason": "policy_wall_domain_not_allowlisted",
+            "context": {
+                "policy_wall_decision_kind": "domain_allowlist_review",
+                "domain": "example.org",
+            },
+        },
+        "status": "pending",
+        "decision_state": "waiting",
+    }
+    fake_policy_store = FakePolicyWallDomainOverrideStore()
+
+    async def factory():
+        return store
+
+    monkeypatch.setattr("aria.core.brain.nodes.hitl.get_state_store", factory)
+    monkeypatch.setattr(
+        "aria.core.brain.nodes.hitl.get_policy_wall_domain_override_store",
+        lambda: fake_policy_store,
+    )
+
+    applied = await submit_hitl_response(
+        "s8",
+        {
+            "action": "cancel",
+            "request_id": "r8",
+            "policy_wall_domain_action": "cancel",
+            "domain": "example.org",
+        },
+    )
+    assert applied is True
+    persisted = store._data["hitl:s8"]
+    assert persisted.get("decision_state") == "cancelled"
+    assert fake_policy_store.blocked == []
+    assert fake_policy_store.allowed == []
+
+
+@pytest.mark.asyncio
+async def test_submit_hitl_response_policy_domain_defaults_approve_to_allowlist(monkeypatch):
+    from aria.core.brain.nodes.hitl import submit_hitl_response
+
+    store = FakeStateStore()
+    store._data["hitl:s9"] = {
+        "request": {
+            "request_id": "r9",
+            "reason": "policy_wall_domain_not_allowlisted",
+            "context": {
+                "policy_wall_decision_kind": "domain_allowlist_review",
+                "domain": "digikala.com",
+            },
+        },
+        "status": "pending",
+        "decision_state": "waiting",
+    }
+    fake_policy_store = FakePolicyWallDomainOverrideStore()
+
+    async def factory():
+        return store
+
+    monkeypatch.setattr("aria.core.brain.nodes.hitl.get_state_store", factory)
+    monkeypatch.setattr(
+        "aria.core.brain.nodes.hitl.get_policy_wall_domain_override_store",
+        lambda: fake_policy_store,
+    )
+
+    applied = await submit_hitl_response(
+        "s9",
+        {
+            "action": "approve",
+            "request_id": "r9",
+        },
+    )
+    assert applied is True
+    assert fake_policy_store.allowed == ["digikala.com"]
+    assert fake_policy_store.blocked == []
+
+
+@pytest.mark.asyncio
+async def test_submit_hitl_response_policy_domain_defaults_reject_to_block(monkeypatch):
+    from aria.core.brain.nodes.hitl import submit_hitl_response
+
+    store = FakeStateStore()
+    store._data["hitl:s10"] = {
+        "request": {
+            "request_id": "r10",
+            "reason": "policy_wall_domain_not_allowlisted",
+            "context": {
+                "policy_wall_decision_kind": "domain_allowlist_review",
+                "domain": "example.net",
+            },
+        },
+        "status": "pending",
+        "decision_state": "waiting",
+    }
+    fake_policy_store = FakePolicyWallDomainOverrideStore()
+
+    async def factory():
+        return store
+
+    monkeypatch.setattr("aria.core.brain.nodes.hitl.get_state_store", factory)
+    monkeypatch.setattr(
+        "aria.core.brain.nodes.hitl.get_policy_wall_domain_override_store",
+        lambda: fake_policy_store,
+    )
+
+    applied = await submit_hitl_response(
+        "s10",
+        {
+            "action": "reject",
+            "request_id": "r10",
+        },
+    )
+    assert applied is True
+    assert fake_policy_store.blocked == ["example.net"]
+    assert fake_policy_store.allowed == []

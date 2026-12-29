@@ -1,0 +1,37 @@
+routing:
+  default_timeout_ms: 30000
+  max_retries: 3
+
+  capability_registry:
+    job_apply:
+      domain: job_apply
+      required_tools: [web.agent, web.navigate, web.click, web.fill]
+      risk_level: medium
+      mcp_required: false
+    cursor:
+      domain: cursor
+      required_tools: [cursor.chat, cursor.edit, cursor.run_command]
+      risk_level: low
+      mcp_required: true
+    desktop:
+      domain: desktop
+      required_tools: [desktop.type, desktop.click, desktop.screenshot]
+      risk_level: high
+      mcp_required: true
+    generic:
+      domain: generic
+      required_tools: []
+      risk_level: low
+      mcp_required: false
+
+  score_weights:
+    ui_knowledge_bonus: 0.3
+    latency_penalty_factor: 0.1
+    specific_match_bonus: 0.2
+
+  tool_priorities:
+    eye: 1.0
+    hand: 1.0
+    coder: 0.9
+    memory: 1.0
+    brain: 0.8

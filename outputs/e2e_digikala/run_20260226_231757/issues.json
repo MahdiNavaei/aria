@@ -1,0 +1,78 @@
+{
+  "issues": {
+    "issue_count": 12,
+    "unique_issue_count": 12,
+    "top_issues": [
+      {
+        "line": "2026-02-27 02:48:26 [info     ] HITL timeout worker event      cas_conflict_retries=0 event_code=HITL_TIMEOUT_WORKER_STARTED expire_error_count=0 expired_count=0 leader_fencing_token=0 leader_gauge=0 lock_acquire_fail_count=0 lock_acquire_success_count=0 lock_renew_fail_count=0 owner=api:391f730f:9f3b4e7e recovery_sweep_quarantined=0 recovery_sweep_scanned=0 run_mode=api skipped_count=0 transition_dedup_hits=0 worker_id=api:391f730f",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:48:26 [info     ] HITL timeout worker event      cas_conflict_retries=0 event_code=HITL_TIMEOUT_WORKER_LEADER_ELECTED expire_error_count=0 expired_count=0 leader_fencing_token=37 leader_gauge=1 lock_acquire_fail_count=0 lock_acquire_success_count=1 lock_renew_fail_count=0 owner=api:391f730f:9f3b4e7e recovery_sweep_quarantined=0 recovery_sweep_scanned=0 run_mode=api skipped_count=0 transition_dedup_hits=0 worker_id=api:391f730f",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:49:52 [warning  ] Redis lock lease renewal rejected lock_key_hash=7abca22c7d39",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:49:52 [warning  ] HITL timeout worker event      cas_conflict_retries=0 event_code=HITL_TIMEOUT_WORKER_LEADER_LOST expire_error_count=0 expired_count=0 leader_fencing_token=0 leader_gauge=0 lock_acquire_fail_count=0 lock_acquire_success_count=1 lock_renew_fail_count=1 owner=api:391f730f:9f3b4e7e reason=renew_failed recovery_sweep_quarantined=0 recovery_sweep_scanned=0 run_mode=api skipped_count=0 transition_dedup_hits=0 worker_id=api:391f730f",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:49:57 [info     ] HITL timeout worker event      cas_conflict_retries=0 event_code=HITL_TIMEOUT_WORKER_LEADER_ELECTED expire_error_count=0 expired_count=0 leader_fencing_token=38 leader_gauge=1 lock_acquire_fail_count=0 lock_acquire_success_count=2 lock_renew_fail_count=1 owner=api:391f730f:9f3b4e7e recovery_sweep_quarantined=0 recovery_sweep_scanned=0 run_mode=api skipped_count=0 transition_dedup_hits=0 worker_id=api:391f730f",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:50:54 [info     ] Reasoner triggered replan      reason='Failed to navigate to URL | Need to verify if the provided URL is correct'",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:51:26 [info     ] Reasoner triggered replan      reason='Failed to navigate to the correct product page | Need to verify search query'",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:51:44 [info     ] Reasoner triggered replan      reason='Failed to navigate to URL | Need to verify network connection'",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:51:56 [info     ] Reasoner triggered replan      reason='Failed to navigate to URL | Need to verify network connection'",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:52:03 [info     ] Reasoner triggered replan      reason='Failed to navigate to URL | Need to verify network connection'",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:52:04 [debug    ] State update                   status=failed step=0",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:52:04 [info     ] Brain completed                session_id=12c10940-e818-4d5e-9df3-81952a979d61 status=failed",
+        "count": 1
+      }
+    ]
+  },
+  "db_snapshot": {
+    "db_files": [
+      "D:\\Projects\\WorkFinder\\data\\artifacts\\learning_index\\learning_index.db"
+    ],
+    "databases": [
+      {
+        "path": "D:\\Projects\\WorkFinder\\data\\artifacts\\learning_index\\learning_index.db",
+        "tables": {
+          "learning_records": 11,
+          "evidence_bundles": 38,
+          "decision_contexts": 39,
+          "teacher_critique_consumption": 11,
+          "learning_effect_records": 11
+        },
+        "task_refs": {
+          "learning_records": 1,
+          "evidence_bundles": 1,
+          "decision_contexts": 1
+        }
+      }
+    ]
+  }
+}

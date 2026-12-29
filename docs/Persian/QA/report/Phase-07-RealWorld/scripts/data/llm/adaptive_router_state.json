@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "stats": {
+    "qwen3-7b|planning|mixed": {
+      "model": "qwen3-7b",
+      "trials": 12,
+      "success_total": 0.0,
+      "latency_total_ms": 60000.0,
+      "quality_total": 0.0
+    }
+  }
+}

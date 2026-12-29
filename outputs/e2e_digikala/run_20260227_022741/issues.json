@@ -1,0 +1,76 @@
+{
+  "issues": {
+    "issue_count": 14,
+    "unique_issue_count": 11,
+    "top_issues": [
+      {
+        "line": "\u001b[31m┌─\u001b[0m\u001b[31m────────────────────\u001b[0m\u001b[31m \u001b[0m\u001b[1;31mTraceback \u001b[0m\u001b[1;2;31m(most recent call last)\u001b[0m\u001b[31m \u001b[0m\u001b[31m────────────────────\u001b[0m\u001b[31m─┐\u001b[0m",
+        "count": 3
+      },
+      {
+        "line": "\u001b[3mThe above exception was the direct cause of the following exception:\u001b[0m",
+        "count": 2
+      },
+      {
+        "line": "2026-02-27 02:29:54 [warning ] Redis lock lease renewal rejected lock_key_hash=7abca22c7d39",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:29:54 [warning ] HITL timeout worker event cas_conflict_retries=0 event_code=HITL_TIMEOUT_WORKER_LEADER_LOST expire_error_count=0 expired_count=0 leader_fencing_token=0 leader_gauge=0 lock_acquire_fail_count=0 lock_acquire_success_count=1 lock_renew_fail_count=1 owner=api:c5c4b57b:b2cd8d0c reason=renew_failed recovery_sweep_quarantined=0 recovery_sweep_scanned=0 run_mode=api skipped_count=0 transition_dedup_hits=0 worker_id=api:c5c4b57b",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:30:40 [error ] Observation failed",
+        "count": 1
+      },
+      {
+        "line": "\u001b[31m│\u001b[0m \u001b[2m393 \u001b[0m\u001b[2m│ │ \u001b[0m\u001b[94mwith\u001b[0m map_httpcore_exceptions(): \u001b[31m│\u001b[0m",
+        "count": 1
+      },
+      {
+        "line": "\u001b[31m│\u001b[0m \u001b[2m 32 \u001b[0m\u001b[2m│ │ \u001b[0m\u001b[94mwith\u001b[0m map_exceptions(exc_map): \u001b[31m│\u001b[0m",
+        "count": 1
+      },
+      {
+        "line": "\u001b[31m│\u001b[0m \u001b[2m 503 \u001b[0m\u001b[2m│ │ \u001b[0m\u001b[94mexcept\u001b[0m exceptions.CancelledError \u001b[94mas\u001b[0m exc: \u001b[31m│\u001b[0m",
+        "count": 1
+      },
+      {
+        "line": "\u001b[31m│\u001b[0m \u001b[2m115 \u001b[0m\u001b[2m│ │ │ │ \u001b[0m\u001b[94mif\u001b[0m \u001b[96missubclass\u001b[0m(exc_type, exceptions.CancelledError): \u001b[31m│\u001b[0m",
+        "count": 1
+      },
+      {
+        "line": "\u001b[31m│\u001b[0m \u001b[2m119 \u001b[0m\u001b[2m│ │ │ │ │ \u001b[0m\u001b[94mif\u001b[0m \u001b[96misinstance\u001b[0m(exc_val, ExceptionGroup): \u001b[31m│\u001b[0m",
+        "count": 1
+      },
+      {
+        "line": "\u001b[31m│\u001b[0m \u001b[34m│\u001b[0m \u001b[3;33mexc_tb\u001b[0m\u001b[31m =\u001b[0m \u001b[1m<\u001b[0m\u001b[1;95mtraceback\u001b[0m\u001b[39m object at \u001b[0m\u001b[1;36m0xADDR\u001b[0m\u001b[1m>\u001b[0m \u001b[34m│\u001b[0m \u001b[31m│\u001b[0m",
+        "count": 1
+      }
+    ]
+  },
+  "db_snapshot": {
+    "db_files": [
+      "D:\\Projects\\WorkFinder\\data\\artifacts\\learning_index\\learning_index.db"
+    ],
+    "databases": [
+      {
+        "path": "D:\\Projects\\WorkFinder\\data\\artifacts\\learning_index\\learning_index.db",
+        "tables": {
+          "learning_records": 10,
+          "evidence_bundles": 37,
+          "decision_contexts": 38,
+          "teacher_critique_consumption": 10,
+          "learning_effect_records": 10
+        },
+        "task_refs": {
+          "learning_records": 10,
+          "evidence_bundles": 10,
+          "decision_contexts": 10,
+          "teacher_critique_consumption": 5,
+          "learning_effect_records": 5
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "primary_question": "Why wrong candidate selected?",
+  "first_true_failure_point_for_selection": {
+    "callsite": "d:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\scripts\\run_phase7_scenario2_digikala.py:1062-1066",
+    "function": "_pick_best_target_link",
+    "function_path": "d:\\Projects\\WorkFinder\\scripts\\e2e\\run_windows_real_world_scenarios.py",
+    "selected_candidate_url": "https://www.digikala.com/product/dkp-17580036/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B4%DB%8C%D8%A7%D8%A6%D9%88%D9%85%DB%8C-%D9%85%D8%AF%D9%84-redmi-note-14-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA"
+  },
+  "chain": [
+    "query derived correctly from quoted target product",
+    "search executed and search-page snapshot summary captured",
+    "raw snapshot.links not persisted (post-hoc blind spot)",
+    "scorer selected Redmi candidate URL",
+    "bridge navigated wrong candidate product page",
+    "row extraction remained zero -> bridge hard-fail phase7_test_web_agent_bridge_no_rows",
+    "executor/planner replan loop -> max_plan_attempts_exceeded"
+  ],
+  "secondary_taxonomy_propagation": {
+    "shadow_mismatch_rule_source": "d:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\verify_digikala.py:296-302",
+    "shadow_parse_summary": {
+      "seller_count": 0,
+      "next_data_present": true
+    }
+  }
+}

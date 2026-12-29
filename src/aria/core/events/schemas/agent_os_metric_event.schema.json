@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aria://schemas/agent_os_metric_event.schema.json",
+  "title": "AgentOSMetricEvent",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "event_name",
+    "event_key",
+    "agent_role",
+    "metric_name",
+    "metric_value",
+    "user_id",
+    "run_id",
+    "step_id",
+    "produced_at",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "event_name": { "const": "agent.os.metric" },
+    "event_key": { "type": "string", "minLength": 8 },
+    "agent_role": {
+      "type": "string",
+      "enum": ["thinker", "tool", "vision", "planner", "teacher", "judge"]
+    },
+    "metric_name": {
+      "type": "string",
+      "enum": [
+        "task_success_rate",
+        "time_to_first_success",
+        "intervention_rate",
+        "regret_rate",
+        "why_why_not_helpfulness"
+      ]
+    },
+    "metric_value": { "type": "number" },
+    "user_id": { "type": "string" },
+    "run_id": { "type": "string" },
+    "step_id": { "type": "string" },
+    "produced_at": { "type": "string" },
+    "payload": { "type": "object" }
+  },
+  "additionalProperties": false
+}
+

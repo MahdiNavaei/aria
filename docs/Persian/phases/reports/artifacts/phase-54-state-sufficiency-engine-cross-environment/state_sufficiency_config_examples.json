@@ -1,0 +1,719 @@
+{
+  "default_disabled": {
+    "enabled": false,
+    "rollout_mode": "disabled",
+    "strict_mode": false,
+    "diagnostics_mode": "compact",
+    "max_assessment_age_ms": 5000,
+    "reassess_budget": 1,
+    "payload_diagnostics_max_bytes": 2048,
+    "payload_max_list_items": 8,
+    "payload_max_str_chars": 256,
+    "profile_policies": {
+      "SEARCH_RESULTS_READY": {
+        "required_signals": [
+          "active_url_stable",
+          "result_count"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "result_count": 1.2,
+          "skeleton_count": -1.0,
+          "active_url_stable": 0.9,
+          "title_stable": 0.6,
+          "network_quiet_window_ms": 0.8,
+          "repeated_capture_consistency": 1.0,
+          "observation_age_ms": -0.5
+        },
+        "sufficient_score": 0.72,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "LIST_EXTRACT_READY": {
+        "required_signals": [
+          "result_count",
+          "repeated_capture_consistency"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "result_count": 1.1,
+          "target_keyword_presence": 0.8,
+          "repeated_capture_consistency": 1.2,
+          "dom_mutation_rate": -0.7,
+          "skeleton_count": -0.8,
+          "observation_age_ms": -0.4
+        },
+        "sufficient_score": 0.72,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "DETAIL_VIEW_READY": {
+        "required_signals": [
+          "title_stable",
+          "active_url_stable"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "repeated_capture_consistency": 1.0,
+          "target_keyword_presence": 0.6,
+          "observation_age_ms": -0.4
+        },
+        "sufficient_score": 0.75,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "FORM_INTERACTION_READY": {
+        "required_signals": [
+          "title_stable",
+          "active_url_stable"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "repeated_capture_consistency": 1.0,
+          "target_keyword_presence": 0.6,
+          "observation_age_ms": -0.4
+        },
+        "sufficient_score": 0.75,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "FORM_SUBMIT_READY": {
+        "required_signals": [
+          "active_url_stable",
+          "target_keyword_presence"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "repeated_capture_consistency": 1.0,
+          "target_keyword_presence": 0.6,
+          "observation_age_ms": -0.4
+        },
+        "sufficient_score": 0.75,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "FILE_WRITE_COMPLETE": {
+        "required_signals": [
+          "file_exists",
+          "file_size_stable"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "file_exists": 0.9,
+          "file_size_stable": 1.0,
+          "file_parse_success": 1.0,
+          "expected_columns_present": 1.2,
+          "sheet_count": 0.4,
+          "observation_age_ms": -0.2
+        },
+        "sufficient_score": 0.8,
+        "confidence_min": 0.5,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "FILE_READ_PARSEABLE": {
+        "required_signals": [
+          "file_exists",
+          "file_parse_success"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "file_exists": 0.9,
+          "file_size_stable": 1.0,
+          "file_parse_success": 1.0,
+          "expected_columns_present": 1.2,
+          "sheet_count": 0.4,
+          "observation_age_ms": -0.2
+        },
+        "sufficient_score": 0.8,
+        "confidence_min": 0.5,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "SPREADSHEET_SCHEMA_READY": {
+        "required_signals": [
+          "file_parse_success",
+          "expected_columns_present"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "file_exists": 0.9,
+          "file_size_stable": 1.0,
+          "file_parse_success": 1.0,
+          "expected_columns_present": 1.2,
+          "sheet_count": 0.4,
+          "observation_age_ms": -0.2
+        },
+        "sufficient_score": 0.8,
+        "confidence_min": 0.5,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "CLI_COMMAND_SETTLED": {
+        "required_signals": [
+          "exit_code_present",
+          "stdout_stable"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "stdout_stable": 1.0,
+          "exit_code_present": 1.0,
+          "connector_status_terminal": 1.0,
+          "artifact_hash_present": 0.7,
+          "observation_age_ms": -0.2
+        },
+        "sufficient_score": 0.78,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "IDE_TASK_COMPLETE": {
+        "required_signals": [
+          "connector_status_terminal"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "stdout_stable": 1.0,
+          "exit_code_present": 1.0,
+          "connector_status_terminal": 1.0,
+          "artifact_hash_present": 0.7,
+          "observation_age_ms": -0.2
+        },
+        "sufficient_score": 0.78,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "ARTIFACT_AVAILABLE": {
+        "required_signals": [
+          "artifact_hash_present"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "repeated_capture_consistency": 1.0,
+          "target_keyword_presence": 0.6,
+          "observation_age_ms": -0.4
+        },
+        "sufficient_score": 0.85,
+        "confidence_min": 0.55,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "TOOL_RESPONSE_STABLE": {
+        "required_signals": [
+          "connector_status_terminal"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "stdout_stable": 1.0,
+          "exit_code_present": 1.0,
+          "connector_status_terminal": 1.0,
+          "artifact_hash_present": 0.7,
+          "observation_age_ms": -0.2
+        },
+        "sufficient_score": 0.78,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "GENERIC_OBSERVATION_SUFFICIENT": {
+        "required_signals": [],
+        "optional_signals": [],
+        "signal_weights": {
+          "repeated_capture_consistency": 1.0,
+          "target_keyword_presence": 0.6,
+          "observation_age_ms": -0.4
+        },
+        "sufficient_score": 0.65,
+        "confidence_min": 0.25,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      }
+    },
+    "schema_version": "phase54.state_sufficiency.v1",
+    "engine_version": "phase54.state_sufficiency_engine.v1"
+  },
+  "advisory": {
+    "enabled": true,
+    "rollout_mode": "advisory",
+    "strict_mode": false,
+    "diagnostics_mode": "compact",
+    "max_assessment_age_ms": 5000,
+    "reassess_budget": 1,
+    "payload_diagnostics_max_bytes": 2048,
+    "payload_max_list_items": 8,
+    "payload_max_str_chars": 256,
+    "profile_policies": {
+      "SEARCH_RESULTS_READY": {
+        "required_signals": [
+          "active_url_stable",
+          "result_count"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "result_count": 1.2,
+          "skeleton_count": -1.0,
+          "active_url_stable": 0.9,
+          "title_stable": 0.6,
+          "network_quiet_window_ms": 0.8,
+          "repeated_capture_consistency": 1.0,
+          "observation_age_ms": -0.5
+        },
+        "sufficient_score": 0.72,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "LIST_EXTRACT_READY": {
+        "required_signals": [
+          "result_count",
+          "repeated_capture_consistency"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "result_count": 1.1,
+          "target_keyword_presence": 0.8,
+          "repeated_capture_consistency": 1.2,
+          "dom_mutation_rate": -0.7,
+          "skeleton_count": -0.8,
+          "observation_age_ms": -0.4
+        },
+        "sufficient_score": 0.72,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "DETAIL_VIEW_READY": {
+        "required_signals": [
+          "title_stable",
+          "active_url_stable"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "repeated_capture_consistency": 1.0,
+          "target_keyword_presence": 0.6,
+          "observation_age_ms": -0.4
+        },
+        "sufficient_score": 0.75,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "FORM_INTERACTION_READY": {
+        "required_signals": [
+          "title_stable",
+          "active_url_stable"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "repeated_capture_consistency": 1.0,
+          "target_keyword_presence": 0.6,
+          "observation_age_ms": -0.4
+        },
+        "sufficient_score": 0.75,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "FORM_SUBMIT_READY": {
+        "required_signals": [
+          "active_url_stable",
+          "target_keyword_presence"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "repeated_capture_consistency": 1.0,
+          "target_keyword_presence": 0.6,
+          "observation_age_ms": -0.4
+        },
+        "sufficient_score": 0.75,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "FILE_WRITE_COMPLETE": {
+        "required_signals": [
+          "file_exists",
+          "file_size_stable"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "file_exists": 0.9,
+          "file_size_stable": 1.0,
+          "file_parse_success": 1.0,
+          "expected_columns_present": 1.2,
+          "sheet_count": 0.4,
+          "observation_age_ms": -0.2
+        },
+        "sufficient_score": 0.8,
+        "confidence_min": 0.5,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "FILE_READ_PARSEABLE": {
+        "required_signals": [
+          "file_exists",
+          "file_parse_success"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "file_exists": 0.9,
+          "file_size_stable": 1.0,
+          "file_parse_success": 1.0,
+          "expected_columns_present": 1.2,
+          "sheet_count": 0.4,
+          "observation_age_ms": -0.2
+        },
+        "sufficient_score": 0.8,
+        "confidence_min": 0.5,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "SPREADSHEET_SCHEMA_READY": {
+        "required_signals": [
+          "file_parse_success",
+          "expected_columns_present"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "file_exists": 0.9,
+          "file_size_stable": 1.0,
+          "file_parse_success": 1.0,
+          "expected_columns_present": 1.2,
+          "sheet_count": 0.4,
+          "observation_age_ms": -0.2
+        },
+        "sufficient_score": 0.8,
+        "confidence_min": 0.5,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "CLI_COMMAND_SETTLED": {
+        "required_signals": [
+          "exit_code_present",
+          "stdout_stable"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "stdout_stable": 1.0,
+          "exit_code_present": 1.0,
+          "connector_status_terminal": 1.0,
+          "artifact_hash_present": 0.7,
+          "observation_age_ms": -0.2
+        },
+        "sufficient_score": 0.78,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "IDE_TASK_COMPLETE": {
+        "required_signals": [
+          "connector_status_terminal"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "stdout_stable": 1.0,
+          "exit_code_present": 1.0,
+          "connector_status_terminal": 1.0,
+          "artifact_hash_present": 0.7,
+          "observation_age_ms": -0.2
+        },
+        "sufficient_score": 0.78,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "ARTIFACT_AVAILABLE": {
+        "required_signals": [
+          "artifact_hash_present"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "repeated_capture_consistency": 1.0,
+          "target_keyword_presence": 0.6,
+          "observation_age_ms": -0.4
+        },
+        "sufficient_score": 0.85,
+        "confidence_min": 0.55,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "TOOL_RESPONSE_STABLE": {
+        "required_signals": [
+          "connector_status_terminal"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "stdout_stable": 1.0,
+          "exit_code_present": 1.0,
+          "connector_status_terminal": 1.0,
+          "artifact_hash_present": 0.7,
+          "observation_age_ms": -0.2
+        },
+        "sufficient_score": 0.78,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "GENERIC_OBSERVATION_SUFFICIENT": {
+        "required_signals": [],
+        "optional_signals": [],
+        "signal_weights": {
+          "repeated_capture_consistency": 1.0,
+          "target_keyword_presence": 0.6,
+          "observation_age_ms": -0.4
+        },
+        "sufficient_score": 0.65,
+        "confidence_min": 0.25,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      }
+    },
+    "schema_version": "phase54.state_sufficiency.v1",
+    "engine_version": "phase54.state_sufficiency_engine.v1"
+  },
+  "active_guarded": {
+    "enabled": true,
+    "rollout_mode": "active_guarded",
+    "strict_mode": true,
+    "diagnostics_mode": "compact",
+    "max_assessment_age_ms": 5000,
+    "reassess_budget": 2,
+    "payload_diagnostics_max_bytes": 2048,
+    "payload_max_list_items": 8,
+    "payload_max_str_chars": 256,
+    "profile_policies": {
+      "SEARCH_RESULTS_READY": {
+        "required_signals": [
+          "active_url_stable",
+          "result_count"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "result_count": 1.2,
+          "skeleton_count": -1.0,
+          "active_url_stable": 0.9,
+          "title_stable": 0.6,
+          "network_quiet_window_ms": 0.8,
+          "repeated_capture_consistency": 1.0,
+          "observation_age_ms": -0.5
+        },
+        "sufficient_score": 0.72,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "LIST_EXTRACT_READY": {
+        "required_signals": [
+          "result_count",
+          "repeated_capture_consistency"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "result_count": 1.1,
+          "target_keyword_presence": 0.8,
+          "repeated_capture_consistency": 1.2,
+          "dom_mutation_rate": -0.7,
+          "skeleton_count": -0.8,
+          "observation_age_ms": -0.4
+        },
+        "sufficient_score": 0.72,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "DETAIL_VIEW_READY": {
+        "required_signals": [
+          "title_stable",
+          "active_url_stable"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "repeated_capture_consistency": 1.0,
+          "target_keyword_presence": 0.6,
+          "observation_age_ms": -0.4
+        },
+        "sufficient_score": 0.75,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "FORM_INTERACTION_READY": {
+        "required_signals": [
+          "title_stable",
+          "active_url_stable"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "repeated_capture_consistency": 1.0,
+          "target_keyword_presence": 0.6,
+          "observation_age_ms": -0.4
+        },
+        "sufficient_score": 0.75,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "FORM_SUBMIT_READY": {
+        "required_signals": [
+          "active_url_stable",
+          "target_keyword_presence"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "repeated_capture_consistency": 1.0,
+          "target_keyword_presence": 0.6,
+          "observation_age_ms": -0.4
+        },
+        "sufficient_score": 0.75,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "FILE_WRITE_COMPLETE": {
+        "required_signals": [
+          "file_exists",
+          "file_size_stable"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "file_exists": 0.9,
+          "file_size_stable": 1.0,
+          "file_parse_success": 1.0,
+          "expected_columns_present": 1.2,
+          "sheet_count": 0.4,
+          "observation_age_ms": -0.2
+        },
+        "sufficient_score": 0.8,
+        "confidence_min": 0.5,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "FILE_READ_PARSEABLE": {
+        "required_signals": [
+          "file_exists",
+          "file_parse_success"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "file_exists": 0.9,
+          "file_size_stable": 1.0,
+          "file_parse_success": 1.0,
+          "expected_columns_present": 1.2,
+          "sheet_count": 0.4,
+          "observation_age_ms": -0.2
+        },
+        "sufficient_score": 0.8,
+        "confidence_min": 0.5,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "SPREADSHEET_SCHEMA_READY": {
+        "required_signals": [
+          "file_parse_success",
+          "expected_columns_present"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "file_exists": 0.9,
+          "file_size_stable": 1.0,
+          "file_parse_success": 1.0,
+          "expected_columns_present": 1.2,
+          "sheet_count": 0.4,
+          "observation_age_ms": -0.2
+        },
+        "sufficient_score": 0.8,
+        "confidence_min": 0.5,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "CLI_COMMAND_SETTLED": {
+        "required_signals": [
+          "exit_code_present",
+          "stdout_stable"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "stdout_stable": 1.0,
+          "exit_code_present": 1.0,
+          "connector_status_terminal": 1.0,
+          "artifact_hash_present": 0.7,
+          "observation_age_ms": -0.2
+        },
+        "sufficient_score": 0.78,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "IDE_TASK_COMPLETE": {
+        "required_signals": [
+          "connector_status_terminal"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "stdout_stable": 1.0,
+          "exit_code_present": 1.0,
+          "connector_status_terminal": 1.0,
+          "artifact_hash_present": 0.7,
+          "observation_age_ms": -0.2
+        },
+        "sufficient_score": 0.78,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "ARTIFACT_AVAILABLE": {
+        "required_signals": [
+          "artifact_hash_present"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "repeated_capture_consistency": 1.0,
+          "target_keyword_presence": 0.6,
+          "observation_age_ms": -0.4
+        },
+        "sufficient_score": 0.85,
+        "confidence_min": 0.55,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "TOOL_RESPONSE_STABLE": {
+        "required_signals": [
+          "connector_status_terminal"
+        ],
+        "optional_signals": [],
+        "signal_weights": {
+          "stdout_stable": 1.0,
+          "exit_code_present": 1.0,
+          "connector_status_terminal": 1.0,
+          "artifact_hash_present": 0.7,
+          "observation_age_ms": -0.2
+        },
+        "sufficient_score": 0.78,
+        "confidence_min": 0.45,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      },
+      "GENERIC_OBSERVATION_SUFFICIENT": {
+        "required_signals": [],
+        "optional_signals": [],
+        "signal_weights": {
+          "repeated_capture_consistency": 1.0,
+          "target_keyword_presence": 0.6,
+          "observation_age_ms": -0.4
+        },
+        "sufficient_score": 0.65,
+        "confidence_min": 0.25,
+        "timeout_ms": 3000,
+        "retry_budget": 1
+      }
+    },
+    "schema_version": "phase54.state_sufficiency.v1",
+    "engine_version": "phase54.state_sufficiency_engine.v1"
+  }
+}

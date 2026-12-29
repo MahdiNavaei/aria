@@ -1,0 +1,23 @@
+{
+  "artifact_id": "policy_patch_200e4478dcba574c",
+  "version": 1,
+  "state": "judged",
+  "transitions": [
+    {
+      "transition_id": "conflict-1",
+      "from_state": "proposed",
+      "to_state": "judged",
+      "at": "2026-02-22T00:00:20.382915Z",
+      "actor": "judge",
+      "reason_code": "judge_accepted",
+      "notes": "",
+      "metrics_snapshot": {},
+      "attribution": {}
+    }
+  ],
+  "rollout_percent": 0,
+  "segments": [],
+  "rollback_reasons": [],
+  "latest_eval_report": null,
+  "updated_at": "2026-02-22T00:00:20.382957Z"
+}

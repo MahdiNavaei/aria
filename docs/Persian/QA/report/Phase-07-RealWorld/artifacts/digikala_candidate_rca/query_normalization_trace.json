@@ -1,0 +1,50 @@
+{
+  "raw_instruction_query_source": {
+    "scenario_bridge_callsite": "d:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\scripts\\run_phase7_scenario2_digikala.py:1002-1005",
+    "adapter_function": "d:\\Projects\\WorkFinder\\src\\aria\\adapters\\browser\\adapter.py:1707-1716"
+  },
+  "raw_query": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام",
+  "matches_target_product_constant": true,
+  "normalization_trace": {
+    "scorer_function": "_tokenize_fa_en",
+    "scorer_code_lines": "d:\\Projects\\WorkFinder\\scripts\\e2e\\run_windows_real_world_scenarios.py:767-770",
+    "lowercased_query": "گوشی موبایل سامسونگ مدل galaxy a17 4g دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام",
+    "regex_pattern": "[A-Za-z0-9\\u0600-\\u06FF]+",
+    "tokens": [
+      "256",
+      "4g",
+      "a17",
+      "galaxy",
+      "دو",
+      "رم",
+      "سامسونگ",
+      "سیم",
+      "ظرفیت",
+      "مدل",
+      "موبایل",
+      "ویتنام",
+      "کارت",
+      "گوشی",
+      "گیگابایت"
+    ],
+    "strong_tokens": [
+      "256",
+      "4g",
+      "a17",
+      "galaxy",
+      "سامسونگ",
+      "ظرفیت",
+      "موبایل",
+      "ویتنام",
+      "گیگابایت"
+    ],
+    "numeric_tokens": [
+      "256",
+      "4g",
+      "a17"
+    ],
+    "explicit_char_normalization_yek_kaf": false,
+    "explicit_halfspace_normalization": false,
+    "explicit_digit_normalization_fa_en": false
+  }
+}

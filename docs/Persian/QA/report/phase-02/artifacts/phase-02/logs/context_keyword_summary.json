@@ -1,0 +1,25 @@
+{
+  "docs_event_fabric_total_matches": 15188,
+  "docs_inventory_count": 500,
+  "keywords": [
+    "kafka",
+    "redis",
+    "websocket",
+    "ws",
+    "hitl",
+    "idempot",
+    "dlq",
+    "quarantine",
+    "correlation",
+    "session.ended",
+    "session.started",
+    "assistant.message",
+    "replay",
+    "orphan",
+    "ttl"
+  ],
+  "qa_event_fabric_total_matches": 7676,
+  "qa_report_inventory_count": 102,
+  "root_event_fabric_total_matches": 1762,
+  "root_report_count": 33
+}

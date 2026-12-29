@@ -1,0 +1,28 @@
+default:
+  rate_per_second: 20
+  burst: 40
+
+overrides:
+  browser_automation:
+    rate_per_second: 6
+    burst: 12
+  os_automation:
+    rate_per_second: 4
+    burst: 8
+  network_api:
+    rate_per_second: 10
+    burst: 20
+  llm:
+    rate_per_second: 5
+    burst: 10
+  vision_ocr:
+    rate_per_second: 4
+    burst: 8
+  mcp:
+    rate_per_second: 5
+    burst: 10
+
+inflight:
+  max_inflight: 8
+  pause_threshold: 8
+  resume_threshold: 4

@@ -1,0 +1,41 @@
+[
+  {
+    "Name": "aria-redpanda",
+    "Running": true,
+    "Status": "running",
+    "Health": "healthy",
+    "RestartPolicy": "no",
+    "User": "redpanda",
+    "Privileged": false,
+    "ReadonlyRootfs": false,
+    "MemoryLimitBytes": 0,
+    "NanoCpus": 0,
+    "Ports": "8081/tcp,9092/tcp,9644/tcp"
+  },
+  {
+    "Name": "aria-redis",
+    "Running": true,
+    "Status": "running",
+    "Health": "healthy",
+    "RestartPolicy": "no",
+    "User": "",
+    "Privileged": false,
+    "ReadonlyRootfs": false,
+    "MemoryLimitBytes": 0,
+    "NanoCpus": 0,
+    "Ports": "6379/tcp"
+  },
+  {
+    "Name": "aria-qdrant",
+    "Running": true,
+    "Status": "running",
+    "Health": "healthy",
+    "RestartPolicy": "no",
+    "User": "0:0",
+    "Privileged": false,
+    "ReadonlyRootfs": false,
+    "MemoryLimitBytes": 0,
+    "NanoCpus": 0,
+    "Ports": "6333/tcp,6334/tcp"
+  }
+]

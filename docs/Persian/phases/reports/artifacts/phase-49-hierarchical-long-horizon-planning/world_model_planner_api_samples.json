@@ -1,0 +1,31 @@
+{
+  "enabled": true,
+  "interface_version": "phase49.hierarchical.world_model_planner_api.v1",
+  "inputs": {
+    "current_state_summary_fields": [
+      "affordance_signature",
+      "domain",
+      "primary_signature",
+      "state_fingerprint"
+    ],
+    "world_memory_present": true,
+    "long_horizon_steps": 6,
+    "max_hierarchical_candidates": 8
+  },
+  "simulation_trace_schema": {
+    "trajectory_fingerprint": "str",
+    "horizon": "int",
+    "predicted_semantic_success_likelihood": "float[0..1]",
+    "predicted_failure_risk": "float[0..1]"
+  },
+  "score_propagation_schema": {
+    "high_level": "list[node.score_propagation]",
+    "mid_level": "list[node.score_propagation]",
+    "low_level": "list[node.score_propagation]",
+    "best_hierarchical_path": "dict"
+  },
+  "outputs": {
+    "phase48_ranked_plan_list_count": 5,
+    "phase48_rank_scores_count": 5
+  }
+}

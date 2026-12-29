@@ -1,0 +1,6 @@
+{
+  "retry_stream_routed_total": 1.0,
+  "quarantine_events_total": 1.0,
+  "teacher_judge_calls_total": 1.0,
+  "gen_ai_output_tokens_total": 32.0
+}

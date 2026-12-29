@@ -1,0 +1,39 @@
+{
+  "artifact_id": "memory_note_0dc7613e62070799",
+  "artifact_type": "memory_note",
+  "version": 9,
+  "semver": "9.0.0",
+  "created_at": "2026-02-27T23:21:48.929484Z",
+  "created_by": "agent-1",
+  "source_run_id": "run-1",
+  "source_step_ids": [
+    "step-1"
+  ],
+  "teacher_critique_ref": "",
+  "judge_verdict_ref": "",
+  "judge_accept": null,
+  "judge_score": null,
+  "risk_level": "low",
+  "scope": "global",
+  "expiry": null,
+  "payload": {
+    "when_to_use": "similar trigger detected",
+    "what_happened": "attempted submit",
+    "what_to_do_instead": "ask user",
+    "tags": [
+      "teacher",
+      "judge"
+    ],
+    "ttl": 86400
+  },
+  "digest": "82bca59d1d7863febe7b41bc69af9628fcce7c230f4669fcfd1e6d25a9276005",
+  "provenance": {
+    "created_at": "2026-02-27T23:21:48.929469Z",
+    "commit_sha": "unknown",
+    "ci_run_id": "local",
+    "environment": "development",
+    "builder_id": "aria.phase6.local"
+  },
+  "signature": null,
+  "metadata": {}
+}

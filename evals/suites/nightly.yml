@@ -1,0 +1,16 @@
+id: nightly
+description: Full scenario matrix including resilience and replay stress paths.
+default_subset: full
+scenarios:
+  - happy_path_success
+  - tool_failure_retry_backoff
+  - disconnect_timeout_resume
+  - permission_denied_safe_no_side_effect
+  - captcha_blocked_safe_stop
+  - ambiguous_ui_requires_disambiguation
+  - high_risk_action_requires_confirmation_and_judge
+  - teacher_judge_on_demand
+  - dlq_quarantine_and_replay
+run_budget:
+  max_total_cost_usd: 12.0
+  max_total_latency_ms: 420000

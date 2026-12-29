@@ -1,0 +1,340 @@
+[
+    {
+        "Id": "4a2d1ddef9be55f903fa3cca4343df06a97a8be09964d21fe1ace6375bbf55b4",
+        "Created": "2026-02-15T00:20:44.300435149Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [
+            "redis-server",
+            "--appendonly",
+            "yes"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 600,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-02-20T02:34:39.6139624Z",
+            "FinishedAt": "2026-02-20T00:43:46.402778087Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2026-02-20T03:36:39.142929528Z",
+                        "End": "2026-02-20T03:36:39.212331036Z",
+                        "ExitCode": 0,
+                        "Output": "PONG\n"
+                    },
+                    {
+                        "Start": "2026-02-20T03:36:49.213611975Z",
+                        "End": "2026-02-20T03:36:49.271554587Z",
+                        "ExitCode": 0,
+                        "Output": "PONG\n"
+                    },
+                    {
+                        "Start": "2026-02-20T03:36:59.271503282Z",
+                        "End": "2026-02-20T03:36:59.332165593Z",
+                        "ExitCode": 0,
+                        "Output": "PONG\n"
+                    },
+                    {
+                        "Start": "2026-02-20T03:37:09.333468753Z",
+                        "End": "2026-02-20T03:37:09.392555346Z",
+                        "ExitCode": 0,
+                        "Output": "PONG\n"
+                    },
+                    {
+                        "Start": "2026-02-20T03:37:19.393708611Z",
+                        "End": "2026-02-20T03:37:19.447975816Z",
+                        "ExitCode": 0,
+                        "Output": "PONG\n"
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:65748f2ea686cb0e37a008cbe7024324db1d84abf57e917e1c2ec92b5e50f602",
+        "ResolvConfPath": "/var/lib/docker/containers/4a2d1ddef9be55f903fa3cca4343df06a97a8be09964d21fe1ace6375bbf55b4/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/4a2d1ddef9be55f903fa3cca4343df06a97a8be09964d21fe1ace6375bbf55b4/hostname",
+        "HostsPath": "/var/lib/docker/containers/4a2d1ddef9be55f903fa3cca4343df06a97a8be09964d21fe1ace6375bbf55b4/hosts",
+        "LogPath": "/var/lib/docker/containers/4a2d1ddef9be55f903fa3cca4343df06a97a8be09964d21fe1ace6375bbf55b4/4a2d1ddef9be55f903fa3cca4343df06a97a8be09964d21fe1ace6375bbf55b4-json.log",
+        "Name": "/aria-redis",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "workfinder_redis-data:/data:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "workfinder_aria-network",
+            "PortBindings": {
+                "6379/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "6379"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "workfinder_redis-data",
+                "Source": "/var/lib/docker/volumes/workfinder_redis-data/_data",
+                "Destination": "/data",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "4a2d1ddef9be",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "6379/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "REDIS_DB=0",
+                "TOGETHER_API_KEY=tgp_v1_Pfydr0wmr1d4sNcOCMFq5y1TYRltw7DjOM9KCkYD_tk",
+                "QDRANT_PORT=6333",
+                "LLM_PROVIDER=ollama",
+                "UI_HOST=0.0.0.0",
+                "ARIA_DEBUG=true",
+                "KAFKA_BOOTSTRAP_SERVERS=localhost:9092",
+                "API_HOST=0.0.0.0",
+                "API_PORT=8000",
+                "KAFKA_CONSUMER_GROUP=aria-dev",
+                "OLLAMA_MODEL_CODER=aria-coder",
+                "REDIS_PORT=6379",
+                "REDIS_HOST=localhost",
+                "OLLAMA_MODEL_BRAIN_PERSIAN=aria-persian-chat",
+                "STT_MODEL=nezamisafa/whisper-persian-v4",
+                "OLLAMA_MODEL_EYE=aria-eye",
+                "EMBEDDING_MODEL=PartAI/Tooka-SBERT-V2-Large",
+                "EMBEDDING_DIMS=1024",
+                "OLLAMA_MODEL_AUDIO=aria-audio",
+                "UI_PORT=8501",
+                "QDRANT_HOST=localhost",
+                "ARIA_LOG_LEVEL=debug",
+                "OLLAMA_BASE_URL=http://localhost:11434",
+                "ARIA_ENV=development",
+                "OLLAMA_MODEL_BRAIN=aria-brain",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "GOSU_VERSION=1.17",
+                "REDIS_VERSION=7.2.12",
+                "REDIS_DOWNLOAD_URL=http://download.redis.io/releases/redis-7.2.12.tar.gz",
+                "REDIS_DOWNLOAD_SHA=97c60478a7c777ac914ca9d87a7e88ba265926456107e758c62d8f971d0196bc"
+            ],
+            "Cmd": [
+                "redis-server",
+                "--appendonly",
+                "yes"
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "CMD",
+                    "redis-cli",
+                    "ping"
+                ],
+                "Interval": 10000000000,
+                "Timeout": 5000000000,
+                "StartPeriod": 10000000000,
+                "Retries": 10
+            },
+            "Image": "redis:7.2-alpine",
+            "Volumes": {
+                "/data": {}
+            },
+            "WorkingDir": "/data",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Labels": {
+                "com.docker.compose.config-hash": "52657f5cb28216a728eb953d244983c93a533757e96061db96c670f914ec80fa",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:65748f2ea686cb0e37a008cbe7024324db1d84abf57e917e1c2ec92b5e50f602",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "workfinder",
+                "com.docker.compose.project.config_files": "D:\\Projects\\WorkFinder\\docker-compose.yml,D:\\Projects\\WorkFinder\\docker-compose.override.yml",
+                "com.docker.compose.project.working_dir": "D:\\Projects\\WorkFinder",
+                "com.docker.compose.replace": "aria-redis",
+                "com.docker.compose.service": "redis",
+                "com.docker.compose.version": "5.0.2"
+            },
+            "StopTimeout": 1
+        },
+        "NetworkSettings": {
+            "SandboxID": "727c1a36e14c2367e37e88df1c74f6b6b43aecd740c2f83f7e9cd56e9b7f9220",
+            "SandboxKey": "/var/run/docker/netns/727c1a36e14c",
+            "Ports": {
+                "6379/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "6379"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "6379"
+                    }
+                ]
+            },
+            "Networks": {
+                "workfinder_aria-network": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "aria-redis",
+                        "redis"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "a964878b6f45db3b26eafac854bf22f7795b2f12d6604bb3544b6779fad710f8",
+                    "EndpointID": "8b7c5ec019433f5b3584b695353495b6f66d19d228760e1f1e62f35c595f1613",
+                    "Gateway": "172.18.0.1",
+                    "IPAddress": "172.18.0.2",
+                    "MacAddress": "42:74:46:b6:5a:d6",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "aria-redis",
+                        "redis",
+                        "4a2d1ddef9be"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:c1a66cfb32f19ec8b25d7c80d5ec3b1e13acba75a56a415d16cfd1f37894b36c",
+            "size": 2484,
+            "annotations": {
+                "com.docker.official-images.bashbrew.arch": "amd64",
+                "org.opencontainers.image.base.digest": "sha256:22e0ec13c0db6b3e1ba3280e831fc50ba7bffe58e81f31670a64b1afede247bc",
+                "org.opencontainers.image.base.name": "alpine:3.21",
+                "org.opencontainers.image.created": "2026-01-28T02:34:55Z",
+                "org.opencontainers.image.revision": "d42d7aec93b1c54dd46f37a66a92f62478456039",
+                "org.opencontainers.image.source": "https://github.com/redis/docker-library-redis.git#d42d7aec93b1c54dd46f37a66a92f62478456039:7.2/alpine",
+                "org.opencontainers.image.url": "https://hub.docker.com/_/redis",
+                "org.opencontainers.image.version": "7.2.12-alpine"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]

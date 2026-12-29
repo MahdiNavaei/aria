@@ -1,0 +1,862 @@
+{
+  "files_scanned": 102,
+  "files_with_hits": 85,
+  "keyword_totals": {
+    "assistant.message": 97,
+    "correlation": 161,
+    "dlq": 130,
+    "hitl": 3154,
+    "idempot": 263,
+    "kafka": 854,
+    "orphan": 51,
+    "quarantine": 84,
+    "redis": 660,
+    "replay": 666,
+    "session.ended": 164,
+    "session.started": 111,
+    "ttl": 125,
+    "websocket": 413,
+    "ws": 743
+  },
+  "top_files": [
+    {
+      "keywords": {
+        "assistant.message": 10,
+        "correlation": 42,
+        "dlq": 29,
+        "hitl": 1708,
+        "idempot": 93,
+        "kafka": 363,
+        "orphan": 18,
+        "quarantine": 24,
+        "redis": 174,
+        "replay": 448,
+        "session.ended": 49,
+        "session.started": 23,
+        "ttl": 18,
+        "websocket": 238,
+        "ws": 304
+      },
+      "matches": 3541,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/context_docs_persian_lifecycle_hits.json"
+    },
+    {
+      "keywords": {
+        "correlation": 36,
+        "dlq": 35,
+        "hitl": 674,
+        "idempot": 49,
+        "kafka": 163,
+        "quarantine": 14,
+        "redis": 155,
+        "replay": 79,
+        "session.started": 1,
+        "ttl": 13,
+        "websocket": 15,
+        "ws": 70
+      },
+      "matches": 1304,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/context_root_reports_lifecycle_hits.json"
+    },
+    {
+      "keywords": {
+        "assistant.message": 24,
+        "correlation": 45,
+        "dlq": 27,
+        "hitl": 164,
+        "idempot": 70,
+        "kafka": 125,
+        "orphan": 23,
+        "quarantine": 26,
+        "redis": 114,
+        "replay": 78,
+        "session.ended": 38,
+        "session.started": 32,
+        "ttl": 42,
+        "websocket": 92,
+        "ws": 148
+      },
+      "matches": 1048,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/context_docs_persian_event_fabric_hits.json"
+    },
+    {
+      "keywords": {
+        "assistant.message": 18,
+        "correlation": 14,
+        "dlq": 15,
+        "hitl": 89,
+        "idempot": 17,
+        "kafka": 39,
+        "orphan": 7,
+        "quarantine": 7,
+        "redis": 48,
+        "replay": 20,
+        "session.ended": 21,
+        "session.started": 20,
+        "ttl": 12,
+        "websocket": 22,
+        "ws": 56
+      },
+      "matches": 405,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/context_existing_qa_report_event_fabric_hits.json"
+    },
+    {
+      "keywords": {
+        "hitl": 141,
+        "idempot": 5,
+        "kafka": 3,
+        "orphan": 1,
+        "session.ended": 8,
+        "session.started": 4,
+        "websocket": 8,
+        "ws": 18
+      },
+      "matches": 188,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/context_historical_qa_phase01_04_extract.json"
+    },
+    {
+      "keywords": {
+        "assistant.message": 2,
+        "correlation": 16,
+        "dlq": 11,
+        "hitl": 21,
+        "idempot": 13,
+        "kafka": 17,
+        "orphan": 1,
+        "quarantine": 12,
+        "redis": 19,
+        "replay": 14,
+        "session.ended": 2,
+        "session.started": 2,
+        "ttl": 12,
+        "websocket": 6,
+        "ws": 28
+      },
+      "matches": 176,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/context_root_reports_event_fabric_hits.json"
+    },
+    {
+      "keywords": {
+        "dlq": 2,
+        "hitl": 34,
+        "idempot": 1,
+        "kafka": 12,
+        "redis": 22,
+        "replay": 8,
+        "ttl": 2,
+        "websocket": 2,
+        "ws": 23
+      },
+      "matches": 106,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/context_docs_persian_inventory.json"
+    },
+    {
+      "keywords": {
+        "dlq": 2,
+        "hitl": 22,
+        "kafka": 9,
+        "redis": 14,
+        "replay": 5,
+        "ttl": 2,
+        "ws": 18
+      },
+      "matches": 72,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/context_existing_qa_report_inventory.json"
+    },
+    {
+      "keywords": {
+        "assistant.message": 7,
+        "hitl": 15,
+        "kafka": 6,
+        "redis": 7,
+        "session.ended": 9,
+        "session.started": 3,
+        "websocket": 2,
+        "ws": 6
+      },
+      "matches": 55,
+      "path": "Docs/Persian/QA/report/phase-01/phase-01-context-understanding.md"
+    },
+    {
+      "keywords": {
+        "assistant.message": 7,
+        "hitl": 24,
+        "kafka": 1,
+        "session.ended": 9,
+        "session.started": 5,
+        "websocket": 3,
+        "ws": 3
+      },
+      "matches": 52,
+      "path": "Docs/Persian/QA/report/phase-01/phase-01-emit-determinism.md"
+    },
+    {
+      "keywords": {
+        "assistant.message": 5,
+        "hitl": 10,
+        "kafka": 7,
+        "redis": 2,
+        "session.ended": 5,
+        "session.started": 2,
+        "websocket": 5,
+        "ws": 1
+      },
+      "matches": 37,
+      "path": "Docs/Persian/QA/report/phase-01/phase-01-fixes.md"
+    },
+    {
+      "keywords": {
+        "assistant.message": 6,
+        "hitl": 19,
+        "idempot": 1,
+        "kafka": 2,
+        "session.ended": 1,
+        "websocket": 5,
+        "ws": 2
+      },
+      "matches": 36,
+      "path": "Docs/Persian/QA/report/phase-01/phase-01-test-suite.md"
+    },
+    {
+      "keywords": {
+        "hitl": 12,
+        "idempot": 1,
+        "kafka": 3,
+        "redis": 8,
+        "replay": 3,
+        "websocket": 2,
+        "ws": 5
+      },
+      "matches": 34,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/context_docs_persian_inventory.json"
+    },
+    {
+      "keywords": {
+        "hitl": 6,
+        "idempot": 3,
+        "redis": 1,
+        "ttl": 21
+      },
+      "matches": 31,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/redis/key-snapshots/redis_key_taxonomy_contract.json"
+    },
+    {
+      "keywords": {
+        "assistant.message": 1,
+        "hitl": 26,
+        "idempot": 1,
+        "websocket": 2,
+        "ws": 1
+      },
+      "matches": 31,
+      "path": "Docs/Persian/QA/report/phase-01/phase-01-resume-formal-correctness.md"
+    },
+    {
+      "keywords": {
+        "hitl": 4,
+        "kafka": 13,
+        "redis": 12
+      },
+      "matches": 29,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/boot/boot_run_1.json"
+    },
+    {
+      "keywords": {
+        "hitl": 4,
+        "kafka": 13,
+        "redis": 12
+      },
+      "matches": 29,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/boot/boot_run_2.json"
+    },
+    {
+      "keywords": {
+        "hitl": 4,
+        "kafka": 13,
+        "redis": 8
+      },
+      "matches": 25,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/boot/boot_run_3.json"
+    },
+    {
+      "keywords": {
+        "hitl": 4,
+        "kafka": 13,
+        "redis": 8
+      },
+      "matches": 25,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/boot/boot_run_4.json"
+    },
+    {
+      "keywords": {
+        "hitl": 4,
+        "kafka": 13,
+        "redis": 8
+      },
+      "matches": 25,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/boot/boot_run_5.json"
+    },
+    {
+      "keywords": {
+        "assistant.message": 1,
+        "hitl": 16,
+        "session.ended": 2,
+        "session.started": 2
+      },
+      "matches": 21,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/fingerprints/index.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2,
+        "kafka": 11,
+        "redis": 7
+      },
+      "matches": 20,
+      "path": "Docs/Persian/QA/report/phase-01/phase-01-boot-determinism.md"
+    },
+    {
+      "keywords": {
+        "hitl": 14,
+        "ws": 5
+      },
+      "matches": 19,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/ws/event-traces/hitl_expire.json"
+    },
+    {
+      "keywords": {
+        "correlation": 1,
+        "hitl": 4,
+        "idempot": 3,
+        "kafka": 1,
+        "redis": 7,
+        "websocket": 1
+      },
+      "matches": 17,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_unit_fabric.log"
+    },
+    {
+      "keywords": {
+        "assistant.message": 5,
+        "session.ended": 3,
+        "session.started": 3,
+        "ws": 6
+      },
+      "matches": 17,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/ws/event-traces/respond_only_success.json"
+    },
+    {
+      "keywords": {
+        "hitl": 6,
+        "redis": 5,
+        "ws": 5
+      },
+      "matches": 16,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/consistency/diffs/index.json"
+    },
+    {
+      "keywords": {
+        "assistant.message": 1,
+        "correlation": 1,
+        "dlq": 1,
+        "hitl": 1,
+        "idempot": 1,
+        "kafka": 1,
+        "orphan": 1,
+        "quarantine": 1,
+        "redis": 1,
+        "replay": 1,
+        "session.ended": 1,
+        "session.started": 1,
+        "ttl": 1,
+        "websocket": 1,
+        "ws": 1
+      },
+      "matches": 15,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/context_keyword_summary.json"
+    },
+    {
+      "keywords": {
+        "hitl": 8,
+        "idempot": 1,
+        "redis": 1,
+        "session.ended": 1,
+        "session.started": 2,
+        "ws": 1
+      },
+      "matches": 14,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/diagrams/state-transition-table.json"
+    },
+    {
+      "keywords": {
+        "hitl": 8,
+        "ws": 5
+      },
+      "matches": 13,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/ws/event-traces/hitl_approve.json"
+    },
+    {
+      "keywords": {
+        "hitl": 8,
+        "ws": 5
+      },
+      "matches": 13,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/ws/event-traces/hitl_reject.json"
+    },
+    {
+      "keywords": {
+        "assistant.message": 2,
+        "hitl": 3,
+        "session.ended": 1,
+        "session.started": 1,
+        "ws": 6
+      },
+      "matches": 13,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/ws/reconnect/ws_event_contract_map.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2,
+        "kafka": 6,
+        "redis": 4
+      },
+      "matches": 12,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/boot/boot_hash_summary.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2,
+        "kafka": 6,
+        "redis": 4
+      },
+      "matches": 12,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/fingerprints/boot_order_hashes.json"
+    },
+    {
+      "keywords": {
+        "session.ended": 3,
+        "session.started": 3,
+        "ws": 5
+      },
+      "matches": 11,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/ws/event-traces/execution_error.json"
+    },
+    {
+      "keywords": {
+        "correlation": 1,
+        "hitl": 10
+      },
+      "matches": 11,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/fingerprints/hitl_expire.json"
+    },
+    {
+      "keywords": {
+        "assistant.message": 2,
+        "hitl": 1,
+        "session.ended": 5,
+        "session.started": 2,
+        "ws": 1
+      },
+      "matches": 11,
+      "path": "Docs/Persian/QA/report/phase-01/phase-01-certificate.md"
+    },
+    {
+      "keywords": {
+        "hitl": 8,
+        "redis": 1,
+        "ws": 1
+      },
+      "matches": 10,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/phase01_fingerprint_generation.log"
+    },
+    {
+      "keywords": {
+        "kafka": 4,
+        "websocket": 4
+      },
+      "matches": 8,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/diffs/phase01_upgrade_diff_summary.md"
+    },
+    {
+      "keywords": {
+        "correlation": 1,
+        "hitl": 6
+      },
+      "matches": 7,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/fingerprints/hitl_approve.json"
+    },
+    {
+      "keywords": {
+        "correlation": 1,
+        "hitl": 6
+      },
+      "matches": 7,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/fingerprints/hitl_reject.json"
+    },
+    {
+      "keywords": {
+        "assistant.message": 2,
+        "correlation": 1,
+        "session.ended": 2,
+        "session.started": 2
+      },
+      "matches": 7,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/fingerprints/respond_only_success.json"
+    },
+    {
+      "keywords": {
+        "hitl": 5,
+        "kafka": 1,
+        "websocket": 1
+      },
+      "matches": 7,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/phase01_targeted_suite.log"
+    },
+    {
+      "keywords": {
+        "dlq": 2,
+        "kafka": 1,
+        "redis": 3
+      },
+      "matches": 6,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/kafka/configs/event_bus_runtime_config.json"
+    },
+    {
+      "keywords": {
+        "hitl": 4,
+        "redis": 1,
+        "ws": 1
+      },
+      "matches": 6,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/context_root_reports_inventory.json"
+    },
+    {
+      "keywords": {
+        "hitl": 3,
+        "idempot": 3
+      },
+      "matches": 6,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_check_redis_taxonomy.log"
+    },
+    {
+      "keywords": {
+        "hitl": 4,
+        "redis": 1,
+        "ws": 1
+      },
+      "matches": 6,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/context_root_reports_inventory.json"
+    },
+    {
+      "keywords": {
+        "assistant.message": 3,
+        "hitl": 1,
+        "kafka": 1,
+        "redis": 1
+      },
+      "matches": 6,
+      "path": "Docs/Persian/QA/report/phase-01/phase-01-summary.md"
+    },
+    {
+      "keywords": {
+        "hitl": 2,
+        "redis": 1,
+        "ttl": 1,
+        "websocket": 1
+      },
+      "matches": 5,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_integration_redis_ws.log"
+    },
+    {
+      "keywords": {
+        "correlation": 1,
+        "hitl": 1,
+        "kafka": 1,
+        "redis": 1,
+        "websocket": 1
+      },
+      "matches": 5,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_unit_fabric_rerun.log"
+    },
+    {
+      "keywords": {
+        "hitl": 1,
+        "replay": 2,
+        "ws": 2
+      },
+      "matches": 5,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/ws/reconnect/hitl_approve_replay_diff.md"
+    },
+    {
+      "keywords": {
+        "hitl": 1,
+        "replay": 2,
+        "ws": 2
+      },
+      "matches": 5,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/ws/reconnect/hitl_expire_replay_diff.md"
+    },
+    {
+      "keywords": {
+        "hitl": 1,
+        "replay": 2,
+        "ws": 2
+      },
+      "matches": 5,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/ws/reconnect/hitl_reject_replay_diff.md"
+    },
+    {
+      "keywords": {
+        "correlation": 1,
+        "session.ended": 2,
+        "session.started": 2
+      },
+      "matches": 5,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/fingerprints/execution_error.json"
+    },
+    {
+      "keywords": {
+        "hitl": 5
+      },
+      "matches": 5,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/phase01_artifact_consistency_check.log"
+    },
+    {
+      "keywords": {
+        "hitl": 4,
+        "websocket": 1
+      },
+      "matches": 5,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/phase01_baseline_targeted_tests.log"
+    },
+    {
+      "keywords": {
+        "hitl": 2,
+        "redis": 1,
+        "ws": 1
+      },
+      "matches": 4,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-approve/diff.md"
+    },
+    {
+      "keywords": {
+        "hitl": 2,
+        "redis": 1,
+        "ws": 1
+      },
+      "matches": 4,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-expire/diff.md"
+    },
+    {
+      "keywords": {
+        "hitl": 2,
+        "redis": 1,
+        "ws": 1
+      },
+      "matches": 4,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-reject/diff.md"
+    },
+    {
+      "keywords": {
+        "assistant.message": 1,
+        "hitl": 1,
+        "session.ended": 1,
+        "session.started": 1
+      },
+      "matches": 4,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/kafka/topic-dumps/event_type_topic_map.json"
+    },
+    {
+      "keywords": {
+        "kafka": 4
+      },
+      "matches": 4,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_integration_kafka.log"
+    },
+    {
+      "keywords": {
+        "replay": 2,
+        "ws": 2
+      },
+      "matches": 4,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/ws/reconnect/execution_error_replay_diff.md"
+    },
+    {
+      "keywords": {
+        "replay": 2,
+        "ws": 2
+      },
+      "matches": 4,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/ws/reconnect/respond_only_success_replay_diff.md"
+    },
+    {
+      "keywords": {
+        "redis": 4
+      },
+      "matches": 4,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/phase01_boot_determinism.log"
+    },
+    {
+      "keywords": {
+        "dlq": 2,
+        "kafka": 1
+      },
+      "matches": 3,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/kafka/dlq/dlq_contract.json"
+    },
+    {
+      "keywords": {
+        "dlq": 3
+      },
+      "matches": 3,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/kafka/topic-dumps/topic_specs.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2,
+        "websocket": 1
+      },
+      "matches": 3,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/phase01_hitl_race_matrix.log"
+    },
+    {
+      "keywords": {
+        "hitl": 2,
+        "session.ended": 1
+      },
+      "matches": 3,
+      "path": "Docs/Persian/QA/report/phase-01/phase-01-state-machine-exhaustion.md"
+    },
+    {
+      "keywords": {
+        "redis": 1,
+        "ws": 1
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/consistency/run-snapshots/phase1-execution-error/diff.md"
+    },
+    {
+      "keywords": {
+        "hitl": 2
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-approve/db.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-approve/redis.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-approve/ws.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-expire/db.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-expire/redis.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-expire/ws.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-reject/db.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-reject/redis.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/consistency/run-snapshots/phase1-hitl-reject/ws.json"
+    },
+    {
+      "keywords": {
+        "redis": 1,
+        "ws": 1
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/consistency/run-snapshots/phase1-respond-only/diff.md"
+    },
+    {
+      "keywords": {
+        "idempot": 1,
+        "kafka": 1
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/kafka/configs/producer_semantics.json"
+    },
+    {
+      "keywords": {
+        "hitl": 1,
+        "ttl": 1
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/redis/persistence/redis_runtime_config.json"
+    },
+    {
+      "keywords": {
+        "hitl": 2
+      },
+      "matches": 2,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/phase01_feedback_closure.log"
+    },
+    {
+      "keywords": {
+        "dlq": 1
+      },
+      "matches": 1,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/kafka/lag/lag_snapshot.json"
+    },
+    {
+      "keywords": {
+        "redis": 1
+      },
+      "matches": 1,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_redis_taxonomy_fix.log"
+    },
+    {
+      "keywords": {
+        "ws": 1
+      },
+      "matches": 1,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/context_historical_qa_phase01_04_extract_counts.json"
+    },
+    {
+      "keywords": {
+        "ws": 1
+      },
+      "matches": 1,
+      "path": "Docs/Persian/QA/report/phase-01/artifacts/phase-01/logs/phase01_state_machine_coverage.json"
+    }
+  ],
+  "total_matches": 7676
+}

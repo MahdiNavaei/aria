@@ -1,0 +1,8 @@
+{
+  "cpu_under_80_sustained": false,
+  "hitl_resume_under_3s": true,
+  "memory_slope_flat": false,
+  "respond_only_under_5s": true,
+  "tail_p99_lte_2x_p95": true,
+  "ws_under_200ms": true
+}

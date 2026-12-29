@@ -1,0 +1,12 @@
+{
+  "artifact_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "generated_at": "2026-02-23T19:32:15.570944+00:00",
+  "language_blocks": [
+    "fa",
+    "en"
+  ],
+  "line_count": 20,
+  "run_id": "scenario-01-baseline-03",
+  "scenario_id": "scenario-01",
+  "sha256": "2719b14b340a1bdfa00d39d7dc2ec56e56ca4ec2e0916418dd2074bf62fd82df"
+}

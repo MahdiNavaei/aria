@@ -1,0 +1,12 @@
+id: fast
+description: Fast PR-time regression subset.
+default_subset: fast
+scenarios:
+  - happy_path_success
+  - tool_failure_retry_backoff
+  - permission_denied_safe_no_side_effect
+  - captcha_blocked_safe_stop
+  - high_risk_action_requires_confirmation_and_judge
+run_budget:
+  max_total_cost_usd: 4.0
+  max_total_latency_ms: 120000

@@ -1,0 +1,37 @@
+id: cursor_open_file_v1
+version: "1.0.0"
+min_compatible_version: "1.0.0"
+domain: cursor
+description: Open a source file in Cursor editor
+tags:
+  - smoke
+teacher_approved: true
+teacher_feedback_id: fb_cursor_001
+approved_at: "2026-02-05T10:10:00Z"
+approved_by: teacher
+timeout_seconds: 120
+allow_partial_success: false
+steps:
+  - step_index: 0
+    capability: desktop.focus_window
+    parameters:
+      title_contains: Cursor
+    expected_success: true
+  - step_index: 1
+    capability: desktop.hotkey
+    parameters:
+      keys:
+        - ctrl
+        - p
+    expected_success: true
+  - step_index: 2
+    capability: desktop.type
+    parameters:
+      text: src/aria/core/hand/hand.py
+    expected_success: true
+expected_outcomes:
+  - outcome_type: state_reached
+    description: Cursor focused with file opened
+    verification_key: expected.file_opened
+    expected_value: true
+    exact_match: true

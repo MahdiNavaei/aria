@@ -1,0 +1,12 @@
+src/aria/core/brain/state_diff.py:25:def diff_states(
+src/aria/core/brain/state_diff.py:46:def diff_web_state(prev: WebStateSnapshot, curr: WebStateSnapshot) -> WebStateDiff:
+src/aria/core/brain/state_diff.py:87:def diff_ui_state(prev: UIStateSnapshot, curr: UIStateSnapshot) -> UIStateDiff:
+src/aria/core/brain/state_diff.py:128:def diff_doc_state(prev: DocStateSnapshot, curr: DocStateSnapshot) -> DocStateDiff:
+src/aria/core/brain/state_diff.py:157:def diff_cli_state(prev: CLIStateSnapshot, curr: CLIStateSnapshot) -> CLIStateDiff:
+src/aria/core/brain/state_diff.py:193:def diff_api_state(prev: APIStateSnapshot, curr: APIStateSnapshot) -> APIStateDiff:
+src/aria/core/brain/state_capture.py:22:def capture_state(context: dict[str, Any] | None) -> StateSnapshot:
+src/aria/core/brain/state_capture.py:53:def capture_web_state(page: dict[str, Any] | None) -> WebStateSnapshot:
+src/aria/core/brain/state_capture.py:134:def capture_ui_state(application: dict[str, Any] | None) -> UIStateSnapshot:
+src/aria/core/brain/state_capture.py:169:def capture_doc_state(document: dict[str, Any] | None) -> DocStateSnapshot:
+src/aria/core/brain/state_capture.py:197:def capture_cli_state(output_result: dict[str, Any] | None) -> CLIStateSnapshot:
+src/aria/core/brain/state_capture.py:228:def capture_api_state(response: dict[str, Any] | None) -> APIStateSnapshot:

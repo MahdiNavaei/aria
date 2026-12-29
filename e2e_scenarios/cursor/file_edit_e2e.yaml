@@ -1,0 +1,42 @@
+id: cursor_file_edit_e2e
+name: "Cursor plugin file edit flow"
+domain: coding
+tags:
+  - e2e
+  - cursor
+setup:
+  initial_trust_level: high
+  mock_cursor: true
+steps:
+  - step_index: 0
+    step_type: user_input
+    user_message: "Update the API handler and run tests"
+    expected_behaviors:
+      - behavior_type: action_executed
+        description: "Input should be accepted by the workflow"
+        check_key: user_input_processed
+        expected_value: true
+  - step_index: 1
+    step_type: simulate_event
+    event_type: edit_applied
+    event_data:
+      state_updates:
+        task_completed: true
+        changes.applied: 1
+        etac.selected_tool: hand
+    expected_behaviors:
+      - behavior_type: etac_routing
+        description: "Editing should route to action tool"
+        check_key: etac.selected_tool
+        expected_value: hand
+      - behavior_type: trust_constraint
+        description: "Trust level should remain high"
+        check_key: trust.level
+        expected_value: high
+  - step_index: 2
+    step_type: assert
+    assertion: changes.applied
+    expected_value: 1
+expected_outcome:
+  task_completed: true
+  changes.applied: 1

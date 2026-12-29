@@ -1,0 +1,31 @@
+version: 1
+vendors:
+  - name: browser-use
+    path: vendor/browser-use
+    source_url: https://github.com/browser-use/browser-use
+    pinned_ref: main
+    checksum: unmanaged
+    scorecard_score: 6.8
+  - name: mcp-playwright
+    path: vendor/mcp-playwright
+    source_url: https://github.com/microsoft/playwright-mcp
+    pinned_ref: main
+    checksum: unmanaged
+    scorecard_score: 7.4
+  - name: playwright-mcp
+    path: vendor/playwright-mcp
+    source_url: https://github.com/microsoft/playwright-mcp
+    pinned_ref: main
+    checksum: unmanaged
+    scorecard_score: 7.4
+  - name: servers
+    path: vendor/servers
+    source_url: https://github.com/modelcontextprotocol/servers
+    pinned_ref: main
+    checksum: unmanaged
+    scorecard_score: 7.9
+policy:
+  require_https_source: true
+  require_pinned_ref: true
+  require_checksum_field: true
+  min_scorecard_score: 5.0

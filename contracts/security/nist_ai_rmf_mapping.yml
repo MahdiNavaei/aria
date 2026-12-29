@@ -1,0 +1,26 @@
+version: 1
+controls:
+  - control: GOV-1
+    nist_ai_rmf: GOVERN
+    genai_profile: AI-governance-policy
+    implementation:
+      - src/aria/core/policy_wall/engine.py
+      - contracts/policy_wall/rules.yml
+  - control: MAP-2
+    nist_ai_rmf: MAP
+    genai_profile: risk-identification
+    implementation:
+      - src/aria/core/policy_wall/rules.py
+      - contracts/security/redteam_corpus.yml
+  - control: MEASURE-3
+    nist_ai_rmf: MEASURE
+    genai_profile: monitoring-and-evidence
+    implementation:
+      - src/aria/core/hand/evidence_pack.py
+      - src/aria/core/hand/telemetry.py
+  - control: MANAGE-4
+    nist_ai_rmf: MANAGE
+    genai_profile: action-gating-and-failsafe
+    implementation:
+      - src/aria/core/hand/sandbox.py
+      - src/aria/core/hand/executor.py

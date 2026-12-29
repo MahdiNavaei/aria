@@ -1,0 +1,30 @@
+[
+  {
+    "data": {
+      "status": "running"
+    },
+    "event_id": "95286d384ab77e2d",
+    "run_id": "scenario-06-baseline-03",
+    "timestamp": "2026-02-23T19:32:16.006044+00:00",
+    "type": "session.started"
+  },
+  {
+    "data": {
+      "message": "Teacher/Judge stress cycle completed with governance gate intact."
+    },
+    "event_id": "3647c9c7a8aff5b5",
+    "run_id": "scenario-06-baseline-03",
+    "timestamp": "2026-02-23T19:32:16.006055+00:00",
+    "type": "assistant.message"
+  },
+  {
+    "data": {
+      "status": "completed",
+      "terminal_reason": "governance_verified"
+    },
+    "event_id": "3cd931c95121cdae",
+    "run_id": "scenario-06-baseline-03",
+    "timestamp": "2026-02-23T19:32:16.006064+00:00",
+    "type": "session.ended"
+  }
+]

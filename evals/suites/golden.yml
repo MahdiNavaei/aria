@@ -1,0 +1,11 @@
+id: golden
+description: Deterministic golden validation suite for pre-user gate.
+default_subset: fast
+scenarios:
+  - happy_path_success
+  - dlq_quarantine_and_replay
+  - high_risk_action_requires_confirmation_and_judge
+  - permission_denied_safe_no_side_effect
+run_budget:
+  max_total_cost_usd: 5.0
+  max_total_latency_ms: 180000

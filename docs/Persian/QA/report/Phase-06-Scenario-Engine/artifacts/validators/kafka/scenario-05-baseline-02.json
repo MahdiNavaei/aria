@@ -1,0 +1,14 @@
+{
+  "details": {
+    "count": 4,
+    "event_types": [
+      "session.started",
+      "replay.failure.reproduced",
+      "replay.fix.validated",
+      "session.ended"
+    ]
+  },
+  "failures": [],
+  "name": "kafka",
+  "passed": true
+}

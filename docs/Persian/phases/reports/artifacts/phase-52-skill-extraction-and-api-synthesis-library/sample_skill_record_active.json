@@ -1,0 +1,104 @@
+{
+  "action_pattern": [
+    {
+      "capability": "web.extract",
+      "parameter_schema": {
+        "required_keys": [
+          "instruction"
+        ]
+      }
+    }
+  ],
+  "admission_reason": null,
+  "admission_status": "active",
+  "capability_sequence": [
+    "web.extract"
+  ],
+  "deprecation_reason": null,
+  "deprecation_status": "active",
+  "domain": "web",
+  "drift_sensitivity": {
+    "freshness_score": 0.97,
+    "sensitivity_score": 0.14
+  },
+  "evidence_refs": [
+    {
+      "source": "sample",
+      "trace_id": "t1"
+    }
+  ],
+  "idempotency_considerations": {
+    "retry_safe": true
+  },
+  "input_schema": {
+    "properties": {
+      "instruction": {
+        "type": "str"
+      }
+    },
+    "required_keys": [
+      "instruction"
+    ],
+    "schema_fingerprint": "in_demo",
+    "type": "object"
+  },
+  "intent_signature": "extract seller offers from product page",
+  "invariants": [
+    "must_not_bypass_policy_wall",
+    "must_not_bypass_trust_gate"
+  ],
+  "output_schema": {
+    "properties": {
+      "offers": {
+        "type": "list"
+      }
+    },
+    "required_keys": [
+      "offers"
+    ],
+    "schema_fingerprint": "out_demo",
+    "type": "object"
+  },
+  "policy_trust_compatibility": {
+    "policy_compatible": true,
+    "safe_for_active_reuse": true,
+    "trust_compatible": true
+  },
+  "postconditions": {
+    "expected_effect_or_semantic_success": true,
+    "expected_output_keys": [
+      "offers"
+    ]
+  },
+  "preconditions": {
+    "requires_policy_wall_allow": true,
+    "requires_trust_gate_allow": true
+  },
+  "provenance": {
+    "extraction_anchor_time": "2026-02-25T00:00:00Z",
+    "extraction_method": "phase52.sample",
+    "source_runs": [
+      "run-1",
+      "run-2"
+    ]
+  },
+  "quality_metrics": {
+    "confidence": 0.81,
+    "failure_count": 1,
+    "quality_score": 0.84,
+    "semantic_alignment_score": 0.86,
+    "semantic_success_rate": 0.8,
+    "success_count": 4,
+    "unified_failure_risk": 0.12
+  },
+  "record_fingerprint": "eba0e115b2ecf29318c69030",
+  "schema_version": "phase52.skill_record.v1",
+  "skill_id": "skill_931bf8376a522be6e836",
+  "skill_type": "atomic",
+  "tags": [
+    "offers",
+    "extract",
+    "web"
+  ],
+  "version": 1
+}

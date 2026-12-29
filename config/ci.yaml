@@ -1,0 +1,27 @@
+ci:
+  enabled: true
+
+  pre_commit:
+    fast_fail: true
+    timeout_seconds: 5
+
+  static_analysis:
+    check_ui_imports: true
+    check_execution_calls: true
+    check_safety_bypass: true
+
+  governance:
+    fail_on_violation: true
+    required_tests:
+      - test_forgotten_knowledge_cannot_execute
+      - test_quarantined_skill_cannot_auto_run
+      - test_ui_cannot_override_trust
+      - test_ui_cannot_execute_tools
+      - test_relearning_never_inherits_confidence
+      - test_policy_blocks_never_bypassed
+
+  release_gate:
+    require_all_checks: true
+    require_governance_tests: true
+    require_e2e_tests: true
+    block_on_violations: true

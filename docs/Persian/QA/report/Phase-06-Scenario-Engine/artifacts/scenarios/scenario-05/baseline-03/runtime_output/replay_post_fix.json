@@ -1,0 +1,10 @@
+{
+  "event_types": [
+    "session.started",
+    "assistant.message",
+    "session.ended"
+  ],
+  "fingerprint": "56683f13384958671fcc2642a8d4961af8837bf078f01359ba85720db92fdb19",
+  "run_id": "scenario-05-baseline-03",
+  "status": "corrected"
+}

@@ -1,0 +1,65 @@
+{
+  "config_fingerprint": "63f023dcc1b8d0c9182cdf5a",
+  "diagnostics_mode": "compact",
+  "enabled": true,
+  "engine_version": "phase53.learning_signal_fusion.v1",
+  "mode": "rank_only",
+  "policy_learning_signals": {
+    "adaptive_weight_override_count": 3,
+    "freeze_reason": null,
+    "guardrail_decision": "update_allowed",
+    "policy_fingerprint": "",
+    "policy_guardrails": {
+      "freeze_update": false,
+      "safe_bias_active": false
+    },
+    "policy_update_magnitude": 0.21,
+    "reward_score": 0.74,
+    "signal_quality": 0.82,
+    "strict_mode": false
+  },
+  "runtime_lessons_signals": {
+    "attempt_summaries_present": false,
+    "recurrence_marker": false,
+    "retrieved_lessons_count": 2,
+    "retrieved_lessons_counts": {
+      "file": 2,
+      "qdrant": 0,
+      "redis": 1
+    },
+    "retrieved_lessons_fingerprints": [
+      "L1",
+      "L2"
+    ]
+  },
+  "skill_library_signals": {
+    "composition_reason": "compatible",
+    "composition_suggestion_valid": true,
+    "registry_active_count": 3,
+    "registry_shadow_count": 1,
+    "retrieved_candidate_count": 1,
+    "selected_skill_id": "skill_extract_offers",
+    "top_skill_admission_status": "active",
+    "top_skill_confidence": 0.87,
+    "top_skill_retrieval_score": 0.93
+  },
+  "strict_mode": false,
+  "summary_fingerprint": "3ba64a8a64240e0cd0f1f028",
+  "summary_schema_version": "phase53.summary.v1",
+  "totals": {
+    "hierarchical_ranked_low_level_candidates": 2,
+    "plan_step_count": 2,
+    "world_predicted_trajectory_count": 2
+  },
+  "world_model_signals": {
+    "cross_view_alignment_score": 0.8,
+    "predicted_failure_risk": 0.08,
+    "predicted_success_likelihood": 0.92,
+    "prediction_confidence": 0.84,
+    "prediction_uncertainty": 0.18,
+    "top_trajectory_score": 0.88,
+    "trajectory_scores_count": 2,
+    "world_model_fingerprint": "wm_sample_1",
+    "world_model_transition_count": 12
+  }
+}

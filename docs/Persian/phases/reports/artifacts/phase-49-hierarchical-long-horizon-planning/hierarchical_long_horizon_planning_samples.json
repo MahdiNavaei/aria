@@ -1,0 +1,1743 @@
+{
+  "enabled": true,
+  "mode": "active",
+  "selected_plan": "plan_id='phase49-plan' goal='Open product page and extract sellers, then validate' steps=[Step(step_id='s1', action='Agent Search', capability='web.agent', parameters={'instruction': 'search product and open detail'}, priority=0, status=<StepStatus.PENDING: 'pending'>, result=None, error=None, requires_human=False, execution_config=None, retries=0, max_retries=5), Step(step_id='s2', action='Navigate', capability='web.navigate', parameters={'url': 'https://www.digikala.com/'}, priority=0, status=<StepStatus.PENDING: 'pending'>, result=None, error=None, requires_human=False, execution_config=None, retries=0, max_retries=5), Step(step_id='s3', action='Extract Sellers', capability='web.extract', parameters={'instruction': 'extract seller offers'}, priority=0, status=<StepStatus.PENDING: 'pending'>, result=None, error=None, requires_human=False, execution_config=None, retries=0, max_retries=5), Step(step_id='s4', action='Validate', capability='web.extract', parameters={'instruction': 'validate extracted seller rows'}, priority=0, status=<StepStatus.PENDING: 'pending'>, result=None, error=None, requires_human=False, execution_config=None, retries=0, max_retries=5), Step(step_id='s5', action='Wait', capability='web.wait', parameters={'seconds': 1}, priority=0, status=<StepStatus.PENDING: 'pending'>, result=None, error=None, requires_human=False, execution_config=None, retries=0, max_retries=5)] current_step_index=0 created_at=datetime.datetime(2026, 2, 24, 20, 0, 17, 2413, tzinfo=datetime.timezone.utc)",
+  "selected_plan_changed": true,
+  "hierarchical_levels": {
+    "high_level": [
+      {
+        "node_id": "high_0",
+        "level": "high",
+        "mid_node_ids": [
+          "mid_0",
+          "mid_1"
+        ],
+        "low_node_ids": [
+          "low_0",
+          "low_1",
+          "low_2",
+          "low_3"
+        ],
+        "sequence_capabilities": [
+          "web.agent",
+          "web.navigate",
+          "web.extract",
+          "web.extract"
+        ],
+        "goal_stub": "chunk:0",
+        "title": "web.agent -> web.navigate / web.extract -> web.extract",
+        "score_propagation": {}
+      },
+      {
+        "node_id": "high_1",
+        "level": "high",
+        "mid_node_ids": [
+          "mid_2"
+        ],
+        "low_node_ids": [
+          "low_4"
+        ],
+        "sequence_capabilities": [
+          "web.wait"
+        ],
+        "goal_stub": "chunk:1",
+        "title": "web.wait",
+        "score_propagation": {}
+      }
+    ],
+    "mid_level": [
+      {
+        "node_id": "mid_0",
+        "level": "mid",
+        "low_node_ids": [
+          "low_0",
+          "low_1"
+        ],
+        "start_low_index": 0,
+        "end_low_index": 1,
+        "sequence_capabilities": [
+          "web.agent",
+          "web.navigate"
+        ],
+        "title": "web.agent -> web.navigate",
+        "score_propagation": {}
+      },
+      {
+        "node_id": "mid_1",
+        "level": "mid",
+        "low_node_ids": [
+          "low_2",
+          "low_3"
+        ],
+        "start_low_index": 2,
+        "end_low_index": 3,
+        "sequence_capabilities": [
+          "web.extract",
+          "web.extract"
+        ],
+        "title": "web.extract -> web.extract",
+        "score_propagation": {}
+      },
+      {
+        "node_id": "mid_2",
+        "level": "mid",
+        "low_node_ids": [
+          "low_4"
+        ],
+        "start_low_index": 4,
+        "end_low_index": 4,
+        "sequence_capabilities": [
+          "web.wait"
+        ],
+        "title": "web.wait",
+        "score_propagation": {}
+      }
+    ],
+    "low_level": [
+      {
+        "node_id": "low_0",
+        "level": "low",
+        "step_id": "s1",
+        "step_index_offset": 0,
+        "capability": "web.agent",
+        "action": "Agent Search",
+        "parameters_fingerprint": "fbd8ecf48776fb580530b1f5",
+        "status": "StepStatus.PENDING",
+        "score_propagation": {}
+      },
+      {
+        "node_id": "low_1",
+        "level": "low",
+        "step_id": "s2",
+        "step_index_offset": 1,
+        "capability": "web.navigate",
+        "action": "Navigate",
+        "parameters_fingerprint": "976cafc592e3759f3eb61700",
+        "status": "StepStatus.PENDING",
+        "score_propagation": {}
+      },
+      {
+        "node_id": "low_2",
+        "level": "low",
+        "step_id": "s3",
+        "step_index_offset": 2,
+        "capability": "web.extract",
+        "action": "Extract Sellers",
+        "parameters_fingerprint": "1c3a30161b468ddcb4be9015",
+        "status": "StepStatus.PENDING",
+        "score_propagation": {}
+      },
+      {
+        "node_id": "low_3",
+        "level": "low",
+        "step_id": "s4",
+        "step_index_offset": 3,
+        "capability": "web.extract",
+        "action": "Validate",
+        "parameters_fingerprint": "299b9fc4c0cf7942def57eda",
+        "status": "StepStatus.PENDING",
+        "score_propagation": {}
+      },
+      {
+        "node_id": "low_4",
+        "level": "low",
+        "step_id": "s5",
+        "step_index_offset": 4,
+        "capability": "web.wait",
+        "action": "Wait",
+        "parameters_fingerprint": "a03c023fdb81c661cf478cf2",
+        "status": "StepStatus.PENDING",
+        "score_propagation": {}
+      }
+    ]
+  },
+  "ranked_hierarchical_paths": [
+    {
+      "path_id": "candidate_seq_6",
+      "rank": 1,
+      "score": 2.28,
+      "semantic_success_likelihood": 0.6,
+      "unified_failure_risk": 0.4,
+      "structural_drift_risk": 0.4,
+      "environment_effect_score": 0.6,
+      "observable_effect_confidence": 0.6,
+      "observable_state_diff_significance": 0.4,
+      "memory_similarity": 1.0,
+      "candidate_kind": "plan",
+      "source": "world_model_candidate",
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.agent",
+          "parameters": {
+            "instruction": "search product and open detail"
+          },
+          "intent": "Agent Search"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.navigate",
+          "parameters": {
+            "url": "https://www.digikala.com/"
+          },
+          "intent": "Navigate"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.extract",
+          "parameters": {
+            "instruction": "extract seller offers"
+          },
+          "intent": "Extract Sellers"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.extract",
+          "parameters": {
+            "instruction": "validate extracted seller rows"
+          },
+          "intent": "Validate"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.wait",
+          "parameters": {
+            "seconds": 1
+          },
+          "intent": "Wait"
+        }
+      ],
+      "prefix_overlap": 1.0,
+      "prediction_confidence": 0.8,
+      "prediction_uncertainty": 0.2,
+      "high_level_score": 0.68,
+      "mid_level_score": 0.72,
+      "low_level_score": 0.6,
+      "hierarchical_composite_score": 0.64,
+      "high_level_refs": [
+        "high_0"
+      ],
+      "mid_level_refs": [
+        "mid_0"
+      ],
+      "low_level_refs": [
+        "low_0",
+        "low_1",
+        "low_2",
+        "low_3",
+        "low_4"
+      ],
+      "hierarchical_rank": 1
+    },
+    {
+      "path_id": "candidate_seq_7",
+      "rank": 2,
+      "score": 1.65,
+      "semantic_success_likelihood": 0.5,
+      "unified_failure_risk": 0.5,
+      "structural_drift_risk": 0.5,
+      "environment_effect_score": 0.5,
+      "observable_effect_confidence": 0.5,
+      "observable_state_diff_significance": 0.5,
+      "memory_similarity": 0.0,
+      "candidate_kind": "plan",
+      "source": "world_model_candidate",
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.wait",
+          "parameters": {
+            "seconds": 1
+          },
+          "intent": "Wait"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.navigate",
+          "parameters": {
+            "url": "https://www.digikala.com/"
+          },
+          "intent": "Navigate"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.agent",
+          "parameters": {
+            "instruction": "search product and open detail"
+          },
+          "intent": "Agent Search"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.extract",
+          "parameters": {
+            "instruction": "extract seller offers"
+          },
+          "intent": "Extract Sellers"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.extract",
+          "parameters": {
+            "instruction": "validate extracted seller rows"
+          },
+          "intent": "Validate"
+        }
+      ],
+      "prefix_overlap": 0.0,
+      "prediction_confidence": 0.25,
+      "prediction_uncertainty": 0.75,
+      "high_level_score": 0.4,
+      "mid_level_score": 0.35,
+      "low_level_score": 0.5,
+      "hierarchical_composite_score": 0.0125,
+      "high_level_refs": [
+        "high_0",
+        "high_1"
+      ],
+      "mid_level_refs": [
+        "mid_0",
+        "mid_2"
+      ],
+      "low_level_refs": [
+        "low_0",
+        "low_1",
+        "low_2",
+        "low_3",
+        "low_4"
+      ],
+      "hierarchical_rank": 2
+    },
+    {
+      "path_id": "candidate_current",
+      "rank": 3,
+      "score": 1.04,
+      "semantic_success_likelihood": 0.4,
+      "unified_failure_risk": 1.0,
+      "structural_drift_risk": 0.4,
+      "environment_effect_score": 0.4,
+      "observable_effect_confidence": 0.4,
+      "observable_state_diff_significance": 0.4,
+      "memory_similarity": 0.0,
+      "candidate_kind": "plan",
+      "source": "planner_current",
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.navigate",
+          "parameters": {
+            "url": "https://www.digikala.com/"
+          },
+          "intent": "Navigate"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.agent",
+          "parameters": {
+            "instruction": "search product and open detail"
+          },
+          "intent": "Agent Search"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.extract",
+          "parameters": {
+            "instruction": "extract seller offers"
+          },
+          "intent": "Extract Sellers"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.extract",
+          "parameters": {
+            "instruction": "validate extracted seller rows"
+          },
+          "intent": "Validate"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.wait",
+          "parameters": {
+            "seconds": 1
+          },
+          "intent": "Wait"
+        }
+      ],
+      "prefix_overlap": 0.0,
+      "prediction_confidence": 0.2,
+      "prediction_uncertainty": 0.8,
+      "high_level_score": 0.18,
+      "mid_level_score": 0.28,
+      "low_level_score": 0.3,
+      "hierarchical_composite_score": -0.379,
+      "high_level_refs": [
+        "high_0"
+      ],
+      "mid_level_refs": [],
+      "low_level_refs": [
+        "low_0",
+        "low_1",
+        "low_2",
+        "low_3",
+        "low_4"
+      ],
+      "hierarchical_rank": 3
+    },
+    {
+      "path_id": "candidate_seq_5",
+      "rank": 4,
+      "score": 1.0125,
+      "semantic_success_likelihood": 0.375,
+      "unified_failure_risk": 1.0,
+      "structural_drift_risk": 0.375,
+      "environment_effect_score": 0.375,
+      "observable_effect_confidence": 0.375,
+      "observable_state_diff_significance": 0.375,
+      "memory_similarity": 0.0,
+      "candidate_kind": "plan",
+      "source": "world_model_candidate",
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.navigate",
+          "parameters": {
+            "url": "https://www.digikala.com/"
+          },
+          "intent": "Navigate"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.agent",
+          "parameters": {
+            "instruction": "search product and open detail"
+          },
+          "intent": "Agent Search"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.extract",
+          "parameters": {
+            "instruction": "extract seller offers"
+          },
+          "intent": "Extract Sellers"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.extract",
+          "parameters": {
+            "instruction": "validate extracted seller rows"
+          },
+          "intent": "Validate"
+        }
+      ],
+      "prefix_overlap": 0.0,
+      "prediction_confidence": 0.1875,
+      "prediction_uncertainty": 0.8125,
+      "high_level_score": 0.16875,
+      "mid_level_score": 0.2625,
+      "low_level_score": 0.28125,
+      "hierarchical_composite_score": -0.402188,
+      "high_level_refs": [
+        "high_0"
+      ],
+      "mid_level_refs": [],
+      "low_level_refs": [
+        "low_0",
+        "low_1",
+        "low_2",
+        "low_3"
+      ],
+      "hierarchical_rank": 4
+    },
+    {
+      "path_id": "candidate_seq_4",
+      "rank": 5,
+      "score": 0.966666,
+      "semantic_success_likelihood": 0.333333,
+      "unified_failure_risk": 1.0,
+      "structural_drift_risk": 0.333333,
+      "environment_effect_score": 0.333333,
+      "observable_effect_confidence": 0.333333,
+      "observable_state_diff_significance": 0.333333,
+      "memory_similarity": 0.0,
+      "candidate_kind": "plan",
+      "source": "world_model_candidate",
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.navigate",
+          "parameters": {
+            "url": "https://www.digikala.com/"
+          },
+          "intent": "Navigate"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.agent",
+          "parameters": {
+            "instruction": "search product and open detail"
+          },
+          "intent": "Agent Search"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.extract",
+          "parameters": {
+            "instruction": "extract seller offers"
+          },
+          "intent": "Extract Sellers"
+        }
+      ],
+      "prefix_overlap": 0.0,
+      "prediction_confidence": 0.166666,
+      "prediction_uncertainty": 0.833333,
+      "high_level_score": 0.15,
+      "mid_level_score": 0.233333,
+      "low_level_score": 0.25,
+      "hierarchical_composite_score": -0.440834,
+      "high_level_refs": [
+        "high_0"
+      ],
+      "mid_level_refs": [],
+      "low_level_refs": [
+        "low_0",
+        "low_1",
+        "low_2",
+        "low_3"
+      ],
+      "hierarchical_rank": 5
+    }
+  ],
+  "ranked_low_level_candidates": [
+    {
+      "candidate_id": "candidate_seq_6",
+      "source": "hierarchical_long_horizon",
+      "candidate_kind": "step",
+      "capability": "web.agent",
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.agent",
+          "parameters": {
+            "instruction": "search product and open detail"
+          },
+          "intent": "Agent Search"
+        }
+      ],
+      "hierarchical_rank": 1,
+      "hierarchical_composite_score": 0.64,
+      "prediction_confidence": 0.8,
+      "prediction_uncertainty": 0.2,
+      "score_propagation": {
+        "low_level_refs": [
+          "low_0",
+          "low_1",
+          "low_2",
+          "low_3",
+          "low_4"
+        ],
+        "mean_low_propagated_score": 0.0
+      }
+    },
+    {
+      "candidate_id": "candidate_seq_7",
+      "source": "hierarchical_long_horizon",
+      "candidate_kind": "step",
+      "capability": "web.wait",
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.wait",
+          "parameters": {
+            "seconds": 1
+          },
+          "intent": "Wait"
+        }
+      ],
+      "hierarchical_rank": 2,
+      "hierarchical_composite_score": 0.0125,
+      "prediction_confidence": 0.25,
+      "prediction_uncertainty": 0.75,
+      "score_propagation": {
+        "low_level_refs": [
+          "low_0",
+          "low_1",
+          "low_2",
+          "low_3",
+          "low_4"
+        ],
+        "mean_low_propagated_score": 0.0
+      }
+    },
+    {
+      "candidate_id": "candidate_current",
+      "source": "hierarchical_long_horizon",
+      "candidate_kind": "step",
+      "capability": "web.navigate",
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.navigate",
+          "parameters": {
+            "url": "https://www.digikala.com/"
+          },
+          "intent": "Navigate"
+        }
+      ],
+      "hierarchical_rank": 3,
+      "hierarchical_composite_score": -0.379,
+      "prediction_confidence": 0.2,
+      "prediction_uncertainty": 0.8,
+      "score_propagation": {
+        "low_level_refs": [
+          "low_0",
+          "low_1",
+          "low_2",
+          "low_3",
+          "low_4"
+        ],
+        "mean_low_propagated_score": 0.0
+      }
+    },
+    {
+      "candidate_id": "candidate_seq_5",
+      "source": "hierarchical_long_horizon",
+      "candidate_kind": "step",
+      "capability": "web.navigate",
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.navigate",
+          "parameters": {
+            "url": "https://www.digikala.com/"
+          },
+          "intent": "Navigate"
+        }
+      ],
+      "hierarchical_rank": 4,
+      "hierarchical_composite_score": -0.402188,
+      "prediction_confidence": 0.1875,
+      "prediction_uncertainty": 0.8125,
+      "score_propagation": {
+        "low_level_refs": [
+          "low_0",
+          "low_1",
+          "low_2",
+          "low_3"
+        ],
+        "mean_low_propagated_score": 0.0
+      }
+    },
+    {
+      "candidate_id": "candidate_seq_4",
+      "source": "hierarchical_long_horizon",
+      "candidate_kind": "step",
+      "capability": "web.navigate",
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.navigate",
+          "parameters": {
+            "url": "https://www.digikala.com/"
+          },
+          "intent": "Navigate"
+        }
+      ],
+      "hierarchical_rank": 5,
+      "hierarchical_composite_score": -0.440834,
+      "prediction_confidence": 0.166666,
+      "prediction_uncertainty": 0.833333,
+      "score_propagation": {
+        "low_level_refs": [
+          "low_0",
+          "low_1",
+          "low_2",
+          "low_3"
+        ],
+        "mean_low_propagated_score": 0.0
+      }
+    }
+  ],
+  "score_propagation": {
+    "high_level": [
+      {
+        "node_id": "high_0",
+        "level": "high",
+        "mid_node_ids": [
+          "mid_0",
+          "mid_1"
+        ],
+        "low_node_ids": [
+          "low_0",
+          "low_1",
+          "low_2",
+          "low_3"
+        ],
+        "sequence_capabilities": [
+          "web.agent",
+          "web.navigate",
+          "web.extract",
+          "web.extract"
+        ],
+        "goal_stub": "chunk:0",
+        "title": "web.agent -> web.navigate / web.extract -> web.extract",
+        "score_propagation": {
+          "match_count": 5,
+          "propagated_score": -0.113904,
+          "mean_semantic_success_likelihood": 0.441667,
+          "mean_unified_failure_risk": 0.78,
+          "mean_prediction_confidence": 0.320833
+        }
+      },
+      {
+        "node_id": "high_1",
+        "level": "high",
+        "mid_node_ids": [
+          "mid_2"
+        ],
+        "low_node_ids": [
+          "low_4"
+        ],
+        "sequence_capabilities": [
+          "web.wait"
+        ],
+        "goal_stub": "chunk:1",
+        "title": "web.wait",
+        "score_propagation": {
+          "match_count": 1,
+          "propagated_score": 0.0125,
+          "mean_semantic_success_likelihood": 0.5,
+          "mean_unified_failure_risk": 0.5,
+          "mean_prediction_confidence": 0.25
+        }
+      }
+    ],
+    "mid_level": [
+      {
+        "node_id": "mid_0",
+        "level": "mid",
+        "low_node_ids": [
+          "low_0",
+          "low_1"
+        ],
+        "start_low_index": 0,
+        "end_low_index": 1,
+        "sequence_capabilities": [
+          "web.agent",
+          "web.navigate"
+        ],
+        "title": "web.agent -> web.navigate",
+        "score_propagation": {
+          "match_count": 2,
+          "propagated_score": 0.32625,
+          "mean_semantic_success_likelihood": 0.55,
+          "mean_unified_failure_risk": 0.45,
+          "mean_prediction_confidence": 0.525
+        }
+      },
+      {
+        "node_id": "mid_1",
+        "level": "mid",
+        "low_node_ids": [
+          "low_2",
+          "low_3"
+        ],
+        "start_low_index": 2,
+        "end_low_index": 3,
+        "sequence_capabilities": [
+          "web.extract",
+          "web.extract"
+        ],
+        "title": "web.extract -> web.extract",
+        "score_propagation": {
+          "match_count": 0,
+          "propagated_score": 0.0,
+          "mean_semantic_success_likelihood": 0.0,
+          "mean_unified_failure_risk": 0.0,
+          "mean_prediction_confidence": 0.0
+        }
+      },
+      {
+        "node_id": "mid_2",
+        "level": "mid",
+        "low_node_ids": [
+          "low_4"
+        ],
+        "start_low_index": 4,
+        "end_low_index": 4,
+        "sequence_capabilities": [
+          "web.wait"
+        ],
+        "title": "web.wait",
+        "score_propagation": {
+          "match_count": 1,
+          "propagated_score": 0.0125,
+          "mean_semantic_success_likelihood": 0.5,
+          "mean_unified_failure_risk": 0.5,
+          "mean_prediction_confidence": 0.25
+        }
+      }
+    ],
+    "low_level": [
+      {
+        "node_id": "low_0",
+        "level": "low",
+        "step_id": "s1",
+        "step_index_offset": 0,
+        "capability": "web.agent",
+        "action": "Agent Search",
+        "parameters_fingerprint": "fbd8ecf48776fb580530b1f5",
+        "status": "StepStatus.PENDING",
+        "score_propagation": {
+          "match_count": 5,
+          "propagated_score": -0.113904,
+          "mean_semantic_success_likelihood": 0.441667,
+          "mean_unified_failure_risk": 0.78,
+          "mean_prediction_confidence": 0.320833
+        }
+      },
+      {
+        "node_id": "low_1",
+        "level": "low",
+        "step_id": "s2",
+        "step_index_offset": 1,
+        "capability": "web.navigate",
+        "action": "Navigate",
+        "parameters_fingerprint": "976cafc592e3759f3eb61700",
+        "status": "StepStatus.PENDING",
+        "score_propagation": {
+          "match_count": 5,
+          "propagated_score": -0.113904,
+          "mean_semantic_success_likelihood": 0.441667,
+          "mean_unified_failure_risk": 0.78,
+          "mean_prediction_confidence": 0.320833
+        }
+      },
+      {
+        "node_id": "low_2",
+        "level": "low",
+        "step_id": "s3",
+        "step_index_offset": 2,
+        "capability": "web.extract",
+        "action": "Extract Sellers",
+        "parameters_fingerprint": "1c3a30161b468ddcb4be9015",
+        "status": "StepStatus.PENDING",
+        "score_propagation": {
+          "match_count": 5,
+          "propagated_score": -0.113904,
+          "mean_semantic_success_likelihood": 0.441667,
+          "mean_unified_failure_risk": 0.78,
+          "mean_prediction_confidence": 0.320833
+        }
+      },
+      {
+        "node_id": "low_3",
+        "level": "low",
+        "step_id": "s4",
+        "step_index_offset": 3,
+        "capability": "web.extract",
+        "action": "Validate",
+        "parameters_fingerprint": "299b9fc4c0cf7942def57eda",
+        "status": "StepStatus.PENDING",
+        "score_propagation": {
+          "match_count": 5,
+          "propagated_score": -0.113904,
+          "mean_semantic_success_likelihood": 0.441667,
+          "mean_unified_failure_risk": 0.78,
+          "mean_prediction_confidence": 0.320833
+        }
+      },
+      {
+        "node_id": "low_4",
+        "level": "low",
+        "step_id": "s5",
+        "step_index_offset": 4,
+        "capability": "web.wait",
+        "action": "Wait",
+        "parameters_fingerprint": "a03c023fdb81c661cf478cf2",
+        "status": "StepStatus.PENDING",
+        "score_propagation": {
+          "match_count": 3,
+          "propagated_score": 0.091167,
+          "mean_semantic_success_likelihood": 0.5,
+          "mean_unified_failure_risk": 0.633333,
+          "mean_prediction_confidence": 0.416667
+        }
+      }
+    ],
+    "best_hierarchical_path": {
+      "path_id": "candidate_seq_6",
+      "hierarchical_rank": 1,
+      "hierarchical_composite_score": 0.64,
+      "high_level_refs": [
+        "high_0"
+      ],
+      "mid_level_refs": [
+        "mid_0"
+      ],
+      "low_level_refs": [
+        "low_0",
+        "low_1",
+        "low_2",
+        "low_3",
+        "low_4"
+      ]
+    }
+  },
+  "simulation_trace_summaries": [
+    {
+      "candidate_id": "candidate_current",
+      "source": "world_model_simulation",
+      "simulation_trace_summary": {
+        "trajectory_fingerprint": "c33fcb4c575696675e900128",
+        "horizon": 5,
+        "predicted_failure_risk": 0.6,
+        "predicted_semantic_success_likelihood": 0.4
+      }
+    },
+    {
+      "candidate_id": "candidate_seq_2",
+      "source": "world_model_simulation",
+      "simulation_trace_summary": {
+        "trajectory_fingerprint": "f34d3e23d895680c96234ee3",
+        "horizon": 1,
+        "predicted_failure_risk": 1.0,
+        "predicted_semantic_success_likelihood": 0.0
+      }
+    },
+    {
+      "candidate_id": "candidate_seq_3",
+      "source": "world_model_simulation",
+      "simulation_trace_summary": {
+        "trajectory_fingerprint": "428139112084081fc6ecb4ed",
+        "horizon": 2,
+        "predicted_failure_risk": 0.75,
+        "predicted_semantic_success_likelihood": 0.25
+      }
+    },
+    {
+      "candidate_id": "candidate_seq_4",
+      "source": "world_model_simulation",
+      "simulation_trace_summary": {
+        "trajectory_fingerprint": "13da3307816e488d9064bb23",
+        "horizon": 3,
+        "predicted_failure_risk": 0.666667,
+        "predicted_semantic_success_likelihood": 0.333333
+      }
+    },
+    {
+      "candidate_id": "candidate_seq_5",
+      "source": "world_model_simulation",
+      "simulation_trace_summary": {
+        "trajectory_fingerprint": "dcf755219a92d77bc4892a6e",
+        "horizon": 4,
+        "predicted_failure_risk": 0.625,
+        "predicted_semantic_success_likelihood": 0.375
+      }
+    }
+  ],
+  "world_model_planner_api": {
+    "enabled": true,
+    "interface_version": "phase49.hierarchical.world_model_planner_api.v1",
+    "inputs": {
+      "current_state_summary_fields": [
+        "affordance_signature",
+        "domain",
+        "primary_signature",
+        "state_fingerprint"
+      ],
+      "world_memory_present": true,
+      "long_horizon_steps": 6,
+      "max_hierarchical_candidates": 8
+    },
+    "simulation_trace_schema": {
+      "trajectory_fingerprint": "str",
+      "horizon": "int",
+      "predicted_semantic_success_likelihood": "float[0..1]",
+      "predicted_failure_risk": "float[0..1]"
+    },
+    "score_propagation_schema": {
+      "high_level": "list[node.score_propagation]",
+      "mid_level": "list[node.score_propagation]",
+      "low_level": "list[node.score_propagation]",
+      "best_hierarchical_path": "dict"
+    },
+    "outputs": {
+      "phase48_ranked_plan_list_count": 5,
+      "phase48_rank_scores_count": 5
+    }
+  },
+  "recovery_policy_defaults": {
+    "enabled": true,
+    "enforcement_mode": "active",
+    "thresholds": {
+      "retry_with_alternative_divergence": 0.45,
+      "replan_divergence": 0.7,
+      "wait_human_divergence": 0.85,
+      "abort_divergence": 0.97,
+      "invalid_prediction_replan": true
+    },
+    "actions": [
+      "none",
+      "retry_with_alternative",
+      "replan",
+      "wait_for_human_approval",
+      "abort_task"
+    ]
+  },
+  "phase48_rank_report": {
+    "enabled": true,
+    "mode": "active",
+    "selected_action": "simulate_alternative_path",
+    "selected_candidate_id": "candidate_seq_6",
+    "selected_rank": 1,
+    "current_candidate_id": "candidate_current",
+    "ranked_candidates": [
+      {
+        "candidate_id": "candidate_seq_6",
+        "score": 2.28,
+        "composite_components": {
+          "semantic_success": 0.6,
+          "failure_safety": 0.6,
+          "predicted_effect_value": 0.24,
+          "structural_drift_stability": 0.24,
+          "observable_effect_confidence": 0.18,
+          "observable_state_diff_stability": 0.12,
+          "memory_similarity": 0.3
+        },
+        "semantic_success_likelihood": 0.6,
+        "unified_failure_risk": 0.4,
+        "structural_drift_risk": 0.4,
+        "environment_effect_score": 0.6,
+        "observable_effect_confidence": 0.6,
+        "observable_state_diff_significance": 0.4,
+        "memory_similarity": 1.0,
+        "source": "world_model_candidate",
+        "candidate_kind": "plan",
+        "capability": "web.agent",
+        "action_sequence": [
+          {
+            "kind": "capability",
+            "capability": "web.agent",
+            "parameters": {
+              "instruction": "search product and open detail"
+            },
+            "intent": "Agent Search"
+          },
+          {
+            "kind": "capability",
+            "capability": "web.navigate",
+            "parameters": {
+              "url": "https://www.digikala.com/"
+            },
+            "intent": "Navigate"
+          },
+          {
+            "kind": "capability",
+            "capability": "web.extract",
+            "parameters": {
+              "instruction": "extract seller offers"
+            },
+            "intent": "Extract Sellers"
+          },
+          {
+            "kind": "capability",
+            "capability": "web.extract",
+            "parameters": {
+              "instruction": "validate extracted seller rows"
+            },
+            "intent": "Validate"
+          },
+          {
+            "kind": "capability",
+            "capability": "web.wait",
+            "parameters": {
+              "seconds": 1
+            },
+            "intent": "Wait"
+          }
+        ],
+        "diagnostics": {
+          "predictive_source": "world_model_simulation",
+          "history_matches": 5
+        }
+      },
+      {
+        "candidate_id": "candidate_seq_7",
+        "score": 1.65,
+        "composite_components": {
+          "semantic_success": 0.5,
+          "failure_safety": 0.5,
+          "predicted_effect_value": 0.2,
+          "structural_drift_stability": 0.2,
+          "observable_effect_confidence": 0.15,
+          "observable_state_diff_stability": 0.1,
+          "memory_similarity": 0.0
+        },
+        "semantic_success_likelihood": 0.5,
+        "unified_failure_risk": 0.5,
+        "structural_drift_risk": 0.5,
+        "environment_effect_score": 0.5,
+        "observable_effect_confidence": 0.5,
+        "observable_state_diff_significance": 0.5,
+        "memory_similarity": 0.0,
+        "source": "world_model_candidate",
+        "candidate_kind": "plan",
+        "capability": "web.wait",
+        "action_sequence": [
+          {
+            "kind": "capability",
+            "capability": "web.wait",
+            "parameters": {
+              "seconds": 1
+            },
+            "intent": "Wait"
+          },
+          {
+            "kind": "capability",
+            "capability": "web.navigate",
+            "parameters": {
+              "url": "https://www.digikala.com/"
+            },
+            "intent": "Navigate"
+          },
+          {
+            "kind": "capability",
+            "capability": "web.agent",
+            "parameters": {
+              "instruction": "search product and open detail"
+            },
+            "intent": "Agent Search"
+          },
+          {
+            "kind": "capability",
+            "capability": "web.extract",
+            "parameters": {
+              "instruction": "extract seller offers"
+            },
+            "intent": "Extract Sellers"
+          },
+          {
+            "kind": "capability",
+            "capability": "web.extract",
+            "parameters": {
+              "instruction": "validate extracted seller rows"
+            },
+            "intent": "Validate"
+          }
+        ],
+        "diagnostics": {
+          "predictive_source": "world_model_simulation",
+          "history_matches": 0
+        }
+      },
+      {
+        "candidate_id": "candidate_current",
+        "score": 1.04,
+        "composite_components": {
+          "semantic_success": 0.4,
+          "failure_safety": 0.0,
+          "predicted_effect_value": 0.16,
+          "structural_drift_stability": 0.24,
+          "observable_effect_confidence": 0.12,
+          "observable_state_diff_stability": 0.12,
+          "memory_similarity": 0.0
+        },
+        "semantic_success_likelihood": 0.4,
+        "unified_failure_risk": 1.0,
+        "structural_drift_risk": 0.4,
+        "environment_effect_score": 0.4,
+        "observable_effect_confidence": 0.4,
+        "observable_state_diff_significance": 0.4,
+        "memory_similarity": 0.0,
+        "source": "planner_current",
+        "candidate_kind": "plan",
+        "capability": "web.navigate",
+        "action_sequence": [
+          {
+            "kind": "capability",
+            "capability": "web.navigate",
+            "parameters": {
+              "url": "https://www.digikala.com/"
+            },
+            "intent": "Navigate"
+          },
+          {
+            "kind": "capability",
+            "capability": "web.agent",
+            "parameters": {
+              "instruction": "search product and open detail"
+            },
+            "intent": "Agent Search"
+          },
+          {
+            "kind": "capability",
+            "capability": "web.extract",
+            "parameters": {
+              "instruction": "extract seller offers"
+            },
+            "intent": "Extract Sellers"
+          },
+          {
+            "kind": "capability",
+            "capability": "web.extract",
+            "parameters": {
+              "instruction": "validate extracted seller rows"
+            },
+            "intent": "Validate"
+          },
+          {
+            "kind": "capability",
+            "capability": "web.wait",
+            "parameters": {
+              "seconds": 1
+            },
+            "intent": "Wait"
+          }
+        ],
+        "diagnostics": {
+          "predictive_source": "world_model_simulation",
+          "history_matches": 3
+        }
+      },
+      {
+        "candidate_id": "candidate_seq_5",
+        "score": 1.0125,
+        "composite_components": {
+          "semantic_success": 0.375,
+          "failure_safety": 0.0,
+          "predicted_effect_value": 0.15,
+          "structural_drift_stability": 0.25,
+          "observable_effect_confidence": 0.1125,
+          "observable_state_diff_stability": 0.125,
+          "memory_similarity": 0.0
+        },
+        "semantic_success_likelihood": 0.375,
+        "unified_failure_risk": 1.0,
+        "structural_drift_risk": 0.375,
+        "environment_effect_score": 0.375,
+        "observable_effect_confidence": 0.375,
+        "observable_state_diff_significance": 0.375,
+        "memory_similarity": 0.0,
+        "source": "world_model_candidate",
+        "candidate_kind": "plan",
+        "capability": "web.navigate",
+        "action_sequence": [
+          {
+            "kind": "capability",
+            "capability": "web.navigate",
+            "parameters": {
+              "url": "https://www.digikala.com/"
+            },
+            "intent": "Navigate"
+          },
+          {
+            "kind": "capability",
+            "capability": "web.agent",
+            "parameters": {
+              "instruction": "search product and open detail"
+            },
+            "intent": "Agent Search"
+          },
+          {
+            "kind": "capability",
+            "capability": "web.extract",
+            "parameters": {
+              "instruction": "extract seller offers"
+            },
+            "intent": "Extract Sellers"
+          },
+          {
+            "kind": "capability",
+            "capability": "web.extract",
+            "parameters": {
+              "instruction": "validate extracted seller rows"
+            },
+            "intent": "Validate"
+          }
+        ],
+        "diagnostics": {
+          "predictive_source": "world_model_simulation",
+          "history_matches": 3
+        }
+      },
+      {
+        "candidate_id": "candidate_seq_4",
+        "score": 0.966666,
+        "composite_components": {
+          "semantic_success": 0.333333,
+          "failure_safety": 0.0,
+          "predicted_effect_value": 0.133333,
+          "structural_drift_stability": 0.266667,
+          "observable_effect_confidence": 0.1,
+          "observable_state_diff_stability": 0.133333,
+          "memory_similarity": 0.0
+        },
+        "semantic_success_likelihood": 0.333333,
+        "unified_failure_risk": 1.0,
+        "structural_drift_risk": 0.333333,
+        "environment_effect_score": 0.333333,
+        "observable_effect_confidence": 0.333333,
+        "observable_state_diff_significance": 0.333333,
+        "memory_similarity": 0.0,
+        "source": "world_model_candidate",
+        "candidate_kind": "plan",
+        "capability": "web.navigate",
+        "action_sequence": [
+          {
+            "kind": "capability",
+            "capability": "web.navigate",
+            "parameters": {
+              "url": "https://www.digikala.com/"
+            },
+            "intent": "Navigate"
+          },
+          {
+            "kind": "capability",
+            "capability": "web.agent",
+            "parameters": {
+              "instruction": "search product and open detail"
+            },
+            "intent": "Agent Search"
+          },
+          {
+            "kind": "capability",
+            "capability": "web.extract",
+            "parameters": {
+              "instruction": "extract seller offers"
+            },
+            "intent": "Extract Sellers"
+          }
+        ],
+        "diagnostics": {
+          "predictive_source": "world_model_simulation",
+          "history_matches": 3
+        }
+      },
+      {
+        "candidate_id": "candidate_seq_3",
+        "score": 0.875,
+        "composite_components": {
+          "semantic_success": 0.25,
+          "failure_safety": 0.0,
+          "predicted_effect_value": 0.1,
+          "structural_drift_stability": 0.3,
+          "observable_effect_confidence": 0.075,
+          "observable_state_diff_stability": 0.15,
+          "memory_similarity": 0.0
+        },
+        "semantic_success_likelihood": 0.25,
+        "unified_failure_risk": 1.0,
+        "structural_drift_risk": 0.25,
+        "environment_effect_score": 0.25,
+        "observable_effect_confidence": 0.25,
+        "observable_state_diff_significance": 0.25,
+        "memory_similarity": 0.0,
+        "source": "world_model_candidate",
+        "candidate_kind": "plan",
+        "capability": "web.navigate",
+        "action_sequence": [
+          {
+            "kind": "capability",
+            "capability": "web.navigate",
+            "parameters": {
+              "url": "https://www.digikala.com/"
+            },
+            "intent": "Navigate"
+          },
+          {
+            "kind": "capability",
+            "capability": "web.agent",
+            "parameters": {
+              "instruction": "search product and open detail"
+            },
+            "intent": "Agent Search"
+          }
+        ],
+        "diagnostics": {
+          "predictive_source": "world_model_simulation",
+          "history_matches": 3
+        }
+      },
+      {
+        "candidate_id": "candidate_seq_2",
+        "score": 0.6,
+        "composite_components": {
+          "semantic_success": 0.0,
+          "failure_safety": 0.0,
+          "predicted_effect_value": 0.0,
+          "structural_drift_stability": 0.4,
+          "observable_effect_confidence": 0.0,
+          "observable_state_diff_stability": 0.2,
+          "memory_similarity": 0.0
+        },
+        "semantic_success_likelihood": 0.0,
+        "unified_failure_risk": 1.0,
+        "structural_drift_risk": 0.0,
+        "environment_effect_score": 0.0,
+        "observable_effect_confidence": 0.0,
+        "observable_state_diff_significance": 0.0,
+        "memory_similarity": 0.0,
+        "source": "world_model_candidate",
+        "candidate_kind": "plan",
+        "capability": "web.navigate",
+        "action_sequence": [
+          {
+            "kind": "capability",
+            "capability": "web.navigate",
+            "parameters": {
+              "url": "https://www.digikala.com/"
+            },
+            "intent": "Navigate"
+          }
+        ],
+        "diagnostics": {
+          "predictive_source": "world_model_simulation",
+          "history_matches": 3
+        }
+      }
+    ],
+    "top_score": 2.28,
+    "current_score": 1.04,
+    "score_delta_vs_current": 1.2399999999999998,
+    "thresholds_triggered": [
+      "alternate_path_delta"
+    ],
+    "diagnostics": {
+      "weights": {
+        "semantic_success": 1.0,
+        "unified_failure_risk": 1.0,
+        "predicted_effect_value": 0.4,
+        "structural_drift_stability": 0.4,
+        "observable_effect_confidence": 0.3,
+        "observable_state_diff_significance": 0.2,
+        "memory_similarity": 0.3
+      },
+      "thresholds": {
+        "replan_risk": 0.8,
+        "wait_human_risk": 0.9,
+        "abort_risk": 0.98,
+        "alternate_path_min_score_delta": 0.1,
+        "exploration_retry_risk_min": 0.65
+      },
+      "candidate_count": 7,
+      "history_stats": {
+        "transition_count": 12,
+        "capability_counts": {
+          "web.agent": 5,
+          "web.extract": 4,
+          "web.navigate": 3
+        },
+        "success_counts": {
+          "web.agent": 5,
+          "web.extract": 4
+        },
+        "failure_counts": {
+          "web.navigate": 3
+        }
+      }
+    },
+    "report_fingerprint": "ea5f68bc8b38a356c658b32f",
+    "world_model_summary": {
+      "model_version": "phase47.world_model.v1",
+      "transition_count": 12,
+      "domain_transition_counts": {
+        "web": 12
+      },
+      "action_pattern_count": 3,
+      "mean_prediction_similarity": 0.9625,
+      "recent_prediction_similarity": 0.85,
+      "memory_retrieval_count": 5,
+      "update_fingerprint": "e4ed8ee1ccbea2ef5b28b1ad",
+      "notes": [
+        "deterministic_transition_frequency_model",
+        "advisory_only_no_runtime_policy_change"
+      ]
+    }
+  },
+  "phase48_ranked_plan_list": [
+    {
+      "candidate_id": "candidate_seq_6",
+      "score": 2.28,
+      "capability": "web.agent",
+      "candidate_kind": "plan",
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.agent",
+          "parameters": {
+            "instruction": "search product and open detail"
+          },
+          "intent": "Agent Search"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.navigate",
+          "parameters": {
+            "url": "https://www.digikala.com/"
+          },
+          "intent": "Navigate"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.extract",
+          "parameters": {
+            "instruction": "extract seller offers"
+          },
+          "intent": "Extract Sellers"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.extract",
+          "parameters": {
+            "instruction": "validate extracted seller rows"
+          },
+          "intent": "Validate"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.wait",
+          "parameters": {
+            "seconds": 1
+          },
+          "intent": "Wait"
+        }
+      ]
+    },
+    {
+      "candidate_id": "candidate_seq_7",
+      "score": 1.65,
+      "capability": "web.wait",
+      "candidate_kind": "plan",
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.wait",
+          "parameters": {
+            "seconds": 1
+          },
+          "intent": "Wait"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.navigate",
+          "parameters": {
+            "url": "https://www.digikala.com/"
+          },
+          "intent": "Navigate"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.agent",
+          "parameters": {
+            "instruction": "search product and open detail"
+          },
+          "intent": "Agent Search"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.extract",
+          "parameters": {
+            "instruction": "extract seller offers"
+          },
+          "intent": "Extract Sellers"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.extract",
+          "parameters": {
+            "instruction": "validate extracted seller rows"
+          },
+          "intent": "Validate"
+        }
+      ]
+    },
+    {
+      "candidate_id": "candidate_current",
+      "score": 1.04,
+      "capability": "web.navigate",
+      "candidate_kind": "plan",
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.navigate",
+          "parameters": {
+            "url": "https://www.digikala.com/"
+          },
+          "intent": "Navigate"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.agent",
+          "parameters": {
+            "instruction": "search product and open detail"
+          },
+          "intent": "Agent Search"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.extract",
+          "parameters": {
+            "instruction": "extract seller offers"
+          },
+          "intent": "Extract Sellers"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.extract",
+          "parameters": {
+            "instruction": "validate extracted seller rows"
+          },
+          "intent": "Validate"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.wait",
+          "parameters": {
+            "seconds": 1
+          },
+          "intent": "Wait"
+        }
+      ]
+    },
+    {
+      "candidate_id": "candidate_seq_5",
+      "score": 1.0125,
+      "capability": "web.navigate",
+      "candidate_kind": "plan",
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.navigate",
+          "parameters": {
+            "url": "https://www.digikala.com/"
+          },
+          "intent": "Navigate"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.agent",
+          "parameters": {
+            "instruction": "search product and open detail"
+          },
+          "intent": "Agent Search"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.extract",
+          "parameters": {
+            "instruction": "extract seller offers"
+          },
+          "intent": "Extract Sellers"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.extract",
+          "parameters": {
+            "instruction": "validate extracted seller rows"
+          },
+          "intent": "Validate"
+        }
+      ]
+    },
+    {
+      "candidate_id": "candidate_seq_4",
+      "score": 0.966666,
+      "capability": "web.navigate",
+      "candidate_kind": "plan",
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.navigate",
+          "parameters": {
+            "url": "https://www.digikala.com/"
+          },
+          "intent": "Navigate"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.agent",
+          "parameters": {
+            "instruction": "search product and open detail"
+          },
+          "intent": "Agent Search"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.extract",
+          "parameters": {
+            "instruction": "extract seller offers"
+          },
+          "intent": "Extract Sellers"
+        }
+      ]
+    }
+  ],
+  "phase48_rank_scores": [
+    {
+      "candidate_id": "candidate_seq_6",
+      "score": 2.28,
+      "components": {
+        "semantic_success": 0.6,
+        "failure_safety": 0.6,
+        "predicted_effect_value": 0.24,
+        "structural_drift_stability": 0.24,
+        "observable_effect_confidence": 0.18,
+        "observable_state_diff_stability": 0.12,
+        "memory_similarity": 0.3
+      }
+    },
+    {
+      "candidate_id": "candidate_seq_7",
+      "score": 1.65,
+      "components": {
+        "semantic_success": 0.5,
+        "failure_safety": 0.5,
+        "predicted_effect_value": 0.2,
+        "structural_drift_stability": 0.2,
+        "observable_effect_confidence": 0.15,
+        "observable_state_diff_stability": 0.1,
+        "memory_similarity": 0.0
+      }
+    },
+    {
+      "candidate_id": "candidate_current",
+      "score": 1.04,
+      "components": {
+        "semantic_success": 0.4,
+        "failure_safety": 0.0,
+        "predicted_effect_value": 0.16,
+        "structural_drift_stability": 0.24,
+        "observable_effect_confidence": 0.12,
+        "observable_state_diff_stability": 0.12,
+        "memory_similarity": 0.0
+      }
+    },
+    {
+      "candidate_id": "candidate_seq_5",
+      "score": 1.0125,
+      "components": {
+        "semantic_success": 0.375,
+        "failure_safety": 0.0,
+        "predicted_effect_value": 0.15,
+        "structural_drift_stability": 0.25,
+        "observable_effect_confidence": 0.1125,
+        "observable_state_diff_stability": 0.125,
+        "memory_similarity": 0.0
+      }
+    },
+    {
+      "candidate_id": "candidate_seq_4",
+      "score": 0.966666,
+      "components": {
+        "semantic_success": 0.333333,
+        "failure_safety": 0.0,
+        "predicted_effect_value": 0.133333,
+        "structural_drift_stability": 0.266667,
+        "observable_effect_confidence": 0.1,
+        "observable_state_diff_stability": 0.133333,
+        "memory_similarity": 0.0
+      }
+    }
+  ]
+}

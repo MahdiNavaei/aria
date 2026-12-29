@@ -1,0 +1,92 @@
+tests\unit\core\hand\test_evidence_pack_phase5.py:13:    result = ExecutionResult(call_id=call.call_id, success=True, status="completed", result={"ok": True})
+tests\unit\core\hand\test_contracts_hierarchical_phase49.py:18:    assert execution_result.hierarchical_planning_summary is None
+tests\unit\core\hand\test_contracts_hierarchical_phase49.py:19:    assert execution_result.simulation_divergence_summary is None
+tests\unit\core\hand\test_contracts_hierarchical_phase49.py:21:    assert dumped["hierarchical_planning_summary"] is None
+tests\unit\core\hand\test_contracts_hierarchical_phase49.py:22:    assert dumped["simulation_divergence_summary"] is None
+tests\unit\core\hand\test_adapter_contract_phase5.py:10:    result = ExecutionResult(call_id="call-1", success=True, status="completed", result={"ok": True})
+tests\unit\core\hand\test_adapter_contract_phase5.py:17:    result = ExecutionResult(
+tests\unit\core\hand\idempotency\test_store_semantics.py:75:    result = ExecutionResult(call_id="call-1", success=True, status="completed", result={"ok": True})
+tests\unit\core\brain\test_unified_failure_classifier_phase44.py:29:    result = ExecutionResult(
+tests\unit\core\brain\test_simulation_divergence_recovery_phase49.py:27:        hierarchical_planning_summary={"mode": "active", "score_propagation": {"best_hierarchical_path": {"path_id": "p1"}}},
+tests\unit\core\brain\test_semantic_outcome_phase43.py:25:    result = ExecutionResult(call_id="call-semantic", success=success, status="completed" if success else "failed", result=payload)
+tests\unit\core\brain\test_observe_before_act.py:111:            return _DummyExecutionResult()
+tests\unit\core\brain\test_executor_hierarchical_phase49.py:46:    response = ExecutionResult(
+tests\unit\core\brain\test_executor_hierarchical_phase49.py:92:    assert isinstance(last.get("hierarchical_planning_summary"), dict)
+tests\unit\core\brain\test_executor_hierarchical_phase49.py:93:    assert isinstance(last.get("simulation_divergence_summary"), dict)
+tests\unit\core\brain\test_executor_hierarchical_phase49.py:94:    assert "recovery_strategy" in last["simulation_divergence_summary"]
+tests\unit\core\brain\test_executor_hierarchical_phase49.py:96:    assert isinstance(ctx.get("world_model_incremental_update_loop"), dict)
+tests\unit\core\brain\test_executor_hierarchical_phase49.py:98:    assert isinstance(state["execution_history"][-1].hierarchical_planning_summary, dict)
+tests\unit\core\brain\test_executor_hierarchical_phase49.py:99:    assert isinstance(state["execution_history"][-1].simulation_divergence_summary, dict)
+tests\unit\core\brain\test_executor_hierarchical_phase49.py:128:        "hierarchical_recovery_hint": {
+tests\unit\core\brain\test_executor_hardening.py:65:    hand = _CaptureHandExecutor(_DummyExecutionResult(success=True, result={"ok": True}))
+tests\unit\core\brain\test_executor_hardening.py:173:        _DummyExecutionResult(
+tests\unit\core\brain\test_executor_hardening.py:229:        _DummyExecutionResult(
+tests\unit\core\brain\test_executor_hardening.py:274:    execution_result = ExecutionResult(
+tests\unit\core\brain\test_executor_hardening.py:376:    execution_result = ExecutionResult(
+tests\unit\core\brain\test_executor_hardening.py:454:    execution_result = ExecutionResult(
+tests\unit\core\brain\test_executor_hardening.py:583:    execution_result = ExecutionResult(
+tests\unit\core\brain\test_executor_hardening.py:654:    execution_result = ExecutionResult(
+tests\unit\test_executor.py:46:        lambda: _DummyHandExecutor(_DummyExecutionResult(success=True, result={"ok": True})),
+tests\unit\test_executor.py:96:        lambda: _DummyHandExecutor(_DummyExecutionResult(success=False, result={}, error="failed execution")),
+tests\integration\test_brain_hardening_mini_loop.py:98:            return _FakeExecutionResult(success=True, result={"url": "https://example.com", "title": "Example"})
+tests\integration\test_brain_hardening_mini_loop.py:100:            return _FakeExecutionResult(success=True, result={"text": "Example Domain"})
+tests\integration\test_brain_hardening_mini_loop.py:101:        return _FakeExecutionResult(success=True, result={"ok": True})
+src/aria\core\brain\state.py:107:    hierarchical_planning_summary: dict[str, Any] | None = None
+src/aria\core\brain\state.py:108:    simulation_divergence_summary: dict[str, Any] | None = None
+src/aria\core\brain\simulation_divergence_recovery.py:17:    hierarchical_planning_summary: dict[str, Any] | None,
+src/aria\core\brain\simulation_divergence_recovery.py:24:    hier = dict(hierarchical_planning_summary or {})
+src/aria\core\hand\contracts.py:66:    result = ExecutionResult(
+src/aria\core\hand\executor.py:147:            duplicate = ExecutionResult(
+src/aria\core\hand\executor.py:225:        result = ExecutionResult(call_id=call.call_id, success=False, started_at=started_at)
+src/aria\core\hand\executor.py:625:                replay_result = ExecutionResult(
+src/aria\core\hand\executor.py:1072:        temp_result = ExecutionResult(
+src/aria\core\hand\executor.py:1434:        result = ExecutionResult(
+src/aria\core\hand\executor.py:1452:        result = ExecutionResult(
+src/aria\core\schemas\execution.py:368:class ExecutionResult(BaseModel):
+src/aria\core\schemas\execution.py:397:    hierarchical_planning_summary: dict[str, Any] | None = None
+src/aria\core\schemas\execution.py:398:    simulation_divergence_summary: dict[str, Any] | None = None
+src/aria\core\brain\nodes\executor.py:1389:            semantic_result = ExecutionResult(
+src/aria\core\brain\nodes\executor.py:1471:            failed_brain_result = ExecutionResult(
+src/aria\core\brain\nodes\executor.py:2163:        synthetic_result = ExecutionResult(
+src/aria\core\brain\nodes\executor.py:2697:        hierarchical_planning_summary: dict[str, Any] | None,
+src/aria\core\brain\nodes\executor.py:2698:        simulation_divergence_summary: dict[str, Any] | None,
+src/aria\core\brain\nodes\executor.py:2702:        if isinstance(hierarchical_planning_summary, dict):
+src/aria\core\brain\nodes\executor.py:2703:            execution_result.hierarchical_planning_summary = copy.deepcopy(hierarchical_planning_summary)
+src/aria\core\brain\nodes\executor.py:2704:            if execution_record is not None and hasattr(execution_record, "hierarchical_planning_summary"):
+src/aria\core\brain\nodes\executor.py:2705:                execution_record.hierarchical_planning_summary = copy.deepcopy(hierarchical_planning_summary)
+src/aria\core\brain\nodes\executor.py:2706:        if isinstance(simulation_divergence_summary, dict):
+src/aria\core\brain\nodes\executor.py:2707:            execution_result.simulation_divergence_summary = copy.deepcopy(simulation_divergence_summary)
+src/aria\core\brain\nodes\executor.py:2708:            if execution_record is not None and hasattr(execution_record, "simulation_divergence_summary"):
+src/aria\core\brain\nodes\executor.py:2709:                execution_record.simulation_divergence_summary = copy.deepcopy(simulation_divergence_summary)
+src/aria\core\brain\nodes\executor.py:2757:                hierarchical_planning_summary=hierarchical_diag if isinstance(hierarchical_diag, dict) else {},
+src/aria\core\brain\nodes\executor.py:2766:                (memory_context.get("world_model_incremental_update_loop") if isinstance(memory_context.get("world_model_incremental_update_loop"), dict) else {}),
+src/aria\core\brain\nodes\executor.py:2770:            simulation_divergence_summary = {
+src/aria\core\brain\nodes\executor.py:2776:            memory_context["world_model_incremental_update_loop"] = loop_summary
+src/aria\core\brain\nodes\executor.py:2782:            memory_context["hierarchical_recovery_hint"] = {
+src/aria\core\brain\nodes\executor.py:2795:                hierarchical_planning_summary=hierarchical_summary,
+src/aria\core\brain\nodes\executor.py:2796:                simulation_divergence_summary=simulation_divergence_summary,
+src/aria\core\brain\nodes\executor.py:2940:        hint = memory_context.get("hierarchical_recovery_hint")
+src/aria\core\brain\nodes\executor.py:2949:        if str(memory_context.get("hierarchical_recovery_hint_last_consumed") or "") == consumed_key:
+src/aria\core\brain\nodes\executor.py:2953:            "phase49_hierarchical_recovery_hint": copy.deepcopy(hint),
+src/aria\core\brain\nodes\executor.py:3001:            memory_context["hierarchical_recovery_hint_last_consumed"] = consumed_key
+src/aria\core\brain\nodes\executor.py:3002:            if isinstance(memory_context.get("hierarchical_recovery_hint"), dict):
+src/aria\core\brain\nodes\executor.py:3003:                memory_context["hierarchical_recovery_hint"]["pending"] = False
+src/aria\core\brain\nodes\executor.py:3270:        synthetic = ExecutionResult(
+src/aria\core\brain\nodes\executor.py:3334:        hierarchical_planning_summary = payload.get("hierarchical_planning_summary")
+src/aria\core\brain\nodes\executor.py:3335:        if isinstance(hierarchical_planning_summary, dict):
+src/aria\core\brain\nodes\executor.py:3336:            synthetic.hierarchical_planning_summary = dict(hierarchical_planning_summary)
+src/aria\core\brain\nodes\executor.py:3337:        simulation_divergence_summary = payload.get("simulation_divergence_summary")
+src/aria\core\brain\nodes\executor.py:3338:        if isinstance(simulation_divergence_summary, dict):
+src/aria\core\brain\nodes\executor.py:3339:            synthetic.simulation_divergence_summary = dict(simulation_divergence_summary)
+src/aria\core\brain\nodes\executor.py:3461:        hierarchical_planning_summary = getattr(execution_result, "hierarchical_planning_summary", None)
+src/aria\core\brain\nodes\executor.py:3462:        data["hierarchical_planning_summary"] = (
+src/aria\core\brain\nodes\executor.py:3463:            dict(hierarchical_planning_summary) if isinstance(hierarchical_planning_summary, dict) else None
+src/aria\core\brain\nodes\executor.py:3465:        simulation_divergence_summary = getattr(execution_result, "simulation_divergence_summary", None)
+src/aria\core\brain\nodes\executor.py:3466:        data["simulation_divergence_summary"] = (
+src/aria\core\brain\nodes\executor.py:3467:            dict(simulation_divergence_summary) if isinstance(simulation_divergence_summary, dict) else None
+src/aria\core\brain\nodes\executor.py:3528:                    "hierarchical_top_path_id": ((result_payload or {}).get("hierarchical_planning_summary") or {}).get(
+src/aria\core\brain\nodes\executor.py:3531:                    "hierarchical_top_path_score": ((result_payload or {}).get("hierarchical_planning_summary") or {}).get(
+src/aria\core\brain\nodes\executor.py:3534:                    "hierarchical_ranked_path_count": ((result_payload or {}).get("hierarchical_planning_summary") or {}).get(
+src/aria\core\brain\nodes\executor.py:3537:                    "simulation_divergence_score": ((result_payload or {}).get("simulation_divergence_summary") or {}).get(
+src/aria\core\brain\nodes\executor.py:3541:                        ((result_payload or {}).get("simulation_divergence_summary") or {}).get("divergence_severity")
+src/aria\core\brain\nodes\executor.py:3544:                        (((result_payload or {}).get("simulation_divergence_summary") or {}).get("recovery_strategy") or {}).get(

@@ -1,0 +1,11 @@
+{
+  "run_id": "phase7-20260223T230754Z",
+  "teacher_turn_rows": 3,
+  "teacher_mini_pipeline_path": "D:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\shared\\teacher_mini_pipeline_result.json",
+  "learning_retention_path": "D:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\shared\\learning_retention_audit.json",
+  "learning_summary_path": "D:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\shared\\learning_effectiveness_summary.json",
+  "teacher_trace_gap_scenarios": [
+    "scenario-01-indeed",
+    "scenario-02-digikala"
+  ]
+}

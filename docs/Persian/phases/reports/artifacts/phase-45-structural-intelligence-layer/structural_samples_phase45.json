@@ -1,0 +1,727 @@
+{
+  "web": {
+    "raw_observation": {
+      "domain": "web",
+      "capability": "web.extract",
+      "source_kind": "execution_result",
+      "result_keys": [
+        "offers"
+      ],
+      "observation_keys": [
+        "current_url",
+        "visible_ui_refs"
+      ],
+      "text_tokens": [
+        "a",
+        "b",
+        "com",
+        "cta",
+        "example",
+        "https",
+        "offers",
+        "s1",
+        "s2"
+      ],
+      "scalar_signals": {
+        "success": true,
+        "result_key_count": 1,
+        "observation_key_count": 2,
+        "collection_candidate_count": 1,
+        "linkage_point_count": 1,
+        "token_count": 9,
+        "status": null,
+        "exit_code": null,
+        "error_code": null,
+        "current_url": "https://example.com/offers",
+        "page_url": null,
+        "url": null
+      },
+      "collection_candidates": [
+        {
+          "path": "offers",
+          "length": 2,
+          "item_kind": "dict",
+          "sample_keys": [
+            "price",
+            "seller",
+            "sku"
+          ],
+          "homogeneous_ratio": 1.0
+        }
+      ],
+      "linkage_points": [
+        "https://example.com/offers"
+      ],
+      "affordance_hints": [
+        "collection_extraction",
+        "visible_ui_refs"
+      ],
+      "raw_fingerprint": "63572de9355a278fac403953bd8cd50f613116aaf62c0b38ec2c89be64fea012"
+    },
+    "structure_representation": {
+      "domain": "web",
+      "hierarchy_identifiers": [
+        "collection:offers",
+        "observation:current_url",
+        "observation:visible_ui_refs",
+        "result:offers"
+      ],
+      "collection_candidates": [
+        {
+          "path": "offers",
+          "length": 2,
+          "item_kind": "dict",
+          "sample_keys": [
+            "price",
+            "seller",
+            "sku"
+          ],
+          "homogeneous_ratio": 1.0
+        }
+      ],
+      "affinity_scores": {
+        "cli_table": 0.0,
+        "document_section": 0.0,
+        "form": 0.0,
+        "json_api": 0.0,
+        "list": 0.4,
+        "table": 0.3
+      },
+      "linkage_points": [
+        {
+          "kind": "url",
+          "value": "https://example.com/offers",
+          "host": "example.com",
+          "path": "/offers"
+        }
+      ],
+      "interaction_affordances": [
+        {
+          "kind": "extraction",
+          "label": "collection_extraction",
+          "domain": "web"
+        },
+        {
+          "kind": "ui_surface",
+          "label": "visible_ui_refs",
+          "domain": "web"
+        }
+      ],
+      "representation_fingerprint": "f82c26d0cc73beab974b818508f01d7da5cc654c26f4a7fbf25eebfcee6dc9c5",
+      "summary": {
+        "hierarchy_identifier_count": 4,
+        "token_count": 9,
+        "collection_count": 1,
+        "linkage_count": 1,
+        "affordance_count": 2,
+        "top_affinity": "list"
+      }
+    },
+    "schema_model": {
+      "domain": "web",
+      "inferred_entity_types": [
+        {
+          "entity_type": "offer",
+          "source_path": "offers",
+          "sample_keys": [
+            "price",
+            "seller",
+            "sku"
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "primary_key_candidates": [
+        "path",
+        "sku",
+        "url"
+      ],
+      "collection_boundaries": [
+        {
+          "path": "offers",
+          "length": 2,
+          "item_kind": "dict"
+        }
+      ],
+      "interaction_hypotheses": [],
+      "confidence_scores": {
+        "entity_model_confidence": 1.0,
+        "schema_boundary_confidence": 0.4,
+        "interaction_hypothesis_confidence": 0.2
+      },
+      "domain_hints": [
+        "list",
+        "table"
+      ],
+      "schema_fingerprint": "cb07546999fb06cdb9b66282f37def136667149a57d834efbcb2566edaf68911"
+    }
+  },
+  "desktop": {
+    "raw_observation": {
+      "domain": "desktop",
+      "capability": "desktop.inspect_ui",
+      "source_kind": "execution_result",
+      "result_keys": [
+        "controls"
+      ],
+      "observation_keys": [
+        "visible_ui_refs",
+        "window_title"
+      ],
+      "text_tokens": [
+        "button",
+        "dialog",
+        "name",
+        "name_input",
+        "submit",
+        "textbox"
+      ],
+      "scalar_signals": {
+        "success": true,
+        "result_key_count": 1,
+        "observation_key_count": 2,
+        "collection_candidate_count": 1,
+        "linkage_point_count": 0,
+        "token_count": 6,
+        "status": null,
+        "exit_code": null,
+        "error_code": null,
+        "current_url": null,
+        "page_url": null,
+        "url": null
+      },
+      "collection_candidates": [
+        {
+          "path": "controls",
+          "length": 2,
+          "item_kind": "dict",
+          "sample_keys": [
+            "control_type",
+            "label",
+            "value"
+          ],
+          "homogeneous_ratio": 1.0
+        }
+      ],
+      "linkage_points": [],
+      "affordance_hints": [
+        "visible_ui_refs"
+      ],
+      "raw_fingerprint": "680af1c25d68d1ddca0e257a34bbae5e4f9471c28ae4ce80182bbef8985b846e"
+    },
+    "structure_representation": {
+      "domain": "desktop",
+      "hierarchy_identifiers": [
+        "collection:controls",
+        "observation:visible_ui_refs",
+        "observation:window_title",
+        "result:controls"
+      ],
+      "collection_candidates": [
+        {
+          "path": "controls",
+          "length": 2,
+          "item_kind": "dict",
+          "sample_keys": [
+            "control_type",
+            "label",
+            "value"
+          ],
+          "homogeneous_ratio": 1.0
+        }
+      ],
+      "affinity_scores": {
+        "cli_table": 0.0,
+        "document_section": 0.0,
+        "form": 0.4,
+        "json_api": 0.0,
+        "list": 0.15,
+        "table": 0.2
+      },
+      "linkage_points": [],
+      "interaction_affordances": [
+        {
+          "kind": "ui_surface",
+          "label": "visible_ui_refs",
+          "domain": "desktop"
+        }
+      ],
+      "representation_fingerprint": "60bf3a7b1ab2a6389639670489694f91489fa18aa67baf8d5dfe406b37efac69",
+      "summary": {
+        "hierarchy_identifier_count": 4,
+        "token_count": 6,
+        "collection_count": 1,
+        "linkage_count": 0,
+        "affordance_count": 1,
+        "top_affinity": "form"
+      }
+    },
+    "schema_model": {
+      "domain": "desktop",
+      "inferred_entity_types": [
+        {
+          "entity_type": "field",
+          "source_path": "controls",
+          "sample_keys": [
+            "control_type",
+            "label",
+            "value"
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "primary_key_candidates": [],
+      "collection_boundaries": [
+        {
+          "path": "controls",
+          "length": 2,
+          "item_kind": "dict"
+        }
+      ],
+      "interaction_hypotheses": [],
+      "confidence_scores": {
+        "entity_model_confidence": 1.0,
+        "schema_boundary_confidence": 0.4,
+        "interaction_hypothesis_confidence": 0.2
+      },
+      "domain_hints": [
+        "form",
+        "table"
+      ],
+      "schema_fingerprint": "3c90d8cd55c2e7bb69a16e4b806cf80913beac1982d329f64ea2d2bd840c580c"
+    }
+  },
+  "cli": {
+    "raw_observation": {
+      "domain": "cli",
+      "capability": "cli.run",
+      "source_kind": "execution_result",
+      "result_keys": [
+        "rows",
+        "stdout"
+      ],
+      "observation_keys": [],
+      "text_tokens": [
+        "name",
+        "nsvc-a",
+        "nsvc-b",
+        "ok",
+        "status",
+        "svc-a",
+        "svc-b"
+      ],
+      "scalar_signals": {
+        "success": true,
+        "result_key_count": 2,
+        "observation_key_count": 0,
+        "collection_candidate_count": 1,
+        "linkage_point_count": 1,
+        "token_count": 7,
+        "status": null,
+        "exit_code": null,
+        "error_code": null,
+        "current_url": null,
+        "page_url": null,
+        "url": null
+      },
+      "collection_candidates": [
+        {
+          "path": "rows",
+          "length": 2,
+          "item_kind": "dict",
+          "sample_keys": [
+            "name",
+            "status"
+          ],
+          "homogeneous_ratio": 1.0
+        }
+      ],
+      "linkage_points": [
+        "NAME,STATUS\\nsvc-a,ok\\nsvc-b,ok"
+      ],
+      "affordance_hints": [
+        "collection_extraction",
+        "stdout"
+      ],
+      "raw_fingerprint": "200289bfc3b615f9633e99d4a28dbfd2d866b7e6e7d90f470c41b77ac5894a42"
+    },
+    "structure_representation": {
+      "domain": "cli",
+      "hierarchy_identifiers": [
+        "collection:rows",
+        "result:rows",
+        "result:stdout"
+      ],
+      "collection_candidates": [
+        {
+          "path": "rows",
+          "length": 2,
+          "item_kind": "dict",
+          "sample_keys": [
+            "name",
+            "status"
+          ],
+          "homogeneous_ratio": 1.0
+        }
+      ],
+      "affinity_scores": {
+        "cli_table": 0.4,
+        "document_section": 0.0,
+        "form": 0.15,
+        "json_api": 0.0,
+        "list": 0.15,
+        "table": 0.2
+      },
+      "linkage_points": [
+        {
+          "kind": "path",
+          "value": "NAME,STATUS\\nsvc-a,ok\\nsvc-b,ok",
+          "basename": "nsvc-b,ok"
+        }
+      ],
+      "interaction_affordances": [
+        {
+          "kind": "extraction",
+          "label": "collection_extraction",
+          "domain": "cli"
+        },
+        {
+          "kind": "cli_output",
+          "label": "stdout",
+          "domain": "cli"
+        }
+      ],
+      "representation_fingerprint": "8a2e67a2df18fb574911545fad8eec74793dfb85d748aabf5e2582bd597511f2",
+      "summary": {
+        "hierarchy_identifier_count": 3,
+        "token_count": 7,
+        "collection_count": 1,
+        "linkage_count": 1,
+        "affordance_count": 2,
+        "top_affinity": "cli_table"
+      }
+    },
+    "schema_model": {
+      "domain": "cli",
+      "inferred_entity_types": [
+        {
+          "entity_type": "row",
+          "source_path": "rows",
+          "sample_keys": [
+            "name",
+            "status"
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "primary_key_candidates": [
+        "name"
+      ],
+      "collection_boundaries": [
+        {
+          "path": "rows",
+          "length": 2,
+          "item_kind": "dict"
+        }
+      ],
+      "interaction_hypotheses": [
+        {
+          "kind": "delimiter_parse",
+          "hypothesis": "stdout_contains_tabular_text",
+          "confidence": 0.65
+        }
+      ],
+      "confidence_scores": {
+        "entity_model_confidence": 1.0,
+        "schema_boundary_confidence": 0.4,
+        "interaction_hypothesis_confidence": 0.35
+      },
+      "domain_hints": [
+        "cli_table",
+        "table"
+      ],
+      "schema_fingerprint": "c5207e19d81b9f219204f0c0b6d7b09274b73ac046c4a6da799dbbe3d983f388"
+    }
+  },
+  "document": {
+    "raw_observation": {
+      "domain": "document",
+      "capability": "document.parse",
+      "source_kind": "execution_result",
+      "result_keys": [
+        "sections"
+      ],
+      "observation_keys": [],
+      "text_tokens": [
+        "alpha",
+        "beta",
+        "intro",
+        "results"
+      ],
+      "scalar_signals": {
+        "success": true,
+        "result_key_count": 1,
+        "observation_key_count": 0,
+        "collection_candidate_count": 1,
+        "linkage_point_count": 0,
+        "token_count": 4,
+        "status": null,
+        "exit_code": null,
+        "error_code": null,
+        "current_url": null,
+        "page_url": null,
+        "url": null
+      },
+      "collection_candidates": [
+        {
+          "path": "sections",
+          "length": 2,
+          "item_kind": "dict",
+          "sample_keys": [
+            "content",
+            "heading"
+          ],
+          "homogeneous_ratio": 1.0
+        }
+      ],
+      "linkage_points": [],
+      "affordance_hints": [],
+      "raw_fingerprint": "32b7a3b522dfde4096bbbc191b929deea07f4501d7ddb4ca4f8551349fdae732"
+    },
+    "structure_representation": {
+      "domain": "document",
+      "hierarchy_identifiers": [
+        "collection:sections",
+        "result:sections"
+      ],
+      "collection_candidates": [
+        {
+          "path": "sections",
+          "length": 2,
+          "item_kind": "dict",
+          "sample_keys": [
+            "content",
+            "heading"
+          ],
+          "homogeneous_ratio": 1.0
+        }
+      ],
+      "affinity_scores": {
+        "cli_table": 0.0,
+        "document_section": 0.5,
+        "form": 0.0,
+        "json_api": 0.0,
+        "list": 0.15,
+        "table": 0.2
+      },
+      "linkage_points": [],
+      "interaction_affordances": [],
+      "representation_fingerprint": "f9f038b6d2a90d2039cbf02f161ab3522260ae83f85f8ac56d3d49d080682ac2",
+      "summary": {
+        "hierarchy_identifier_count": 2,
+        "token_count": 4,
+        "collection_count": 1,
+        "linkage_count": 0,
+        "affordance_count": 0,
+        "top_affinity": "document_section"
+      }
+    },
+    "schema_model": {
+      "domain": "document",
+      "inferred_entity_types": [
+        {
+          "entity_type": "section",
+          "source_path": "sections",
+          "sample_keys": [
+            "content",
+            "heading"
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "primary_key_candidates": [],
+      "collection_boundaries": [
+        {
+          "path": "sections",
+          "length": 2,
+          "item_kind": "dict"
+        }
+      ],
+      "interaction_hypotheses": [],
+      "confidence_scores": {
+        "entity_model_confidence": 1.0,
+        "schema_boundary_confidence": 0.4,
+        "interaction_hypothesis_confidence": 0.2
+      },
+      "domain_hints": [
+        "document_section",
+        "table"
+      ],
+      "schema_fingerprint": "9640b6561a47a442ea0916384309f7f46f290b1455b406fcc4f1055357dca48c"
+    }
+  },
+  "api": {
+    "raw_observation": {
+      "domain": "api",
+      "capability": "vendor.api.call",
+      "source_kind": "execution_result",
+      "result_keys": [
+        "json"
+      ],
+      "observation_keys": [],
+      "text_tokens": [
+        "a1",
+        "alice",
+        "b1",
+        "bob"
+      ],
+      "scalar_signals": {
+        "success": true,
+        "result_key_count": 1,
+        "observation_key_count": 0,
+        "collection_candidate_count": 1,
+        "linkage_point_count": 0,
+        "token_count": 4,
+        "status": null,
+        "exit_code": null,
+        "error_code": null,
+        "current_url": null,
+        "page_url": null,
+        "url": null
+      },
+      "collection_candidates": [
+        {
+          "path": "json",
+          "length": 2,
+          "item_kind": "dict",
+          "sample_keys": [
+            "code",
+            "id",
+            "name"
+          ],
+          "homogeneous_ratio": 1.0
+        }
+      ],
+      "linkage_points": [],
+      "affordance_hints": [],
+      "raw_fingerprint": "e247f537cf2be2109c0fb7c9814e4e78701b50f43b991bb72c1173969e9e18e8"
+    },
+    "structure_representation": {
+      "domain": "api",
+      "hierarchy_identifiers": [
+        "collection:json",
+        "result:json"
+      ],
+      "collection_candidates": [
+        {
+          "path": "json",
+          "length": 2,
+          "item_kind": "dict",
+          "sample_keys": [
+            "code",
+            "id",
+            "name"
+          ],
+          "homogeneous_ratio": 1.0
+        }
+      ],
+      "affinity_scores": {
+        "cli_table": 0.0,
+        "document_section": 0.0,
+        "form": 0.15,
+        "json_api": 0.45,
+        "list": 0.15,
+        "table": 0.2
+      },
+      "linkage_points": [],
+      "interaction_affordances": [],
+      "representation_fingerprint": "9df20118bd699302e5fd2869d5c30f251fcb62a5737d0e626e9c761f2bffd994",
+      "summary": {
+        "hierarchy_identifier_count": 2,
+        "token_count": 4,
+        "collection_count": 1,
+        "linkage_count": 0,
+        "affordance_count": 0,
+        "top_affinity": "json_api"
+      }
+    },
+    "schema_model": {
+      "domain": "api",
+      "inferred_entity_types": [
+        {
+          "entity_type": "api_record",
+          "source_path": "json",
+          "sample_keys": [
+            "code",
+            "id",
+            "name"
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "primary_key_candidates": [
+        "code",
+        "id",
+        "name"
+      ],
+      "collection_boundaries": [
+        {
+          "path": "json",
+          "length": 2,
+          "item_kind": "dict"
+        }
+      ],
+      "interaction_hypotheses": [],
+      "confidence_scores": {
+        "entity_model_confidence": 1.0,
+        "schema_boundary_confidence": 0.4,
+        "interaction_hypothesis_confidence": 0.2
+      },
+      "domain_hints": [
+        "json_api",
+        "table"
+      ],
+      "schema_fingerprint": "6a5f724986278864565132c37b50062e7c1b8cc95bb5842fe1d6693df9a98a79"
+    }
+  },
+  "drift_samples": {
+    "schema_shift": {
+      "changed": true,
+      "drift_kind": "schema_shift",
+      "topology_changed": true,
+      "schema_changed": true,
+      "affordance_changed": false,
+      "topology_change_score": 0.5,
+      "entity_change_score": 1.0,
+      "affordance_change_score": 0.0,
+      "significance_score": 0.55,
+      "added_identifiers": [
+        "collection:reviews",
+        "result:reviews"
+      ],
+      "removed_identifiers": [],
+      "changed_collections": [
+        "offers",
+        "reviews"
+      ],
+      "changed_affordances": [],
+      "summary": "schema_shift: topology=0.500, entity=1.000, affordance=0.000"
+    },
+    "semantic_only": {
+      "changed": false,
+      "drift_kind": "none",
+      "topology_changed": false,
+      "schema_changed": false,
+      "affordance_changed": false,
+      "topology_change_score": 0.0,
+      "entity_change_score": 0.0,
+      "affordance_change_score": 0.0,
+      "significance_score": 0.0,
+      "added_identifiers": [],
+      "removed_identifiers": [],
+      "changed_collections": [],
+      "changed_affordances": [],
+      "summary": "no_structural_drift"
+    }
+  }
+}

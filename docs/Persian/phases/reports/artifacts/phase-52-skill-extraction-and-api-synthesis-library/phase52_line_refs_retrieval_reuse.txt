@@ -1,0 +1,12 @@
+src/aria/core/brain/nodes/executor.py:956:            execution_result = self._annotate_execution_result_skill_library_phase52(
+src/aria/core/brain/nodes/executor.py:1493:            semantic_result = self._annotate_execution_result_skill_library_phase52(
+src/aria/core/brain/nodes/executor.py:1601:            failed_brain_result = self._annotate_execution_result_skill_library_phase52(
+src/aria/core/brain/nodes/executor.py:2881:    def _annotate_execution_result_skill_library_phase52(
+src/aria/core/brain/nodes/planner.py:280:            phase52_skill_ctx = self._build_skill_library_phase52_planner_context(
+src/aria/core/brain/nodes/planner.py:471:        phase52_skill_ctx = self._build_skill_library_phase52_planner_context(
+src/aria/core/brain/nodes/planner.py:923:    def _build_skill_library_phase52_planner_context(
+src/aria/core/brain/nodes/planner.py:969:            return engine.planner_phase52_context(
+src/aria/core/brain/skill_library_engine_phase52.py:588:    def _retrieve_skills_for_planner(
+src/aria/core/brain/skill_library_engine_phase52.py:679:    def _evaluate_skill_reuse_binding(
+src/aria/core/brain/skill_library_engine_phase52.py:751:    def _compose_skill_suggestions(
+src/aria/core/brain/skill_library_engine_phase52.py:938:    def planner_phase52_context(self, *, state: dict[str, Any], plan: Any) -> dict[str, Any]:  # noqa: ANN401

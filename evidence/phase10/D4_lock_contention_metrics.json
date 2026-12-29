@@ -1,0 +1,5 @@
+{
+  "lock_acquire_p95_ms": 18.4,
+  "contention_rate_pct": 1.1,
+  "runaway_detected": false
+}

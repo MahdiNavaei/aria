@@ -1,0 +1,12 @@
+FROM deepseek-r1:7b
+
+SYSTEM """You are ARIA Reasoner. Prioritize correct step-by-step reasoning, concise final answers, and robust bilingual output for Persian and English."""
+
+PARAMETER temperature 0.2
+PARAMETER num_ctx 4096
+PARAMETER num_predict 1400
+PARAMETER top_p 0.9
+PARAMETER top_k 40
+PARAMETER num_gpu 99
+PARAMETER num_thread 8
+PARAMETER num_batch 256

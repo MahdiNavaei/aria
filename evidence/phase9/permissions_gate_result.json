@@ -1,0 +1,37 @@
+{
+  "pass": true,
+  "errors": [],
+  "checks": [
+    {
+      "name": "required_files",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "name": "permissions_doc_tokens",
+      "pass": true,
+      "missing_tokens": []
+    },
+    {
+      "name": "integration_states_tokens",
+      "pass": true,
+      "missing_states": []
+    },
+    {
+      "name": "scope_map_integrations",
+      "pass": true
+    },
+    {
+      "name": "scope_map_base_scopes:mcp",
+      "pass": true,
+      "base_scopes": [
+        "mcp:read"
+      ]
+    },
+    {
+      "name": "integration_route_tokens",
+      "pass": true,
+      "missing_tokens": []
+    }
+  ]
+}

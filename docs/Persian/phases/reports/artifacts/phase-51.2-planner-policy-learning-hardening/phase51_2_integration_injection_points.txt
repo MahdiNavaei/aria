@@ -1,0 +1,35 @@
+src/aria/core/brain/nodes/planner.py:255:            adaptive_diag = self._build_adaptive_decision_diagnostics(
+src/aria/core/brain/nodes/planner.py:270:            planner_policy_learning = self._finalize_policy_learning_planner_context(
+src/aria/core/brain/nodes/planner.py:417:        adaptive_diag = self._build_adaptive_decision_diagnostics(
+src/aria/core/brain/nodes/planner.py:432:        planner_policy_learning = self._finalize_policy_learning_planner_context(
+src/aria/core/brain/nodes/planner.py:831:    def _finalize_policy_learning_planner_context(
+src/aria/core/brain/nodes/planner.py:863:    def _build_adaptive_decision_diagnostics(
+src/aria/core/brain/nodes/executor.py:948:            execution_result = self._annotate_execution_result_planner_policy_learning_phase51(
+src/aria/core/brain/nodes/executor.py:968:            result.data = self._merge_semantic_fields_into_payload(
+src/aria/core/brain/nodes/executor.py:1478:            semantic_result = self._annotate_execution_result_planner_policy_learning_phase51(
+src/aria/core/brain/nodes/executor.py:1485:                result_data = self._merge_semantic_fields_into_payload(
+src/aria/core/brain/nodes/executor.py:1579:            failed_brain_result = self._annotate_execution_result_planner_policy_learning_phase51(
+src/aria/core/brain/nodes/executor.py:2779:        planner_policy_learning_summary: dict[str, Any] | None,
+src/aria/core/brain/nodes/executor.py:2783:        if isinstance(planner_policy_learning_summary, dict):
+src/aria/core/brain/nodes/executor.py:2784:            execution_result.planner_policy_learning_summary = copy.deepcopy(planner_policy_learning_summary)
+src/aria/core/brain/nodes/executor.py:2785:            if execution_record is not None and hasattr(execution_record, "planner_policy_learning_summary"):
+src/aria/core/brain/nodes/executor.py:2786:                execution_record.planner_policy_learning_summary = copy.deepcopy(planner_policy_learning_summary)
+src/aria/core/brain/nodes/executor.py:2790:    def _sanitize_planner_policy_learning_summary_phase51(
+src/aria/core/brain/nodes/executor.py:2823:    def _annotate_execution_result_planner_policy_learning_phase51(
+src/aria/core/brain/nodes/executor.py:2848:            compact_summary = cls._sanitize_planner_policy_learning_summary_phase51(compact_summary)
+src/aria/core/brain/nodes/executor.py:2864:                planner_policy_learning_summary=compact_summary if isinstance(compact_summary, dict) else updated,
+src/aria/core/brain/nodes/executor.py:3736:        planner_policy_learning_summary = payload.get("planner_policy_learning_summary")
+src/aria/core/brain/nodes/executor.py:3737:        sanitized_planner_policy_learning = ExecutorNode._sanitize_planner_policy_learning_summary_phase51(
+src/aria/core/brain/nodes/executor.py:3738:            planner_policy_learning_summary,
+src/aria/core/brain/nodes/executor.py:3741:            synthetic.planner_policy_learning_summary = sanitized_planner_policy_learning
+src/aria/core/brain/nodes/executor.py:3784:    def _merge_semantic_fields_into_payload(
+src/aria/core/brain/nodes/executor.py:3879:        planner_policy_learning_summary = getattr(execution_result, "planner_policy_learning_summary", None)
+src/aria/core/brain/nodes/executor.py:3880:        data["planner_policy_learning_summary"] = ExecutorNode._sanitize_planner_policy_learning_summary_phase51(
+src/aria/core/brain/nodes/executor.py:3881:            planner_policy_learning_summary,
+src/aria/core/brain/nodes/executor.py:3981:                        ((result_payload or {}).get("planner_policy_learning_summary") or {}).get("reward_signal") or {}
+src/aria/core/brain/nodes/executor.py:3984:                        ((result_payload or {}).get("planner_policy_learning_summary") or {}).get("reward_signal") or {}
+src/aria/core/brain/nodes/executor.py:3987:                        ((result_payload or {}).get("planner_policy_learning_summary") or {}).get("confidence_propagation") or {}
+src/aria/core/brain/nodes/executor.py:3990:                        ((result_payload or {}).get("planner_policy_learning_summary") or {}).get("confidence_propagation") or {}
+src/aria/core/brain/nodes/executor.py:3993:                        ((result_payload or {}).get("planner_policy_learning_summary") or {}).get("td_update") or {}
+src/aria/core/brain/nodes/executor.py:3996:                        ((result_payload or {}).get("planner_policy_learning_summary") or {}).get("executor_td_update") or {}
+src/aria/core/brain/nodes/executor.py:3999:                        (((result_payload or {}).get("planner_policy_learning_summary") or {}).get("policy_state") or {}).get("guardrails") or {}

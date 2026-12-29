@@ -1,0 +1,95 @@
+ M Docs/AGENTS_LEDGER.md
+ D Docs/Persian/QA/ARIA_QA_Phase_07_Production_Simulation_Observability.md
+ M Docs/Persian/QA/report/phase-02/phase-02-certificate.md
+ M Docs/Persian/QA/report/phase-02/phase-02-context-understanding.md
+ M Docs/Persian/QA/report/phase-02/phase-02-cross-system-consistency.md
+ M Docs/Persian/QA/report/phase-02/phase-02-fixes.md
+ M Docs/Persian/QA/report/phase-02/phase-02-kafka-integrity.md
+ M Docs/Persian/QA/report/phase-02/phase-02-proof.md
+ M Docs/Persian/QA/report/phase-02/phase-02-redis-integrity.md
+ M Docs/Persian/QA/report/phase-02/phase-02-summary.md
+ M Docs/Persian/QA/report/phase-02/phase-02-test-suite.md
+ M Docs/Persian/QA/report/phase-02/phase-02-ws-integrity.md
+ M config/tooling_execution.yaml
+ M outputs/security/provenance.json
+ M outputs/security/sbom.json
+ M outputs/security/tool_trust_registry.json
+ M src/aria/adapters/redis/state_store.py
+ M src/aria/api/routes/tasks.py
+ M src/aria/core/brain/nodes/executor.py
+ M src/aria/core/brain/nodes/hitl.py
+ M src/aria/core/brain/nodes/planner.py
+ M src/aria/core/brain/state.py
+ M src/aria/core/hand/__init__.py
+ M src/aria/core/hand/executor.py
+ M src/aria/core/hand/guards/url_canonicalizer.py
+ M src/aria/core/policy_wall/engine.py
+ M src/aria/core/policy_wall/reason_codes.py
+ M src/aria/core/policy_wall/rules.py
+ M src/aria/core/schemas/execution.py
+ M src/aria/ui/components/hitl_panel.py
+ M src/aria/ui/hooks/use_websocket.py
+ M src/aria/ui/services/api_client.py
+ M src/aria/ui/services/websocket_client.py
+ M tests/unit/adapters/test_state_store_hitl_atomic.py
+ M tests/unit/core/brain/test_executor_hardening.py
+ M tests/unit/core/hand/guards/test_url_canonicalizer.py
+ M tests/unit/core/policy_wall/test_domain_allowlist.py
+ M tests/unit/test_hitl_node.py
+ M tests/unit/ui/test_hitl_panel.py
+ m vendor/mcp-playwright
+ m vendor/playwright-mcp
+ m vendor/servers
+?? docs/Persian/QA/ARIA_QA_Phase_07_RealWorld_Agency_Torture.md
+?? docs/Persian/QA/ARIA_QA_Phase_08_Production_Simulation_Observability.md
+?? docs/Persian/QA/report/Phase-06-Scenario-Engine/
+?? docs/Persian/QA/report/Phase-07-RealWorld/
+?? scripts/engine/
+?? scripts/policy_wall/
+?? src/aria/core/brain/adaptive_decision_policy.py
+?? src/aria/core/brain/adaptive_planning_config.py
+?? src/aria/core/brain/hierarchical_long_horizon_planner.py
+?? src/aria/core/brain/hierarchical_planning_config.py
+?? src/aria/core/brain/model_based_planner.py
+?? src/aria/core/brain/policy_learning_config.py
+?? src/aria/core/brain/policy_learning_engine.py
+?? src/aria/core/brain/predictive_planner.py
+?? src/aria/core/brain/semantic_outcome.py
+?? src/aria/core/brain/simulation_divergence_recovery.py
+?? src/aria/core/brain/state_capture.py
+?? src/aria/core/brain/state_diff.py
+?? src/aria/core/brain/structural_intelligence.py
+?? src/aria/core/brain/unified_failure_classifier.py
+?? src/aria/core/brain/world_memory.py
+?? src/aria/core/brain/world_model.py
+?? src/aria/core/policy_wall/domain_override_store.py
+?? src/aria/world_model/
+?? tests/phase_50_multi_view/
+?? tests/unit/core/brain/test_adaptive_decision_policy_phase48.py
+?? tests/unit/core/brain/test_executor_hierarchical_phase49.py
+?? tests/unit/core/brain/test_executor_policy_learning_phase51.py
+?? tests/unit/core/brain/test_hierarchical_long_horizon_planner_phase49.py
+?? tests/unit/core/brain/test_model_based_planner_phase48.py
+?? tests/unit/core/brain/test_observable_state_diff_phase46.py
+?? tests/unit/core/brain/test_planner_adaptive_phase48.py
+?? tests/unit/core/brain/test_planner_executor_policy_learning_hardening_phase51_2.py
+?? tests/unit/core/brain/test_planner_hierarchical_phase49.py
+?? tests/unit/core/brain/test_planner_policy_learning_phase51.py
+?? tests/unit/core/brain/test_planner_world_model_phase47.py
+?? tests/unit/core/brain/test_policy_learning_engine_phase51.py
+?? tests/unit/core/brain/test_policy_learning_hardening_phase51_2.py
+?? tests/unit/core/brain/test_semantic_outcome_phase43.py
+?? tests/unit/core/brain/test_simulation_divergence_recovery_phase49.py
+?? tests/unit/core/brain/test_structural_intelligence_phase45.py
+?? tests/unit/core/brain/test_unified_failure_classifier_phase44.py
+?? tests/unit/core/brain/test_world_model_phase47.py
+?? tests/unit/core/hand/test_contracts_adaptive_phase48.py
+?? tests/unit/core/hand/test_contracts_hierarchical_phase49.py
+?? tests/unit/core/hand/test_contracts_policy_learning_phase51.py
+?? tests/unit/core/hand/test_contracts_semantic_phase43.py
+?? tests/unit/core/hand/test_contracts_state_diff_phase46.py
+?? tests/unit/core/hand/test_contracts_structural_phase45.py
+?? tests/unit/core/hand/test_contracts_world_model_phase47.py
+?? tests/unit/core/policy_wall/test_domain_override_store.py
+?? tests/unit/scripts/test_phase6_scenario_engine.py
+?? vendor/Chromium.lnk

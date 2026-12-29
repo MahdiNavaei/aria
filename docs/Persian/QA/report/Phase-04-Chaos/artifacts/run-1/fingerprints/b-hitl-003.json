@@ -1,0 +1,34 @@
+{
+  "assertions": {
+    "duplicate_execution": false,
+    "missing_terminal_emit": false,
+    "orphan_decision": false,
+    "stuck": false
+  },
+  "fingerprint_hash": "a65edeff64b83861eedefdf63c58660829376c6a5aea5e098ee0ff12d7b766cc",
+  "idempotency_keys": [
+    "hitl:b-hitl-003"
+  ],
+  "ordered_kafka_events": [
+    "human.action.received",
+    "human.feedback.received"
+  ],
+  "ordered_state_transitions": [
+    "submitted",
+    "waiting_human",
+    "completed"
+  ],
+  "ordered_ws_events": [
+    "session.started",
+    "hitl.pending",
+    "human.feedback.received",
+    "session.ended"
+  ],
+  "run_id": "b-hitl-003",
+  "scenario": "B_20_concurrent_mixed",
+  "terminal_reason": "approved",
+  "terminal_state": "completed",
+  "tool_invocation_ids": [
+    "human.response"
+  ]
+}

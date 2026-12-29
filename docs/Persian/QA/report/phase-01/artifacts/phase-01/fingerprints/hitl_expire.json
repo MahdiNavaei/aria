@@ -1,0 +1,55 @@
+{
+  "action_id_count": 2,
+  "assertions": {
+    "I7_pause_checkpoint_created": true,
+    "I7_timeout_emits_hitl_expired": true,
+    "I9_timeout_terminal": true
+  },
+  "canonical_scope": "hitl_subsequence",
+  "correlation_id": "b459e0a1-a6e9-44f5-a06a-8b04341af7b8",
+  "events": [
+    {
+      "event_type": "human.action.received",
+      "metadata": {},
+      "payload": {
+        "action_summary": null,
+        "context": {
+          "action": "submit"
+        },
+        "created_at": "2026-02-22T14:03:20.490270Z",
+        "if_approved": null,
+        "if_rejected": null,
+        "options": null,
+        "reason": "manual_confirmation",
+        "request_id": "req-phase1-expire",
+        "risk_description": null,
+        "timeout_seconds": 0,
+        "user_explanation": null
+      }
+    },
+    {
+      "event_type": "hitl.expired",
+      "metadata": {},
+      "payload": {
+        "error": "Human response timeout",
+        "reason": "timeout",
+        "request_id": "req-phase1-expire",
+        "session_id": "phase1-hitl-expire"
+      }
+    }
+  ],
+  "fingerprint_hash": "7fb25e72d8014d8751c3e27ba868e282c896106593c78817ca42d14d04657808",
+  "generated_at": "2026-02-22T14:03:20+00:00",
+  "lifecycle_validation": "HITL sub-sequence canonicalized here; full lifecycle validated in tests/integration/qa_phase1/test_phase01_lifecycle_invariants.py and tests/integration/qa_phase1/test_phase01_hitl_race_matrix.py",
+  "ordered_event_types": [
+    "hitl.pending",
+    "hitl.expired"
+  ],
+  "ordered_state_transitions": [
+    "waiting_human",
+    "failed"
+  ],
+  "run_id": "phase1-hitl-expire",
+  "scenario": "hitl_expire",
+  "terminal_reason": "timeout"
+}

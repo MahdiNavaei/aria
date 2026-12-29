@@ -1,0 +1,39 @@
+{
+  "scenario": "phase7_scenario1_indeed",
+  "jobs_xlsx": "C:\\Users\\paran\\Desktop\\Jobs.xlsx",
+  "screenshot": "C:\\Users\\paran\\Desktop\\Indeed_Application_Success.png",
+  "checks": {
+    "jobs_file_exists": true,
+    "jobs_file_readable": true,
+    "required_columns_exact": true,
+    "required_columns_present": true,
+    "exactly_10_rows": false,
+    "sampled_links_count": 0,
+    "sampled_links_http_200": 0,
+    "sampled_links_blocked": 0,
+    "sampled_links_title_match": 0,
+    "sampled_links_company_match": 0,
+    "success_screenshot_exists": false,
+    "success_screenshot_visual_proof": false,
+    "live_link_crosscheck_ok": false
+  },
+  "link_verification": [],
+  "verdict": "FAIL",
+  "jobs_stats": {
+    "row_count": 0,
+    "columns": [
+      "Job Title",
+      "Job Description (JD)",
+      "Company Name",
+      "Apply Link"
+    ]
+  },
+  "screenshot_verification": {
+    "path": "C:\\Users\\paran\\Desktop\\Indeed_Application_Success.png",
+    "exists": false,
+    "visual_proof_verified": false,
+    "ocr_attempted": false,
+    "ocr_available": false,
+    "error": "missing_file"
+  }
+}

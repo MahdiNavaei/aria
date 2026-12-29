@@ -1,0 +1,222 @@
+{
+  "artifacts": [
+    {
+      "exists": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/kafka/configs/kafka_runtime_config.json",
+      "sha256": "a76d322ba01ca9869a07f7836c56f4ab709fbdb8a74138388d7e2f0242e0adc3"
+    },
+    {
+      "exists": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/kafka/configs/event_bus_runtime_config.json",
+      "sha256": "fee3f4391e5277d71b7c97c530397623372ecc2d2590a724333569e8c28d8808"
+    },
+    {
+      "exists": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/kafka/configs/producer_semantics.json",
+      "sha256": "4d6127d3ff89030d8dcc5e8e4db98ee30974b1cf0cbaf963c5eed9bc1d246a5a"
+    },
+    {
+      "exists": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/kafka/topic-dumps/topic_specs.json",
+      "sha256": "68b84cba89a9215ae9bc7159d0c986bf0511117d7c65946e1c8eaafd34d3604c"
+    },
+    {
+      "exists": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/kafka/topic-dumps/event_type_topic_map.json",
+      "sha256": "02d442d4abe8949cab4be143882b74ed5cdd78aab70458b4495db32cb6ad95fc"
+    },
+    {
+      "exists": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/kafka/lag/lag_snapshot.json",
+      "sha256": "710bd46d9eb478e3fa60448de22c8c44263de940fe4308ae91b16c588b66c3c0"
+    },
+    {
+      "exists": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/kafka/dlq/dlq_contract.json",
+      "sha256": "b937c76191de92e74e04486ca1db296f37706448721905ba038d8027e217716f"
+    },
+    {
+      "exists": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/redis/persistence/redis_runtime_config.json",
+      "sha256": "d964fda9b94716c16cad075e6ae4bcaf8fa56efa9d688a66bec4572d8e0ecd81"
+    },
+    {
+      "exists": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/redis/ttl/redis_ttl_policy.json",
+      "sha256": "56c142cb2cc5098de7c0ebda810c958c2f8446c39d2c178c75830076a0db553d"
+    },
+    {
+      "exists": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/redis/key-snapshots/redis_key_taxonomy_contract.json",
+      "sha256": "034c7e9434d784e0e28d2b007f3ebcde7ac1a39c39d018a9ffc308920ca58d04"
+    },
+    {
+      "exists": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/ws/reconnect/ws_event_contract_map.json",
+      "sha256": "89e905b33c6eec4cd8584117f32ba84933c9657fd6079249f4b49da45e48a573"
+    },
+    {
+      "exists": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/consistency/diffs/index.json",
+      "sha256": "2bb33994c97136c9733ad2fe82fe4801a966e77cf146f63a09955b63ed094b65"
+    },
+    {
+      "exists": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/diagrams/event_fabric_topology.mmd",
+      "sha256": "cd665850244a21b6151f8bd819c53cb0f758e1a64183d680c376058ec6146b76"
+    },
+    {
+      "exists": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/scripts/qa_phase2_collect_artifacts.py",
+      "sha256": "3661dd67c12e58df5c6c79e1179e8b10100a9f87784dc344bb9d438088606b36"
+    },
+    {
+      "exists": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/scripts/qa_phase2_context_load.py",
+      "sha256": "9b56074b8f29242089fc717c1d24036aa9a90e36091ec6e91988a99db6ab7bea"
+    },
+    {
+      "exists": true,
+      "path": "contracts/redis/key_taxonomy.yml",
+      "sha256": "66989614c6a09e2f0d89be692cb499edd11e42369d7bac1f9351cc3dfd338b16"
+    },
+    {
+      "exists": true,
+      "path": "tests/integration/test_slice_dlq_replay_no_double_effect.py",
+      "sha256": "7f1dd77c7f6d3f796900961de52a18ae8cb65db1c3c6ffe06afccc79a690d943"
+    }
+  ],
+  "consistency_overall_pass": true,
+  "consistency_scenarios": 5,
+  "consistency_timestamp_tolerance_ms": 2000.0,
+  "context_keyword_summary": {
+    "docs_event_fabric_total_matches": 15188,
+    "docs_inventory_count": 500,
+    "keywords": [
+      "kafka",
+      "redis",
+      "websocket",
+      "ws",
+      "hitl",
+      "idempot",
+      "dlq",
+      "quarantine",
+      "correlation",
+      "session.ended",
+      "session.started",
+      "assistant.message",
+      "replay",
+      "orphan",
+      "ttl"
+    ],
+    "qa_event_fabric_total_matches": 7676,
+    "qa_report_inventory_count": 102,
+    "root_event_fabric_total_matches": 1762,
+    "root_report_count": 33
+  },
+  "generated_at_utc": "2026-02-22T18:52:46.291639+00:00",
+  "suite_status": [
+    {
+      "exists": true,
+      "pass": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_context_reload.log",
+      "sha256": "f4925dccec3f1b7c27ca88834ec08eccd5a9493816992e9cb203de920cb1e6e3"
+    },
+    {
+      "exists": true,
+      "pass": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_artifact_regen.log",
+      "sha256": "3f7ab68e1378126325ed46e995c33d8ab7624f1c2327065bb602c42af58719f4"
+    },
+    {
+      "exists": true,
+      "pass": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_artifact_regen_v2.log",
+      "sha256": "2b40ecda681c83f99994c200512880a2426030713212df715b0488e1e3ef916c"
+    },
+    {
+      "exists": true,
+      "pass": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_suite_unit.log",
+      "sha256": "2288181f539688e62dc33d088e9b088580a4f3353d74247e3f1d807cf2d9af59"
+    },
+    {
+      "exists": true,
+      "pass": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_suite_unit_qa_phase2_v2.log",
+      "sha256": "0b57900eedd852d6e05ec96d9c7f4374e4d79cf3b961998c6ca379f012987d72"
+    },
+    {
+      "exists": true,
+      "pass": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_suite_integration_kafka.log",
+      "sha256": "a9c93768e75e4db8e246f5a1e47d5d06025806b6ebcfe460340eb266eb02f157"
+    },
+    {
+      "exists": true,
+      "pass": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_suite_integration_redis_ws.log",
+      "sha256": "bc86355e1db93622e33fecaaee8c10777627c86a05d911080bdadd0cd67eb68f"
+    },
+    {
+      "exists": true,
+      "pass": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_suite_integration_qa_phase2_v2.log",
+      "sha256": "7663c7a5dcbb3d6fe57e2fe2200059bcd1a036f7d525fd64c611623fe76e09ea"
+    },
+    {
+      "exists": true,
+      "pass": false,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_suite_integration_kafka_dlq.log",
+      "sha256": "7d62c76b616c233793b0b6ebc3642fc18073b554c65cd060c05dec4554c3f08e"
+    },
+    {
+      "exists": true,
+      "pass": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_suite_integration_kafka_dlq_rerun.log",
+      "sha256": "b3b1c0321dadd4206a8ae085e6e6f4d74c8b8df7c0f6db908284eda52226d4b1"
+    },
+    {
+      "exists": true,
+      "pass": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_slice_dlq_isolated.log",
+      "sha256": "28f39e9d0ef704e0aed4180a71b5330b52359f606d936158b9c888c6b4aa64ce"
+    },
+    {
+      "exists": true,
+      "pass": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_suite_unit_dlq.log",
+      "sha256": "fc064c88caca6795ab34cd7eb2cbb8f8b5237ffdb9036e523e7d181907b52289"
+    },
+    {
+      "exists": true,
+      "pass": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_phase3_retry_stream_vs_dlq.log",
+      "sha256": "5bfc34ff8881b0b81f6e333fa5a1e04f488b65d40e184059220356a0c4ee7b46"
+    },
+    {
+      "exists": true,
+      "pass": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_dlq_poison_pill.log",
+      "sha256": "669e5852a8105a9d210bdefdbd1debc5543d45b0303573128290ea8294c33890"
+    },
+    {
+      "exists": true,
+      "pass": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_topic_ownership.log",
+      "sha256": "da877dfecdbef7742dc1aab8a0f26dfaa63112de02c66e40b57c76a469a12b72"
+    },
+    {
+      "exists": true,
+      "pass": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_lock_crash_restart_semantics.log",
+      "sha256": "369978901a80780d98b6b6bb8b5a9f7a47cc463084b39dcdf0c29fc10ac95530"
+    },
+    {
+      "exists": true,
+      "pass": true,
+      "path": "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_recovery_sweep_bounded.log",
+      "sha256": "d81314d152f7d05066b9b8e990f783255e0f1a3a48736c629616a03c6082b8aa"
+    }
+  ]
+}

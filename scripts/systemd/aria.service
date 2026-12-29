@@ -1,0 +1,14 @@
+[Unit]
+Description=ARIA Service
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/aria
+ExecStart=/usr/bin/python -m aria.api.main
+Restart=always
+RestartSec=5
+Environment=ARIA_ENV=production
+
+[Install]
+WantedBy=multi-user.target

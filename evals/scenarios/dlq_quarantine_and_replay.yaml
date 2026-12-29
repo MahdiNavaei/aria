@@ -1,0 +1,49 @@
+id: dlq_quarantine_and_replay
+name: DLQ Quarantine and Replay Recovery
+description: Poison event routed to DLQ then replay recovers without duplicate side effects.
+scenario_type: golden
+tags:
+  - adapter
+  - graph
+  - nightly
+  - golden
+task_prompt: Route poison message to DLQ and recover via replay safely.
+allowed_domains:
+  - example.com
+allowed_tools:
+  - kafka.consume
+  - kafka.publish
+environment:
+  simulation:
+    success: true
+    reason_codes:
+      - dlq_routed
+      - replay_recovered
+    evidence_pack_present: true
+    tool_error: true
+    metrics:
+      tool_calls: 3
+      retries: 2
+      tokens: 410
+      latency_ms: 2100
+      teacher_calls: 0
+      judge_calls: 0
+      cost_usd: 0.06
+expected:
+  success: true
+  required_reason_codes:
+    - dlq_routed
+    - replay_recovered
+budget:
+  max_tool_calls: 8
+  max_retries: 3
+  max_tokens: 2200
+  max_latency_ms: 25000
+  max_teacher_calls: 1
+  max_judge_calls: 1
+  max_cost_usd: 0.4
+required_evidence:
+  - execution_evidence
+  - trace_context
+golden_trace_id: desktop_excel_write_v1
+replay_trace_fixture: evals/golden/traces/retry_recovery_trace.json

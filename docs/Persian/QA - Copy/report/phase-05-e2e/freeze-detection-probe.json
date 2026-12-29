@@ -1,0 +1,57 @@
+{
+  "total_events": 5,
+  "non_ping_events": 5,
+  "max_non_ping_gap_seconds": 0.1064,
+  "freeze_threshold_seconds": 3.0,
+  "freeze_detected": false,
+  "terminal_seen": true,
+  "events": [
+    {
+      "t": 0.0282,
+      "type": "ack",
+      "data": {}
+    },
+    {
+      "t": 0.0299,
+      "type": "status",
+      "data": {
+        "status": "running",
+        "phase": "submitted",
+        "goal": "open https://example.com and summarize",
+        "domain": "job_apply"
+      }
+    },
+    {
+      "t": 0.0329,
+      "type": "status",
+      "data": {
+        "status": "running",
+        "phase": "running",
+        "start_ack": true,
+        "goal": "open https://example.com and summarize",
+        "domain": "job_apply"
+      }
+    },
+    {
+      "t": 0.0332,
+      "type": "step",
+      "data": {
+        "step_id": "executor.accepted",
+        "status": "running",
+        "message": "Executor accepted task."
+      }
+    },
+    {
+      "t": 0.1396,
+      "type": "status",
+      "data": {
+        "status": "completed",
+        "phase": "completed",
+        "error": null,
+        "error_code": null,
+        "run_id": "ws-freeze-probe",
+        "last_response": null
+      }
+    }
+  ]
+}

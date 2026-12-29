@@ -1,0 +1,16 @@
+{
+  "version": "phase9-v1",
+  "resource_budgets": {
+    "js_total_kb_max": 350,
+    "critical_path_kb_max": 220,
+    "images_total_kb_max": 300
+  },
+  "cwv_targets": {
+    "lcp_seconds_max": 2.5,
+    "inp_ms_max": 200,
+    "cls_max": 0.1
+  },
+  "lighthouse": {
+    "performance_score_min": 80
+  }
+}

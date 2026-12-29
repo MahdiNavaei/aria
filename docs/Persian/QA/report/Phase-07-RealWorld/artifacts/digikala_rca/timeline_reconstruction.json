@@ -1,0 +1,200 @@
+{
+  "scenario": "scenario-02-digikala",
+  "run_id": "phase7-20260223T230754Z",
+  "generated_at": "2026-02-25T02:08:11.976639+00:00",
+  "timeline": [
+    {
+      "order": 1,
+      "timestamp": "2026-02-25T01:17:41.979558+00:00",
+      "label": "shadow_fetch_start",
+      "aria_action": "QA shadow fetch HTTP GET search page",
+      "observed_output": {
+        "requested_url": "https://www.digikala.com/search/?q=%DA%AF%D9%88%D8%B4%DB%8C+%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84+%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF+%D9%85%D8%AF%D9%84+Galaxy+A17+4G+%D8%AF%D9%88+%D8%B3%DB%8C%D9%85+%DA%A9%D8%A7%D8%B1%D8%AA+%D8%B8%D8%B1%D9%81%DB%8C%D8%AA+256+%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA+%D9%88+%D8%B1%D9%85+8+%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA+-+%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85"
+      },
+      "teacher_correction": "N/A",
+      "token_impact": {
+        "known_tokens": 0
+      },
+      "status_transition": "pre-run -> shadow_fetching",
+      "failure_taxonomy_impact": "none",
+      "evidence_refs": [
+        "d:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\shadow\\shadow_search_start.meta.json"
+      ]
+    },
+    {
+      "order": 2,
+      "timestamp": "2026-02-25T01:17:43.933327+00:00",
+      "label": "shadow_fetch_done",
+      "aria_action": "QA shadow fetch parse",
+      "observed_output": {
+        "status_code": 200,
+        "html_size_bytes": 8750,
+        "shadow_parse": {
+          "seller_count": 0,
+          "next_data_present": true,
+          "title": ""
+        }
+      },
+      "teacher_correction": "N/A",
+      "token_impact": {
+        "known_tokens": 0
+      },
+      "status_transition": "shadow_fetching -> shadow_ready",
+      "failure_taxonomy_impact": "none",
+      "evidence_refs": [
+        "d:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\shadow\\shadow_search_start.meta.json",
+        "d:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\shadow\\shadow_search_start.parse.json"
+      ]
+    },
+    {
+      "order": 3,
+      "timestamp": "2026-02-25T01:19:57.635381+00:00",
+      "label": "observer_timeout_before_step1",
+      "aria_action": "Observer/Eye before step_1",
+      "observed_output": {
+        "error": "Observation failed: observation_timeout:45.0s",
+        "observation_url": "about:blank",
+        "observation_has_captcha": false
+      },
+      "teacher_correction": "no_teacher_trace",
+      "token_impact": {
+        "known_tokens": 0
+      },
+      "status_transition": "observer enter -> observation error -> pipeline continues",
+      "failure_taxonomy_impact": "none",
+      "evidence_refs": [
+        "d:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\runtime\\diagnostics\\scenario2_brain_diagnostics.jsonl"
+      ]
+    },
+    {
+      "order": 4,
+      "timestamp": "2026-02-25T01:22:50.912524+00:00",
+      "label": "step1_web_navigate_success",
+      "aria_action": "Executor step_1 `web.navigate`",
+      "observed_output": {
+        "url": "https://www.digikala.com/",
+        "title": "فروشگاه اینترنتی دیجی‌کالا",
+        "success": true
+      },
+      "teacher_correction": "judge_auto_approval_injected only",
+      "token_impact": {
+        "known_tokens": 0
+      },
+      "status_transition": "step_1 pending -> completed",
+      "failure_taxonomy_impact": "none",
+      "evidence_refs": [
+        "d:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\runtime\\scenario2_final_state_snapshot.json"
+      ]
+    },
+    {
+      "order": 5,
+      "timestamp": "2026-02-25T01:22:53.143970+00:00",
+      "label": "step2_web_agent_first_fail",
+      "aria_action": "Phase7 `web.agent` bridge",
+      "observed_output": {
+        "error": "phase7_test_web_agent_bridge_no_rows",
+        "candidate_url": "https://www.digikala.com/product/dkp-17580036/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B4%DB%8C%D8%A7%D8%A6%D9%88%D9%85%DB%8C-%D9%85%D8%AF%D9%84-redmi-note-14-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA",
+        "candidate_title": "قیمت و خرید گوشی موبایل شیائومی مدل Redmi Note 14 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت",
+        "brand_mismatch": {
+          "contains_redmi": true,
+          "contains_samsung": false
+        },
+        "rows_after_search_snapshot": 0,
+        "rows_after_candidate_nav_snapshot": 0
+      },
+      "teacher_correction": "judge_auto_approval_injected only",
+      "token_impact": {
+        "known_tokens": 0
+      },
+      "status_transition": "step_2 executing -> failed -> retry/replan",
+      "failure_taxonomy_impact": "precursor to inferred F-AGENCY-DEADLOCK",
+      "evidence_refs": [
+        "d:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\runtime\\scenario2_final_state_snapshot.json",
+        "d:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\runtime\\scenario2_web_agent_bridge_overrides.json"
+      ]
+    },
+    {
+      "order": 6,
+      "timestamp": "2026-02-25T01:29:29.871303+00:00",
+      "label": "step2_web_agent_second_fail",
+      "aria_action": "Second `web.agent` bridge attempt",
+      "observed_output": {
+        "error": "phase7_test_web_agent_bridge_no_rows",
+        "overlay_intercept_present": true,
+        "overlay_error_excerpt": "Locator.click: Timeout 3500ms exceeded.\nCall log:\n  - waiting for get_by_text(\"خرید از دیجی‌کالا\").first\n    - locator resolved to <p class=\"text-neutral-700 text-h5 mb-2 block\">راهنمای خرید از دیجی‌کالا</p>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"ReactModal__Overlay ReactModal__Overlay--after-open\">…</div> from <div id=\"modal-root\">…</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and "
+      },
+      "teacher_correction": "judge_auto_approval_injected only",
+      "token_impact": {
+        "known_tokens": 0
+      },
+      "status_transition": "retry -> failed -> replan",
+      "failure_taxonomy_impact": "deadlock pressure increases",
+      "evidence_refs": [
+        "d:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\runtime\\scenario2_final_state_snapshot.json"
+      ]
+    },
+    {
+      "order": 7,
+      "timestamp": "2026-02-25T01:32:31.228965+00:00",
+      "label": "planner_max_attempts_exceeded",
+      "aria_action": "Planner stop condition",
+      "observed_output": {
+        "error": "max_plan_attempts_exceeded",
+        "plan_attempts_before": 5
+      },
+      "teacher_correction": "no_teacher_trace",
+      "token_impact": {
+        "known_tokens": 0
+      },
+      "status_transition": "executing -> failed",
+      "failure_taxonomy_impact": "assembler later infers F-AGENCY-DEADLOCK",
+      "evidence_refs": [
+        "d:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\runtime\\diagnostics\\scenario2_brain_diagnostics.jsonl",
+        "Docs/Persian/QA/report/Phase-07-RealWorld/scripts/assemble_phase7_reports.py:185-188"
+      ]
+    },
+    {
+      "order": 8,
+      "timestamp": "2026-02-25T01:33:35.256524+00:00",
+      "label": "qa_verifier_fail",
+      "aria_action": "`verify_digikala.py` zero-trust verifier",
+      "observed_output": {
+        "verdict": "FAIL",
+        "taxonomy": [
+          "F-NONDETERMINISM-SHADOW-MISMATCH"
+        ],
+        "checks": {
+          "excel_exists": true,
+          "excel_readable": true,
+          "excel_required_columns_exact": true,
+          "excel_nonempty": false,
+          "docx_exists": true,
+          "docx_recommended_seller_present": false,
+          "shadow_fetch_present": true,
+          "shadow_seller_rows_available": false,
+          "shadow_seller_overlap_found": false,
+          "shadow_price_consistency": true,
+          "docx_logic_consistent": true,
+          "live_probe_ok": false,
+          "token_budget_known_le_5000": true,
+          "token_budget_trace_complete": true
+        },
+        "shadow_parse_summary": {
+          "seller_count": 0,
+          "next_data_present": true,
+          "title": ""
+        }
+      },
+      "teacher_correction": "N/A",
+      "token_impact": {
+        "known_tokens": 0
+      },
+      "status_transition": "qa_validation -> FAIL",
+      "failure_taxonomy_impact": "verifier emits F-NONDETERMINISM-SHADOW-MISMATCH",
+      "evidence_refs": [
+        "d:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\verify\\verify_digikala_result.json",
+        "Docs/Persian/QA/report/Phase-07-RealWorld/verify_digikala.py:300-301"
+      ]
+    }
+  ]
+}

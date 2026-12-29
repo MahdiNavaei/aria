@@ -1,0 +1,8 @@
+src/aria/core/schemas/execution.py
+src/aria/core/brain/state.py
+src/aria/core/brain/unified_failure_classifier.py
+src/aria/core/brain/nodes/executor.py
+src/aria/core/hand/__init__.py
+tests/unit/core/brain/test_unified_failure_classifier_phase44.py
+tests/unit/core/brain/test_executor_hardening.py
+docs/Persian/phases/reports/phase-44-unified-failure-semantics.md

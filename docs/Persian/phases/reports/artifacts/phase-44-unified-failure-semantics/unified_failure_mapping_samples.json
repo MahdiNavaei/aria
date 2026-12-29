@@ -1,0 +1,177 @@
+{
+  "network_error": "environment_mismatch",
+  "trust_blocked": "external_block",
+  "anti_bot": "external_block",
+  "planner_low_confidence_context": "plan_error",
+  "web_empty_extraction": {
+    "execution_id": "exec_ca109934fadb",
+    "call_id": "call44",
+    "success": true,
+    "status": "completed",
+    "result": {
+      "offers": []
+    },
+    "error": null,
+    "observation": null,
+    "started_at": "2026-02-24T16:31:31.266790Z",
+    "completed_at": "2026-02-24T16:31:31.266794Z",
+    "duration_ms": 0,
+    "learning_eligible": true,
+    "semantic_success": false,
+    "semantic_score": 0.0,
+    "semantic_reason": "structured_output_empty",
+    "structured_outcome_summary": {
+      "capability": "web.extract",
+      "execution_success": true,
+      "payload_type": "dict",
+      "payload_keys": [
+        "offers"
+      ],
+      "collection_lengths": {
+        "offers": 0
+      },
+      "text_lengths": {},
+      "stdout_length": null,
+      "expected_output_keys": [],
+      "file_size_before": null,
+      "file_size_after": null
+    },
+    "unified_failure_type": "semantic_empty_success"
+  },
+  "desktop_unchanged_file": {
+    "execution_id": "exec_b7ce8b30ed79",
+    "call_id": "call44",
+    "success": true,
+    "status": "completed",
+    "result": {
+      "file_size_before": 10,
+      "file_size_after": 10,
+      "file_path": "x.txt"
+    },
+    "error": null,
+    "observation": null,
+    "started_at": "2026-02-24T16:31:31.267009Z",
+    "completed_at": "2026-02-24T16:31:31.267014Z",
+    "duration_ms": 0,
+    "learning_eligible": true,
+    "semantic_success": false,
+    "semantic_score": 0.0,
+    "semantic_reason": "side_effect_not_observed",
+    "structured_outcome_summary": {
+      "capability": "desktop.save_file",
+      "execution_success": true,
+      "payload_type": "dict",
+      "payload_keys": [
+        "file_path",
+        "file_size_after",
+        "file_size_before"
+      ],
+      "collection_lengths": {},
+      "text_lengths": {},
+      "stdout_length": null,
+      "expected_output_keys": [],
+      "file_size_before": 10,
+      "file_size_after": 10
+    },
+    "unified_failure_type": "side_effect_not_observed"
+  },
+  "cli_empty_structured_expected": {
+    "execution_id": "exec_67e676dd042f",
+    "call_id": "call44",
+    "success": true,
+    "status": "completed",
+    "result": {
+      "stdout": "",
+      "structured": {}
+    },
+    "error": null,
+    "observation": null,
+    "started_at": "2026-02-24T16:31:31.267091Z",
+    "completed_at": "2026-02-24T16:31:31.267094Z",
+    "duration_ms": 0,
+    "learning_eligible": true,
+    "semantic_success": false,
+    "semantic_score": 0.0,
+    "semantic_reason": "cli_empty_output_with_structured_expectation",
+    "structured_outcome_summary": {
+      "capability": "cli.run",
+      "execution_success": true,
+      "payload_type": "dict",
+      "payload_keys": [
+        "stdout",
+        "structured"
+      ],
+      "collection_lengths": {},
+      "text_lengths": {},
+      "stdout_length": 0,
+      "expected_output_keys": [
+        "records"
+      ],
+      "file_size_before": null,
+      "file_size_after": null
+    },
+    "unified_failure_type": "structural_ambiguity"
+  },
+  "document_empty_content": {
+    "execution_id": "exec_7fac41f3fab7",
+    "call_id": "call44",
+    "success": true,
+    "status": "completed",
+    "result": {
+      "content": "   "
+    },
+    "error": null,
+    "observation": null,
+    "started_at": "2026-02-24T16:31:31.267162Z",
+    "completed_at": "2026-02-24T16:31:31.267165Z",
+    "duration_ms": 0,
+    "learning_eligible": true,
+    "semantic_success": false,
+    "semantic_score": 0.0,
+    "semantic_reason": "generated_content_empty",
+    "structured_outcome_summary": {
+      "capability": "document.word.generate",
+      "execution_success": true,
+      "payload_type": "dict",
+      "payload_keys": [
+        "content"
+      ],
+      "collection_lengths": {},
+      "text_lengths": {
+        "content": 0
+      },
+      "stdout_length": null,
+      "expected_output_keys": [],
+      "file_size_before": null,
+      "file_size_after": null
+    },
+    "unified_failure_type": "side_effect_not_observed"
+  },
+  "vendor_api_validation_error": {
+    "execution_id": "exec_60a8216845c8",
+    "call_id": "call44",
+    "success": false,
+    "status": "failed",
+    "result": {
+      "vendor": "x"
+    },
+    "error": {
+      "code": "EXECUTION_FAILED",
+      "message": "invalid response",
+      "recoverable": true,
+      "category": "validation",
+      "details": null,
+      "why_not_response_id": null
+    },
+    "observation": null,
+    "started_at": "2026-02-24T16:31:31.267232Z",
+    "completed_at": "2026-02-24T16:31:31.267236Z",
+    "duration_ms": 0,
+    "learning_eligible": true,
+    "semantic_success": true,
+    "semantic_score": 1.0,
+    "semantic_reason": null,
+    "structured_outcome_summary": null,
+    "unified_failure_type": "plan_error"
+  }
+}

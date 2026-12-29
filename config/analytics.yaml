@@ -1,0 +1,55 @@
+analytics:
+  enabled: true
+
+  # Funnel stages
+  funnel:
+    stages:
+      - viewed
+      - matched
+      - applied
+      - responded
+      - interviewed
+      - offered
+      - accepted
+
+  # Benchmarks (industry averages)
+  benchmarks:
+    interview_rate: 0.10
+    offer_rate: 0.30
+    accept_rate: 0.80
+    avg_time_to_response_days: 14
+    avg_applications_per_week: 10
+    manual_time_per_application_minutes: 20
+
+  # Insight thresholds
+  insights:
+    low_response_rate_threshold: 0.30
+    high_interview_rate_multiplier: 1.5
+    high_volume_threshold: 20
+    significant_change_percent: 20
+
+  # Dashboard refresh
+  dashboard:
+    auto_refresh_minutes: 60
+    cache_ttl_minutes: 15
+
+  # Value Narratives
+  narratives:
+    enabled: true
+    generate_session_summary: true
+    generate_daily_digest: true
+    generate_weekly_report: true
+    generate_monthly_review: true
+
+  # Success Prediction
+  prediction:
+    enabled: true
+    model_type: "gradient_boosting"
+    retrain_after_outcomes: 50
+    min_training_samples: 100
+
+  # Market Salary Data
+  salary:
+    enabled: true
+    data_source: "local"
+    cache_ttl_days: 7

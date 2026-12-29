@@ -1,0 +1,39 @@
+src/aria/core/brain/nodes/executor.py:956:            execution_result = self._annotate_execution_result_skill_library_phase52(
+src/aria/core/brain/nodes/executor.py:1493:            semantic_result = self._annotate_execution_result_skill_library_phase52(
+src/aria/core/brain/nodes/executor.py:1601:            failed_brain_result = self._annotate_execution_result_skill_library_phase52(
+src/aria/core/brain/nodes/executor.py:2846:    def _sanitize_phase52_summary(
+src/aria/core/brain/nodes/executor.py:2852:    def _attach_phase52_summaries(
+src/aria/core/brain/nodes/executor.py:2881:    def _annotate_execution_result_skill_library_phase52(
+src/aria/core/brain/nodes/executor.py:2925:            execution_result = cls._attach_phase52_summaries(
+src/aria/core/brain/nodes/executor.py:2928:                skill_extraction_summary=cls._sanitize_phase52_summary(phase52.get("skill_extraction_summary_compact")),
+src/aria/core/brain/nodes/executor.py:2929:                skill_admission_summary=cls._sanitize_phase52_summary(phase52.get("skill_admission_summary_compact")),
+src/aria/core/brain/nodes/executor.py:2930:                skill_retrieval_summary=cls._sanitize_phase52_summary(phase52.get("skill_retrieval_summary_compact")),
+src/aria/core/brain/nodes/executor.py:2931:                skill_reuse_summary=cls._sanitize_phase52_summary(phase52.get("skill_reuse_summary_compact")),
+src/aria/core/brain/nodes/executor.py:2932:                skill_composition_summary=cls._sanitize_phase52_summary(phase52.get("skill_composition_summary_compact")),
+src/aria/core/brain/nodes/executor.py:2933:                api_synthesis_summary=cls._sanitize_phase52_summary(phase52.get("api_synthesis_summary_compact")),
+src/aria/core/brain/nodes/executor.py:2935:            memory_context["skill_library_phase52_runtime"] = {
+src/aria/core/brain/nodes/executor.py:3873:            sanitized = ExecutorNode._sanitize_phase52_summary(payload.get(field_name))
+src/aria/core/brain/nodes/executor.py:4025:            data[field_name] = ExecutorNode._sanitize_phase52_summary(getattr(execution_result, field_name, None))
+src/aria/core/brain/nodes/planner.py:280:            phase52_skill_ctx = self._build_skill_library_phase52_planner_context(
+src/aria/core/brain/nodes/planner.py:326:                        phase52_skill_ctx.get("planner_phase52_summary_verbose")
+src/aria/core/brain/nodes/planner.py:327:                        if isinstance(phase52_skill_ctx.get("planner_phase52_summary_verbose"), dict)
+src/aria/core/brain/nodes/planner.py:331:                        phase52_skill_ctx.get("skill_retrieval_summary_verbose")
+src/aria/core/brain/nodes/planner.py:332:                        if isinstance(phase52_skill_ctx.get("skill_retrieval_summary_verbose"), dict)
+src/aria/core/brain/nodes/planner.py:336:                        phase52_skill_ctx.get("skill_composition_summary_verbose")
+src/aria/core/brain/nodes/planner.py:337:                        if isinstance(phase52_skill_ctx.get("skill_composition_summary_verbose"), dict)
+src/aria/core/brain/nodes/planner.py:341:                        phase52_skill_ctx.get("registry_store")
+src/aria/core/brain/nodes/planner.py:342:                        if isinstance(phase52_skill_ctx.get("registry_store"), dict)
+src/aria/core/brain/nodes/planner.py:346:                        phase52_skill_ctx.get("composite_skill_suggestions")
+src/aria/core/brain/nodes/planner.py:347:                        if isinstance(phase52_skill_ctx.get("composite_skill_suggestions"), list)
+src/aria/core/brain/nodes/planner.py:471:        phase52_skill_ctx = self._build_skill_library_phase52_planner_context(
+src/aria/core/brain/nodes/planner.py:512:            phase52_skill_ctx.get("planner_phase52_summary_verbose")
+src/aria/core/brain/nodes/planner.py:513:            if isinstance(phase52_skill_ctx.get("planner_phase52_summary_verbose"), dict)
+src/aria/core/brain/nodes/planner.py:517:            phase52_skill_ctx.get("skill_retrieval_summary_verbose")
+src/aria/core/brain/nodes/planner.py:518:            if isinstance(phase52_skill_ctx.get("skill_retrieval_summary_verbose"), dict)
+src/aria/core/brain/nodes/planner.py:522:            phase52_skill_ctx.get("skill_composition_summary_verbose")
+src/aria/core/brain/nodes/planner.py:523:            if isinstance(phase52_skill_ctx.get("skill_composition_summary_verbose"), dict)
+src/aria/core/brain/nodes/planner.py:527:            phase52_skill_ctx.get("registry_store")
+src/aria/core/brain/nodes/planner.py:528:            if isinstance(phase52_skill_ctx.get("registry_store"), dict)
+src/aria/core/brain/nodes/planner.py:532:            phase52_skill_ctx.get("composite_skill_suggestions")
+src/aria/core/brain/nodes/planner.py:533:            if isinstance(phase52_skill_ctx.get("composite_skill_suggestions"), list)
+src/aria/core/brain/nodes/planner.py:923:    def _build_skill_library_phase52_planner_context(

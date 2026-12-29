@@ -1,0 +1,171 @@
+{
+  "run_id": "run_20260226_231757",
+  "port": 8011,
+  "backend_pid": 6328,
+  "goal": "برو داخل سایت digikala.com و قیمت گوشی گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام رو بگیر و داخل یک فایل اکسل ذخیره کن و با اسم price.xlsx در دسکتاپ ذخیره کن",
+  "start_time": "2026-02-26T23:17:57.347467+00:00",
+  "task": {
+    "task_id": "12c10940-e818-4d5e-9df3-81952a979d61",
+    "session_id": "12c10940-e818-4d5e-9df3-81952a979d61",
+    "goal": "برو داخل سایت digikala.com و قیمت گوشی گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام رو بگیر و داخل یک فایل اکسل ذخیره کن و با اسم price.xlsx در دسکتاپ ذخیره کن",
+    "domain": "job_apply",
+    "status": "running",
+    "golden_path_journey_id": "journey-0dc5cb52fac31f2b",
+    "rollout_cohort": "phase9-enabled",
+    "flag_set_version": "phase9-v1.0.0"
+  },
+  "timeline": [
+    {
+      "t": "2026-02-26T23:19:53.730675+00:00",
+      "status": "running",
+      "state": {
+        "status": "running",
+        "goal": "برو داخل سایت digikala.com و قیمت گوشی گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام رو بگیر و داخل یک فایل اکسل ذخیره کن و با اسم price.xlsx در دسکتاپ ذخیره کن",
+        "domain": "job_apply",
+        "user_id": "e2e-digikala-user",
+        "golden_path_journey_id": "journey-0dc5cb52fac31f2b",
+        "rollout_cohort": "phase9-enabled",
+        "flag_set_version": "phase9-v1.0.0"
+      }
+    },
+    {
+      "t": "2026-02-26T23:22:05.062074+00:00",
+      "status": "failed",
+      "state": {
+        "status": "failed",
+        "goal": "برو داخل سایت digikala.com و قیمت گوشی گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام رو بگیر و داخل یک فایل اکسل ذخیره کن و با اسم price.xlsx در دسکتاپ ذخیره کن",
+        "domain": "job_apply",
+        "user_id": "e2e-digikala-user",
+        "golden_path_journey_id": "journey-0dc5cb52fac31f2b",
+        "rollout_cohort": "phase9-enabled",
+        "flag_set_version": "phase9-v1.0.0",
+        "error": "max_plan_attempts_exceeded"
+      }
+    }
+  ],
+  "hitl_actions": [
+    {
+      "t": "2026-02-26T23:20:47.442364+00:00",
+      "request_id": "hand_12c10940-e818-4d5e-9df3-81952a979d61_step_1_call_cb4beabe7d0d",
+      "response": {
+        "status": "accepted",
+        "action": "approve",
+        "task_id": "12c10940-e818-4d5e-9df3-81952a979d61",
+        "reason": null,
+        "expected_request_id": null
+      }
+    }
+  ],
+  "api_errors": [],
+  "notes": [
+    "No mock/monkeypatch used. Real backend/API run."
+  ],
+  "backend_healthy": true,
+  "final_status": "failed",
+  "final_state": {
+    "status": "failed",
+    "goal": "برو داخل سایت digikala.com و قیمت گوشی گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام رو بگیر و داخل یک فایل اکسل ذخیره کن و با اسم price.xlsx در دسکتاپ ذخیره کن",
+    "domain": "job_apply",
+    "user_id": "e2e-digikala-user",
+    "golden_path_journey_id": "journey-0dc5cb52fac31f2b",
+    "rollout_cohort": "phase9-enabled",
+    "flag_set_version": "phase9-v1.0.0",
+    "error": "max_plan_attempts_exceeded"
+  },
+  "end_time": "2026-02-26T23:22:05.063281+00:00",
+  "timed_out": false,
+  "trace_counts": {
+    "mcp": 1,
+    "learning": 6,
+    "brain": 13,
+    "selector": 4
+  },
+  "mcp_learning_delta": {
+    "pre_keys": 0,
+    "post_keys": 0,
+    "new_keys": []
+  },
+  "mcp_session_pins_delta": {
+    "pre_sessions": 0,
+    "post_sessions": 0,
+    "new_sessions": []
+  },
+  "trace_file": "D:\\Projects\\WorkFinder\\outputs\\e2e_digikala\\run_20260226_231757\\trace_brain_selector_mcp_learning.json",
+  "issues_file": "D:\\Projects\\WorkFinder\\outputs\\e2e_digikala\\run_20260226_231757\\issues.json",
+  "issues_summary": {
+    "issue_count": 12,
+    "unique_issue_count": 12,
+    "top_issues": [
+      {
+        "line": "2026-02-27 02:48:26 [info     ] HITL timeout worker event      cas_conflict_retries=0 event_code=HITL_TIMEOUT_WORKER_STARTED expire_error_count=0 expired_count=0 leader_fencing_token=0 leader_gauge=0 lock_acquire_fail_count=0 lock_acquire_success_count=0 lock_renew_fail_count=0 owner=api:391f730f:9f3b4e7e recovery_sweep_quarantined=0 recovery_sweep_scanned=0 run_mode=api skipped_count=0 transition_dedup_hits=0 worker_id=api:391f730f",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:48:26 [info     ] HITL timeout worker event      cas_conflict_retries=0 event_code=HITL_TIMEOUT_WORKER_LEADER_ELECTED expire_error_count=0 expired_count=0 leader_fencing_token=37 leader_gauge=1 lock_acquire_fail_count=0 lock_acquire_success_count=1 lock_renew_fail_count=0 owner=api:391f730f:9f3b4e7e recovery_sweep_quarantined=0 recovery_sweep_scanned=0 run_mode=api skipped_count=0 transition_dedup_hits=0 worker_id=api:391f730f",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:49:52 [warning  ] Redis lock lease renewal rejected lock_key_hash=7abca22c7d39",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:49:52 [warning  ] HITL timeout worker event      cas_conflict_retries=0 event_code=HITL_TIMEOUT_WORKER_LEADER_LOST expire_error_count=0 expired_count=0 leader_fencing_token=0 leader_gauge=0 lock_acquire_fail_count=0 lock_acquire_success_count=1 lock_renew_fail_count=1 owner=api:391f730f:9f3b4e7e reason=renew_failed recovery_sweep_quarantined=0 recovery_sweep_scanned=0 run_mode=api skipped_count=0 transition_dedup_hits=0 worker_id=api:391f730f",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:49:57 [info     ] HITL timeout worker event      cas_conflict_retries=0 event_code=HITL_TIMEOUT_WORKER_LEADER_ELECTED expire_error_count=0 expired_count=0 leader_fencing_token=38 leader_gauge=1 lock_acquire_fail_count=0 lock_acquire_success_count=2 lock_renew_fail_count=1 owner=api:391f730f:9f3b4e7e recovery_sweep_quarantined=0 recovery_sweep_scanned=0 run_mode=api skipped_count=0 transition_dedup_hits=0 worker_id=api:391f730f",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:50:54 [info     ] Reasoner triggered replan      reason='Failed to navigate to URL | Need to verify if the provided URL is correct'",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:51:26 [info     ] Reasoner triggered replan      reason='Failed to navigate to the correct product page | Need to verify search query'",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:51:44 [info     ] Reasoner triggered replan      reason='Failed to navigate to URL | Need to verify network connection'",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:51:56 [info     ] Reasoner triggered replan      reason='Failed to navigate to URL | Need to verify network connection'",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:52:03 [info     ] Reasoner triggered replan      reason='Failed to navigate to URL | Need to verify network connection'",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:52:04 [debug    ] State update                   status=failed step=0",
+        "count": 1
+      },
+      {
+        "line": "2026-02-27 02:52:04 [info     ] Brain completed                session_id=12c10940-e818-4d5e-9df3-81952a979d61 status=failed",
+        "count": 1
+      }
+    ]
+  },
+  "learning_db_snapshot": {
+    "db_files": [
+      "D:\\Projects\\WorkFinder\\data\\artifacts\\learning_index\\learning_index.db"
+    ],
+    "databases": [
+      {
+        "path": "D:\\Projects\\WorkFinder\\data\\artifacts\\learning_index\\learning_index.db",
+        "tables": {
+          "learning_records": 11,
+          "evidence_bundles": 38,
+          "decision_contexts": 39,
+          "teacher_critique_consumption": 11,
+          "learning_effect_records": 11
+        },
+        "task_refs": {
+          "learning_records": 1,
+          "evidence_bundles": 1,
+          "decision_contexts": 1
+        }
+      }
+    ]
+  }
+}

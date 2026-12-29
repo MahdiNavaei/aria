@@ -1,0 +1,124 @@
+{
+  "skills": [
+    {
+      "action_pattern": [
+        {
+          "capability": "web.extract",
+          "parameter_schema": {
+            "required_keys": [
+              "instruction"
+            ]
+          }
+        }
+      ],
+      "admission_reason": "api_synthesized_shadow_until_runtime_validation",
+      "admission_status": "shadow",
+      "capability_sequence": [
+        "web.extract"
+      ],
+      "deprecation_reason": null,
+      "deprecation_status": "active",
+      "domain": "web",
+      "drift_sensitivity": {
+        "freshness_score": 0.97,
+        "sensitivity_score": 0.14
+      },
+      "evidence_refs": [
+        {
+          "contract_verification_status": "verified",
+          "schema_fingerprint": "phase52_known_schema",
+          "source": "phase52_api_synthesis",
+          "source_skill_id": "skill_web_extract_demo"
+        }
+      ],
+      "idempotency_considerations": {
+        "retry_safe": true
+      },
+      "input_schema": {
+        "properties": {
+          "instruction": {
+            "type": "str"
+          }
+        },
+        "required_keys": [
+          "instruction"
+        ],
+        "schema_fingerprint": "in_demo",
+        "type": "object"
+      },
+      "intent_signature": "api_synthesized:extract seller offers from product page",
+      "invariants": [
+        "api_synthesis_from_validated_contracts_only",
+        "no_hallucinated_capabilities",
+        "runtime_validation_required"
+      ],
+      "output_schema": {
+        "properties": {
+          "offers": {
+            "type": "list"
+          }
+        },
+        "required_keys": [
+          "offers"
+        ],
+        "schema_fingerprint": "phase52_known_schema"
+      },
+      "policy_trust_compatibility": {
+        "policy_compatible": true,
+        "safe_for_active_reuse": false,
+        "trust_compatible": true
+      },
+      "postconditions": {
+        "expected_effect_or_semantic_success": true,
+        "expected_output_keys": [
+          "offers"
+        ]
+      },
+      "preconditions": {
+        "contract_verification_status": "verified",
+        "requires_policy_wall_allow": true,
+        "requires_trust_gate_allow": true,
+        "source_skill_id": "skill_web_extract_demo"
+      },
+      "provenance": {
+        "extraction_method": "phase52.api_synthesis_from_observed_patterns",
+        "source_runs": [
+          "run-1",
+          "run-2"
+        ],
+        "source_skill_id": "skill_web_extract_demo"
+      },
+      "quality_metrics": {
+        "confidence": 0.81,
+        "failure_count": 1,
+        "quality_score": 0.836,
+        "semantic_alignment_score": 0.86,
+        "semantic_success_rate": 0.8,
+        "success_count": 3,
+        "unified_failure_risk": 0.12
+      },
+      "record_fingerprint": "93d4bbf02ab2e7d29d10fa4b",
+      "schema_version": "phase52.skill_record.v1",
+      "skill_id": "skill_563c8ee4742baec4c185",
+      "skill_type": "api_synthesized",
+      "tags": [
+        "api_synthesized",
+        "extract",
+        "offers",
+        "web"
+      ],
+      "version": 1
+    }
+  ],
+  "summary": {
+    "candidate_skill_id": "skill_web_extract_demo",
+    "contract_verification_status": "verified",
+    "enabled": true,
+    "engine_version": "phase52.skill_library_engine.v1",
+    "source_skill_id": "skill_web_extract_demo",
+    "summary_schema_version": "phase52.summary.v1",
+    "synthesis_applied": true,
+    "synthesis_block_reason": null,
+    "synthesized_skill_id": "skill_563c8ee4742baec4c185"
+  }
+}

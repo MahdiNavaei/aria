@@ -1,0 +1,483 @@
+"""Human-in-the-loop node for ARIA Brain."""
+
+from __future__ import annotations
+
+import asyncio
+from datetime import UTC, datetime
+from enum import Enum
+
+from aria.adapters.redis import get_state_store
+from aria.core.brain.state import AgentState, TaskStatus
+from aria.core.policy_wall.domain_override_store import get_policy_wall_domain_override_store
+from aria.models.events import EventType
+from aria.utils.events import EventEmitter
+from aria.utils.logging import get_logger
+
+logger = get_logger(__name__)
+
+
+class HITLDecisionState(str, Enum):
+    """Explicit HITL decision state machine."""
+
+    WAITING = "waiting"
+    APPROVED = "approved"
+    REJECTED = "rejected"
+    CANCELLED = "cancelled"
+    EXPIRED = "expired"
+
+
+def _decision_state_for_action(action: str) -> HITLDecisionState | None:
+    normalized = str(action or "").strip().lower()
+    if normalized in {"approve", "correct", "completed", "retry"}:
+        return HITLDecisionState.APPROVED
+    if normalized == "reject":
+        return HITLDecisionState.REJECTED
+    if normalized == "cancel":
+        return HITLDecisionState.CANCELLED
+    return None
+
+
+class HITLNode:
+    """Handle human-in-the-loop requests and responses."""
+
+    def __init__(self, poll_interval: float = 1.0) -> None:
+        """Initialize HITL node with polling interval."""
+        self.poll_interval = poll_interval
+
+    async def __call__(self, state: AgentState) -> dict:
+        """Handle HITL request and wait for response."""
+        hitl_request = state.get("hitl_request")
+        if not hitl_request:
+            return {}
+
+        logger.info(
+            "HITL request initiated",
+            request_id=hitl_request.request_id,
+            reason=hitl_request.reason,
+        )
+
+        payload = hitl_request.model_dump(mode="json")
+        await self._emit_event(EventType.HUMAN_ACTION_RECEIVED, payload)
+
+        store = await get_state_store()
+        hitl_key = f"hitl:{state['session_id']}"
+        created_at = datetime.now(UTC)
+        timeout_seconds = hitl_request.timeout_seconds
+        expires_at = created_at.timestamp() + timeout_seconds
+        trace_id = str(state.get("trace_id") or "")
+        step_id = ""
+        call_id = ""
+        plan = state.get("plan")
+        if plan is not None and getattr(plan, "current_step", None) is not None:
+            current_step = getattr(plan, "current_step", None)
+            step_id = str(getattr(current_step, "step_id", "") or "")
+        last_action = state.get("last_action")
+        if isinstance(last_action, dict):
+            call_id = str(last_action.get("call_id") or "")
+        await store.set_session_state(
+            hitl_key,
+            {
+                "request": hitl_request.model_dump(mode="json"),
+                "status": "pending",
+                "decision_state": HITLDecisionState.WAITING.value,
+                "created_at": created_at.isoformat(),
+                "expires_at": expires_at,
+                "trace_id": trace_id,
+                "step_id": step_id,
+                "call_id": call_id,
+            },
+        )
+        if hasattr(store, "hitl_pending_add"):
+            try:
+                await store.hitl_pending_add(state["session_id"], expires_at=expires_at)
+            except TypeError:
+                await store.hitl_pending_add(state["session_id"])
+
+        response = await self._wait_for_response(
+            state["session_id"],
+            hitl_request.request_id,
+            hitl_request.timeout_seconds,
+        )
+
+        if response is None:
+            logger.warning("HITL request timed out", request_id=hitl_request.request_id)
+            expiration_outcome: dict | None = None
+            if hasattr(store, "hitl_expire_if_pending"):
+                try:
+                    timeout_transition_id = (
+                        f"hitl-timeout:{state.get('session_id')}:{hitl_request.request_id}"
+                    )
+                    expiration_outcome = await store.hitl_expire_if_pending(
+                        state["session_id"],
+                        datetime.now(UTC).timestamp(),
+                        transition_id=timeout_transition_id,
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    logger.debug(
+                        "Atomic HITL timeout persistence failed",
+                        session_id=state.get("session_id"),
+                        error=str(exc),
+                    )
+            if expiration_outcome is None:
+                try:
+                    current = await store.get_session_state(hitl_key) or {}
+                    current["status"] = "expired"
+                    current["decision_state"] = HITLDecisionState.EXPIRED.value
+                    current["expired_at"] = datetime.now(UTC).timestamp()
+                    current["response"] = {"status": "timeout"}
+                    await store.set_session_state(hitl_key, current)
+                    if hasattr(store, "hitl_pending_remove"):
+                        await store.hitl_pending_remove(state["session_id"])
+                    expiration_outcome = {"changed": True}
+                except Exception as exc:  # noqa: BLE001
+                    logger.debug(
+                        "Failed to persist HITL timeout state",
+                        session_id=state.get("session_id"),
+                        error=str(exc),
+                    )
+                    expiration_outcome = {"changed": False, "reason": "persist_error"}
+
+            changed = bool((expiration_outcome or {}).get("changed", False))
+            if changed:
+                await self._emit_event(
+                    EventType.HITL_EXPIRED,
+                    {
+                        "session_id": state.get("session_id"),
+                        "request_id": hitl_request.request_id,
+                        "reason": "timeout",
+                        "error": "Human response timeout",
+                    },
+                )
+                return {
+                    "hitl_request": None,
+                    "hitl_response": {"status": "timeout"},
+                    "task_status": TaskStatus.FAILED,
+                    "error": "Human response timeout",
+                }
+
+            latest = await store.get_session_state(hitl_key) or {}
+            latest_status = str(latest.get("status") or "").strip().lower()
+            if latest_status == "responded":
+                latest_response = latest.get("response") if isinstance(latest.get("response"), dict) else None
+                if latest_response:
+                    response = latest_response
+            if response is None:
+                return {
+                    "hitl_request": None,
+                    "hitl_response": {"status": "timeout"},
+                    "task_status": TaskStatus.FAILED,
+                    "error": "Human response timeout",
+                }
+
+        logger.info(
+            "HITL response received",
+            request_id=hitl_request.request_id,
+            action=response.get("action"),
+        )
+
+        await self._emit_event(
+            EventType.HUMAN_FEEDBACK_RECEIVED,
+            {"request_id": hitl_request.request_id, "response": response},
+        )
+
+        action = response.get("action")
+        enriched_response = dict(response)
+        enriched_response.setdefault("_hitl_reason", hitl_request.reason)
+        if isinstance(hitl_request.context, dict):
+            if "step_id" in hitl_request.context:
+                enriched_response.setdefault("_hitl_step_id", hitl_request.context.get("step_id"))
+            if "capability" in hitl_request.context:
+                enriched_response.setdefault("_hitl_capability", hitl_request.context.get("capability"))
+        step_id = str(
+            enriched_response.get("_hitl_step_id")
+            or enriched_response.get("step_id")
+            or "",
+        ).strip()
+        capability = str(
+            enriched_response.get("_hitl_capability")
+            or enriched_response.get("capability")
+            or "",
+        ).strip()
+        approval_nonce = str(
+            enriched_response.get("request_id")
+            or hitl_request.request_id
+            or "",
+        ).strip()
+        resume_directive = {
+            "target": "executor",
+            "issued_at": datetime.now(UTC).isoformat(),
+            "nonce": approval_nonce,
+        }
+        if step_id:
+            resume_directive["step_id"] = step_id
+        if capability:
+            resume_directive["capability"] = capability
+
+        base_update = {
+            "hitl_request": None,
+            "hitl_response": enriched_response,
+            "resume_directive": None,
+        }
+
+        action_handlers = {
+            "approve": TaskStatus.EXECUTING,
+            "correct": TaskStatus.EXECUTING,
+            "completed": TaskStatus.EXECUTING,
+            "retry": TaskStatus.EXECUTING,
+            "reject": TaskStatus.CANCELLED,
+            "cancel": TaskStatus.CANCELLED,
+        }
+
+        if action in action_handlers:
+            base_update["task_status"] = action_handlers[action]
+            if action == "reject":
+                base_update["error"] = response.get("reason", "User rejected")
+            if action == "cancel":
+                base_update["error"] = response.get("reason", "User cancelled")
+            if action in {"approve", "correct", "completed", "retry"}:
+                base_update["resume_directive"] = resume_directive
+            return base_update
+
+        return base_update
+
+    async def _wait_for_response(
+        self,
+        session_id: str,
+        request_id: str,  # noqa: ARG002
+        timeout_seconds: int,
+    ) -> dict | None:
+        """Wait for human response with timeout using polling."""
+        store = await get_state_store()
+        key = f"hitl:{session_id}"
+
+        elapsed = 0.0
+        while elapsed < timeout_seconds:
+            current = await store.get_session_state(key)
+            decision_state = str((current or {}).get("decision_state") or "").strip().lower()
+            if current and current.get("status") == "responded":
+                if decision_state in {
+                    HITLDecisionState.APPROVED.value,
+                    HITLDecisionState.REJECTED.value,
+                    HITLDecisionState.CANCELLED.value,
+                }:
+                    return current.get("response")
+
+                # Backward compatibility for legacy records without explicit decision_state.
+                response = current.get("response")
+                if isinstance(response, dict):
+                    inferred = _decision_state_for_action(str(response.get("action") or ""))
+                    if inferred in {
+                        HITLDecisionState.APPROVED,
+                        HITLDecisionState.REJECTED,
+                        HITLDecisionState.CANCELLED,
+                    }:
+                        return response
+
+            await asyncio.sleep(self.poll_interval)
+            elapsed += self.poll_interval
+
+        return None
+
+    async def _emit_event(self, event_type: EventType, payload: dict) -> None:
+        """Emit event with error handling."""
+        try:
+            await EventEmitter.emit(event_type, payload)
+        except Exception as exc:  # noqa: BLE001
+            logger.debug("HITL event emission skipped", error=str(exc))
+
+
+async def submit_hitl_response(session_id: str, response: dict) -> bool:
+    """Submit human response for a HITL request.
+
+    Returns True when a pending decision was updated, otherwise False.
+    """
+    store = await get_state_store()
+    hitl_key = f"hitl:{session_id}"
+    pending_record: dict | None = None
+    try:
+        raw_pending = await store.get_session_state(hitl_key)
+        pending_record = raw_pending if isinstance(raw_pending, dict) else None
+    except Exception:  # noqa: BLE001
+        pending_record = None
+    incoming_request_id = str(response.get("request_id") or "").strip()
+    action = str(response.get("action") or "").strip().lower()
+    decision_state = _decision_state_for_action(action)
+    if decision_state is None:
+        logger.info(
+            "Ignoring HITL response with unsupported action",
+            session_id=session_id,
+            action=action,
+        )
+        return False
+
+    if hasattr(store, "hitl_respond_if_waiting"):
+        transition_id = str(
+            response.get("transition_id")
+            or f"hitl-response:{session_id}:{incoming_request_id}:{action}"
+        )
+        raw_fencing = response.get("fencing_token")
+        try:
+            fencing_token = int(raw_fencing) if raw_fencing is not None else None
+        except (TypeError, ValueError):
+            fencing_token = None
+        outcome = await store.hitl_respond_if_waiting(
+            session_id=session_id,
+            request_id=incoming_request_id,
+            response=response,
+            responded_at=datetime.now(UTC).isoformat(),
+            transition_id=transition_id,
+            fencing_token=fencing_token,
+        )
+        changed = bool((outcome or {}).get("changed", False))
+        if not changed:
+            logger.info(
+                "Ignoring HITL response",
+                session_id=session_id,
+                reason=str((outcome or {}).get("reason") or "already_resolved"),
+            )
+        else:
+            await _apply_policy_wall_domain_mutation(
+                session_id=session_id,
+                response=response,
+                pending_record=pending_record,
+            )
+        return changed
+
+    lock_name = f"hitl:response:{session_id}"
+    lock_acquired = False
+    if hasattr(store, "acquire_lock"):
+        lock_acquired = await store.acquire_lock(lock_name, ttl=5)
+        if not lock_acquired:
+            logger.info("HITL response lock contention", session_id=session_id)
+            return False
+    try:
+        key = hitl_key
+        current = await store.get_session_state(key)
+        if not current:
+            logger.info("Ignoring HITL response without pending record", session_id=session_id)
+            return False
+        if current.get("status") != "pending":
+            logger.info(
+                "Ignoring non-pending HITL response",
+                session_id=session_id,
+                status=current.get("status"),
+            )
+            return False
+        current_decision_state = str(current.get("decision_state") or HITLDecisionState.WAITING.value).strip().lower()
+        if current_decision_state != HITLDecisionState.WAITING.value:
+            logger.info(
+                "Ignoring HITL response for non-waiting decision state",
+                session_id=session_id,
+                decision_state=current_decision_state,
+            )
+            return False
+        expected_request_id = ""
+        request_payload = current.get("request")
+        if isinstance(request_payload, dict):
+            expected_request_id = str(request_payload.get("request_id") or "").strip()
+        if expected_request_id and incoming_request_id != expected_request_id:
+            logger.info(
+                "Ignoring HITL response with request_id mismatch",
+                session_id=session_id,
+                expected_request_id=expected_request_id,
+                incoming_request_id=incoming_request_id,
+            )
+            return False
+        current["status"] = "responded"
+        current["decision_state"] = decision_state.value
+        current["response"] = response
+        current["responded_at"] = datetime.now(UTC).isoformat()
+        await store.set_session_state(key, current)
+        if hasattr(store, "hitl_pending_remove"):
+            await store.hitl_pending_remove(session_id)
+        await _apply_policy_wall_domain_mutation(
+            session_id=session_id,
+            response=response,
+            pending_record=current,
+        )
+        return True
+    finally:
+        if lock_acquired and hasattr(store, "release_lock"):
+            try:
+                await store.release_lock(lock_name)
+            except Exception as exc:  # noqa: BLE001
+                logger.debug("Failed to release HITL response lock", session_id=session_id, error=str(exc))
+
+
+async def _apply_policy_wall_domain_mutation(
+    *,
+    session_id: str,
+    response: dict,
+    pending_record: dict | None,
+) -> None:
+    """Apply policy-wall domain allow/block decision derived from a HITL response.
+
+    This is intentionally best-effort and idempotent. It runs only after the HITL response
+    was atomically accepted by the state store.
+    """
+
+    record = pending_record if isinstance(pending_record, dict) else {}
+    request_payload = record.get("request") if isinstance(record.get("request"), dict) else {}
+    if not isinstance(request_payload, dict):
+        return
+    context = request_payload.get("context") if isinstance(request_payload.get("context"), dict) else {}
+    if not isinstance(context, dict):
+        return
+    decision_kind = str(context.get("policy_wall_decision_kind") or "").strip().lower()
+    if decision_kind != "domain_allowlist_review":
+        return
+
+    action = str(response.get("action") or "").strip().lower()
+    domain_action = str(response.get("policy_wall_domain_action") or "").strip().lower()
+    if not domain_action:
+        # Frontends may submit generic approve/reject actions without explicit
+        # policy_wall_domain_action for domain review decisions.
+        if action == "approve":
+            domain_action = "add_to_allowlist"
+        elif action == "reject":
+            domain_action = "block"
+        elif action == "cancel":
+            domain_action = "cancel"
+    domain = str(response.get("domain") or context.get("domain") or context.get("runtime_url") or "").strip()
+    if not domain:
+        return
+
+    store = get_policy_wall_domain_override_store()
+    request_id = str(request_payload.get("request_id") or "")
+
+    if action == "approve" and domain_action == "add_to_allowlist":
+        changed = store.add_domain_to_allowlist(
+            domain,
+            source="hitl_domain_review",
+            session_id=session_id,
+            request_id=request_id,
+        )
+        logger.info(
+            "Policy wall domain added to runtime allowlist via HITL",
+            session_id=session_id,
+            domain=domain,
+            changed=changed,
+        )
+        return
+
+    if action == "reject" and domain_action == "block":
+        changed = store.add_domain_to_blocklist(
+            domain,
+            source="hitl_domain_review",
+            session_id=session_id,
+            request_id=request_id,
+        )
+        logger.info(
+            "Policy wall domain added to runtime blocklist via HITL",
+            session_id=session_id,
+            domain=domain,
+            changed=changed,
+        )
+        return
+
+    if action in {"reject", "cancel"} and domain_action == "cancel":
+        logger.info(
+            "Policy wall domain review cancelled by user",
+            session_id=session_id,
+            domain=domain,
+        )

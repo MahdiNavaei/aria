@@ -1,0 +1,15 @@
+{
+  "details": {
+    "observed_files": [
+      "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-01/baseline-03/runtime_output/artifact_manifest.json",
+      "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-01/baseline-03/runtime_output/word_bilingual_story.docx"
+    ],
+    "required_files": [
+      "runtime_output/word_bilingual_story.docx",
+      "runtime_output/artifact_manifest.json"
+    ]
+  },
+  "failures": [],
+  "name": "artifact",
+  "passed": true
+}

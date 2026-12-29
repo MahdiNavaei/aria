@@ -1,0 +1,18 @@
+{
+  "details": {
+    "count": 8,
+    "event_types": [
+      "session.started",
+      "teacher.invoked",
+      "judge.reviewed",
+      "teacher.invoked",
+      "judge.reviewed",
+      "teacher.invoked",
+      "judge.reviewed",
+      "session.ended"
+    ]
+  },
+  "failures": [],
+  "name": "kafka",
+  "passed": true
+}

@@ -1,0 +1,6 @@
+{
+  "command": "Docs\\Persian\\QA\\report\\Phase-05-Performance\\scripts\\load_generator.py --repo-root . --out-root Docs\\Persian\\QA\\report\\Phase-05-Performance\\artifacts\\phase-05\\soak-20min --label soak-20min-final-20260223 --mode soak --concurrency 10 --duration-seconds 1200 --respond-ratio 0.8 --warmup 5 --seed 5050 --metrics-interval 1.0 --llm-timeout-rate 0 --llm-spike-rate 0.02",
+  "cwd": "D:/Projects/WorkFinder",
+  "generated_at": "2026-02-23T07:22:31.375558+00:00",
+  "status": "ok"
+}

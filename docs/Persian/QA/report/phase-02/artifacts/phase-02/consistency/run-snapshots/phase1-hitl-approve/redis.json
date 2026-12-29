@@ -1,0 +1,11 @@
+{
+  "ended_at": "2026-02-22T18:49:48.548800+00:00",
+  "last_event_seq": 2,
+  "run_id": "phase1-hitl-approve",
+  "scenario": "hitl_approve",
+  "source": "phase01_fingerprint_state_machine",
+  "started_at": "2026-02-22T18:49:48.548711+00:00",
+  "status": "running",
+  "terminal_reason": "approved_resume",
+  "timestamp_source": "ws_projection_for_redis_equivalent"
+}

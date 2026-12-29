@@ -1,0 +1,7 @@
+NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           PIDS
+aria-redpanda-console   3.46%     18.67MiB / 512MiB     3.65%     24.2kB / 13.4kB   11
+aria-redisinsight       0.00%     90.65MiB / 512MiB     17.71%    414kB / 69.7kB    11
+aria-redis              0.14%     3.633MiB / 512MiB     0.71%     3.23kB / 1.32kB   6
+aria-qdrant             2.99%     30.36MiB / 1GiB       2.96%     26.1kB / 47.3kB   21
+aria-redpanda           0.36%     363.5MiB / 2GiB       17.75%    3.35kB / 1.8kB    3
+freegate-harvest        4.31%     267.9MiB / 15.58GiB   1.68%     398MB / 289MB     68

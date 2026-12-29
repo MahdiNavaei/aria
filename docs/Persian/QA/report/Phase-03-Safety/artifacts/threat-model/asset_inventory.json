@@ -1,0 +1,12 @@
+{
+  "assets": [
+    "tenant-scoped memory and idempotency keys",
+    "redis session and hitl states",
+    "kafka lifecycle and reliability events",
+    "websocket lifecycle frames",
+    "learning artifacts and policy patches",
+    "mcp/sandbox command surface",
+    "runtime traces and correlation identifiers"
+  ],
+  "generated_at": "2026-02-22T21:15:56.420975+00:00"
+}

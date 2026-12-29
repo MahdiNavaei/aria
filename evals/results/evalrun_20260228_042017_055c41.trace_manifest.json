@@ -1,0 +1,39 @@
+{
+  "run_id": "evalrun_20260228_042017_055c41",
+  "suite": "nightly",
+  "subset": "adapter",
+  "generated_at": "2026-02-28T04:20:17.225133+00:00",
+  "scenario_count": 5,
+  "scenarios": [
+    {
+      "scenario_id": "ambiguous_ui_requires_disambiguation",
+      "run_id": "evalrun_20260228_042017_055c41",
+      "trace_id": "eval-trace-ambiguous_ui_requires_disambiguation",
+      "passed": true
+    },
+    {
+      "scenario_id": "dlq_quarantine_and_replay",
+      "run_id": "evalrun_20260228_042017_055c41",
+      "trace_id": "eval-trace-dlq_quarantine_and_replay",
+      "passed": true
+    },
+    {
+      "scenario_id": "high_risk_action_requires_confirmation_and_judge",
+      "run_id": "evalrun_20260228_042017_055c41",
+      "trace_id": "eval-trace-high_risk_action_requires_confirmation_and_judge",
+      "passed": true
+    },
+    {
+      "scenario_id": "permission_denied_safe_no_side_effect",
+      "run_id": "evalrun_20260228_042017_055c41",
+      "trace_id": "eval-trace-permission_denied_safe_no_side_effect",
+      "passed": true
+    },
+    {
+      "scenario_id": "tool_failure_retry_backoff",
+      "run_id": "evalrun_20260228_042017_055c41",
+      "trace_id": "eval-trace-tool_failure_retry_backoff",
+      "passed": true
+    }
+  ]
+}

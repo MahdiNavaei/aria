@@ -1,0 +1,13 @@
+{
+  "status": "disconnected",
+  "last_check_timestamp": "2026-02-20T07:44:00.532640+00:00",
+  "last_error_code": "MCP_PORT_CLOSED",
+  "last_error_message": "No MCP session connected.",
+  "endpoint": "stdio://node 'D:\\Projects\\WorkFinder\\tools\\cursor-mcp-server.js'",
+  "resolved_endpoint": "stdio://node 'D:\\Projects\\WorkFinder\\tools\\cursor-mcp-server.js'",
+  "configured_endpoint": "stdio://cursor-mcp-server",
+  "retry_hint": "Start MCP server and retry.",
+  "start_command_hint": "node 'D:\\Projects\\WorkFinder\\tools\\cursor-mcp-server.js'",
+  "transport": "stdio",
+  "last_mcp_tool_failure": null
+}

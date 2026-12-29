@@ -1,0 +1,89 @@
+﻿groups:
+  - name: aria-alerts
+    rules:
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(aria_execution_errors_total[5m])) /
+          clamp_min(sum(rate(aria_execution_total[5m])), 1) > 0.10
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High error rate detected"
+          description: "Execution error rate is above 10% over the last 5 minutes"
+
+      - alert: LowSuccessRate
+        expr: |
+          sum(rate(aria_task_success_total[10m])) /
+          clamp_min(sum(rate(aria_task_total[10m])), 1) < 0.90
+        for: 10m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Low success rate"
+          description: "Task success rate dropped below 90%"
+
+      - alert: HighVRAMUsage
+        expr: aria_vram_usage_bytes / clamp_min(aria_vram_total_bytes, 1) > 0.90
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High VRAM usage"
+          description: "VRAM utilization exceeded 90%"
+
+      - alert: ModelUnavailable
+        expr: aria_model_available == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Model unavailable"
+          description: "Model {{ $labels.model }} is not responding"
+
+      - alert: HighHumanInterventionRate
+        expr: |
+          sum(rate(aria_hitl_requests_total[15m])) /
+          clamp_min(sum(rate(aria_execution_total[15m])), 1) > 0.30
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High HITL rate"
+          description: "Human intervention exceeded 30% of executions"
+
+      - alert: ArtifactHealthDegraded
+        expr: aria_artifact_success_rate < 0.70
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Artifact health degraded"
+          description: "Artifact {{ $labels.artifact_id }} success rate below 70%"
+
+      - alert: HighAPILatency
+        expr: histogram_quantile(0.95, rate(aria_api_request_duration_seconds_bucket[5m])) > 2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High API latency"
+          description: "p95 API latency exceeded 2 seconds"
+
+      - alert: RedisDown
+        expr: aria_redis_connected == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Redis connection lost"
+          description: "ARIA cannot connect to Redis"
+
+      - alert: KafkaConsumerLag
+        expr: aria_kafka_consumer_lag > 1000
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Kafka consumer lag high"
+          description: "Consumer lag exceeded 1000 messages"

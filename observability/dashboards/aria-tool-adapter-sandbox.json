@@ -1,0 +1,18 @@
+{
+  "id": null,
+  "uid": "aria-tool-adapter-sandbox",
+  "title": "ARIA Tool/Adapter Execution & Sandbox",
+  "tags": ["phase8", "hand", "adapters", "sandbox"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": {"from": "now-24h", "to": "now"},
+  "panels": [
+    {"type": "timeseries", "title": "Adapter Error Rate", "targets": [{"expr": "sum by (error_type) (rate(aria_errors_total[5m]))"}]},
+    {"type": "timeseries", "title": "Breaker State Changes", "targets": [{"expr": "sum by (dependency,from_state,to_state) (rate(aria_reliability_breaker_state_changes_total[5m]))"}]},
+    {"type": "timeseries", "title": "Sandbox Denials", "targets": [{"expr": "sum(rate(aria_safety_blocks_total{reason=~\"sandbox.*|policy_.*\"}[5m]))"}]},
+    {"type": "timeseries", "title": "High-Risk Requires Confirmation", "targets": [{"expr": "sum(rate(aria_safety_hitl_requests_total{reason=~\"high_risk.*|judge_required.*\"}[5m]))"}]},
+    {"type": "timeseries", "title": "Trust Score Blocks", "targets": [{"expr": "sum(rate(aria_safety_blocks_total{reason=~\"trust_.*\"}[5m]))"}]}
+  ]
+}

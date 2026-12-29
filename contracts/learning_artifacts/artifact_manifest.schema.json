@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LearningArtifactManifest",
+  "type": "object",
+  "required": ["artifacts", "generated_at"],
+  "properties": {
+    "generated_at": { "type": "string" },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["artifact_type", "latest_version", "state", "versions"],
+        "properties": {
+          "artifact_type": {
+            "type": "string",
+            "enum": ["policy_patch", "memory_note", "eval_case"]
+          },
+          "latest_version": { "type": "integer", "minimum": 1 },
+          "state": {
+            "type": "string",
+            "enum": [
+              "proposed",
+              "judged",
+              "shadow",
+              "pr_ready",
+              "canary",
+              "staged",
+              "promoted",
+              "rolled_back",
+              "retired"
+            ]
+          },
+          "versions": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["path", "digest", "created_at"],
+              "properties": {
+                "path": { "type": "string" },
+                "digest": { "type": "string" },
+                "created_at": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

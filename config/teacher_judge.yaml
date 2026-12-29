@@ -1,0 +1,22 @@
+teacher_judge:
+  aria_mode: "safe"
+  high_impact_requires_user_confirm: true
+  irreversible_requires_judge: true
+  teacher:
+    enabled: true
+    mode: "lite"
+    max_calls_per_run: 2
+    timeout_seconds: 20.0
+    budget_tokens_per_run: 6000
+  judge:
+    enabled: true
+    mode: "actions_only"
+    max_calls_per_run: 1
+    timeout_seconds: 20.0
+    budget_tokens_per_run: 3000
+  learning:
+    apply_mode: "auto_flagged_rollout"
+  retry:
+    enabled: true
+    marker_ttl_seconds: 600
+    max_pending_events: 256

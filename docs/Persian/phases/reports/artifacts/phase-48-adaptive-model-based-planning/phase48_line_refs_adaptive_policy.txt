@@ -1,0 +1,4 @@
+23:class RankedCandidate(BaseModel):
+43:class RankReport(BaseModel):
+61:def evaluate_plan_candidates(
+247:def _composite_score(signal: dict[str, float], config: AdaptivePlanningConfig) -> tuple[dict[str, float], float]:

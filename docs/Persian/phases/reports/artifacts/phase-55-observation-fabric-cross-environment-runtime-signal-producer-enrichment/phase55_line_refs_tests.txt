@@ -1,0 +1,36 @@
+tests/unit/core/observation/test_observation_fabric_config_phase55.py:6: def test_phase55_config_defaults_disabled_safe() -> None:
+tests/unit/core/observation/test_observation_fabric_config_phase55.py:13: def test_phase55_config_user_prefs_load_and_sanitize_invalids() -> None:
+tests/unit/core/observation/test_observation_fabric_config_phase55.py:38: def test_phase55_config_deterministic_fingerprint_for_reordered_input() -> None:
+tests/unit/core/observation/test_observation_fabric_config_phase55.py:44: def test_phase55_config_strict_mode_disabled_rollout_safely_sanitized() -> None:
+tests/unit/core/observation/test_observation_bundle_models_phase55.py:6: def test_phase55_bundle_models_minimal_valid() -> None:
+tests/unit/core/observation/test_observation_bundle_models_phase55.py:15: def test_phase55_bundle_optional_fields_default_none_or_empty() -> None:
+tests/unit/core/observation/test_observation_normalization_phase55.py:6: def test_phase55_normalization_handles_persian_arabic_chars_digits_and_zwnj() -> None:
+tests/unit/core/observation/test_observation_normalization_phase55.py:15: def test_phase55_normalization_nan_inf_and_ordering_deterministic() -> None:
+tests/unit/core/observation/test_observation_normalization_phase55.py:25: def test_phase55_normalization_truncates_large_lists_and_strings() -> None:
+tests/unit/core/observation/test_observation_serialization_phase55.py:7: def test_phase55_serialization_deterministic_fingerprint_same_payload() -> None:
+tests/unit/core/observation/test_observation_serialization_phase55.py:12: def test_phase55_parseback_best_effort_accepts_future_additive_fields() -> None:
+tests/unit/core/observation/test_observation_serialization_phase55.py:19: def test_phase55_compact_summary_sanitize_handles_malformed() -> None:
+tests/unit/core/observation/test_observation_serialization_phase55.py:26: def test_phase55_canonical_bundle_json_stable() -> None:
+tests/unit/core/observation/test_observation_stability_phase55.py:6: def test_phase55_stability_converged_when_captures_equal() -> None:
+tests/unit/core/observation/test_observation_stability_phase55.py:13: def test_phase55_stability_detects_changed_keys() -> None:
+tests/unit/core/observation/test_observation_stability_phase55.py:20: def test_phase55_stability_deterministic_for_reordered_keys() -> None:
+tests/unit/core/observation/test_observation_redaction_phase55.py:6: def test_phase55_redaction_redacts_tokens_deterministically() -> None:
+tests/unit/core/observation/test_observation_redaction_phase55.py:16: def test_phase55_redaction_none_mode_preserves_text() -> None:
+tests/unit/core/observation/test_observation_redaction_phase55.py:22: def test_phase55_redaction_caps_large_strings() -> None:
+tests/unit/core/observation/test_observation_fabric_engine_phase55.py:34: def test_phase55_web_unstable_capture_bundle_contains_stability_and_channels() -> None:
+tests/unit/core/observation/test_observation_fabric_engine_phase55.py:51: def test_phase55_web_stabilized_capture_converges() -> None:
+tests/unit/core/observation/test_observation_fabric_engine_phase55.py:64: def test_phase55_filesystem_file_write_stabilization_signals_present() -> None:
+tests/unit/core/observation/test_observation_fabric_engine_phase55.py:76: def test_phase55_cli_tool_settle_channels_split_process_and_output() -> None:
+tests/unit/core/observation/test_observation_fabric_engine_phase55.py:88: def test_phase55_desktop_synthetic_focus_busy_instability() -> None:
+tests/unit/core/observation/test_observation_fabric_engine_phase55.py:99: def test_phase55_payload_caps_and_truncation_markers_for_huge_inputs() -> None:
+tests/unit/core/observation/test_observation_fabric_engine_phase55.py:109: def test_phase55_deterministic_compact_summary_when_inputs_and_capture_meta_same() -> None:
+tests/unit/core/observation/test_observation_fabric_engine_phase55.py:128: def test_phase55_repeated_capture_boundedness_enforced() -> None:
+tests/unit/core/observation/test_observation_fabric_engine_phase55.py:137: def test_phase55_unknown_environment_fallback_generic_channel() -> None:
+tests/unit/core/brain/test_phase55_observation_phase54_handshake.py:9: def test_phase55_phase54_handshake_bundle_to_sufficiency_assessment() -> None:
+tests/unit/core/brain/test_planner_observation_fabric_phase55.py:26: async def test_planner_phase55_disabled_preserves_legacy_plan(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/unit/core/brain/test_planner_observation_fabric_phase55.py:39: async def test_planner_phase55_advisory_attaches_compact_verbose_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/unit/core/brain/test_executor_observation_fabric_phase55.py:40: async def test_executor_phase55_attaches_observation_summary_and_phase54_can_coexist(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/unit/core/brain/test_executor_observation_fabric_phase55.py:78: def test_executor_phase55_payload_merge_and_parseback_contract() -> None:
+tests/unit/core/brain/test_executor_observation_fabric_phase55.py:100: def test_executor_phase55_execution_record_contract_field_exists() -> None:
+tests/unit/core/hand/test_contracts_observation_fabric_phase55.py:7: def test_phase55_execution_result_contract_field_additive_default() -> None:
+tests/unit/core/hand/test_contracts_observation_fabric_phase55.py:12: def test_phase55_execution_record_contract_field_exists() -> None:

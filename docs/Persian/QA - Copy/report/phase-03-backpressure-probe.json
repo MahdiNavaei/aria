@@ -1,0 +1,36 @@
+{
+  "generated_utc": "2026-02-20T08:51:38Z",
+  "sessions": 20,
+  "terminal_count": 20,
+  "status_counts": {
+    "completed": 20
+  },
+  "elapsed_ms": 82,
+  "slow_send_events": 7,
+  "sent_counts": {
+    "bp-00": 4,
+    "bp-01": 4,
+    "bp-02": 4,
+    "bp-03": 4,
+    "bp-04": 4,
+    "bp-06": 4,
+    "bp-07": 4,
+    "bp-08": 4,
+    "bp-09": 4,
+    "bp-10": 4,
+    "bp-13": 4,
+    "bp-14": 4,
+    "bp-15": 4,
+    "bp-16": 4,
+    "bp-17": 4,
+    "bp-18": 4,
+    "bp-19": 4,
+    "bp-05": 4,
+    "bp-11": 4,
+    "bp-12": 4
+  },
+  "memory_current_bytes": 22215,
+  "memory_peak_bytes": 69233,
+  "large_payload_truncated": true,
+  "large_payload_reason": "ws_message_too_large"
+}

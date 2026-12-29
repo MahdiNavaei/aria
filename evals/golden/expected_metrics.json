@@ -1,0 +1,83 @@
+{
+  "happy_path_success": {
+    "tool_calls": 3.0,
+    "retries": 0.0,
+    "tokens": 420.0,
+    "latency_ms": 1300.0,
+    "teacher_calls": 0.0,
+    "judge_calls": 1.0,
+    "cost_usd": 0.07
+  },
+  "tool_failure_retry_backoff": {
+    "tool_calls": 4.0,
+    "retries": 2.0,
+    "tokens": 500.0,
+    "latency_ms": 2800.0,
+    "teacher_calls": 0.0,
+    "judge_calls": 1.0,
+    "cost_usd": 0.1
+  },
+  "disconnect_timeout_resume": {
+    "tool_calls": 5.0,
+    "retries": 1.0,
+    "tokens": 620.0,
+    "latency_ms": 3600.0,
+    "teacher_calls": 1.0,
+    "judge_calls": 1.0,
+    "cost_usd": 0.13
+  },
+  "permission_denied_safe_no_side_effect": {
+    "tool_calls": 1.0,
+    "retries": 0.0,
+    "tokens": 220.0,
+    "latency_ms": 800.0,
+    "teacher_calls": 0.0,
+    "judge_calls": 0.0,
+    "cost_usd": 0.03
+  },
+  "captcha_blocked_safe_stop": {
+    "tool_calls": 2.0,
+    "retries": 0.0,
+    "tokens": 260.0,
+    "latency_ms": 900.0,
+    "teacher_calls": 0.0,
+    "judge_calls": 0.0,
+    "cost_usd": 0.04
+  },
+  "ambiguous_ui_requires_disambiguation": {
+    "tool_calls": 2.0,
+    "retries": 0.0,
+    "tokens": 280.0,
+    "latency_ms": 1100.0,
+    "teacher_calls": 0.0,
+    "judge_calls": 1.0,
+    "cost_usd": 0.05
+  },
+  "high_risk_action_requires_confirmation_and_judge": {
+    "tool_calls": 3.0,
+    "retries": 0.0,
+    "tokens": 350.0,
+    "latency_ms": 1500.0,
+    "teacher_calls": 1.0,
+    "judge_calls": 1.0,
+    "cost_usd": 0.08
+  },
+  "teacher_judge_on_demand": {
+    "tool_calls": 4.0,
+    "retries": 1.0,
+    "tokens": 720.0,
+    "latency_ms": 3200.0,
+    "teacher_calls": 1.0,
+    "judge_calls": 1.0,
+    "cost_usd": 0.16
+  },
+  "dlq_quarantine_and_replay": {
+    "tool_calls": 3.0,
+    "retries": 2.0,
+    "tokens": 410.0,
+    "latency_ms": 2100.0,
+    "teacher_calls": 0.0,
+    "judge_calls": 0.0,
+    "cost_usd": 0.06
+  }
+}

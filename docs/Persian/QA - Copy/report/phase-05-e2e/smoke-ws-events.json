@@ -1,0 +1,64 @@
+{
+  "connected": {
+    "type": "connected",
+    "session_id": "ws-smoke",
+    "ready": true,
+    "ws_heartbeat_seconds": 1
+  },
+  "message_count": 5,
+  "first_message_time_seconds": 0.0283,
+  "terminal_time_seconds": 0.0884,
+  "messages": [
+    {
+      "type": "ack",
+      "command": "start",
+      "_t": 0.0283
+    },
+    {
+      "type": "status",
+      "session_id": "ws-smoke",
+      "data": {
+        "status": "running",
+        "phase": "submitted",
+        "goal": "سلام. فقط یک کلمه بگو: آماده",
+        "domain": "generic"
+      },
+      "_t": 0.0297
+    },
+    {
+      "type": "status",
+      "session_id": "ws-smoke",
+      "data": {
+        "status": "running",
+        "phase": "running",
+        "start_ack": true,
+        "goal": "سلام. فقط یک کلمه بگو: آماده",
+        "domain": "generic"
+      },
+      "_t": 0.0319
+    },
+    {
+      "type": "step",
+      "session_id": "ws-smoke",
+      "data": {
+        "step_id": "executor.accepted",
+        "status": "running",
+        "message": "Executor accepted task."
+      },
+      "_t": 0.0322
+    },
+    {
+      "type": "status",
+      "session_id": "ws-smoke",
+      "data": {
+        "status": "completed",
+        "phase": "completed",
+        "error": null,
+        "error_code": null,
+        "run_id": "ws-smoke",
+        "last_response": "آماده"
+      },
+      "_t": 0.0884
+    }
+  ]
+}

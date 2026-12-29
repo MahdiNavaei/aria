@@ -1,0 +1,61 @@
+src/aria/core/brain/nodes/planner.py:13:from aria.core.brain.predictive_planner import (
+src/aria/core/brain/nodes/planner.py:16:    simulate_in_world_model,
+src/aria/core/brain/nodes/planner.py:23:from aria.core.brain.world_model import WorldModelLearner
+src/aria/core/brain/nodes/planner.py:280:                    "world_model_advisory": self._build_world_model_advisory(state=state, plan=plan),
+src/aria/core/brain/nodes/planner.py:396:        enriched_context["world_model_advisory"] = self._build_world_model_advisory(state=state, plan=plan)
+src/aria/core/brain/nodes/planner.py:653:    def _world_model_action_from_step(step: Step) -> dict[str, Any]:
+src/aria/core/brain/nodes/planner.py:661:    def _build_world_model_advisory(self, *, state: AgentState, plan: Plan) -> dict[str, Any]:
+src/aria/core/brain/nodes/planner.py:662:        """Build predictive-planning advisory from world memory without changing plan decisions."""
+src/aria/core/brain/nodes/planner.py:696:        trajectories = simulate_in_world_model(current_state, sequences, world_model=learner)
+src/aria/core/brain/nodes/planner.py:702:            query_context["action"] = self._world_model_action_from_step(remaining_steps[0])
+src/aria/core/brain/nodes/planner.py:713:            "world_model_delta_summary": summary.model_dump(mode="json"),
+src/aria/core/brain/nodes/planner.py:714:            "predicted_trajectory_scores": [row.model_dump(mode="json") for row in scores[:5]],
+src/aria/core/brain/nodes/executor.py:25:from aria.core.brain.predictive_planner import (
+src/aria/core/brain/nodes/executor.py:28:    simulate_in_world_model,
+src/aria/core/brain/nodes/executor.py:55:from aria.core.brain.world_model import WorldModelLearner
+src/aria/core/brain/nodes/executor.py:838:            execution_result = self._annotate_execution_result_world_model(
+src/aria/core/brain/nodes/executor.py:1342:            semantic_result = self._annotate_execution_result_world_model(
+src/aria/core/brain/nodes/executor.py:1417:            failed_brain_result = self._annotate_execution_result_world_model(
+src/aria/core/brain/nodes/executor.py:2380:    def _world_model_action_descriptor(
+src/aria/core/brain/nodes/executor.py:2399:    def _world_model_planned_steps(state: AgentState, *, max_steps: int = 4) -> list[Any]:  # noqa: ANN401
+src/aria/core/brain/nodes/executor.py:2413:    def _annotate_execution_result_world_model(
+src/aria/core/brain/nodes/executor.py:2429:            action_descriptor = cls._world_model_action_descriptor(
+src/aria/core/brain/nodes/executor.py:2446:            previous_post_state = memory_context.get("world_model_last_post_state")
+src/aria/core/brain/nodes/executor.py:2447:            previous_action = memory_context.get("world_model_last_action")
+src/aria/core/brain/nodes/executor.py:2490:                    memory_context["world_model_last_post_state"] = post_state.model_dump(mode="json")
+src/aria/core/brain/nodes/executor.py:2492:                    memory_context["world_model_last_post_state"] = dict(post_state)
+src/aria/core/brain/nodes/executor.py:2493:                memory_context["world_model_last_action"] = {
+src/aria/core/brain/nodes/executor.py:2516:            horizon = min(3, max(1, len(cls._world_model_planned_steps(state, max_steps=3))))
+src/aria/core/brain/nodes/executor.py:2520:                planned_steps=cls._world_model_planned_steps(state, max_steps=4),
+src/aria/core/brain/nodes/executor.py:2523:            predicted_trajectories = simulate_in_world_model(
+src/aria/core/brain/nodes/executor.py:2526:                world_model=learner,
+src/aria/core/brain/nodes/executor.py:2540:            execution_result.predicted_trajectory_scores = scored_sequences[:5]
+src/aria/core/brain/nodes/executor.py:2541:            execution_result.world_model_delta_summary = model_summary
+src/aria/core/brain/nodes/executor.py:2543:                if hasattr(execution_record, "predicted_trajectory_scores"):
+src/aria/core/brain/nodes/executor.py:2544:                    execution_record.predicted_trajectory_scores = scored_sequences[:5]
+src/aria/core/brain/nodes/executor.py:2545:                if hasattr(execution_record, "world_model_delta_summary"):
+src/aria/core/brain/nodes/executor.py:2546:                    execution_record.world_model_delta_summary = model_summary
+src/aria/core/brain/nodes/executor.py:2549:            memory_context["world_model_advisory_runtime"] = {
+src/aria/core/brain/nodes/executor.py:2550:                "world_model_delta_summary": model_summary.model_dump(mode="json"),
+src/aria/core/brain/nodes/executor.py:2551:                "predicted_trajectory_scores": [row.model_dump(mode="json") for row in scored_sequences[:5]],
+src/aria/core/brain/nodes/executor.py:2666:        predicted_scores = payload.get("predicted_trajectory_scores")
+src/aria/core/brain/nodes/executor.py:2668:            synthetic.predicted_trajectory_scores = [dict(x) for x in predicted_scores if isinstance(x, dict)]
+src/aria/core/brain/nodes/executor.py:2669:        world_model_summary = payload.get("world_model_delta_summary")
+src/aria/core/brain/nodes/executor.py:2670:        if isinstance(world_model_summary, dict):
+src/aria/core/brain/nodes/executor.py:2671:            synthetic.world_model_delta_summary = dict(world_model_summary)
+src/aria/core/brain/nodes/executor.py:2775:        predicted_scores = getattr(execution_result, "predicted_trajectory_scores", None)
+src/aria/core/brain/nodes/executor.py:2777:            data["predicted_trajectory_scores"] = [
+src/aria/core/brain/nodes/executor.py:2782:            data["predicted_trajectory_scores"] = []
+src/aria/core/brain/nodes/executor.py:2783:        world_model_summary = getattr(execution_result, "world_model_delta_summary", None)
+src/aria/core/brain/nodes/executor.py:2784:        data["world_model_delta_summary"] = (
+src/aria/core/brain/nodes/executor.py:2785:            world_model_summary.model_dump(mode="json")
+src/aria/core/brain/nodes/executor.py:2786:            if hasattr(world_model_summary, "model_dump")
+src/aria/core/brain/nodes/executor.py:2787:            else (dict(world_model_summary) if isinstance(world_model_summary, dict) else None)
+src/aria/core/brain/nodes/executor.py:2827:                    "world_model_transition_count": ((result_payload or {}).get("world_model_delta_summary") or {}).get(
+src/aria/core/brain/nodes/executor.py:2830:                    "world_model_mean_prediction_similarity": (
+src/aria/core/brain/nodes/executor.py:2831:                        (result_payload or {}).get("world_model_delta_summary") or {}
+src/aria/core/brain/nodes/executor.py:2833:                    "world_model_memory_retrieval_count": ((result_payload or {}).get("world_model_delta_summary") or {}).get(
+src/aria/core/brain/nodes/executor.py:2836:                    "predictive_planner_best_score": (
+src/aria/core/brain/nodes/executor.py:2837:                        ((result_payload or {}).get("predicted_trajectory_scores") or [{}])[0] or {}
+src/aria/core/brain/nodes/executor.py:2839:                    "predictive_planner_best_semantic_success": (
+src/aria/core/brain/nodes/executor.py:2840:                        ((result_payload or {}).get("predicted_trajectory_scores") or [{}])[0] or {}

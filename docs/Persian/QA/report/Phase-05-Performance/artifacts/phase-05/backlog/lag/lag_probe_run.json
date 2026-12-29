@@ -1,0 +1,5 @@
+{
+  "generated_at": "2026-02-23T06:19:32.916272+00:00",
+  "status": "ok",
+  "command": "Docs\\Persian\\QA\\report\\Phase-05-Performance\\scripts\\kafka_backlog_probe.py --out-root Docs\\Persian\\QA\\report\\Phase-05-Performance\\artifacts\\phase-05\\backlog --seed 5050 --duration-seconds 240 --step-seconds 0.2 --pause-start-seconds 40 --pause-duration-seconds 45 --producer-rate-eps 150 --consumer-rate-eps 130 --drain-rate-eps 240"
+}

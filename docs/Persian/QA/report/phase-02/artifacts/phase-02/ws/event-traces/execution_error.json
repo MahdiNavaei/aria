@@ -1,0 +1,56 @@
+{
+  "event_count": 2,
+  "ordered_event_types": [
+    "session.started",
+    "session.ended"
+  ],
+  "ordered_ws_types": [
+    "status",
+    "status"
+  ],
+  "run_id": "phase1-execution-error",
+  "scenario": "execution_error",
+  "ws_trace": [
+    {
+      "index": 1,
+      "source_event_type": "session.started",
+      "ws_message": {
+        "data": {
+          "error_code": null,
+          "last_response": null,
+          "phase": "running",
+          "run_id": null,
+          "start_ack": true,
+          "status": "running"
+        },
+        "event_id": "7981c106-2b7a-4f82-b915-95f0339f47ac",
+        "event_key": "7981c106-2b7a-4f82-b915-95f0339f47ac",
+        "event_type": "session.started",
+        "session_id": "phase1-execution-error",
+        "timestamp": "2026-02-22T18:49:48.546209+00:00",
+        "type": "status"
+      }
+    },
+    {
+      "index": 2,
+      "source_event_type": "session.ended",
+      "ws_message": {
+        "data": {
+          "error_code": null,
+          "last_response": null,
+          "phase": "failed",
+          "run_id": "phase1-execution-error",
+          "start_ack": false,
+          "status": "failed"
+        },
+        "event_id": "d9ac70ec-e1c1-4a8d-87b2-2f4d7be4062c",
+        "event_key": "d9ac70ec-e1c1-4a8d-87b2-2f4d7be4062c",
+        "event_type": "session.ended",
+        "session_id": "phase1-execution-error",
+        "timestamp": "2026-02-22T18:49:48.546307+00:00",
+        "type": "status"
+      }
+    }
+  ],
+  "ws_trace_count": 2
+}

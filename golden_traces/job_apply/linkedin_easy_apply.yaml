@@ -1,0 +1,36 @@
+id: linkedin_easy_apply_v1
+version: "1.2.0"
+min_compatible_version: "1.0.0"
+domain: job_apply
+description: Apply to a LinkedIn job using Easy Apply flow
+tags:
+  - smoke
+  - critical
+teacher_approved: true
+teacher_feedback_id: fb_job_apply_001
+approved_at: "2026-02-05T10:00:00Z"
+approved_by: teacher
+timeout_seconds: 180
+allow_partial_success: false
+steps:
+  - step_index: 0
+    capability: web.navigate
+    parameters:
+      url: https://www.linkedin.com/jobs
+    expected_success: true
+  - step_index: 1
+    capability: web.click
+    parameters:
+      uiref_id: easy_apply_button
+    expected_success: true
+  - step_index: 2
+    capability: web.submit
+    parameters:
+      form_id: easy_apply_form
+    expected_success: true
+expected_outcomes:
+  - outcome_type: task_completed
+    description: Job application completed
+    verification_key: expected.task_status
+    expected_value: completed
+    exact_match: true

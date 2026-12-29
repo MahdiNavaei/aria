@@ -1,0 +1,15 @@
+tests/unit/core/brain/test_planner_executor_policy_learning_hardening_phase51_2.py:99:async def test_phase51_2_planner_rollout_advisory_only_disables_weight_override(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/unit/core/brain/test_planner_executor_policy_learning_hardening_phase51_2.py:120:async def test_phase51_2_planner_rollout_planner_weight_override_only_applies_override(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/unit/core/brain/test_planner_executor_policy_learning_hardening_phase51_2.py:139:async def test_phase51_2_executor_rollout_planner_weight_override_only_skips_executor_update(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/unit/core/brain/test_planner_executor_policy_learning_hardening_phase51_2.py:173:async def test_phase51_2_executor_compact_payload_and_memory_verbose_consistency(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/unit/core/brain/test_planner_executor_policy_learning_hardening_phase51_2.py:208:def test_phase51_2_parseback_legacy_malformed_and_future_additive_payloads() -> None:
+tests/unit/core/brain/test_policy_learning_hardening_phase51_2.py:17:def test_phase51_2_config_safe_default_disabled_and_rollout_modes() -> None:
+tests/unit/core/brain/test_policy_learning_hardening_phase51_2.py:40:def test_phase51_2_config_threshold_sanity_and_invalid_combos_fallback() -> None:
+tests/unit/core/brain/test_policy_learning_hardening_phase51_2.py:68:def test_phase51_2_teacher_signal_quality_handles_malformed_file(tmp_path: Path) -> None:
+tests/unit/core/brain/test_policy_learning_hardening_phase51_2.py:92:def test_phase51_2_qlora_signal_quality_handles_malformed_rows(tmp_path: Path) -> None:
+tests/unit/core/brain/test_policy_learning_hardening_phase51_2.py:109:def test_phase51_2_runtime_payload_nan_inf_is_sanitized() -> None:
+tests/unit/core/brain/test_policy_learning_hardening_phase51_2.py:128:def test_phase51_2_guardrails_weight_clipping_and_cumulative_budget() -> None:
+tests/unit/core/brain/test_policy_learning_hardening_phase51_2.py:160:def test_phase51_2_strict_mode_freezes_on_high_conflict() -> None:
+tests/unit/core/brain/test_policy_learning_hardening_phase51_2.py:181:def test_phase51_2_compact_and_verbose_summary_truncation() -> None:
+tests/unit/core/brain/test_policy_learning_hardening_phase51_2.py:211:def test_phase51_2_signal_conflict_and_confidence_trace_present() -> None:
+tests/unit/core/brain/test_policy_learning_hardening_phase51_2.py:227:def test_phase51_2_deterministic_compact_summary_same_input() -> None:

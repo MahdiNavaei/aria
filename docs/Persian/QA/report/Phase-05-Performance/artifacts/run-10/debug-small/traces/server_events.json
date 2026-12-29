@@ -1,0 +1,445 @@
+[
+  {
+    "emit_ns": 598354951621100,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "debug-small-warmup-000",
+    "ts": "2026-02-23T05:40:23.934824+00:00"
+  },
+  {
+    "emit_ns": 598355145844900,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "debug-small-warmup-000",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "debug-small-warmup-000",
+    "ts": "2026-02-23T05:40:24.129049+00:00"
+  },
+  {
+    "emit_ns": 598355145954300,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "debug-small-warmup-000",
+      "status": "completed"
+    },
+    "run_id": "debug-small-warmup-000",
+    "ts": "2026-02-23T05:40:24.129155+00:00"
+  },
+  {
+    "emit_ns": 598355187461200,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "debug-small-respond_only-00001",
+    "ts": "2026-02-23T05:40:24.170662+00:00"
+  },
+  {
+    "emit_ns": 598355240212700,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "debug-small-respond_only-00002",
+    "ts": "2026-02-23T05:40:24.223414+00:00"
+  },
+  {
+    "emit_ns": 598355450881500,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "debug-small-respond_only-00001",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "debug-small-respond_only-00001",
+    "ts": "2026-02-23T05:40:24.434082+00:00"
+  },
+  {
+    "emit_ns": 598355450916300,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "debug-small-respond_only-00001",
+      "status": "completed"
+    },
+    "run_id": "debug-small-respond_only-00001",
+    "ts": "2026-02-23T05:40:24.434112+00:00"
+  },
+  {
+    "emit_ns": 598355451141200,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "debug-small-respond_only-00002",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "debug-small-respond_only-00002",
+    "ts": "2026-02-23T05:40:24.434338+00:00"
+  },
+  {
+    "emit_ns": 598355451180500,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "debug-small-respond_only-00002",
+      "status": "completed"
+    },
+    "run_id": "debug-small-respond_only-00002",
+    "ts": "2026-02-23T05:40:24.434377+00:00"
+  },
+  {
+    "emit_ns": 598355451668000,
+    "event_type": "human.action.received",
+    "metadata": {},
+    "payload": {
+      "action_summary": null,
+      "context": {
+        "flow": "hitl_resume",
+        "source": "phase5"
+      },
+      "created_at": "2026-02-23T05:40:24.434664Z",
+      "if_approved": null,
+      "if_rejected": null,
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "reason": "performance_probe",
+      "request_id": "req-5f756b365efc4758af406fa2fb6eaf97",
+      "risk_description": null,
+      "timeout_seconds": 3,
+      "user_explanation": null
+    },
+    "run_id": "",
+    "ts": "2026-02-23T05:40:24.434867+00:00"
+  },
+  {
+    "emit_ns": 598355507072400,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "debug-small-respond_only-00004",
+    "ts": "2026-02-23T05:40:24.490273+00:00"
+  },
+  {
+    "emit_ns": 598355573957800,
+    "event_type": "human.feedback.received",
+    "metadata": {},
+    "payload": {
+      "request_id": "req-5f756b365efc4758af406fa2fb6eaf97",
+      "response": {
+        "action": "approve",
+        "reason": "phase5-auto-approve",
+        "request_id": "req-5f756b365efc4758af406fa2fb6eaf97"
+      }
+    },
+    "run_id": "",
+    "ts": "2026-02-23T05:40:24.557160+00:00"
+  },
+  {
+    "emit_ns": 598355605149700,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "debug-small-respond_only-00005",
+    "ts": "2026-02-23T05:40:24.588349+00:00"
+  },
+  {
+    "emit_ns": 598355873570800,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "debug-small-respond_only-00004",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "debug-small-respond_only-00004",
+    "ts": "2026-02-23T05:40:24.856772+00:00"
+  },
+  {
+    "emit_ns": 598355873617700,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "debug-small-respond_only-00004",
+      "status": "completed"
+    },
+    "run_id": "debug-small-respond_only-00004",
+    "ts": "2026-02-23T05:40:24.856814+00:00"
+  },
+  {
+    "emit_ns": 598355911245900,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "debug-small-respond_only-00006",
+    "ts": "2026-02-23T05:40:24.894447+00:00"
+  },
+  {
+    "emit_ns": 598355912229800,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "debug-small-respond_only-00005",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "debug-small-respond_only-00005",
+    "ts": "2026-02-23T05:40:24.895431+00:00"
+  },
+  {
+    "emit_ns": 598355912275200,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "debug-small-respond_only-00005",
+      "status": "completed"
+    },
+    "run_id": "debug-small-respond_only-00005",
+    "ts": "2026-02-23T05:40:24.895472+00:00"
+  },
+  {
+    "emit_ns": 598355955856300,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "debug-small-respond_only-00007",
+    "ts": "2026-02-23T05:40:24.939056+00:00"
+  },
+  {
+    "emit_ns": 598356062618100,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "debug-small-respond_only-00007",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "debug-small-respond_only-00007",
+    "ts": "2026-02-23T05:40:25.045820+00:00"
+  },
+  {
+    "emit_ns": 598356062718000,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "debug-small-respond_only-00007",
+      "status": "completed"
+    },
+    "run_id": "debug-small-respond_only-00007",
+    "ts": "2026-02-23T05:40:25.045917+00:00"
+  },
+  {
+    "emit_ns": 598356099807100,
+    "event_type": "session.started",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "goal": "سلام. لطفا کوتاه پاسخ بده.",
+      "start_ack": true,
+      "status": "running"
+    },
+    "run_id": "debug-small-respond_only-00008",
+    "ts": "2026-02-23T05:40:25.083008+00:00"
+  },
+  {
+    "emit_ns": 598356100297100,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "debug-small-respond_only-00006",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "debug-small-respond_only-00006",
+    "ts": "2026-02-23T05:40:25.083513+00:00"
+  },
+  {
+    "emit_ns": 598356100422700,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "debug-small-respond_only-00006",
+      "status": "completed"
+    },
+    "run_id": "debug-small-respond_only-00006",
+    "ts": "2026-02-23T05:40:25.083621+00:00"
+  },
+  {
+    "emit_ns": 598356243080400,
+    "event_type": "human.action.received",
+    "metadata": {},
+    "payload": {
+      "action_summary": null,
+      "context": {
+        "flow": "hitl_resume",
+        "source": "phase5"
+      },
+      "created_at": "2026-02-23T05:40:25.226101Z",
+      "if_approved": null,
+      "if_rejected": null,
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "reason": "performance_probe",
+      "request_id": "req-505680944e6e407cbc51d44a99075366",
+      "risk_description": null,
+      "timeout_seconds": 3,
+      "user_explanation": null
+    },
+    "run_id": "",
+    "ts": "2026-02-23T05:40:25.226282+00:00"
+  },
+  {
+    "emit_ns": 598356275254700,
+    "event_type": "assistant.message",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "message": "qa-phase5-response",
+      "run_id": "debug-small-respond_only-00008",
+      "source": "brain_terminal_payload"
+    },
+    "run_id": "debug-small-respond_only-00008",
+    "ts": "2026-02-23T05:40:25.258456+00:00"
+  },
+  {
+    "emit_ns": 598356275293600,
+    "event_type": "session.ended",
+    "metadata": {},
+    "payload": {
+      "domain": "generic",
+      "error_code": null,
+      "last_response": "qa-phase5-response",
+      "run_id": "debug-small-respond_only-00008",
+      "status": "completed"
+    },
+    "run_id": "debug-small-respond_only-00008",
+    "ts": "2026-02-23T05:40:25.258490+00:00"
+  },
+  {
+    "emit_ns": 598356275845100,
+    "event_type": "human.action.received",
+    "metadata": {},
+    "payload": {
+      "action_summary": null,
+      "context": {
+        "flow": "hitl_resume",
+        "source": "phase5"
+      },
+      "created_at": "2026-02-23T05:40:25.258886Z",
+      "if_approved": null,
+      "if_rejected": null,
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "reason": "performance_probe",
+      "request_id": "req-eae6623fa6674b0583c426dc0b64c809",
+      "risk_description": null,
+      "timeout_seconds": 3,
+      "user_explanation": null
+    },
+    "run_id": "",
+    "ts": "2026-02-23T05:40:25.259045+00:00"
+  },
+  {
+    "emit_ns": 598356290740600,
+    "event_type": "human.feedback.received",
+    "metadata": {},
+    "payload": {
+      "request_id": "req-505680944e6e407cbc51d44a99075366",
+      "response": {
+        "action": "approve",
+        "reason": "phase5-auto-approve",
+        "request_id": "req-505680944e6e407cbc51d44a99075366"
+      }
+    },
+    "run_id": "",
+    "ts": "2026-02-23T05:40:25.273941+00:00"
+  },
+  {
+    "emit_ns": 598356322018300,
+    "event_type": "human.feedback.received",
+    "metadata": {},
+    "payload": {
+      "request_id": "req-eae6623fa6674b0583c426dc0b64c809",
+      "response": {
+        "action": "approve",
+        "reason": "phase5-auto-approve",
+        "request_id": "req-eae6623fa6674b0583c426dc0b64c809"
+      }
+    },
+    "run_id": "",
+    "ts": "2026-02-23T05:40:25.305220+00:00"
+  }
+]

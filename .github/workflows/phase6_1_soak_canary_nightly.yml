@@ -1,0 +1,28 @@
+name: phase6_1_soak_canary_nightly
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  phase6.1_soak_canary:
+    name: phase6.1/soak_canary_nightly
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+      - name: Run soak canary simulation
+        run: |
+          python scripts/learning/run_phase6_1_soak_canary.py --repo-root . --out outputs/master_pipeline_evidence/phase6_1_soak_canary_report.json
+      - name: Upload soak artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase6_1_soak_canary_report
+          path: outputs/master_pipeline_evidence/phase6_1_soak_canary_report.json

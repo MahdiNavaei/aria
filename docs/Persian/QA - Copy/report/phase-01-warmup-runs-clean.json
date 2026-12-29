@@ -1,0 +1,49 @@
+{
+  "runs": [
+    {
+      "run_id": "phase1-warmup-0",
+      "state": "completed_with_failures",
+      "failures": [
+        "mcp:disconnected"
+      ],
+      "checks_order": [
+        "redis",
+        "kafka",
+        "ollama",
+        "mcp",
+        "websocket"
+      ],
+      "checks_ok": {
+        "redis": true,
+        "kafka": true,
+        "ollama": true,
+        "mcp": false,
+        "websocket": true
+      },
+      "duration_ms": 2292.2
+    },
+    {
+      "run_id": "phase1-warmup-1",
+      "state": "completed_with_failures",
+      "failures": [
+        "mcp:disconnected"
+      ],
+      "checks_order": [
+        "redis",
+        "kafka",
+        "ollama",
+        "mcp",
+        "websocket"
+      ],
+      "checks_ok": {
+        "redis": true,
+        "kafka": true,
+        "ollama": true,
+        "mcp": false,
+        "websocket": true
+      },
+      "duration_ms": 17.5
+    }
+  ],
+  "deterministic_checks_order": true
+}

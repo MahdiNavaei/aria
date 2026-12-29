@@ -1,0 +1,61 @@
+qlora:
+  gates:
+    overall_min: 0.72
+    coding_min: 0.70
+    english_min: 0.75
+    persian_min: 0.75
+
+  training:
+    recommended_toolchain:
+      - "trl"
+      - "peft"
+      - "bitsandbytes"
+      - "accelerate"
+    default_batch_size: 2
+    default_gradient_accumulation_steps: 8
+    default_learning_rate: 2.0e-4
+    default_epochs: 2
+    target_steps_per_run: 400
+    chunk_max_steps: 16
+
+  deployment:
+    default_provider: "vllm"
+    default_strategy: "blue_green"
+
+  background:
+    enabled: true
+    poll_interval_seconds: 45
+    max_parallel_runs: 1
+    low_priority: true
+    cpu_percent_max: 30
+    ram_percent_max: 75
+    gpu_util_percent_max: 35
+    gpu_free_vram_mb_min: 4200
+    retry_backoff_seconds: 600
+    min_user_idle_seconds: 180
+    min_pause_between_runs_seconds: 180
+    max_chunk_runtime_seconds: 900
+    cpu_threads_cap: 2
+    pressure_check_interval_seconds: 5
+    pressure_grace_samples: 3
+    cooldown_after_pressure_seconds: 900
+    pause_when_processes_running: true
+    blocked_processes:
+      - "code.exe"
+      - "cursor.exe"
+      - "devenv.exe"
+      - "idea64.exe"
+      - "pycharm64.exe"
+      - "rider64.exe"
+      - "clion64.exe"
+      - "ue5editor.exe"
+      - "unity.exe"
+      - "obs64.exe"
+      - "discord.exe"
+      - "steam.exe"
+      - "epicgameslauncher.exe"
+      - "valorant.exe"
+      - "leagueclientux.exe"
+      - "dota2.exe"
+      - "cs2.exe"
+    allowed_processes: []

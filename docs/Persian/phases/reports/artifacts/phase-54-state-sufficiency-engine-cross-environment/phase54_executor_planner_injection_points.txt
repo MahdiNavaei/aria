@@ -1,0 +1,22 @@
+src/aria/core/brain/nodes/planner.py:301:            phase54_state_sufficiency_ctx = self._build_state_sufficiency_phase54_planner_context(
+src/aria/core/brain/nodes/planner.py:430:                    "state_sufficiency_phase54": (
+src/aria/core/brain/nodes/planner.py:435:                    "state_sufficiency_phase54_compact": (
+src/aria/core/brain/nodes/planner.py:440:                    "state_sufficiency_phase54_runtime": (
+src/aria/core/brain/nodes/planner.py:573:        phase54_state_sufficiency_ctx = self._build_state_sufficiency_phase54_planner_context(
+src/aria/core/brain/nodes/planner.py:697:        enriched_context["state_sufficiency_phase54"] = (
+src/aria/core/brain/nodes/planner.py:702:        enriched_context["state_sufficiency_phase54_compact"] = (
+src/aria/core/brain/nodes/planner.py:707:        enriched_context["state_sufficiency_phase54_runtime"] = (
+src/aria/core/brain/nodes/planner.py:1221:    def _build_state_sufficiency_phase54_planner_context(
+src/aria/core/brain/nodes/executor.py:974:            execution_result = self._annotate_execution_result_state_sufficiency_phase54(
+src/aria/core/brain/nodes/executor.py:1525:            semantic_result = self._annotate_execution_result_state_sufficiency_phase54(
+src/aria/core/brain/nodes/executor.py:1647:            failed_brain_result = self._annotate_execution_result_state_sufficiency_phase54(
+src/aria/core/brain/nodes/executor.py:2992:    def _sanitize_phase54_summary(
+src/aria/core/brain/nodes/executor.py:2998:    def _attach_phase54_summaries(
+src/aria/core/brain/nodes/executor.py:3013:    def _annotate_execution_result_state_sufficiency_phase54(
+src/aria/core/brain/nodes/executor.py:3039:                memory_context["state_sufficiency_phase54"] = phase54.get("state_sufficiency_summary_verbose")
+src/aria/core/brain/nodes/executor.py:3041:                memory_context["state_sufficiency_phase54_compact"] = phase54.get("state_sufficiency_summary_compact")
+src/aria/core/brain/nodes/executor.py:3043:                memory_context["state_sufficiency_phase54_runtime"] = phase54.get("state_sufficiency_runtime")
+src/aria/core/brain/nodes/executor.py:3044:            execution_result = cls._attach_phase54_summaries(
+src/aria/core/brain/nodes/executor.py:3047:                state_sufficiency_summary=cls._sanitize_phase54_summary(phase54.get("state_sufficiency_summary_compact")),
+src/aria/core/brain/nodes/executor.py:4115:        sanitized_state_sufficiency = ExecutorNode._sanitize_phase54_summary(state_sufficiency_summary)
+src/aria/core/brain/nodes/executor.py:4277:        data["state_sufficiency_summary"] = ExecutorNode._sanitize_phase54_summary(

@@ -1,0 +1,5 @@
+tests/phase_50_multi_view\test_score_propagation.py
+tests/phase_50_multi_view\test_regression_phase49_coexistence_phase50.py
+tests/phase_50_multi_view\test_planner_integration_phase50.py
+tests/phase_50_multi_view\test_multi_view_api.py
+tests/phase_50_multi_view\test_cross_view_simulation.py

@@ -1,0 +1,39 @@
+{
+  "redis": {
+    "set_output": "OK",
+    "value_before_restart": "ok",
+    "value_after_restart": "ok",
+    "restarted": true,
+    "recovery_ok": true,
+    "recovery_elapsed_sec": 6,
+    "final_status": "running healthy"
+  },
+  "redpanda": {
+    "health_before": [
+      "CLUSTER HEALTH OVERVIEW",
+      "=======================",
+      "Healthy:                          true",
+      "Unhealthy reasons:                []",
+      "Controller ID:                    0",
+      "All nodes:                        [0]",
+      "Nodes down:                       []",
+      "Leaderless partitions (0):        []",
+      "Under-replicated partitions (0):  []"
+    ],
+    "health_after": [
+      "CLUSTER HEALTH OVERVIEW",
+      "=======================",
+      "Healthy:                          true",
+      "Unhealthy reasons:                []",
+      "Controller ID:                    0",
+      "All nodes:                        [0]",
+      "Nodes down:                       []",
+      "Leaderless partitions (0):        []",
+      "Under-replicated partitions (0):  []"
+    ],
+    "restarted": true,
+    "recovery_ok": true,
+    "recovery_elapsed_sec": 6,
+    "final_status": "running healthy"
+  }
+}

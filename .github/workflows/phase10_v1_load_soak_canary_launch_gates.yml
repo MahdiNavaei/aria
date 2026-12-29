@@ -1,0 +1,64 @@
+name: Phase10 V1 Load/Soak Canary Launch Gates
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  load_soak_canary_gate:
+    name: phase10/load_soak_canary_gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+      - name: Run Phase10 gate
+        run: python scripts/ci/check_phase10_load_soak_canary_gates.py --repo-root . --run-smoke --run-drills --run-internal-tools
+      - name: Upload Phase10 evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase10-evidence
+          path: |
+            evidence/phase10/*
+            load/phase10/*
+
+  smoke_load_profile:
+    name: phase10/smoke_load_profile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+      - name: Execute smoke load profile
+        run: python scripts/phase10/run_phase10_profiles.py --repo-root . --out-dir evidence/phase10 --mode smoke
+
+  parity_0_to_9:
+    name: phase10/parity_0_to_9
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+      - name: Run parity checks for previous phases
+        run: |
+          python scripts/schema_check.py --repo-root .
+          python scripts/ci/check_topic_ownership.py --repo-root .
+          python scripts/capability_smoke_check.py --repo-root .
+          python scripts/ci/check_capability_presence.py --repo-root .
+          python scripts/ci/check_phase2_5_reliability_gates.py --repo-root .
+          python scripts/ci/check_phase8_ops_gates.py --repo-root .
+          python scripts/ci/check_phase9_soak_readiness.py --repo-root .

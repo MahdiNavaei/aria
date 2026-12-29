@@ -1,0 +1,33 @@
+{
+  "assertions": {
+    "duplicate_execution": false,
+    "missing_terminal_emit": false,
+    "orphan_decision": false,
+    "stuck": false
+  },
+  "fingerprint_hash": "92a575413448d2dcee7f4a3a58497dcf6028f78c3d37adc997b5a29d16e951cb",
+  "idempotency_keys": [
+    "e-redis-restart-001"
+  ],
+  "ordered_kafka_events": [
+    "hitl.expired"
+  ],
+  "ordered_state_transitions": [
+    "submitted",
+    "waiting_human",
+    "expired"
+  ],
+  "ordered_ws_events": [
+    "session.started",
+    "hitl.pending",
+    "hitl.expired",
+    "session.ended"
+  ],
+  "run_id": "e-redis-restart-001",
+  "scenario": "E_redis_restart_mid_hitl",
+  "terminal_reason": "timeout",
+  "terminal_state": "expired",
+  "tool_invocation_ids": [
+    "timeout.worker"
+  ]
+}

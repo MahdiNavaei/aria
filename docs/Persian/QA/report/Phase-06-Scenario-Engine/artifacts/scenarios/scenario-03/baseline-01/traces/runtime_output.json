@@ -1,0 +1,16 @@
+{
+  "resume_extraction": {
+    "email": "sara@example.com",
+    "name": "Sara Rahimi",
+    "parsed_at": "2026-02-23T19:32:15.677227+00:00",
+    "skills": [
+      "Python",
+      "FastAPI",
+      "Kafka",
+      "Redis",
+      "PostgreSQL"
+    ],
+    "source_artifact": "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-01/runtime_output/resume-uploaded.docx",
+    "years_experience": 5
+  }
+}

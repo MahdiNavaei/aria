@@ -1,0 +1,4 @@
+NAME            IMAGE                           COMMAND                  SERVICE    CREATED      STATUS                       PORTS
+aria-qdrant     qdrant/qdrant:v1.16.2           "./entrypoint.sh"        qdrant     4 days ago   Up About an hour (healthy)   0.0.0.0:6333-6334->6333-6334/tcp, [::]:6333-6334->6333-6334/tcp
+aria-redis      redis:7.2-alpine                "docker-entrypoint.s…"   redis      5 days ago   Up About an hour (healthy)   0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp
+aria-redpanda   redpandadata/redpanda:v24.1.1   "/entrypoint.sh redp…"   redpanda   4 days ago   Up About an hour (healthy)   0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp, 0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp, 0.0.0.0:9644->9644/tcp, [::]:9644->9644/tcp

@@ -1,0 +1,9 @@
+src/aria/core/brain/state_sufficiency_engine.py:383: def _merge_phase55_signals_into_data(
+src/aria/core/brain/state_sufficiency_engine.py:391: signals_map = phase55_payload.get("phase55_observation_signals")
+src/aria/core/brain/state_sufficiency_engine.py:393: compact = phase55_payload.get("observation_fabric_summary")
+src/aria/core/brain/state_sufficiency_engine.py:402: stability = phase55_payload.get("phase55_observation_stability")
+src/aria/core/brain/state_sufficiency_engine.py:404: compact = phase55_payload.get("observation_fabric_summary")
+src/aria/core/brain/state_sufficiency_engine.py:410: if out.get("observation_age_ms") is None and isinstance(phase55_payload.get("observation_fabric_summary"), dict):
+src/aria/core/brain/state_sufficiency_engine.py:411: cap = ((phase55_payload.get("observation_fabric_summary") or {}).get("capture") or {})
+src/aria/core/brain/state_sufficiency_engine.py:437: "data": self._merge_phase55_signals_into_data(
+src/aria/core/brain/state_sufficiency_engine.py:579: return StateSufficiencyEngine._merge_phase55_signals_into_data(data=data, phase55_payload=payload)

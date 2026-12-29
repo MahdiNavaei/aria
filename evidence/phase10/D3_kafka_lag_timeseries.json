@@ -1,0 +1,125 @@
+{
+  "points": [
+    {
+      "minute": 0,
+      "lag": 260
+    },
+    {
+      "minute": 1,
+      "lag": 258
+    },
+    {
+      "minute": 2,
+      "lag": 256
+    },
+    {
+      "minute": 3,
+      "lag": 239
+    },
+    {
+      "minute": 4,
+      "lag": 237
+    },
+    {
+      "minute": 5,
+      "lag": 235
+    },
+    {
+      "minute": 6,
+      "lag": 218
+    },
+    {
+      "minute": 7,
+      "lag": 216
+    },
+    {
+      "minute": 8,
+      "lag": 214
+    },
+    {
+      "minute": 9,
+      "lag": 197
+    },
+    {
+      "minute": 10,
+      "lag": 195
+    },
+    {
+      "minute": 11,
+      "lag": 193
+    },
+    {
+      "minute": 12,
+      "lag": 176
+    },
+    {
+      "minute": 13,
+      "lag": 174
+    },
+    {
+      "minute": 14,
+      "lag": 172
+    },
+    {
+      "minute": 15,
+      "lag": 155
+    },
+    {
+      "minute": 16,
+      "lag": 153
+    },
+    {
+      "minute": 17,
+      "lag": 151
+    },
+    {
+      "minute": 18,
+      "lag": 134
+    },
+    {
+      "minute": 19,
+      "lag": 132
+    },
+    {
+      "minute": 20,
+      "lag": 130
+    },
+    {
+      "minute": 21,
+      "lag": 113
+    },
+    {
+      "minute": 22,
+      "lag": 111
+    },
+    {
+      "minute": 23,
+      "lag": 109
+    },
+    {
+      "minute": 24,
+      "lag": 92
+    },
+    {
+      "minute": 25,
+      "lag": 90
+    },
+    {
+      "minute": 26,
+      "lag": 88
+    },
+    {
+      "minute": 27,
+      "lag": 71
+    },
+    {
+      "minute": 28,
+      "lag": 69
+    },
+    {
+      "minute": 29,
+      "lag": 67
+    }
+  ],
+  "bounded": true
+}

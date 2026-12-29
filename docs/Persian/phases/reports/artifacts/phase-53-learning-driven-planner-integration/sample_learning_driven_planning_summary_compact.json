@@ -1,0 +1,32 @@
+{
+  "config_fingerprint": "63f023dcc1b8d0c9182cdf5a",
+  "decision": {
+    "decision_changed": false,
+    "selected_action": "rank_candidates_only",
+    "selected_rank": 1,
+    "top_score": 0.88
+  },
+  "diagnostics": {
+    "fused_summary_fingerprint": "3ba64a8a64240e0cd0f1f028",
+    "hierarchical_path_count": 2,
+    "ranked_plan_count": 2
+  },
+  "enabled": true,
+  "engine_version": "phase53.learning_driven_planner.v1",
+  "mode": "rank_only",
+  "signals": {
+    "policy_applied": false,
+    "skill_influence_used": true,
+    "world_model_influence_used": true
+  },
+  "strict_mode": false,
+  "summary_compaction": {
+    "max_bytes": 1200,
+    "serialized_bytes": 634,
+    "truncated": false,
+    "truncated_fields": []
+  },
+  "summary_fingerprint": "c57c82515aa707022a44e65e",
+  "summary_name": "learning_driven_planning_summary",
+  "summary_schema_version": "phase53.summary.v1"
+}

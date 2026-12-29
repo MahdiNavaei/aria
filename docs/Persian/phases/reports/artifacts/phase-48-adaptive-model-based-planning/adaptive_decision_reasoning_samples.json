@@ -1,0 +1,283 @@
+{
+  "ranking_prefer_alternative": {
+    "enabled": true,
+    "mode": "active",
+    "selected_action": "simulate_alternative_path",
+    "selected_candidate_id": "alt_agent",
+    "selected_rank": 1,
+    "current_candidate_id": "current",
+    "ranked_candidates": [
+      {
+        "candidate_id": "alt_agent",
+        "score": 3.074,
+        "composite_components": {
+          "semantic_success": 0.88,
+          "failure_safety": 0.82,
+          "predicted_effect_value": 0.344,
+          "structural_drift_stability": 0.32,
+          "observable_effect_confidence": 0.246,
+          "observable_state_diff_stability": 0.164,
+          "memory_similarity": 0.3
+        },
+        "semantic_success_likelihood": 0.88,
+        "unified_failure_risk": 0.18,
+        "structural_drift_risk": 0.2,
+        "environment_effect_score": 0.86,
+        "observable_effect_confidence": 0.82,
+        "observable_state_diff_significance": 0.18,
+        "memory_similarity": 1.0,
+        "source": "",
+        "candidate_kind": "plan",
+        "capability": "web.agent",
+        "action_sequence": [
+          {
+            "capability": "web.agent",
+            "parameters": {
+              "instruction": "search product"
+            }
+          }
+        ],
+        "diagnostics": {
+          "predictive_source": "none",
+          "history_matches": 4
+        }
+      },
+      {
+        "candidate_id": "current",
+        "score": 0.85,
+        "composite_components": {
+          "semantic_success": 0.35,
+          "failure_safety": 0.0,
+          "predicted_effect_value": 0.08,
+          "structural_drift_stability": 0.3,
+          "observable_effect_confidence": 0.06,
+          "observable_state_diff_stability": 0.06,
+          "memory_similarity": 0.0
+        },
+        "semantic_success_likelihood": 0.35,
+        "unified_failure_risk": 1.0,
+        "structural_drift_risk": 0.25,
+        "environment_effect_score": 0.2,
+        "observable_effect_confidence": 0.2,
+        "observable_state_diff_significance": 0.7,
+        "memory_similarity": 0.0,
+        "source": "",
+        "candidate_kind": "plan",
+        "capability": "web.navigate",
+        "action_sequence": [
+          {
+            "capability": "web.navigate",
+            "parameters": {
+              "url": "https://www.digikala.com/"
+            }
+          }
+        ],
+        "diagnostics": {
+          "predictive_source": "none",
+          "history_matches": 3
+        }
+      }
+    ],
+    "top_score": 3.074,
+    "current_score": 0.85,
+    "score_delta_vs_current": 2.2239999999999998,
+    "thresholds_triggered": [
+      "alternate_path_delta"
+    ],
+    "diagnostics": {
+      "weights": {
+        "semantic_success": 1.0,
+        "unified_failure_risk": 1.0,
+        "predicted_effect_value": 0.4,
+        "structural_drift_stability": 0.4,
+        "observable_effect_confidence": 0.3,
+        "observable_state_diff_significance": 0.2,
+        "memory_similarity": 0.3
+      },
+      "thresholds": {
+        "replan_risk": 0.8,
+        "wait_human_risk": 0.9,
+        "abort_risk": 0.98,
+        "alternate_path_min_score_delta": 0.01,
+        "exploration_retry_risk_min": 0.65
+      },
+      "candidate_count": 2,
+      "history_stats": {
+        "transition_count": 7,
+        "capability_counts": {
+          "web.agent": 4,
+          "web.navigate": 3
+        },
+        "success_counts": {
+          "web.agent": 4
+        },
+        "failure_counts": {
+          "web.navigate": 3
+        }
+      }
+    },
+    "report_fingerprint": "7c507aa0a36e8e5ca568e3a9"
+  },
+  "wait_for_human_threshold": {
+    "enabled": true,
+    "mode": "active",
+    "selected_action": "wait_for_human_approval",
+    "selected_candidate_id": "risky",
+    "selected_rank": 1,
+    "current_candidate_id": "risky",
+    "ranked_candidates": [
+      {
+        "candidate_id": "risky",
+        "score": 1.96,
+        "composite_components": {
+          "semantic_success": 0.8,
+          "failure_safety": 0.07,
+          "predicted_effect_value": 0.28,
+          "structural_drift_stability": 0.4,
+          "observable_effect_confidence": 0.21,
+          "observable_state_diff_stability": 0.2,
+          "memory_similarity": 0.0
+        },
+        "semantic_success_likelihood": 0.8,
+        "unified_failure_risk": 0.93,
+        "structural_drift_risk": 0.0,
+        "environment_effect_score": 0.7,
+        "observable_effect_confidence": 0.7,
+        "observable_state_diff_significance": 0.0,
+        "memory_similarity": 0.0,
+        "source": "",
+        "candidate_kind": "plan",
+        "capability": "web.extract",
+        "action_sequence": [
+          {
+            "capability": "web.extract"
+          }
+        ],
+        "diagnostics": {
+          "predictive_source": "none",
+          "history_matches": 0
+        }
+      }
+    ],
+    "top_score": 1.96,
+    "current_score": 1.96,
+    "score_delta_vs_current": 0.0,
+    "thresholds_triggered": [
+      "wait_human_risk"
+    ],
+    "diagnostics": {
+      "weights": {
+        "semantic_success": 1.0,
+        "unified_failure_risk": 1.0,
+        "predicted_effect_value": 0.4,
+        "structural_drift_stability": 0.4,
+        "observable_effect_confidence": 0.3,
+        "observable_state_diff_significance": 0.2,
+        "memory_similarity": 0.3
+      },
+      "thresholds": {
+        "replan_risk": 0.8,
+        "wait_human_risk": 0.9,
+        "abort_risk": 0.98,
+        "alternate_path_min_score_delta": 0.1,
+        "exploration_retry_risk_min": 0.65
+      },
+      "candidate_count": 1,
+      "history_stats": {
+        "transition_count": 7,
+        "capability_counts": {
+          "web.agent": 4,
+          "web.navigate": 3
+        },
+        "success_counts": {
+          "web.agent": 4
+        },
+        "failure_counts": {
+          "web.navigate": 3
+        }
+      }
+    },
+    "report_fingerprint": "249e1597cf11a6a21e2a58e9"
+  },
+  "abort_threshold": {
+    "enabled": true,
+    "mode": "active",
+    "selected_action": "abort_task",
+    "selected_candidate_id": "fatal",
+    "selected_rank": 1,
+    "current_candidate_id": "fatal",
+    "ranked_candidates": [
+      {
+        "candidate_id": "fatal",
+        "score": 2.185,
+        "composite_components": {
+          "semantic_success": 0.95,
+          "failure_safety": 0.005,
+          "predicted_effect_value": 0.36,
+          "structural_drift_stability": 0.4,
+          "observable_effect_confidence": 0.27,
+          "observable_state_diff_stability": 0.2,
+          "memory_similarity": 0.0
+        },
+        "semantic_success_likelihood": 0.95,
+        "unified_failure_risk": 0.995,
+        "structural_drift_risk": 0.0,
+        "environment_effect_score": 0.9,
+        "observable_effect_confidence": 0.9,
+        "observable_state_diff_significance": 0.0,
+        "memory_similarity": 0.0,
+        "source": "",
+        "candidate_kind": "plan",
+        "capability": "web.extract",
+        "action_sequence": [
+          {
+            "capability": "web.extract"
+          }
+        ],
+        "diagnostics": {
+          "predictive_source": "none",
+          "history_matches": 0
+        }
+      }
+    ],
+    "top_score": 2.185,
+    "current_score": 2.185,
+    "score_delta_vs_current": 0.0,
+    "thresholds_triggered": [
+      "abort_risk"
+    ],
+    "diagnostics": {
+      "weights": {
+        "semantic_success": 1.0,
+        "unified_failure_risk": 1.0,
+        "predicted_effect_value": 0.4,
+        "structural_drift_stability": 0.4,
+        "observable_effect_confidence": 0.3,
+        "observable_state_diff_significance": 0.2,
+        "memory_similarity": 0.3
+      },
+      "thresholds": {
+        "replan_risk": 0.8,
+        "wait_human_risk": 0.9,
+        "abort_risk": 0.98,
+        "alternate_path_min_score_delta": 0.1,
+        "exploration_retry_risk_min": 0.65
+      },
+      "candidate_count": 1,
+      "history_stats": {
+        "transition_count": 7,
+        "capability_counts": {
+          "web.agent": 4,
+          "web.navigate": 3
+        },
+        "success_counts": {
+          "web.agent": 4
+        },
+        "failure_counts": {
+          "web.navigate": 3
+        }
+      }
+    },
+    "report_fingerprint": "f41ea983ecd509eff1c1d9e6"
+  }
+}

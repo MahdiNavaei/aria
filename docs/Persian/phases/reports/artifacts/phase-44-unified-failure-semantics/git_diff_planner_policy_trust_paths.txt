@@ -1,0 +1,95 @@
+diff --git a/src/aria/core/policy_wall/engine.py b/src/aria/core/policy_wall/engine.py
+index 742ebd4..ea93a81 100644
+--- a/src/aria/core/policy_wall/engine.py
++++ b/src/aria/core/policy_wall/engine.py
+@@ -17,0 +18 @@ from aria.core.policy_wall import rules
++from aria.core.policy_wall.domain_override_store import get_policy_wall_domain_override_store
+@@ -142,0 +144,2 @@ class PolicyWallEngine:
++            override_store = get_policy_wall_domain_override_store()
++            override_snapshot = override_store.snapshot()
+@@ -147,4 +149,0 @@ class PolicyWallEngine:
+-                and not rules.is_domain_allowlisted(
+-                    runtime_destination,
+-                    cfg.allowlist.domains,
+-                )
+@@ -152,7 +151,39 @@ class PolicyWallEngine:
+-                return PolicyEvaluation(
+-                    decision=PolicyDecision.ASK_USER,
+-                    reason_code=PolicyReasonCode.ACTION_DOMAIN_NOT_ALLOWLISTED,
+-                    remediation_hint="Destination domain is not allowlisted. Require explicit user approval.",
+-                    evidence_refs=[f"url:{runtime_destination}"],
+-                    details={"runtime_url": runtime_destination, "capability": capability},
+-                )
++                if override_snapshot.block_domains and rules.is_domain_allowlisted(
++                    runtime_destination,
++                    override_snapshot.block_domains,
++                ):
++                    domain = rules.canonical_domain(runtime_destination) or rules.domain_from_url(runtime_destination)
++                    return PolicyEvaluation(
++                        decision=PolicyDecision.DENY,
++                        reason_code=PolicyReasonCode.ACTION_DOMAIN_BLOCKLISTED_BY_USER,
++                        remediation_hint="Domain was explicitly blocked by user policy decision.",
++                        evidence_refs=[f"url:{runtime_destination}"],
++                        details={
++                            "runtime_url": runtime_destination,
++                            "capability": capability,
++                            "domain": domain,
++                            "source": "runtime_domain_override",
++                        },
++                    )
++                effective_domains = list(cfg.allowlist.domains) + list(override_snapshot.allow_domains)
++                if not rules.is_domain_allowlisted(
++                    runtime_destination,
++                    effective_domains,
++                ):
++                    domain = rules.canonical_domain(runtime_destination) or rules.domain_from_url(runtime_destination)
++                    return PolicyEvaluation(
++                        decision=PolicyDecision.ASK_USER,
++                        reason_code=PolicyReasonCode.ACTION_DOMAIN_NOT_ALLOWLISTED,
++                        remediation_hint=(
++                            "Destination domain is not in allowlist. Ask user whether to add it to allowlist, "
++                            "block it, or cancel the action."
++                        ),
++                        evidence_refs=[f"url:{runtime_destination}"],
++                        details={
++                            "runtime_url": runtime_destination,
++                            "capability": capability,
++                            "domain": domain,
++                            "hitl_decision_kind": "domain_allowlist_review",
++                            "options": ["add_to_allowlist", "block", "cancel"],
++                        },
++                    )
+diff --git a/src/aria/core/policy_wall/reason_codes.py b/src/aria/core/policy_wall/reason_codes.py
+index 1ccc927..8b59c6a 100644
+--- a/src/aria/core/policy_wall/reason_codes.py
++++ b/src/aria/core/policy_wall/reason_codes.py
+@@ -19,0 +20 @@ class PolicyReasonCode:
++    ACTION_DOMAIN_BLOCKLISTED_BY_USER = "action_domain_blocklisted_by_user"
+diff --git a/src/aria/core/policy_wall/rules.py b/src/aria/core/policy_wall/rules.py
+index 4303678..e47f25c 100644
+--- a/src/aria/core/policy_wall/rules.py
++++ b/src/aria/core/policy_wall/rules.py
+@@ -180,2 +180,14 @@ def normalize_runtime_destination(parameters: dict[str, Any], runtime_url: str |
+-    if runtime_url:
+-        return runtime_url
++    def _usable_destination(value: str | None) -> str | None:
++        raw = str(value or "").strip()
++        if not raw:
++            return None
++        parsed = urlsplit(raw if "://" in raw else raw)
++        scheme = str(parsed.scheme or "").strip().lower()
++        # Non-network schemes (e.g., about:blank) should not shadow the intended target URL.
++        if scheme and scheme not in {"http", "https"}:
++            return None
++        return raw
++
++    preferred_runtime = _usable_destination(runtime_url)
++    if preferred_runtime:
++        return preferred_runtime
+@@ -183,3 +195,3 @@ def normalize_runtime_destination(parameters: dict[str, Any], runtime_url: str |
+-        value = parameters.get(key)
+-        if isinstance(value, str) and value.strip():
+-            return value.strip()
++        candidate = _usable_destination(parameters.get(key) if isinstance(parameters, dict) else None)
++        if candidate:
++            return candidate

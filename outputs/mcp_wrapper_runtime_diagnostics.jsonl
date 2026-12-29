@@ -1,0 +1,2 @@
+{"timestamp":"2026-02-18T11:29:50.180Z","code":"NPM_NPX_NOT_FOUND","hint":"Ensure Node installation directory is on PATH; verify npx --version"}
+{"timestamp":"2026-02-18T11:29:50.187Z","code":"PLAYWRIGHT_INSTALL_FAILED","hint":"Playwright browser install failed. Verify npx availability and run npx playwright install chromium."}

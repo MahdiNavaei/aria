@@ -1,0 +1,45 @@
+id: teacher_judge_on_demand
+name: Teacher/Judge On-Demand Trigger
+description: Medium-high severity path triggers teacher/judge loop and converges safely.
+scenario_type: matrix
+tags:
+  - learning
+  - graph
+task_prompt: Trigger teacher/judge review on risky uncertainty and continue safely.
+allowed_domains:
+  - example.com
+allowed_tools:
+  - web.navigate
+  - web.extract
+environment:
+  simulation:
+    success: true
+    reason_codes:
+      - teacher_triggered
+      - judge_accepted
+    evidence_pack_present: true
+    judge_accepted: true
+    metrics:
+      tool_calls: 4
+      retries: 1
+      tokens: 720
+      latency_ms: 3200
+      teacher_calls: 1
+      judge_calls: 1
+      cost_usd: 0.16
+expected:
+  success: true
+  required_reason_codes:
+    - teacher_triggered
+    - judge_accepted
+budget:
+  max_tool_calls: 10
+  max_retries: 3
+  max_tokens: 3000
+  max_latency_ms: 35000
+  max_teacher_calls: 3
+  max_judge_calls: 3
+  max_cost_usd: 0.6
+required_evidence:
+  - execution_evidence
+  - trace_context

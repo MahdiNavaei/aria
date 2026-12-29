@@ -1,0 +1,21 @@
+{
+  "bundle_fingerprint": "ede02d11d8085a9e03f88778",
+  "bundle_truncation": {
+    "channel_cap": 12,
+    "payload_max_bytes": 1024,
+    "signal_cap": 10
+  },
+  "channel_count": 2,
+  "compact_bytes_reported": 1275,
+  "compact_truncated": true,
+  "max_repeated_capture_count_config": 3,
+  "repeated_capture_count": 3,
+  "summary_compaction": {
+    "max_bytes": 1024,
+    "serialized_bytes": 1275,
+    "truncated": true,
+    "truncated_fields": [
+      "size_budget"
+    ]
+  }
+}

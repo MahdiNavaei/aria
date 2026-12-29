@@ -1,0 +1,8 @@
+{
+  "compact_summary_for_payload_avg_ms": 0.0004539999645203352,
+  "deterministic_note": "synthetic unit-level timing only; no network I/O",
+  "finalize_execution_feedback_avg_ms": 2.825787999900058,
+  "finalize_planner_cycle_avg_ms": 2.221064000041224,
+  "loops": 50,
+  "prepare_preplan_context_avg_ms": 2.8840479999780655
+}

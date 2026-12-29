@@ -1,0 +1,31 @@
+ui_contract:
+  version: "1.0"
+
+  allowed_actions:
+    - start_task
+    - pause_task
+    - resume_task
+    - stop_task
+    - hitl_respond
+    - send_chat
+    - toggle_feature
+    - view_screenshot
+    - view_activity_log
+    - view_plan_steps
+    - view_status
+
+  forbidden_actions:
+    - execute_tools
+    - mutate_memory
+    - inject_events
+    - override_safety
+    - force_trust_level
+    - silence_hitl_timeout
+
+  rate_limits:
+    send_chat:
+      max: 10
+      window_seconds: 60
+
+  confirmation_required:
+    - stop_task

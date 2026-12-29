@@ -1,0 +1,26 @@
+src/aria/core/brain/learning_driven_planner_config.py:15:    min_signal_quality_for_policy_apply: float = Field(default=0.6, ge=0.0, le=1.0)
+src/aria/core/brain/learning_driven_planner_config.py:17:    max_policy_update_magnitude_for_apply: float = Field(default=0.35, ge=0.0, le=10.0)
+src/aria/core/brain/learning_driven_planner_config.py:75:    _sanitize_float(out, "min_signal_quality_for_policy_apply", 0.0, 1.0, 0.6)
+src/aria/core/brain/learning_driven_planner_config.py:77:    _sanitize_float(out, "max_policy_update_magnitude_for_apply", 0.0, 10.0, 0.35)
+src/aria/core/brain/learning_driven_planner_phase53.py:53:    WEIGHT_CLASS_ALLOWLIST = {
+src/aria/core/brain/learning_driven_planner_phase53.py:190:                "policy_application_summary_verbose": {**disabled, "decision": {"applied": False, "reason": "phase53_disabled"}},
+src/aria/core/brain/learning_driven_planner_phase53.py:191:                "policy_application_summary_compact": self.compact_summary_for_payload({**disabled, "decision": {"applied": False, "reason": "phase53_disabled"}}),
+src/aria/core/brain/learning_driven_planner_phase53.py:217:        selected_weight_classes = sorted(k for k in weight_overrides if k in self.WEIGHT_CLASS_ALLOWLIST)
+src/aria/core/brain/learning_driven_planner_phase53.py:218:        rejected_weight_classes = sorted(k for k in weight_overrides if k not in self.WEIGHT_CLASS_ALLOWLIST)
+src/aria/core/brain/learning_driven_planner_phase53.py:222:        freeze_reason = str(policy_sig.get("freeze_reason") or "").strip() or None
+src/aria/core/brain/learning_driven_planner_phase53.py:223:        guardrail_decision = str(policy_sig.get("guardrail_decision") or "unknown")
+src/aria/core/brain/learning_driven_planner_phase53.py:226:        if signal_quality < float(self.config.thresholds.min_signal_quality_for_policy_apply):
+src/aria/core/brain/learning_driven_planner_phase53.py:228:        if policy_update_magnitude > float(self.config.thresholds.max_policy_update_magnitude_for_apply):
+src/aria/core/brain/learning_driven_planner_phase53.py:230:        if freeze_reason:
+src/aria/core/brain/learning_driven_planner_phase53.py:231:            threshold_failures.append("upstream_freeze_reason_present")
+src/aria/core/brain/learning_driven_planner_phase53.py:233:        if threshold_failures and not freeze_reason:
+src/aria/core/brain/learning_driven_planner_phase53.py:234:            freeze_reason = ";".join(threshold_failures)
+src/aria/core/brain/learning_driven_planner_phase53.py:235:            guardrail_decision = "freeze"
+src/aria/core/brain/learning_driven_planner_phase53.py:237:            name="policy_application_summary",
+src/aria/core/brain/learning_driven_planner_phase53.py:238:            decision={"applied": policy_applied, "reason": ("policy_application_allowed" if policy_applied else "policy_application_not_applied"), "guardrail_decision": guardrail_decision, "freeze_reason": freeze_reason},
+src/aria/core/brain/learning_driven_planner_phase53.py:239:            diagnostics={"threshold_failures": threshold_failures, "weight_class_allowlist": sorted(self.WEIGHT_CLASS_ALLOWLIST), "weight_classes_selected": selected_weight_classes, "weight_classes_rejected": rejected_weight_classes},
+src/aria/core/brain/learning_driven_planner_phase53.py:300:            "gating": {"mode": str(self.config.mode), "guardrail_decision": guardrail_decision, "freeze_reason": freeze_reason},
+src/aria/core/brain/learning_driven_planner_phase53.py:339:            "policy_application_summary_verbose": self.sanitize_summary(policy_verbose) or policy_verbose,
+src/aria/core/brain/learning_driven_planner_phase53.py:340:            "policy_application_summary_compact": self.sanitize_summary(policy_compact) or policy_compact,
+src/aria/core/brain/learning_driven_planner_phase53.py:379:            "policy_application_summary_verbose": policy_v if policy_v else None,
+src/aria/core/brain/learning_driven_planner_phase53.py:380:            "policy_application_summary_compact": self.compact_summary_for_payload(policy_v) if policy_v else None,

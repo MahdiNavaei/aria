@@ -1,0 +1,61 @@
+{
+  "action_id_count": 0,
+  "assertions": {
+    "I1_exactly_once_start": true,
+    "I2_exactly_once_end": true,
+    "I3_no_event_after_end": true,
+    "I4_assistant_message_before_end": true,
+    "I5_terminal_implies_end": true,
+    "I6_no_early_return_bypass": true
+  },
+  "canonical_scope": "full_lifecycle",
+  "correlation_id": "phase1-respond-only",
+  "events": [
+    {
+      "event_type": "session.started",
+      "metadata": {},
+      "payload": {
+        "domain": "generic",
+        "goal": "فقط یک کلمه بگو: READY_PHASE1",
+        "start_ack": true,
+        "status": "running"
+      }
+    },
+    {
+      "event_type": "assistant.message",
+      "metadata": {},
+      "payload": {
+        "domain": "generic",
+        "message": "READY_PHASE1",
+        "run_id": "phase1-respond-only",
+        "source": "brain_terminal_payload"
+      }
+    },
+    {
+      "event_type": "session.ended",
+      "metadata": {},
+      "payload": {
+        "domain": "generic",
+        "error_code": null,
+        "last_response": "READY_PHASE1",
+        "run_id": "phase1-respond-only",
+        "status": "completed"
+      }
+    }
+  ],
+  "fingerprint_hash": "1ab4f49139bec494f3d14fb288e3bc38c2b8c5cfdc71ac2b07e921a160958e4b",
+  "generated_at": "2026-02-22T14:03:19+00:00",
+  "lifecycle_validation": "full lifecycle canonicalized in this fingerprint",
+  "ordered_event_types": [
+    "session.started",
+    "assistant.message",
+    "session.ended"
+  ],
+  "ordered_state_transitions": [
+    "pending",
+    "completed"
+  ],
+  "run_id": "phase1-respond-only",
+  "scenario": "respond_only_success",
+  "terminal_reason": "completed"
+}

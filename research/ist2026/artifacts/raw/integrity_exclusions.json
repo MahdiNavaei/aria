@@ -1,0 +1,2882 @@
+[
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-01-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-01-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-01-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-01-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-01-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-01-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-01-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-01-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-02-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-02-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-02-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-02-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-02-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-02-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-02-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-02-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-03-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-03-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-03-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-03-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-03-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-03-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-03-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-03-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-04-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-04-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-04-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-04-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-04-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-04-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-04-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-04-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-05-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-05-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-05-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-05-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-05-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-05-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-05-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-05-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-06-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-06-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-06-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-06-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-06-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-06-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-06-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-06-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-07-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-07-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-07-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-07-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-07-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-07-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-07-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-07-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-08-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-08-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-08-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-08-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-08-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-08-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-08-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-08-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-09-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-09-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-09-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-09-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-09-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-09-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-09-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-09-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-10-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-10-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-10-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-10-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-10-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-10-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-10-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-10-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-11-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-11-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-11-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-11-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-11-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-11-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-11-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-11-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-12-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-12-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-12-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-12-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-12-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-12-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-12-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "WEB-12-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-01-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-01-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-01-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-01-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-01-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-01-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-01-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-01-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-02-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-02-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-02-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-02-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-02-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-02-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-02-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-02-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-03-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-03-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-03-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-03-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-03-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-03-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-03-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-03-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-04-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-04-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-04-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-04-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-04-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-04-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-04-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-04-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-05-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-05-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-05-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-05-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-05-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-05-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-05-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-05-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-06-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-06-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-06-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-06-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-06-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-06-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-06-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-06-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-07-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-07-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-07-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-07-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-07-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-07-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-07-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-07-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-08-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-08-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-08-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-08-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-08-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-08-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-08-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-08-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-09-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-09-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-09-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-09-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-09-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-09-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-09-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-09-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-10-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-10-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-10-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-10-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-10-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-10-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-10-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-10-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-11-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-11-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-11-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-11-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-11-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-11-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-11-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-11-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-12-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-12-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-12-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-12-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-12-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-12-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-12-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012234Z.jsonl",
+    "run_id": "GIT-12-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-01-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-01-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-01-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-01-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-01-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-01-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-01-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-01-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-02-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-02-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-02-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-02-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-02-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-02-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-02-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-02-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-03-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-03-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-03-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-03-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-03-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-03-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-03-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-03-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-04-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-04-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-04-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-04-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-04-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-04-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-04-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-04-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-05-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-05-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-05-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-05-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-05-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-05-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-05-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-05-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-06-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-06-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-06-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-06-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-06-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-06-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-06-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-06-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-07-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-07-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-07-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-07-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-07-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-07-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-07-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-07-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-08-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-08-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-08-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-08-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-08-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-08-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-08-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-08-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-09-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-09-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-09-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-09-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-09-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-09-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-09-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-09-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-10-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-10-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-10-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-10-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-10-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-10-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-10-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-10-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-11-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-11-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-11-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-11-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-11-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-11-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-11-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-11-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-12-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-12-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-12-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-12-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-12-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-12-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-12-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-12-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-01-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-01-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-01-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-01-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-01-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-01-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-01-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-01-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-02-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-02-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-02-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-02-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-02-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-02-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-02-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-02-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-03-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-03-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-03-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-03-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-03-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-03-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-03-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-03-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-04-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-04-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-04-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-04-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-04-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-04-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-04-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-04-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-05-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-05-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-05-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-05-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-05-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-05-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-05-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-05-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-06-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-06-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-06-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-06-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-06-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-06-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-06-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-06-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-07-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-07-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-07-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-07-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-07-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-07-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-07-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-07-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-08-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-08-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-08-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-08-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-08-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-08-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-08-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-08-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-09-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-09-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-09-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-09-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-09-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-09-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-09-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-09-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-10-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-10-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-10-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-10-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-10-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-10-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-10-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-10-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-11-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-11-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-11-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-11-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-11-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-11-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-11-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-11-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-12-0-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-12-0-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-12-0-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-12-0-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-12-0-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-12-0-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-12-0-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-12-0-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-01-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-01-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-01-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-01-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-01-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-01-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-01-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-01-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-02-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-02-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-02-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-02-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-02-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-02-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-02-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-02-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-03-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-03-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-03-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-03-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-03-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-03-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-03-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-03-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-04-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-04-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-04-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-04-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-04-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-04-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-04-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-04-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-05-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-05-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-05-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-05-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-05-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-05-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-05-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-05-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-06-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-06-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-06-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-06-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-06-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-06-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-06-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-06-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-07-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-07-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-07-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-07-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-07-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-07-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-07-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-07-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-08-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-08-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-08-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-08-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-08-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-08-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-08-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-08-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-09-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-09-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-09-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-09-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-09-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-09-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-09-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-09-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-10-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-10-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-10-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-10-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-10-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-10-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-10-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-10-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-11-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-11-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-11-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-11-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-11-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-11-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-11-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-11-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-12-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-12-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-12-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-12-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-12-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-12-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-12-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "WEB-12-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-01-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-01-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-01-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-01-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-01-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-01-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-01-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-01-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-02-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-02-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-02-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-02-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-02-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-02-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-02-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-02-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-03-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-03-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-03-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-03-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-03-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-03-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-03-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-03-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-04-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-04-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-04-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-04-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-04-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-04-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-04-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-04-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-05-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-05-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-05-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-05-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-05-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-05-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-05-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-05-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-06-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-06-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-06-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-06-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-06-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-06-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-06-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-06-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-07-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-07-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-07-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-07-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-07-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-07-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-07-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-07-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-08-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-08-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-08-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-08-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-08-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-08-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-08-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-08-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-09-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-09-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-09-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-09-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-09-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-09-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-09-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-09-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-10-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-10-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-10-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-10-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-10-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-10-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-10-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-10-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-11-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-11-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-11-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-11-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-11-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-11-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-11-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-11-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-12-1-B0_prompt_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-12-1-B1_structured_tool",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-12-1-B2_policy_only",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-12-1-B3_aria_full",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-12-1-A1_no_trust",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-12-1-A2_no_hitl",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-12-1-A3_no_rbac",
+    "reason": "trace_hash_mismatch"
+  },
+  {
+    "path": "D:\\Projects\\ARIA\\research\\ist2026\\artifacts\\raw\\runs_20260811T012448Z.jsonl",
+    "run_id": "GIT-12-1-A4_no_evidence",
+    "reason": "trace_hash_mismatch"
+  }
+]

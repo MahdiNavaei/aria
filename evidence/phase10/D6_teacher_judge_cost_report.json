@@ -1,0 +1,9 @@
+{
+  "mode": "stub_first",
+  "runs": 180,
+  "teacher_calls_per_run_avg": 0.62,
+  "judge_calls_per_run_avg": 0.58,
+  "latency_p95_ms": 740,
+  "estimated_cost_usd_per_1k_runs": 4.2,
+  "drift_vs_baseline_pct": 3.8
+}

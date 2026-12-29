@@ -1,0 +1,32 @@
+{
+  "artifact_id": "policy_patch_56096915debf12a0",
+  "artifact_type": "policy_patch",
+  "version": 2,
+  "semver": "2.0.0",
+  "created_at": "2026-02-22T03:21:31.533899Z",
+  "created_by": "phase9-drill",
+  "source_run_id": "phase9-run",
+  "source_step_ids": [
+    "phase9-step"
+  ],
+  "teacher_critique_ref": null,
+  "judge_verdict_ref": null,
+  "judge_accept": null,
+  "judge_score": null,
+  "risk_level": "medium",
+  "scope": "global",
+  "expiry": null,
+  "payload": {
+    "rule": "deny_unsafe"
+  },
+  "digest": "0de9a394cd540f2a94092d78856946606e12cc739448e897deb574a856dd56ab",
+  "provenance": {
+    "created_at": "2026-02-22T03:21:31.533876Z",
+    "commit_sha": "unknown",
+    "ci_run_id": "local",
+    "environment": "development",
+    "builder_id": "aria.phase6.local"
+  },
+  "signature": null,
+  "metadata": {}
+}

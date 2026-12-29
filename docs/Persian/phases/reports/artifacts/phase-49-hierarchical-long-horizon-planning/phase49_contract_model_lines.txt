@@ -1,0 +1,6 @@
+src/aria/core/schemas/execution.py:396:    adaptive_decision_summary: dict[str, Any] | None = None
+src/aria/core/schemas/execution.py:397:    hierarchical_planning_summary: dict[str, Any] | None = None
+src/aria/core/schemas/execution.py:398:    simulation_divergence_summary: dict[str, Any] | None = None
+src/aria/core/brain/state.py:106:    adaptive_decision_summary: dict[str, Any] | None = None
+src/aria/core/brain/state.py:107:    hierarchical_planning_summary: dict[str, Any] | None = None
+src/aria/core/brain/state.py:108:    simulation_divergence_summary: dict[str, Any] | None = None

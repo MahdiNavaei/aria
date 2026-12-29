@@ -1,0 +1,9 @@
+{
+  "run_id": "phase7-20260223T230754Z",
+  "qlora_path": "D:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\shared\\qlora_operational_proof.json",
+  "react_path": "D:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\shared\\react_tool_selection_matrix.json",
+  "vendor_path": "D:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\shared\\vendor_readiness_matrix.json",
+  "qlora_tier": "Tier C",
+  "react_verdict": "NOT_PROVEN_RUNTIME_REACT_DISABLED_OR_NOT_REACHED",
+  "vendor_count": 21
+}

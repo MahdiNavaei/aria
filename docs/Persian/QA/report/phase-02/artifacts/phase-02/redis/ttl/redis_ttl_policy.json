@@ -1,0 +1,6 @@
+{
+  "cache": 3600,
+  "llm_cache": 900,
+  "session_state": 86400,
+  "working_memory": 14400
+}

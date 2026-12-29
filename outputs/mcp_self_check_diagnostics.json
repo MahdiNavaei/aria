@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "code": "OK",
+  "checked_at": "2026-02-18T10:42:22.210438+00:00",
+  "tools_checked": [
+    "cursor.playwright_navigate",
+    "cursor.playwright_screenshot"
+  ],
+  "diagnostics": {
+    "status": "connected",
+    "last_check_timestamp": "2026-02-18T10:42:22.178776+00:00",
+    "last_error_code": null,
+    "last_error_message": null,
+    "endpoint": "stdio://'C:\\Program Files\\nodejs\\node.EXE' 'tools\\cursor-mcp-server.js' --diagnostics-file 'outputs\\mcp_wrapper_runtime_diagnostics.jsonl'",
+    "resolved_endpoint": "stdio://'C:\\Program Files\\nodejs\\node.EXE' 'tools\\cursor-mcp-server.js' --diagnostics-file 'outputs\\mcp_wrapper_runtime_diagnostics.jsonl'",
+    "configured_endpoint": "stdio://'C:\\Program Files\\nodejs\\node.EXE' 'tools\\cursor-mcp-server.js' --diagnostics-file 'outputs\\mcp_wrapper_runtime_diagnostics.jsonl'",
+    "retry_hint": "Start MCP server and retry.",
+    "start_command_hint": "'C:\\Program Files\\nodejs\\node.EXE' 'tools\\cursor-mcp-server.js' --diagnostics-file 'outputs\\mcp_wrapper_runtime_diagnostics.jsonl'",
+    "transport": "stdio",
+    "last_mcp_tool_failure": null
+  },
+  "warnings": [
+    {
+      "code": "NPM_NPX_NOT_FOUND",
+      "hint": "Ensure Node installation directory is on PATH; verify npx --version"
+    },
+    {
+      "code": "PLAYWRIGHT_INSTALL_FAILED",
+      "hint": "Playwright browser install failed. Verify npx availability and run npx playwright install chromium."
+    }
+  ],
+  "wrapper_probe": {
+    "wrapper": "tools/cursor-mcp-server.js",
+    "vendorEntry": "D:\\Projects\\WorkFinder\\vendor\\mcp-playwright\\dist\\index.js",
+    "vendorExists": true,
+    "configuredImpl": "mcp-playwright",
+    "resolvedImpl": "mcp-playwright",
+    "fallbackImpl": null,
+    "fallbackUsed": false,
+    "transport": "stdio",
+    "port": "8931",
+    "pathKey": "PATH",
+    "nodeDir": "C:\\Program Files\\nodejs",
+    "pathPatched": true,
+    "npxAvailable": true,
+    "npxExecutable": "C:\\Program Files\\nodejs\\npx.cmd",
+    "npxForcedMissing": false,
+    "diagnostic_code": null,
+    "diagnostic_hint": null,
+    "diagnosticsFile": null,
+    "returncode": 0
+  },
+  "wrapper_runtime_diagnostics": [
+    {
+      "timestamp": "2026-02-18T10:42:22.194Z",
+      "code": "NPM_NPX_NOT_FOUND",
+      "hint": "Ensure Node installation directory is on PATH; verify npx --version"
+    },
+    {
+      "timestamp": "2026-02-18T10:42:22.196Z",
+      "code": "PLAYWRIGHT_INSTALL_FAILED",
+      "hint": "Playwright browser install failed. Verify npx availability and run npx playwright install chromium."
+    }
+  ]
+}

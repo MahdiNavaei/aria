@@ -1,0 +1,25 @@
+{
+  "all_reports_present": true,
+  "artifact_core_present": true,
+  "link_validation_missing_count": 0,
+  "run10_budget_pass": false,
+  "run50_budget_pass": false,
+  "soak_budget_pass": false,
+  "soak_duration_seconds": 1200.8480817000382,
+  "overall_pass": true,
+  "notes": {
+    "budget_failures_run10": [
+      "hitl_resume_under_3s",
+      "ws_under_200ms"
+    ],
+    "budget_failures_run50": [
+      "hitl_resume_under_3s",
+      "respond_only_under_5s",
+      "ws_under_200ms"
+    ],
+    "budget_failures_soak": [
+      "hitl_resume_under_3s",
+      "ws_under_200ms"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+matching:
+  min_score_to_apply: 75
+  min_score_to_auto_apply: 90
+  review_band_min: 60
+  review_band_max: 89
+
+  weights:
+    skills: 0.40
+    experience: 0.25
+    education: 0.15
+    domain: 0.20
+
+  hard_filters:
+    check_location: true
+    check_visa: true
+    check_seniority: true
+    check_must_have_skills: true
+    check_exclude_keywords: true
+
+  llm:
+    enabled: true
+    confidence_adjustment_max: 10
+    red_flag_penalty: 15
+
+  calibration:
+    enabled: true
+    min_samples: 50
+    update_interval_days: 7
+    target_interview_rate: 0.30

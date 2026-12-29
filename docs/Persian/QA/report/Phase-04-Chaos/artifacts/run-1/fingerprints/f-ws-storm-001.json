@@ -1,0 +1,28 @@
+{
+  "assertions": {
+    "duplicate_execution": false,
+    "missing_terminal_emit": false,
+    "orphan_decision": false,
+    "stuck": false
+  },
+  "fingerprint_hash": "b7d6f6614acab14a044115bf2b54940f631de08192d6602856fdd7fb5b82d3b8",
+  "idempotency_keys": [
+    "f-ws-storm-001"
+  ],
+  "ordered_kafka_events": [],
+  "ordered_state_transitions": [
+    "submitted",
+    "running",
+    "completed"
+  ],
+  "ordered_ws_events": [
+    "session.started",
+    "session.running",
+    "session.ended"
+  ],
+  "run_id": "f-ws-storm-001",
+  "scenario": "F_ws_disconnect_storm",
+  "terminal_reason": "ws_recovered",
+  "terminal_state": "completed",
+  "tool_invocation_ids": []
+}

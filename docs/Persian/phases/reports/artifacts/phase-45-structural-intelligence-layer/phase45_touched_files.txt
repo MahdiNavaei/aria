@@ -1,0 +1,7 @@
+src/aria/core/schemas/execution.py
+src/aria/core/brain/structural_intelligence.py
+src/aria/core/brain/nodes/executor.py
+src/aria/core/brain/state.py
+tests/unit/core/brain/test_structural_intelligence_phase45.py
+tests/unit/core/brain/test_executor_hardening.py
+tests/unit/core/hand/test_contracts_structural_phase45.py

@@ -1,0 +1,8 @@
+src/aria/core/brain/skill_library_engine_phase52.py:247:    def _normalize_execution_history(self, state: dict[str, Any]) -> list[_ObservedStep]:
+src/aria/core/brain/skill_library_engine_phase52.py:278:    def _append_current_execution_observation(
+src/aria/core/brain/skill_library_engine_phase52.py:340:    def _extract_candidate_skills(self, *, observed: list[_ObservedStep], state: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+src/aria/core/brain/skill_library_engine_phase52.py:369:                if not self.config.include_negative_skill_signals:
+src/aria/core/brain/skill_library_engine_phase52.py:1006:            "totals": {"observed_steps": len(observed), "candidate_skill_count": len(candidates), "negative_signal_count": len(negative_signals)},
+src/aria/core/brain/skill_library_engine_phase52.py:1008:            "negative_skill_signals": negative_signals,
+tests/unit/core/brain/test_skill_library_engine_phase52.py:73:    assert extract_verbose["totals"]["candidate_skill_count"] >= 1
+tests/unit/core/brain/test_skill_library_engine_phase52.py:121:    assert all(sig.get("policy_or_trust_block") for sig in extract["negative_skill_signals"])

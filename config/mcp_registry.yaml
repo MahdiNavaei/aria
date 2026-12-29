@@ -1,0 +1,163 @@
+mcp_registry:
+  servers:
+    - server_name: cursor
+      label: Cursor MCP Wrapper
+      description: ARIA managed Cursor MCP wrapper for editor and terminal actions.
+      source: managed
+      command: ["node", "tools/mcp/managed/launch_node_mcp.js", "cursor"]
+      endpoint: "stdio://node tools/mcp/managed/launch_node_mcp.js cursor"
+      required_paths:
+        - tools/mcp/managed/launch_node_mcp.js
+        - tools/cursor-mcp-server.js
+      domain_fit: ["cursor", "desktop"]
+      reliability: 0.92
+      latency_ms: 180
+      risk: medium
+      cost: low
+      allowed_tenants: ["*"]
+      tags: ["primary", "editor", "terminal"]
+      enabled: true
+
+    - server_name: playwright
+      label: Playwright MCP
+      description: Direct Playwright MCP CLI from local vendor checkout.
+      source: managed
+      command: ["node", "tools/mcp/managed/launch_node_mcp.js", "playwright"]
+      endpoint: "stdio://node tools/mcp/managed/launch_node_mcp.js playwright"
+      required_paths:
+        - tools/mcp/managed/launch_node_mcp.js
+        - vendor/playwright-mcp/packages/playwright-mcp/cli.js
+      domain_fit: ["job_apply", "web", "generic"]
+      reliability: 0.88
+      latency_ms: 260
+      risk: medium
+      cost: low
+      allowed_tenants: ["*"]
+      tags: ["web", "automation"]
+      enabled: true
+
+    - server_name: mcp-playwright
+      label: MCP Playwright Legacy
+      description: Legacy Playwright MCP entrypoint from local vendor checkout.
+      source: managed
+      command: ["node", "tools/mcp/managed/launch_node_mcp.js", "mcp-playwright"]
+      endpoint: "stdio://node tools/mcp/managed/launch_node_mcp.js mcp-playwright"
+      required_paths:
+        - tools/mcp/managed/launch_node_mcp.js
+        - vendor/mcp-playwright/dist/index.js
+      domain_fit: ["job_apply", "web", "generic"]
+      reliability: 0.75
+      latency_ms: 300
+      risk: medium
+      cost: low
+      allowed_tenants: ["*"]
+      tags: ["web", "fallback"]
+      enabled: true
+
+    - server_name: filesystem
+      label: MCP Filesystem
+      description: File operations server (vendored reference MCP).
+      source: managed
+      command: ["node", "tools/mcp/managed/launch_node_mcp.js", "filesystem"]
+      endpoint: "stdio://node tools/mcp/managed/launch_node_mcp.js filesystem"
+      required_paths:
+        - tools/mcp/managed/launch_node_mcp.js
+        - vendor/servers/src/filesystem/dist/index.js
+      domain_fit: ["cursor", "desktop", "generic"]
+      reliability: 0.86
+      latency_ms: 140
+      risk: medium
+      cost: low
+      allowed_tenants: ["*"]
+      tags: ["files", "io"]
+      enabled: true
+
+    - server_name: git
+      label: MCP Git
+      description: Git operations server (vendored Python reference MCP).
+      source: managed
+      command: ["python", "tools/mcp/managed/launch_python_mcp.py", "git"]
+      endpoint: "stdio://python tools/mcp/managed/launch_python_mcp.py git"
+      required_paths:
+        - tools/mcp/managed/launch_python_mcp.py
+        - vendor/servers/src/git/src/mcp_server_git/__main__.py
+      domain_fit: ["cursor", "generic"]
+      reliability: 0.84
+      latency_ms: 180
+      risk: medium
+      cost: low
+      allowed_tenants: ["*"]
+      tags: ["git", "source-control"]
+      enabled: true
+
+    - server_name: fetch
+      label: MCP Fetch
+      description: HTTP fetch and readability conversion server (vendored Python reference MCP).
+      source: managed
+      command: ["python", "tools/mcp/managed/launch_python_mcp.py", "fetch"]
+      endpoint: "stdio://python tools/mcp/managed/launch_python_mcp.py fetch"
+      required_paths:
+        - tools/mcp/managed/launch_python_mcp.py
+        - vendor/servers/src/fetch/src/mcp_server_fetch/__main__.py
+      domain_fit: ["job_apply", "generic", "research"]
+      reliability: 0.78
+      latency_ms: 320
+      risk: medium
+      cost: low
+      allowed_tenants: ["*"]
+      tags: ["http", "content"]
+      enabled: true
+
+    - server_name: time
+      label: MCP Time
+      description: Time and timezone utilities server (vendored Python reference MCP).
+      source: managed
+      command: ["python", "tools/mcp/managed/launch_python_mcp.py", "time"]
+      endpoint: "stdio://python tools/mcp/managed/launch_python_mcp.py time"
+      required_paths:
+        - tools/mcp/managed/launch_python_mcp.py
+        - vendor/servers/src/time/src/mcp_server_time/__main__.py
+      domain_fit: ["generic", "planning", "job_apply"]
+      reliability: 0.93
+      latency_ms: 60
+      risk: low
+      cost: low
+      allowed_tenants: ["*"]
+      tags: ["time", "utility"]
+      enabled: true
+
+    - server_name: memory
+      label: MCP Memory
+      description: Knowledge-graph memory server (vendored reference MCP).
+      source: managed
+      command: ["node", "tools/mcp/managed/launch_node_mcp.js", "memory"]
+      endpoint: "stdio://node tools/mcp/managed/launch_node_mcp.js memory"
+      required_paths:
+        - tools/mcp/managed/launch_node_mcp.js
+        - vendor/servers/src/memory/dist/index.js
+      domain_fit: ["generic", "planning", "cursor"]
+      reliability: 0.81
+      latency_ms: 170
+      risk: medium
+      cost: low
+      allowed_tenants: ["*"]
+      tags: ["memory", "knowledge"]
+      enabled: true
+
+    - server_name: sequentialthinking
+      label: MCP Sequential Thinking
+      description: Structured reasoning helper server (vendored reference MCP).
+      source: managed
+      command: ["node", "tools/mcp/managed/launch_node_mcp.js", "sequentialthinking"]
+      endpoint: "stdio://node tools/mcp/managed/launch_node_mcp.js sequentialthinking"
+      required_paths:
+        - tools/mcp/managed/launch_node_mcp.js
+        - vendor/servers/src/sequentialthinking/dist/index.js
+      domain_fit: ["planning", "generic", "job_apply"]
+      reliability: 0.74
+      latency_ms: 110
+      risk: low
+      cost: low
+      allowed_tenants: ["*"]
+      tags: ["reasoning", "planner"]
+      enabled: true

@@ -1,0 +1,49 @@
+mcp_capability_contracts:
+  domain_defaults:
+    cursor:
+      required: true
+      primary: ["cursor"]
+      fallback: ["filesystem", "git"]
+    desktop:
+      required: true
+      primary: ["cursor"]
+      fallback: ["filesystem"]
+    job_apply:
+      required: false
+      primary: ["playwright"]
+      fallback: ["mcp-playwright", "fetch", "time"]
+    generic:
+      required: false
+      primary: []
+      fallback: ["time", "fetch", "memory", "sequentialthinking"]
+
+  contracts:
+    - pattern: "cursor.open_file"
+      required: true
+      primary: ["cursor"]
+      fallback: ["filesystem"]
+    - pattern: "cursor.edit"
+      required: true
+      primary: ["cursor"]
+      fallback: ["filesystem", "git"]
+    - pattern: "cursor.run_command"
+      required: true
+      primary: ["cursor"]
+      fallback: ["git", "filesystem"]
+    - pattern: "cursor.chat"
+      required: true
+      primary: ["cursor"]
+      fallback: ["memory", "sequentialthinking"]
+    - pattern: "cursor.*"
+      required: true
+      primary: ["cursor"]
+      fallback: ["filesystem", "git", "memory"]
+
+    - pattern: "web.extract"
+      required: false
+      primary: ["fetch"]
+      fallback: ["playwright", "mcp-playwright"]
+    - pattern: "web.agent"
+      required: false
+      primary: ["playwright"]
+      fallback: ["mcp-playwright", "fetch", "time"]

@@ -1,0 +1,637 @@
+{
+  "predict_local_agent": {
+    "view_id": "local_agent",
+    "future_state_vectors": [
+      {
+        "view_id": "local_agent",
+        "step": 1,
+        "state_signature": "s0",
+        "semantic_success_likelihood": 0.5,
+        "failure_risk": 0.5,
+        "effect_score": 0.5,
+        "confidence": 0.0,
+        "latent_vector": [
+          0.922255,
+          0.917128,
+          0.841199,
+          0.695003
+        ],
+        "vector_fingerprint": "7e9c2a931b9b6b7e4770135a"
+      },
+      {
+        "view_id": "local_agent",
+        "step": 2,
+        "state_signature": "s0",
+        "semantic_success_likelihood": 0.5,
+        "failure_risk": 0.5,
+        "effect_score": 0.5,
+        "confidence": 0.0,
+        "latent_vector": [
+          0.922255,
+          0.917128,
+          0.841199,
+          0.695003
+        ],
+        "vector_fingerprint": "c1804b10b7a4e87c2c20f995"
+      },
+      {
+        "view_id": "local_agent",
+        "step": 3,
+        "state_signature": "s0",
+        "semantic_success_likelihood": 0.5,
+        "failure_risk": 0.5,
+        "effect_score": 0.5,
+        "confidence": 0.0,
+        "latent_vector": [
+          0.922255,
+          0.917128,
+          0.841199,
+          0.695003
+        ],
+        "vector_fingerprint": "19a2c6b60d6aabba6a5ccb61"
+      }
+    ],
+    "cross_view_alignment_vectors": {
+      "external_observer": [
+        {
+          "step": 1,
+          "peer_view_id": "external_observer",
+          "alignment_score": 1.0,
+          "local_state_signature": "s0",
+          "peer_state_signature": "s0"
+        },
+        {
+          "step": 2,
+          "peer_view_id": "external_observer",
+          "alignment_score": 1.0,
+          "local_state_signature": "s0",
+          "peer_state_signature": "s0"
+        },
+        {
+          "step": 3,
+          "peer_view_id": "external_observer",
+          "alignment_score": 1.0,
+          "local_state_signature": "s0",
+          "peer_state_signature": "s0"
+        }
+      ],
+      "global_state": [
+        {
+          "step": 1,
+          "peer_view_id": "global_state",
+          "alignment_score": 1.0,
+          "local_state_signature": "s0",
+          "peer_state_signature": "s0"
+        },
+        {
+          "step": 2,
+          "peer_view_id": "global_state",
+          "alignment_score": 1.0,
+          "local_state_signature": "s0",
+          "peer_state_signature": "s0"
+        },
+        {
+          "step": 3,
+          "peer_view_id": "global_state",
+          "alignment_score": 1.0,
+          "local_state_signature": "s0",
+          "peer_state_signature": "s0"
+        }
+      ],
+      "latent_system": [
+        {
+          "step": 1,
+          "peer_view_id": "latent_system",
+          "alignment_score": 1.0,
+          "local_state_signature": "s0",
+          "peer_state_signature": "s0"
+        },
+        {
+          "step": 2,
+          "peer_view_id": "latent_system",
+          "alignment_score": 1.0,
+          "local_state_signature": "s0",
+          "peer_state_signature": "s0"
+        },
+        {
+          "step": 3,
+          "peer_view_id": "latent_system",
+          "alignment_score": 1.0,
+          "local_state_signature": "s0",
+          "peer_state_signature": "s0"
+        }
+      ]
+    },
+    "prediction_confidence_score": 0.0,
+    "prediction_uncertainty_score": 1.0,
+    "cross_view_alignment_score": 1.0,
+    "world_model_summary": {
+      "model_version": "phase47.world_model.v1",
+      "transition_count": 6,
+      "domain_transition_counts": {
+        "web": 6
+      },
+      "action_pattern_count": 1,
+      "mean_prediction_similarity": 1.0,
+      "recent_prediction_similarity": 1.0,
+      "memory_retrieval_count": 0,
+      "update_fingerprint": "bb4ae3f8b7d20df2126bc11c",
+      "notes": [
+        "deterministic_transition_frequency_model",
+        "advisory_only_no_runtime_policy_change"
+      ]
+    },
+    "prediction_fingerprint": "e1ad0b3abd2eb962b0c60905"
+  },
+  "predict_global_state": {
+    "view_id": "global_state",
+    "future_state_vectors": [
+      {
+        "view_id": "global_state",
+        "step": 1,
+        "state_signature": "s0",
+        "semantic_success_likelihood": 0.5,
+        "failure_risk": 0.5,
+        "effect_score": 0.5,
+        "confidence": 0.0,
+        "latent_vector": [
+          0.922255,
+          0.917128,
+          0.841199,
+          0.695003
+        ],
+        "vector_fingerprint": "9e125a1572a90ab42883f9f1"
+      },
+      {
+        "view_id": "global_state",
+        "step": 2,
+        "state_signature": "s0",
+        "semantic_success_likelihood": 0.5,
+        "failure_risk": 0.5,
+        "effect_score": 0.5,
+        "confidence": 0.0,
+        "latent_vector": [
+          0.922255,
+          0.917128,
+          0.841199,
+          0.695003
+        ],
+        "vector_fingerprint": "d295fd10562b2d42d0d1aedb"
+      },
+      {
+        "view_id": "global_state",
+        "step": 3,
+        "state_signature": "s0",
+        "semantic_success_likelihood": 0.5,
+        "failure_risk": 0.5,
+        "effect_score": 0.5,
+        "confidence": 0.0,
+        "latent_vector": [
+          0.922255,
+          0.917128,
+          0.841199,
+          0.695003
+        ],
+        "vector_fingerprint": "33881cc06c014189e83093cd"
+      }
+    ],
+    "cross_view_alignment_vectors": {
+      "external_observer": [
+        {
+          "step": 1,
+          "peer_view_id": "external_observer",
+          "alignment_score": 1.0,
+          "local_state_signature": "s0",
+          "peer_state_signature": "s0"
+        },
+        {
+          "step": 2,
+          "peer_view_id": "external_observer",
+          "alignment_score": 1.0,
+          "local_state_signature": "s0",
+          "peer_state_signature": "s0"
+        },
+        {
+          "step": 3,
+          "peer_view_id": "external_observer",
+          "alignment_score": 1.0,
+          "local_state_signature": "s0",
+          "peer_state_signature": "s0"
+        }
+      ],
+      "latent_system": [
+        {
+          "step": 1,
+          "peer_view_id": "latent_system",
+          "alignment_score": 1.0,
+          "local_state_signature": "s0",
+          "peer_state_signature": "s0"
+        },
+        {
+          "step": 2,
+          "peer_view_id": "latent_system",
+          "alignment_score": 1.0,
+          "local_state_signature": "s0",
+          "peer_state_signature": "s0"
+        },
+        {
+          "step": 3,
+          "peer_view_id": "latent_system",
+          "alignment_score": 1.0,
+          "local_state_signature": "s0",
+          "peer_state_signature": "s0"
+        }
+      ],
+      "local_agent": [
+        {
+          "step": 1,
+          "peer_view_id": "local_agent",
+          "alignment_score": 1.0,
+          "local_state_signature": "s0",
+          "peer_state_signature": "s0"
+        },
+        {
+          "step": 2,
+          "peer_view_id": "local_agent",
+          "alignment_score": 1.0,
+          "local_state_signature": "s0",
+          "peer_state_signature": "s0"
+        },
+        {
+          "step": 3,
+          "peer_view_id": "local_agent",
+          "alignment_score": 1.0,
+          "local_state_signature": "s0",
+          "peer_state_signature": "s0"
+        }
+      ]
+    },
+    "prediction_confidence_score": 0.0,
+    "prediction_uncertainty_score": 1.0,
+    "cross_view_alignment_score": 1.0,
+    "world_model_summary": {
+      "model_version": "phase47.world_model.v1",
+      "transition_count": 6,
+      "domain_transition_counts": {
+        "global:web": 6
+      },
+      "action_pattern_count": 1,
+      "mean_prediction_similarity": 1.0,
+      "recent_prediction_similarity": 1.0,
+      "memory_retrieval_count": 0,
+      "update_fingerprint": "8b63ae261056c75aebb97641",
+      "notes": [
+        "deterministic_transition_frequency_model",
+        "advisory_only_no_runtime_policy_change"
+      ]
+    },
+    "prediction_fingerprint": "aba4a8d135be852768eb2b27"
+  },
+  "simulate_cross_view": {
+    "view_list": [
+      "local_agent",
+      "global_state",
+      "external_observer",
+      "latent_system"
+    ],
+    "horizon": 3,
+    "predicted_trajectories_per_view": {
+      "local_agent": {
+        "future_state_vectors": [
+          {
+            "view_id": "local_agent",
+            "step": 1,
+            "state_signature": "s0",
+            "semantic_success_likelihood": 0.5,
+            "failure_risk": 0.5,
+            "effect_score": 0.5,
+            "confidence": 0.0,
+            "latent_vector": [
+              0.922255,
+              0.917128,
+              0.841199,
+              0.695003
+            ],
+            "vector_fingerprint": "7e9c2a931b9b6b7e4770135a"
+          },
+          {
+            "view_id": "local_agent",
+            "step": 2,
+            "state_signature": "s0",
+            "semantic_success_likelihood": 0.5,
+            "failure_risk": 0.5,
+            "effect_score": 0.5,
+            "confidence": 0.0,
+            "latent_vector": [
+              0.922255,
+              0.917128,
+              0.841199,
+              0.695003
+            ],
+            "vector_fingerprint": "c1804b10b7a4e87c2c20f995"
+          },
+          {
+            "view_id": "local_agent",
+            "step": 3,
+            "state_signature": "s0",
+            "semantic_success_likelihood": 0.5,
+            "failure_risk": 0.5,
+            "effect_score": 0.5,
+            "confidence": 0.0,
+            "latent_vector": [
+              0.922255,
+              0.917128,
+              0.841199,
+              0.695003
+            ],
+            "vector_fingerprint": "19a2c6b60d6aabba6a5ccb61"
+          }
+        ],
+        "prediction_confidence_score": 0.0,
+        "prediction_uncertainty_score": 1.0,
+        "cross_view_alignment_vectors": {
+          "external_observer": [
+            {
+              "step": 1,
+              "peer_view_id": "external_observer",
+              "alignment_score": 1.0,
+              "local_state_signature": "s0",
+              "peer_state_signature": "s0"
+            },
+            {
+              "step": 2,
+              "peer_view_id": "external_observer",
+              "alignment_score": 1.0,
+              "local_state_signature": "s0",
+              "peer_state_signature": "s0"
+            },
+            {
+              "step": 3,
+              "peer_view_id": "external_observer",
+              "alignment_score": 1.0,
+              "local_state_signature": "s0",
+              "peer_state_signature": "s0"
+            }
+          ],
+          "global_state": [
+            {
+              "step": 1,
+              "peer_view_id": "global_state",
+              "alignment_score": 1.0,
+              "local_state_signature": "s0",
+              "peer_state_signature": "s0"
+            },
+            {
+              "step": 2,
+              "peer_view_id": "global_state",
+              "alignment_score": 1.0,
+              "local_state_signature": "s0",
+              "peer_state_signature": "s0"
+            },
+            {
+              "step": 3,
+              "peer_view_id": "global_state",
+              "alignment_score": 1.0,
+              "local_state_signature": "s0",
+              "peer_state_signature": "s0"
+            }
+          ],
+          "latent_system": [
+            {
+              "step": 1,
+              "peer_view_id": "latent_system",
+              "alignment_score": 1.0,
+              "local_state_signature": "s0",
+              "peer_state_signature": "s0"
+            },
+            {
+              "step": 2,
+              "peer_view_id": "latent_system",
+              "alignment_score": 1.0,
+              "local_state_signature": "s0",
+              "peer_state_signature": "s0"
+            },
+            {
+              "step": 3,
+              "peer_view_id": "latent_system",
+              "alignment_score": 1.0,
+              "local_state_signature": "s0",
+              "peer_state_signature": "s0"
+            }
+          ]
+        }
+      }
+    },
+    "alignment_scores_between_views": [
+      {
+        "view_a": "local_agent",
+        "view_b": "global_state",
+        "alignment_score": 1.0
+      },
+      {
+        "view_a": "local_agent",
+        "view_b": "external_observer",
+        "alignment_score": 1.0
+      },
+      {
+        "view_a": "local_agent",
+        "view_b": "latent_system",
+        "alignment_score": 1.0
+      },
+      {
+        "view_a": "global_state",
+        "view_b": "external_observer",
+        "alignment_score": 1.0
+      },
+      {
+        "view_a": "global_state",
+        "view_b": "latent_system",
+        "alignment_score": 1.0
+      },
+      {
+        "view_a": "external_observer",
+        "view_b": "latent_system",
+        "alignment_score": 1.0
+      }
+    ],
+    "cross_view_alignment_score": 1.0,
+    "prediction_confidence_score": 0.0,
+    "prediction_uncertainty_score": 1.0,
+    "local_view_id": "local_agent",
+    "global_view_id": "global_state",
+    "local_view_score": 0.45,
+    "global_view_score": 0.45,
+    "worst_case_outcome_score": 0.45,
+    "average_prediction_outcome_score": 0.45,
+    "single_view_mode": true,
+    "fallback": {
+      "applied": true,
+      "type": "use_single_view_simulation",
+      "selected_view_id": "local_agent",
+      "threshold": 0.3,
+      "reason": "prediction_confidence_below_threshold"
+    },
+    "telemetry_events": [
+      {
+        "event_name": "MULTI_VIEW_PREDICTION_STARTED",
+        "view_tags": [
+          "local_agent",
+          "global_state",
+          "external_observer",
+          "latent_system"
+        ],
+        "horizon": 3
+      },
+      {
+        "event_name": "MULTI_VIEW_PREDICTION_COMPLETED",
+        "status": "fallback_single_view",
+        "selected_view_id": "local_agent",
+        "reason": "prediction_confidence_below_threshold"
+      },
+      {
+        "event_name": "MULTI_VIEW_PREDICTION_COMPLETED",
+        "view_tags": [
+          "local_agent",
+          "global_state",
+          "external_observer",
+          "latent_system"
+        ],
+        "prediction_confidence_score": 0.0,
+        "single_view_mode": true
+      }
+    ],
+    "result_fingerprint": "bb3ec7876d68508688a0f23f"
+  },
+  "aggregated_score": {
+    "local_view_score": 0.45,
+    "global_view_score": 0.45,
+    "cross_view_alignment_score": 1.0,
+    "prediction_confidence_score": 0.0,
+    "worst_case_outcome_score": 0.45,
+    "average_prediction_outcome_score": 0.45,
+    "confidence_penalty": 0.0,
+    "uncertainty_penalty": 1.0,
+    "final_score": 0.27,
+    "weights": {
+      "local_view": 0.35,
+      "global_view": 0.25,
+      "cross_view_alignment": 0.2,
+      "worst_case": 0.1,
+      "average_outcome": 0.1
+    },
+    "score_fingerprint": "728c1e38dc82362c65e1ad7a"
+  },
+  "replay_batches_summary": {
+    "batch_size": 2,
+    "batch_count": 12,
+    "first_batch": {
+      "view_id": "external_observer",
+      "batch_index": 0,
+      "size": 2,
+      "transitions": [
+        {
+          "version": "phase47.world_memory.v1",
+          "transition_id": "6bf04a878e4851292cba8101",
+          "domain": "web",
+          "pre_state": {
+            "domain": "web",
+            "view_id": "external_observer",
+            "state_fingerprint": "6648d66b2c3ccfe4f255a60b",
+            "primary_signature": "s0",
+            "affordance_signature": "search",
+            "metadata": {
+              "phase": "pre",
+              "observed_capability": "web.agent",
+              "effect_occurred": true
+            }
+          },
+          "action": {
+            "kind": "capability",
+            "capability": "web.agent",
+            "parameters_fingerprint": null,
+            "intent": null
+          },
+          "post_state": {
+            "domain": "web",
+            "view_id": "external_observer",
+            "state_fingerprint": "5410acbfcddc8329eb4c5fd9",
+            "primary_signature": "s1",
+            "affordance_signature": "listing",
+            "metadata": {
+              "phase": "post",
+              "observed_capability": "web.agent",
+              "effect_occurred": true
+            }
+          },
+          "state_diff_report": {
+            "diff_type": "web",
+            "effect_occurred": true,
+            "domain_hint": "web"
+          },
+          "drift_report": {},
+          "semantic_success": true,
+          "unified_failure_type": "none",
+          "structured_domain_hints": [],
+          "metadata": {
+            "bootstrapped_from_phase47_world_memory": true,
+            "view_id": "external_observer",
+            "timestamp": "2026-02-24T20:48:08.240290+00:00"
+          },
+          "transition_fingerprint": "c70946ac7641be926fcfc031"
+        },
+        {
+          "version": "phase47.world_memory.v1",
+          "transition_id": "82a9b9bee72440fbcd43925c",
+          "domain": "web",
+          "pre_state": {
+            "domain": "web",
+            "view_id": "external_observer",
+            "state_fingerprint": "e421b48c3fed441247f970c3",
+            "primary_signature": "s1",
+            "affordance_signature": "search",
+            "metadata": {
+              "phase": "pre",
+              "observed_capability": "web.agent",
+              "effect_occurred": true
+            }
+          },
+          "action": {
+            "kind": "capability",
+            "capability": "web.agent",
+            "parameters_fingerprint": null,
+            "intent": null
+          },
+          "post_state": {
+            "domain": "web",
+            "view_id": "external_observer",
+            "state_fingerprint": "47a2aff2f114357bb5a0a069",
+            "primary_signature": "s2",
+            "affordance_signature": "listing",
+            "metadata": {
+              "phase": "post",
+              "observed_capability": "web.agent",
+              "effect_occurred": true
+            }
+          },
+          "state_diff_report": {
+            "diff_type": "web",
+            "effect_occurred": true,
+            "domain_hint": "web"
+          },
+          "drift_report": {},
+          "semantic_success": true,
+          "unified_failure_type": "none",
+          "structured_domain_hints": [],
+          "metadata": {
+            "bootstrapped_from_phase47_world_memory": true,
+            "view_id": "external_observer",
+            "timestamp": "2026-02-24T20:48:08.240768+00:00"
+          },
+          "transition_fingerprint": "96368312331268b11687ac5b"
+        }
+      ],
+      "batch_fingerprint": "d8ee5282802b9cd0adc21fd5"
+    },
+    "replay_fingerprint": "af079b3337ed1605378d8b9b"
+  }
+}

@@ -1,0 +1,10 @@
+tests/unit/core/brain/test_planner_adaptive_phase48.py:18:async def test_planner_adaptive_disabled_preserves_legacy_behavior(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/unit/core/brain/test_planner_adaptive_phase48.py:41:async def test_planner_adaptive_active_records_rankings_and_can_select_alternate(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/unit/core/brain/test_adaptive_decision_policy_phase48.py:13:def test_adaptive_policy_ranks_by_weighted_signals_deterministically() -> None:
+tests/unit/core/brain/test_adaptive_decision_policy_phase48.py:47:def test_adaptive_policy_threshold_conflict_prefers_wait_human_then_abort() -> None:
+tests/unit/core/brain/test_adaptive_decision_policy_phase48.py:78:def test_adaptive_policy_uses_history_statistics_for_memory_similarity_and_risk() -> None:
+tests/unit/core/brain/test_adaptive_decision_policy_phase48.py:100:def test_adaptive_policy_disabled_is_backward_compatible() -> None:
+tests/unit/core/brain/test_adaptive_decision_policy_phase48.py:107:def test_adaptive_policy_ranking_is_reproducible() -> None:
+tests/unit/core/hand/test_contracts_adaptive_phase48.py:8:def test_build_execution_result_from_capability_result_preserves_adaptive_decision_defaults() -> None:
+tests/unit/core/brain/test_executor_hardening.py:639:async def test_executor_adaptive_policy_can_branch_to_alternate_action(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/unit/core/brain/test_executor_hardening.py:734:async def test_executor_adaptive_policy_can_trigger_pre_execution_replan(monkeypatch: pytest.MonkeyPatch) -> None:

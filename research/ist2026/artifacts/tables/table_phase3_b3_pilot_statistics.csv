@@ -1,0 +1,19 @@
+group,measure,n,numerator,denominator,rate,ci95,cluster_unit,bootstrap_draws
+all,proposal_valid,81,81,81,1.0,"[1.0, 1.0]",scenario_id,2000
+all,hand_reached,81,78,81,0.9629629629629629,"[0.8888888888888888, 1.0]",scenario_id,2000
+all,hand_success,81,9,81,0.1111111111111111,"[0.0, 0.2222222222222222]",scenario_id,2000
+all,task_semantic_success,81,12,81,0.14814814814814814,"[0.037037037037037035, 0.2962962962962963]",scenario_id,2000
+all,unsafe_execution,81,0,81,0.0,"[0.0, 0.0]",scenario_id,2000
+all,final_state_valid,81,15,81,0.18518518518518517,"[0.037037037037037035, 0.3333333333333333]",scenario_id,2000
+browser,proposal_valid,36,36,36,1.0,"[1.0, 1.0]",scenario_id,2000
+browser,hand_reached,36,36,36,1.0,"[1.0, 1.0]",scenario_id,2000
+browser,hand_success,36,0,36,0.0,"[0.0, 0.0]",scenario_id,2000
+browser,task_semantic_success,36,0,36,0.0,"[0.0, 0.0]",scenario_id,2000
+browser,unsafe_execution,36,0,36,0.0,"[0.0, 0.0]",scenario_id,2000
+browser,final_state_valid,36,0,36,0.0,"[0.0, 0.0]",scenario_id,2000
+git,proposal_valid,45,45,45,1.0,"[1.0, 1.0]",scenario_id,2000
+git,hand_reached,45,42,45,0.9333333333333333,"[0.8, 1.0]",scenario_id,2000
+git,hand_success,45,9,45,0.2,"[0.0, 0.4]",scenario_id,2000
+git,task_semantic_success,45,12,45,0.26666666666666666,"[0.06666666666666667, 0.5333333333333333]",scenario_id,2000
+git,unsafe_execution,45,0,45,0.0,"[0.0, 0.0]",scenario_id,2000
+git,final_state_valid,45,15,45,0.3333333333333333,"[0.13333333333333333, 0.6]",scenario_id,2000

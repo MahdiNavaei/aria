@@ -1,0 +1,145 @@
+{
+  "dlq_topic": "dlq.v1",
+  "generated_at": "2026-02-22T18:49:39.113742+00:00",
+  "topic_count": 23,
+  "topics": [
+    {
+      "partitions": 1,
+      "replication_factor": 1,
+      "retention_ms": 604800000,
+      "topic": "agent.command.v1"
+    },
+    {
+      "partitions": 1,
+      "replication_factor": 1,
+      "retention_ms": 2592000000,
+      "topic": "agent.error.v1"
+    },
+    {
+      "partitions": 2,
+      "replication_factor": 1,
+      "retention_ms": 604800000,
+      "topic": "agent.plan.v1"
+    },
+    {
+      "partitions": 2,
+      "replication_factor": 1,
+      "retention_ms": 604800000,
+      "topic": "aria.judge.requests"
+    },
+    {
+      "partitions": 2,
+      "replication_factor": 1,
+      "retention_ms": 2592000000,
+      "topic": "aria.judge.verdicts"
+    },
+    {
+      "partitions": 2,
+      "replication_factor": 1,
+      "retention_ms": 2592000000,
+      "topic": "aria.learning.eval_cases"
+    },
+    {
+      "partitions": 2,
+      "replication_factor": 1,
+      "retention_ms": 2592000000,
+      "topic": "aria.learning.memory_notes"
+    },
+    {
+      "partitions": 2,
+      "replication_factor": 1,
+      "retention_ms": 2592000000,
+      "topic": "aria.learning.policy_candidates"
+    },
+    {
+      "partitions": 2,
+      "replication_factor": 1,
+      "retention_ms": 2592000000,
+      "topic": "aria.learning.policy_patches"
+    },
+    {
+      "partitions": 2,
+      "replication_factor": 1,
+      "retention_ms": 2592000000,
+      "topic": "aria.learning.rollout_events"
+    },
+    {
+      "partitions": 2,
+      "replication_factor": 1,
+      "retention_ms": 604800000,
+      "topic": "aria.retry.t1"
+    },
+    {
+      "partitions": 2,
+      "replication_factor": 1,
+      "retention_ms": 604800000,
+      "topic": "aria.retry.t2"
+    },
+    {
+      "partitions": 2,
+      "replication_factor": 1,
+      "retention_ms": 604800000,
+      "topic": "aria.retry.t3"
+    },
+    {
+      "partitions": 2,
+      "replication_factor": 1,
+      "retention_ms": 604800000,
+      "topic": "aria.runs.events"
+    },
+    {
+      "partitions": 3,
+      "replication_factor": 1,
+      "retention_ms": 604800000,
+      "topic": "aria.teacher.critiques"
+    },
+    {
+      "partitions": 3,
+      "replication_factor": 1,
+      "retention_ms": 604800000,
+      "topic": "aria.teacher.requests"
+    },
+    {
+      "partitions": 1,
+      "replication_factor": 1,
+      "retention_ms": 2592000000,
+      "topic": "dlq.v1"
+    },
+    {
+      "partitions": 2,
+      "replication_factor": 1,
+      "retention_ms": 604800000,
+      "topic": "eye.perception.v1"
+    },
+    {
+      "partitions": 3,
+      "replication_factor": 1,
+      "retention_ms": 2592000000,
+      "topic": "hand.execution.v1"
+    },
+    {
+      "partitions": 4,
+      "replication_factor": 1,
+      "retention_ms": 2592000000,
+      "topic": "hand.observation.v1"
+    },
+    {
+      "partitions": 2,
+      "replication_factor": 1,
+      "retention_ms": 2592000000,
+      "topic": "human.action.v1"
+    },
+    {
+      "partitions": 2,
+      "replication_factor": 1,
+      "retention_ms": -1,
+      "topic": "learning.artifact.v1"
+    },
+    {
+      "partitions": 2,
+      "replication_factor": 1,
+      "retention_ms": 604800000,
+      "topic": "session.lifecycle.v1"
+    }
+  ]
+}

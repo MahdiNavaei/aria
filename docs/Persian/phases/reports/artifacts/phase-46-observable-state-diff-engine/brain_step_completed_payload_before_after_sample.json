@@ -1,0 +1,134 @@
+{
+  "before": {
+    "result": {
+      "offers": [
+        {
+          "sku": "a"
+        },
+        {
+          "sku": "b"
+        }
+      ]
+    }
+  },
+  "after": {
+    "result": {
+      "offers": [
+        {
+          "sku": "a"
+        },
+        {
+          "sku": "b"
+        }
+      ],
+      "semantic_success": true,
+      "semantic_score": 1.0,
+      "semantic_reason": null,
+      "structured_outcome_summary": null,
+      "unified_failure_type": "none",
+      "structured_observation": null,
+      "structure_representation": null,
+      "inferred_schema": null,
+      "drift_report": null,
+      "pre_action_state": {
+        "domain": "web",
+        "snapshot_type": "web",
+        "state_fingerprint": "2eee730b9a18e88e6a13cee0b71fd8e825cfd4ba39fa2a2db6c8868f02b1a753",
+        "primary_signature": "d628836664f187ef006c34e0c2aa938fa280d96b5c21b97268a401a4dc27bb64",
+        "visible_content_hash": "8f213a69aa971461064a2f7e1812dfa3ac1db20b4b4f12f2f44200c4c1057fbe",
+        "affordance_signature": "7de4785b52695041d3ab996a38ef004c251e430ce09094362392e2b1fbc58b17",
+        "metadata": {
+          "stage": "pre_action",
+          "visible_ui_ref_count": 0,
+          "blocker_count": 0,
+          "collection_candidate_count": 1,
+          "result_keys": [
+            "offers"
+          ],
+          "observation_keys": [
+            "page_url",
+            "state"
+          ]
+        },
+        "url": null,
+        "title": null,
+        "frame_signature": "99f03cb1493f7dec7904d73484a3e89e70c932cace9ce654d64c6bb7b693ecbf",
+        "dom_tree_signature": "b8fd014cda24c1d81e6d55d9ee2ec78b488e1268c42c96791f01b990c7cceb5c",
+        "dom_topology_hash": "4a8a65903d4fccae946f067465bcaa309dfcbef768d3532ebe50fd8c1e8ef2d0",
+        "network_signature": "0ffd6abe21441039981566707c0bc7f6deff636d2f08484ffc81956ad30acbd8",
+        "network_response_signature": "ec53e543e66002d978ea478938aafd2d78d2cee3ad6e18ce7b845397f4cc60e0"
+      },
+      "post_action_state": {
+        "domain": "web",
+        "snapshot_type": "web",
+        "state_fingerprint": "e22178dda2674b3e94c25e396c676a2b50c23a698de01ad3a80c2f7629c86fde",
+        "primary_signature": "004e820dba7ad53fa6c2f9ffc2e31cd8ae8368532f6b46553880ca21baacda35",
+        "visible_content_hash": "11f17012633945a01d35ec9f7eac957acdf842f2bdc623d166504e902948e57f",
+        "affordance_signature": "a3090a7962b591227b8e452b642e49c1d8c0f3bce5931dd83a78d23919ccab39",
+        "metadata": {
+          "stage": "post_action",
+          "visible_ui_ref_count": 2,
+          "blocker_count": 0,
+          "collection_candidate_count": 1,
+          "result_keys": [
+            "offers"
+          ],
+          "observation_keys": [
+            "blockers",
+            "current_url",
+            "dom_snapshot_ref",
+            "observation_ref",
+            "page_signature",
+            "process_name",
+            "screenshot_ref",
+            "visible_ui_refs",
+            "window_title"
+          ]
+        },
+        "url": null,
+        "title": null,
+        "frame_signature": "99f03cb1493f7dec7904d73484a3e89e70c932cace9ce654d64c6bb7b693ecbf",
+        "dom_tree_signature": "aaf1b0177ea67906b54fec948f9548860e7145d6b8eed49193c86896e4b19833",
+        "dom_topology_hash": "1d430bfd5c93831da5b274c6737c69a5b95d716c0b61e16eaa5060853cd14a06",
+        "network_signature": "0ffd6abe21441039981566707c0bc7f6deff636d2f08484ffc81956ad30acbd8",
+        "network_response_signature": "ec53e543e66002d978ea478938aafd2d78d2cee3ad6e18ce7b845397f4cc60e0"
+      },
+      "state_diff_report": {
+        "effect_occurred": true,
+        "changes": {
+          "affordances": {
+            "changed": true
+          },
+          "dom_topology": {
+            "changed": true
+          },
+          "network": {
+            "changed": false
+          },
+          "title": {
+            "after": null,
+            "before": null,
+            "changed": false
+          },
+          "url": {
+            "after": null,
+            "before": null,
+            "changed": false
+          },
+          "visible_content": {
+            "changed": true
+          }
+        },
+        "domain_hint": "web",
+        "diff_fingerprint": "067f3068331a77fd559801674dc00a253e02f1430ed762c0eb367b99eb982cf9",
+        "diff_type": "web",
+        "significance_score": 0.6,
+        "summary": "web:significant_observable_change",
+        "dom_topology_changed": true,
+        "network_changed": false,
+        "visible_content_changed": true,
+        "affordance_changed": true
+      }
+    }
+  }
+}

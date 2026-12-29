@@ -1,0 +1,23 @@
+{
+  "before_duration_seconds": 571.2101016999222,
+  "after_duration_seconds": 1200.8480817000382,
+  "target_duration_seconds": 1200,
+  "before_issue": "estimated fixed task count finished early",
+  "after_fix": "duration-driven dispatch loop with bounded parallel set",
+  "before_budget_eval": {
+    "cpu_under_80_sustained": true,
+    "hitl_resume_under_3s": false,
+    "memory_slope_flat": true,
+    "respond_only_under_5s": true,
+    "tail_p99_lte_2x_p95": true,
+    "ws_under_200ms": true
+  },
+  "after_budget_eval": {
+    "cpu_under_80_sustained": true,
+    "hitl_resume_under_3s": false,
+    "memory_slope_flat": true,
+    "respond_only_under_5s": true,
+    "tail_p99_lte_2x_p95": true,
+    "ws_under_200ms": false
+  }
+}

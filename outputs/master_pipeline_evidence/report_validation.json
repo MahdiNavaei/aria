@@ -1,0 +1,24 @@
+{
+  "catalog_gaps": [],
+  "catalog_gaps_count": 0,
+  "evidence_dir": "outputs/master_pipeline_evidence",
+  "generated_at": "2026-02-21T01:32:18+00:00",
+  "inventory_summary": {
+    "aria_root": "src/aria",
+    "extensions": {
+      ".css": 5,
+      ".json": 2,
+      ".md": 1,
+      ".py": 438
+    },
+    "generated_at": "2026-02-21T01:32:15+00:00",
+    "python_files": 438,
+    "total_files": 446
+  },
+  "missing_sections": [],
+  "missing_sections_count": 0,
+  "pass": true,
+  "report_path": "ARIA_MASTER_PIPELINE_REPORT.md",
+  "uncited_claims": [],
+  "uncited_claims_count": 0
+}

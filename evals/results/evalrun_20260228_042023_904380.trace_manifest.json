@@ -1,0 +1,15 @@
+{
+  "run_id": "evalrun_20260228_042023_904380",
+  "suite": "nightly",
+  "subset": "learning",
+  "generated_at": "2026-02-28T04:20:23.584419+00:00",
+  "scenario_count": 1,
+  "scenarios": [
+    {
+      "scenario_id": "teacher_judge_on_demand",
+      "run_id": "evalrun_20260228_042023_904380",
+      "trace_id": "eval-trace-teacher_judge_on_demand",
+      "passed": true
+    }
+  ]
+}

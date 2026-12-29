@@ -1,0 +1,11 @@
+{
+  "ended_at": "2026-02-22T18:49:48.543921+00:00",
+  "last_event_seq": 3,
+  "run_id": "phase1-respond-only",
+  "scenario": "respond_only_success",
+  "source": "phase01_fingerprint_state_machine",
+  "started_at": "2026-02-22T18:49:48.543776+00:00",
+  "status": "completed",
+  "terminal_reason": "completed",
+  "timestamp_source": "ws_projection_for_db_equivalent"
+}

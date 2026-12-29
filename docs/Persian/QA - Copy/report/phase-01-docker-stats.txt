@@ -1,0 +1,5 @@
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+freegate-harvest   4.41%     172.2MiB / 15.58GiB   1.08%     68.7MB / 55.4MB   118MB / 0B        47
+aria-qdrant        0.07%     66.95MiB / 15.58GiB   0.42%     9.91kB / 17.8kB   54.4MB / 3.83MB   40
+aria-redpanda      0.35%     398.9MiB / 15.58GiB   2.50%     1.84kB / 126B     175MB / 1.07MB    3
+aria-redis         0.12%     6.297MiB / 15.58GiB   0.04%     2.05kB / 126B     17.5MB / 24.6kB   5

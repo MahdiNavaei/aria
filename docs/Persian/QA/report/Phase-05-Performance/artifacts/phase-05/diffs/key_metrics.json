@@ -1,0 +1,53 @@
+{
+  "run10": {
+    "respond_p95": 605.8116199681533,
+    "hitl_p95": 1230.7699799304824,
+    "ws_p95": 140.038785,
+    "cpu_p95": 67.35,
+    "rss_slope": 1114726.3720435288,
+    "budget_eval": {
+      "cpu_under_80_sustained": true,
+      "hitl_resume_under_3s": true,
+      "memory_slope_flat": true,
+      "respond_only_under_5s": true,
+      "tail_p99_lte_2x_p95": true,
+      "ws_under_200ms": true
+    }
+  },
+  "run50": {
+    "respond_p95": 1704.97977003688,
+    "hitl_p95": 10397.148999990895,
+    "ws_p95": 916.395285,
+    "cpu_p95": 64.76,
+    "rss_slope": 657538.2315594738,
+    "budget_eval": {
+      "cpu_under_80_sustained": true,
+      "hitl_resume_under_3s": false,
+      "memory_slope_flat": true,
+      "respond_only_under_5s": true,
+      "tail_p99_lte_2x_p95": true,
+      "ws_under_200ms": false
+    }
+  },
+  "soak": {
+    "duration": 1200.3028311999515,
+    "respond_p95": 1370.464065001579,
+    "hitl_p95": 13838.492270046841,
+    "ws_p95": 494.47905999999983,
+    "cpu_p95": 72.8,
+    "rss_slope": 16493.677554941183,
+    "budget_eval": {
+      "cpu_under_80_sustained": true,
+      "hitl_resume_under_3s": false,
+      "memory_slope_flat": true,
+      "respond_only_under_5s": true,
+      "tail_p99_lte_2x_p95": true,
+      "ws_under_200ms": false
+    }
+  },
+  "backlog": {
+    "peak_lag": 7550,
+    "recovery_duration_sec": 83.80000000000001,
+    "delay_p95_ms": 44230.769230769234
+  }
+}

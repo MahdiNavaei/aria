@@ -1,0 +1,37 @@
+src/aria/core/brain/nodes/planner.py:299:                    "multi_view_world_model": (
+src/aria/core/brain/nodes/planner.py:300:                        hierarchical_diag.get("multi_view_world_model")
+src/aria/core/brain/nodes/planner.py:301:                        if isinstance(hierarchical_diag.get("multi_view_world_model"), dict)
+src/aria/core/brain/nodes/planner.py:438:        enriched_context["multi_view_world_model"] = (
+src/aria/core/brain/nodes/planner.py:439:            hierarchical_diag.get("multi_view_world_model")
+src/aria/core/brain/nodes/planner.py:440:            if isinstance(hierarchical_diag.get("multi_view_world_model"), dict)
+src/aria/core/brain/nodes/planner.py:908:                "multi_view_world_model",
+src/aria/core/brain/nodes/planner.py:909:                {"enabled": False, "diagnostics": {"reason": "phase50_cross_view_planning_augmentation_error"}},
+src/aria/core/brain/nodes/executor.py:83:from aria.world_model import MultiViewWorldModel, load_multi_view_world_model_config, simulate_cross_view
+src/aria/core/brain/nodes/executor.py:2740:        cross_view_score_summary: dict[str, Any] | None,
+src/aria/core/brain/nodes/executor.py:2748:        if isinstance(cross_view_score_summary, dict):
+src/aria/core/brain/nodes/executor.py:2749:            execution_result.cross_view_score_summary = copy.deepcopy(cross_view_score_summary)
+src/aria/core/brain/nodes/executor.py:2750:            if execution_record is not None and hasattr(execution_record, "cross_view_score_summary"):
+src/aria/core/brain/nodes/executor.py:2751:                execution_record.cross_view_score_summary = copy.deepcopy(cross_view_score_summary)
+src/aria/core/brain/nodes/executor.py:2857:            cfg = load_multi_view_world_model_config(state)
+src/aria/core/brain/nodes/executor.py:2906:            ranked_paths = list((hierarchical_diag or {}).get("cross_view_ranked_paths") or (hierarchical_diag or {}).get("ranked_hierarchical_paths") or [])
+src/aria/core/brain/nodes/executor.py:2954:            planner_summary = (hierarchical_diag or {}).get("multi_view_world_model")
+src/aria/core/brain/nodes/executor.py:2957:            memory_context["multi_view_world_model"] = {
+src/aria/core/brain/nodes/executor.py:2960:                "runtime_last_alignment_score": sim.get("cross_view_alignment_score"),
+src/aria/core/brain/nodes/executor.py:2972:                "cross_view_alignment_score": float(sim.get("cross_view_alignment_score") or 0.0),
+src/aria/core/brain/nodes/executor.py:2979:            cross_view_score_summary = {
+src/aria/core/brain/nodes/executor.py:2981:                "planner_cross_view_final_score": float((top_path or {}).get("cross_view_final_score") or 0.0),
+src/aria/core/brain/nodes/executor.py:2984:                "planner_alignment_score": float((top_path or {}).get("cross_view_alignment_score") or 0.0),
+src/aria/core/brain/nodes/executor.py:2987:                "runtime_cross_view_alignment_score": float(sim.get("cross_view_alignment_score") or 0.0),
+src/aria/core/brain/nodes/executor.py:2995:                cross_view_score_summary=cross_view_score_summary,
+src/aria/core/brain/nodes/executor.py:3617:        cross_view_score_summary = payload.get("cross_view_score_summary")
+src/aria/core/brain/nodes/executor.py:3618:        if isinstance(cross_view_score_summary, dict):
+src/aria/core/brain/nodes/executor.py:3619:            synthetic.cross_view_score_summary = dict(cross_view_score_summary)
+src/aria/core/brain/nodes/executor.py:3753:        cross_view_score_summary = getattr(execution_result, "cross_view_score_summary", None)
+src/aria/core/brain/nodes/executor.py:3754:        data["cross_view_score_summary"] = (
+src/aria/core/brain/nodes/executor.py:3755:            dict(cross_view_score_summary) if isinstance(cross_view_score_summary, dict) else None
+src/aria/core/brain/nodes/executor.py:3839:                    "multi_view_cross_view_alignment_score": (
+src/aria/core/brain/nodes/executor.py:3840:                        ((result_payload or {}).get("multi_view_prediction_summary") or {}).get("cross_view_alignment_score")
+src/aria/core/brain/nodes/executor.py:3848:                    "cross_view_planner_top_score": (
+src/aria/core/brain/nodes/executor.py:3849:                        ((result_payload or {}).get("cross_view_score_summary") or {}).get("planner_cross_view_final_score")
+src/aria/core/brain/nodes/executor.py:3851:                    "cross_view_planner_alignment_score": (
+src/aria/core/brain/nodes/executor.py:3852:                        ((result_payload or {}).get("cross_view_score_summary") or {}).get("planner_alignment_score")

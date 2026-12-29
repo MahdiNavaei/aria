@@ -1,0 +1,536 @@
+{
+  "generated_at": "2026-02-21T01:32:16+00:00",
+  "key_literals": [
+    "NOT_FOUND (see state_store implementation)"
+  ],
+  "methods": [
+    {
+      "line": 0,
+      "method": "NOT_FOUND",
+      "path": "src/aria/adapters/redis/state_store.py"
+    }
+  ],
+  "store_path": "src/aria/adapters/redis/state_store.py",
+  "ttl_references": [
+    {
+      "line": 83,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "self._ttls = dict(self.settings.ttl_defaults or {})"
+    },
+    {
+      "line": 84,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "self._ttls.setdefault(\"session_state\", 86400)"
+    },
+    {
+      "line": 85,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "self._ttls.setdefault(\"working_memory\", 14400)"
+    },
+    {
+      "line": 86,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "self._ttls.setdefault(\"cache\", 3600)"
+    },
+    {
+      "line": 87,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "self._ttls.setdefault(\"llm_cache\", 900)"
+    },
+    {
+      "line": 88,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "self._ttls.setdefault(\"idempotency\", 3600)"
+    },
+    {
+      "line": 204,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "def _ttl(self, ttl_key: str, default: int) -> int:"
+    },
+    {
+      "line": 205,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "return int(self._ttls.get(ttl_key, default))"
+    },
+    {
+      "line": 255,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "await self._execute(\"setex\", key, self._ttl(\"session_state\", 86400), payload)"
+    },
+    {
+      "line": 281,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "config_ttl = get_settings().memory.tiers.working.ttl"
+    },
+    {
+      "line": 283,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "config_ttl = 14400"
+    },
+    {
+      "line": 284,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "await self._execute(\"expire\", key, self._ttl(\"working_memory\", config_ttl))"
+    },
+    {
+      "line": 307,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "ttl: int | None = None,"
+    },
+    {
+      "line": 312,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "await self._execute(\"setex\", cache_key, ttl or self._ttl(\"cache\", 3600), payload)"
+    },
+    {
+      "line": 333,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "ttl: int | None = None,"
+    },
+    {
+      "line": 337,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "await self._execute(\"setex\", key, ttl or self._ttl(\"flag\", 600), \"1\" if value else \"0\")"
+    },
+    {
+      "line": 346,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "async def acquire_lock(self, name: str, ttl: int = 30) -> bool:"
+    },
+    {
+      "line": 348,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "return await self.acquire_lock_with_owner(name, owner=\"legacy\", ttl=ttl)"
+    },
+    {
+      "line": 354,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "async def acquire_lock_with_owner(self, name: str, owner: str, ttl: int = 30) -> bool:"
+    },
+    {
+      "line": 362,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "ex=max(1, int(ttl)),"
+    },
+    {
+      "line": 367,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "async def renew_lock(self, name: str, owner: str, ttl: int = 30) -> bool:"
+    },
+    {
+      "line": 373,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "local ttl = tonumber(ARGV[2])"
+    },
+    {
+      "line": 378,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "redis.call('SET', key, owner, 'EX', ttl)"
+    },
+    {
+      "line": 387,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "max(1, int(ttl)),"
+    },
+    {
+      "line": 433,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "ttl_seconds: int | None = None,"
+    },
+    {
+      "line": 435,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "\"\"\"Set idempotency record only when absent (SET NX EX).\"\"\""
+    },
+    {
+      "line": 438,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "ttl = ttl_seconds if ttl_seconds is not None else self._ttl(\"idempotency\", 3600)"
+    },
+    {
+      "line": 444,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "ex=max(1, int(ttl)),"
+    },
+    {
+      "line": 455,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "ttl_seconds: int | None = None,"
+    },
+    {
+      "line": 460,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "ttl = ttl_seconds if ttl_seconds is not None else self._ttl(\"idempotency\", 3600)"
+    },
+    {
+      "line": 466,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "local ttl = tonumber(ARGV[4])"
+    },
+    {
+      "line": 478,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "redis.call('SET', key, payload, 'EX', ttl)"
+    },
+    {
+      "line": 489,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "max(1, int(ttl)),"
+    },
+    {
+      "line": 493,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "async def hitl_pending_add(self, session_id: str, expires_at: float | None = None) -> None:"
+    },
+    {
+      "line": 497,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "if expires_at is not None:"
+    },
+    {
+      "line": 498,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "await self._execute(\"zadd\", self._key_hitl_pending_zset(), {sid: float(expires_at)})"
+    },
+    {
+      "line": 544,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "expires_at = hitl_state.get(\"expires_at\")"
+    },
+    {
+      "line": 545,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "if expires_at is None:"
+    },
+    {
+      "line": 552,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "expires_at = created_at.timestamp() + timeout_seconds"
+    },
+    {
+      "line": 554,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "expires_at = None"
+    },
+    {
+      "line": 555,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "if expires_at is None:"
+    },
+    {
+      "line": 557,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "expiry = float(expires_at)"
+    },
+    {
+      "line": 601,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "async def hitl_expire_if_pending(self, session_id: str, now_ts: float) -> dict[str, Any]:"
+    },
+    {
+      "line": 602,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "\"\"\"Atomically transition HITL state from pending to expired.\"\"\""
+    },
+    {
+      "line": 605,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "ttl = self._ttl(\"session_state\", 86400)"
+    },
+    {
+      "line": 612,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "local ttl = tonumber(ARGV[3])"
+    },
+    {
+      "line": 666,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "state['status'] = 'expired'"
+    },
+    {
+      "line": 667,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "state['decision_state'] = 'expired'"
+    },
+    {
+      "line": 668,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "state['expired_at'] = now_ts"
+    },
+    {
+      "line": 673,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "redis.call('SETEX', session_key, ttl, encoded)"
+    },
+    {
+      "line": 679,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "reason = 'expired',"
+    },
+    {
+      "line": 681,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "new_state = 'expired',"
+    },
+    {
+      "line": 697,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "max(1, int(ttl)),"
+    },
+    {
+      "line": 718,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "ttl = self._ttl(\"session_state\", 86400)"
+    },
+    {
+      "line": 727,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "local ttl = tonumber(ARGV[5])"
+    },
+    {
+      "line": 826,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "redis.call('SETEX', session_key, ttl, encoded)"
+    },
+    {
+      "line": 850,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "max(1, int(ttl)),"
+    },
+    {
+      "line": 919,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "ttl: int | None = None,"
+    },
+    {
+      "line": 921,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "expires_at = time.monotonic() + ttl if ttl and ttl > 0 else None"
+    },
+    {
+      "line": 923,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "self._cache[key] = (_deep_copy(value), expires_at)"
+    },
+    {
+      "line": 930,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "value, expires_at = payload"
+    },
+    {
+      "line": 931,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "if expires_at is not None and time.monotonic() > expires_at:"
+    },
+    {
+      "line": 945,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "ttl: int | None = None,"
+    },
+    {
+      "line": 947,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "expires_at = time.monotonic() + ttl if ttl and ttl > 0 else None"
+    },
+    {
+      "line": 949,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "self._flags[name] = (value, expires_at)"
+    },
+    {
+      "line": 956,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "value, expires_at = payload"
+    },
+    {
+      "line": 957,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "if expires_at is not None and time.monotonic() > expires_at:"
+    },
+    {
+      "line": 962,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "async def acquire_lock(self, name: str, ttl: int = 30) -> bool:"
+    },
+    {
+      "line": 963,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "return await self.acquire_lock_with_owner(name, owner=\"legacy\", ttl=ttl)"
+    },
+    {
+      "line": 968,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "async def acquire_lock_with_owner(self, name: str, owner: str, ttl: int = 30) -> bool:"
+    },
+    {
+      "line": 970,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "expires_at = now + max(int(ttl), 1)"
+    },
+    {
+      "line": 977,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "self._locks[name] = (str(owner), expires_at)"
+    },
+    {
+      "line": 980,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "async def renew_lock(self, name: str, owner: str, ttl: int = 30) -> bool:"
+    },
+    {
+      "line": 982,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "expires_at = now + max(int(ttl), 1)"
+    },
+    {
+      "line": 993,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "self._locks[name] = (current_owner, expires_at)"
+    },
+    {
+      "line": 1001,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "current_owner, _expires_at = payload"
+    },
+    {
+      "line": 1013,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "record, expires_at = payload"
+    },
+    {
+      "line": 1014,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "if expires_at is not None and now > expires_at:"
+    },
+    {
+      "line": 1024,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "ttl_seconds: int | None = None,"
+    },
+    {
+      "line": 1027,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "expires_at = now + max(1, int(ttl_seconds or 3600))"
+    },
+    {
+      "line": 1034,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "self._idempotency[key] = (_deep_copy(record), expires_at)"
+    },
+    {
+      "line": 1044,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "ttl_seconds: int | None = None,"
+    },
+    {
+      "line": 1047,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "expires_at = now + max(1, int(ttl_seconds or 3600))"
+    },
+    {
+      "line": 1060,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "self._idempotency[key] = (_deep_copy(record), expires_at)"
+    },
+    {
+      "line": 1063,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "async def hitl_pending_add(self, session_id: str, expires_at: float | None = None) -> None:"
+    },
+    {
+      "line": 1067,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "if expires_at is not None:"
+    },
+    {
+      "line": 1068,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "self._hitl_pending_by_expiry[sid] = float(expires_at)"
+    },
+    {
+      "line": 1091,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "expires_at = state.get(\"expires_at\")"
+    },
+    {
+      "line": 1092,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "if expires_at is None:"
+    },
+    {
+      "line": 1094,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "expiry = float(expires_at)"
+    },
+    {
+      "line": 1120,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "async def hitl_expire_if_pending(self, session_id: str, now_ts: float) -> dict[str, Any]:"
+    },
+    {
+      "line": 1155,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "current[\"status\"] = \"expired\""
+    },
+    {
+      "line": 1156,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "current[\"decision_state\"] = \"expired\""
+    },
+    {
+      "line": 1157,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "current[\"expired_at\"] = now_value"
+    },
+    {
+      "line": 1165,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "\"reason\": \"expired\","
+    },
+    {
+      "line": 1167,
+      "path": "src/aria/adapters/redis/state_store.py",
+      "snippet": "\"new_state\": \"expired\","
+    },
+    {
+      "line": 34,
+      "path": "src/aria/config/api.py",
+      "snippet": "leader_lock_ttl_seconds: int = 30"
+    },
+    {
+      "line": 73,
+      "path": "src/aria/config/memory.py",
+      "snippet": "ttl: int = 3600"
+    },
+    {
+      "line": 86,
+      "path": "src/aria/config/outcome_tracking.py",
+      "snippet": "cache_ttl_days: int = 7"
+    },
+    {
+      "line": 24,
+      "path": "src/aria/config/redis.py",
+      "snippet": "ttl_defaults: dict[str, int] = Field("
+    },
+    {
+      "line": 279,
+      "path": "src/aria/config/settings.py",
+      "snippet": "\"CORS_ORIGIN_REGEX\","
+    },
+    {
+      "line": 318,
+      "path": "src/aria/config/settings.py",
+      "snippet": "if \"CORS_ORIGIN_REGEX\" in env:"
+    },
+    {
+      "line": 319,
+      "path": "src/aria/config/settings.py",
+      "snippet": "cors[\"origin_regex\"] = env[\"CORS_ORIGIN_REGEX\"].strip() or None"
+    },
+    {
+      "line": 370,
+      "path": "src/aria/config/settings.py",
+      "snippet": "hitl_timeout_worker[\"leader_lock_ttl_seconds\"] = _parse_int("
+    }
+  ]
+}

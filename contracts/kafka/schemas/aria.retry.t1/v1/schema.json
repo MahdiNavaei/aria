@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workfinder.local/contracts/kafka/schemas/aria.retry.t1/v1/schema.json",
+  "title": "Kafka Topic Schema - aria.retry.t1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "event_id",
+    "timestamp",
+    "trace_id",
+    "run_id",
+    "step_id",
+    "agent_id",
+    "user_id_hash",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "event_id": { "type": "string" },
+    "timestamp": { "type": "string" },
+    "trace_id": { "type": "string" },
+    "run_id": { "type": "string" },
+    "step_id": { "type": "string" },
+    "agent_id": { "type": "string" },
+    "user_id_hash": { "type": "string" },
+    "payload": { "type": "object" }
+  },
+  "additionalProperties": true
+}

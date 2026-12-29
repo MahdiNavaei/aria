@@ -1,0 +1,6 @@
+30:class MultiViewWorldModelConfig(BaseModel):
+44:def load_multi_view_world_model_config(state_or_preferences: Any) -> MultiViewWorldModelConfig:
+62:class MultiViewWorldModel:
+125:    def update(
+178:    def predict(
+257:    def build_replay_batches(self, *, batch_size: int = 32) -> dict[str, Any]:

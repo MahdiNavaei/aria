@@ -1,0 +1,143 @@
+{
+  "before": {
+    "result": {
+      "offers": []
+    }
+  },
+  "after": {
+    "result": {
+      "offers": [],
+      "semantic_success": false,
+      "semantic_score": 0.0,
+      "semantic_reason": "structured_output_empty",
+      "structured_outcome_summary": {
+        "capability": "web.extract",
+        "execution_success": true,
+        "payload_type": "dict",
+        "payload_keys": [
+          "offers"
+        ],
+        "collection_lengths": {
+          "offers": 0
+        },
+        "text_lengths": {},
+        "stdout_length": null,
+        "expected_output_keys": [],
+        "file_size_before": null,
+        "file_size_after": null
+      },
+      "unified_failure_type": "semantic_empty_success",
+      "structured_observation": {
+        "domain": "web",
+        "capability": "web.extract",
+        "source_kind": "execution_result",
+        "result_keys": [
+          "offers"
+        ],
+        "observation_keys": [],
+        "text_tokens": [
+          "extract"
+        ],
+        "scalar_signals": {
+          "success": true,
+          "result_key_count": 1,
+          "observation_key_count": 0,
+          "collection_candidate_count": 1,
+          "linkage_point_count": 0,
+          "token_count": 1,
+          "status": null,
+          "exit_code": null,
+          "error_code": null,
+          "current_url": null,
+          "page_url": null,
+          "url": null
+        },
+        "collection_candidates": [
+          {
+            "path": "offers",
+            "length": 0,
+            "item_kind": "empty",
+            "sample_keys": [],
+            "homogeneous_ratio": 0.0
+          }
+        ],
+        "linkage_points": [],
+        "affordance_hints": [
+          "collection_extraction"
+        ],
+        "raw_fingerprint": "f7042e97f4a23ff04c0ec4043ac64dbedc5f2439777d06e841a8bba1dacce74e"
+      },
+      "structure_representation": {
+        "domain": "web",
+        "hierarchy_identifiers": [
+          "collection:offers",
+          "result:offers"
+        ],
+        "collection_candidates": [
+          {
+            "path": "offers",
+            "length": 0,
+            "item_kind": "empty",
+            "sample_keys": [],
+            "homogeneous_ratio": 0.0
+          }
+        ],
+        "affinity_scores": {
+          "cli_table": 0.0,
+          "document_section": 0.0,
+          "form": 0.0,
+          "json_api": 0.0,
+          "list": 0.25,
+          "table": 0.1
+        },
+        "linkage_points": [],
+        "interaction_affordances": [
+          {
+            "kind": "extraction",
+            "label": "collection_extraction",
+            "domain": "web"
+          }
+        ],
+        "representation_fingerprint": "89dc4504ae84d3fa5cfecc92d3ea35c4c03ade94cd0207062af4a5cb3af7f2a8",
+        "summary": {
+          "hierarchy_identifier_count": 2,
+          "token_count": 1,
+          "collection_count": 1,
+          "linkage_count": 0,
+          "affordance_count": 1,
+          "top_affinity": "list"
+        }
+      },
+      "inferred_schema": {
+        "domain": "web",
+        "inferred_entity_types": [
+          {
+            "entity_type": "offer",
+            "source_path": "offers",
+            "sample_keys": [],
+            "confidence": 0.0
+          }
+        ],
+        "primary_key_candidates": [],
+        "collection_boundaries": [
+          {
+            "path": "offers",
+            "length": 0,
+            "item_kind": "empty"
+          }
+        ],
+        "interaction_hypotheses": [],
+        "confidence_scores": {
+          "entity_model_confidence": 0.0,
+          "schema_boundary_confidence": 0.4,
+          "interaction_hypothesis_confidence": 0.2
+        },
+        "domain_hints": [
+          "list"
+        ],
+        "schema_fingerprint": "196be385dc9894c6585839894586e9c3f4639bdefd5abab141798f539c196f0e"
+      },
+      "drift_report": null
+    }
+  }
+}

@@ -1,0 +1,41 @@
+id: job_apply_linkedin_e2e
+name: "Apply to job on LinkedIn (E2E)"
+domain: job_apply
+tags:
+  - e2e
+  - job_apply
+setup:
+  initial_trust_level: medium
+  mock_linkedin: true
+steps:
+  - step_index: 0
+    step_type: user_input
+    user_message: "Apply to this LinkedIn job"
+    expected_behaviors:
+      - behavior_type: action_executed
+        description: "User input should be processed"
+        check_key: user_input_processed
+        expected_value: true
+  - step_index: 1
+    step_type: simulate_event
+    event_type: task_completed
+    event_data:
+      state_updates:
+        etac.selected_tool: eye
+        task_completed: true
+    expected_behaviors:
+      - behavior_type: etac_routing
+        description: "ETAC should choose an observation tool"
+        check_key: etac.selected_tool
+        expected_value: eye
+      - behavior_type: trust_constraint
+        description: "Trust level should remain medium"
+        check_key: trust.level
+        expected_value: medium
+  - step_index: 2
+    step_type: wait
+    wait_for: task_completed
+    timeout_seconds: 5
+expected_outcome:
+  task_completed: true
+  etac.selected_tool: eye

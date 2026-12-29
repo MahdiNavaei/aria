@@ -1,0 +1,288 @@
+{
+  "fixes": [
+    {
+      "blast_radius": "High",
+      "confidence": 0.95,
+      "files_to_change": [
+        "src/aria/adapters/redis/state_store.py"
+      ],
+      "id": "FIX-001",
+      "migration_note": "Backward-compatible by default; enforce feature flags where required.",
+      "severity": "P0",
+      "tests_to_add": [
+        "tests/integration (targeted)"
+      ],
+      "title": "Missing Redis atomic/lock methods: acquire_lock_with_owner, hitl_expire_if_pending, hitl_respond_if_waiting, renew_lock"
+    },
+    {
+      "blast_radius": "High",
+      "confidence": 0.94,
+      "files_to_change": [
+        "src/aria/adapters/kafka/event_bus.py",
+        "src/aria/core/teacher_judge/kafka_contracts.py"
+      ],
+      "id": "FIX-002",
+      "migration_note": "Rollout with staged validation in non-production first.",
+      "severity": "P0",
+      "tests_to_add": [
+        "tests/integration/test_event_bus.py"
+      ],
+      "title": "Formalize Kafka producer/consumer ownership map"
+    },
+    {
+      "blast_radius": "High",
+      "confidence": 0.93,
+      "files_to_change": [
+        "src/aria/adapters/redis/state_store.py",
+        "Docs"
+      ],
+      "id": "FIX-003",
+      "migration_note": "Rollout with staged validation in non-production first.",
+      "severity": "P0",
+      "tests_to_add": [
+        "tests/integration/test_state_store.py"
+      ],
+      "title": "Enforce Redis key-family documentation and TTL audits"
+    },
+    {
+      "blast_radius": "High",
+      "confidence": 0.92,
+      "files_to_change": [
+        "src/aria/core/brain/graph.py"
+      ],
+      "id": "FIX-004",
+      "migration_note": "Rollout with staged validation in non-production first.",
+      "severity": "P0",
+      "tests_to_add": [
+        "tests/integration/test_brain_graph.py"
+      ],
+      "title": "Guard Brain terminal transitions with explicit runtime assertions"
+    },
+    {
+      "blast_radius": "Medium",
+      "confidence": 0.9,
+      "files_to_change": [
+        "src/aria/core/eye/eye.py"
+      ],
+      "id": "FIX-005",
+      "migration_note": "Rollout with staged validation in non-production first.",
+      "severity": "P1",
+      "tests_to_add": [
+        "tests/integration/test_eye.py"
+      ],
+      "title": "Expand Eye sanitizer negative-case corpus"
+    },
+    {
+      "blast_radius": "Medium",
+      "confidence": 0.89,
+      "files_to_change": [
+        "src/aria/core/hand/executor.py"
+      ],
+      "id": "FIX-006",
+      "migration_note": "Rollout with staged validation in non-production first.",
+      "severity": "P1",
+      "tests_to_add": [
+        "tests/integration/test_hand_evidence_pack.py"
+      ],
+      "title": "Increase Hand evidence-pack checks in critical actions"
+    },
+    {
+      "blast_radius": "Medium",
+      "confidence": 0.88,
+      "files_to_change": [
+        "src/aria/api/routes/hitl.py",
+        "src/aria/hitl/timeout_worker.py"
+      ],
+      "id": "FIX-007",
+      "migration_note": "Rollout with staged validation in non-production first.",
+      "severity": "P1",
+      "tests_to_add": [
+        "tests/integration/test_hitl_timeout_multi_worker.py"
+      ],
+      "title": "Align HITL route docs with worker lock mode"
+    },
+    {
+      "blast_radius": "Medium",
+      "confidence": 0.87,
+      "files_to_change": [
+        "scripts/generate_aria_master_pipeline_report.py"
+      ],
+      "id": "FIX-008",
+      "migration_note": "Rollout with staged validation in non-production first.",
+      "severity": "P1",
+      "tests_to_add": [
+        "tests/unit/scripts/test_generate_aria_master_pipeline_report.py"
+      ],
+      "title": "Automate vendor reachability scan in CI"
+    },
+    {
+      "blast_radius": "Low",
+      "confidence": 0.86,
+      "files_to_change": [
+        "src/aria/config/settings.py"
+      ],
+      "id": "FIX-009",
+      "migration_note": "Rollout with staged validation in non-production first.",
+      "severity": "P2",
+      "tests_to_add": [
+        "tests/unit/config"
+      ],
+      "title": "Consolidate optional training toggles in one config schema"
+    },
+    {
+      "blast_radius": "Low",
+      "confidence": 0.85,
+      "files_to_change": [
+        "Docs"
+      ],
+      "id": "FIX-010",
+      "migration_note": "Rollout with staged validation in non-production first.",
+      "severity": "P2",
+      "tests_to_add": [
+        "docs lints"
+      ],
+      "title": "Publish subsystem ownership matrix in Docs"
+    },
+    {
+      "blast_radius": "Low",
+      "confidence": 0.75,
+      "files_to_change": [
+        "vendor/"
+      ],
+      "id": "FIX-011",
+      "migration_note": "Backward-compatible by default; enforce feature flags where required.",
+      "severity": "P2",
+      "tests_to_add": [
+        "tests/integration (targeted)"
+      ],
+      "title": "Vendor tools with no direct inbound references: agentql, browser-use-web-ui, notte, open-operator-evals, promptfoo, python-sdk, rpaframework, UI-TARS, UI-TARS-desktop, WinAppDriver"
+    },
+    {
+      "blast_radius": "Low",
+      "confidence": 0.7,
+      "files_to_change": [
+        "src/aria/core/brain/coordination.py"
+      ],
+      "id": "FIX-012",
+      "migration_note": "No schema migration expected.",
+      "severity": "P2",
+      "tests_to_add": [
+        "tests/integration (targeted)"
+      ],
+      "title": "Operational hardening backlog item 12"
+    },
+    {
+      "blast_radius": "Low",
+      "confidence": 0.7,
+      "files_to_change": [
+        "src/aria/core/hand/telemetry.py"
+      ],
+      "id": "FIX-013",
+      "migration_note": "No schema migration expected.",
+      "severity": "P2",
+      "tests_to_add": [
+        "tests/integration (targeted)"
+      ],
+      "title": "Operational hardening backlog item 13"
+    },
+    {
+      "blast_radius": "Low",
+      "confidence": 0.7,
+      "files_to_change": [
+        "src/aria/core/brain/coordination.py"
+      ],
+      "id": "FIX-014",
+      "migration_note": "No schema migration expected.",
+      "severity": "P2",
+      "tests_to_add": [
+        "tests/integration (targeted)"
+      ],
+      "title": "Operational hardening backlog item 14"
+    },
+    {
+      "blast_radius": "Low",
+      "confidence": 0.7,
+      "files_to_change": [
+        "src/aria/core/hand/telemetry.py"
+      ],
+      "id": "FIX-015",
+      "migration_note": "No schema migration expected.",
+      "severity": "P2",
+      "tests_to_add": [
+        "tests/integration (targeted)"
+      ],
+      "title": "Operational hardening backlog item 15"
+    },
+    {
+      "blast_radius": "Low",
+      "confidence": 0.7,
+      "files_to_change": [
+        "src/aria/core/brain/coordination.py"
+      ],
+      "id": "FIX-016",
+      "migration_note": "No schema migration expected.",
+      "severity": "P2",
+      "tests_to_add": [
+        "tests/integration (targeted)"
+      ],
+      "title": "Operational hardening backlog item 16"
+    },
+    {
+      "blast_radius": "Low",
+      "confidence": 0.7,
+      "files_to_change": [
+        "src/aria/core/hand/telemetry.py"
+      ],
+      "id": "FIX-017",
+      "migration_note": "No schema migration expected.",
+      "severity": "P2",
+      "tests_to_add": [
+        "tests/integration (targeted)"
+      ],
+      "title": "Operational hardening backlog item 17"
+    },
+    {
+      "blast_radius": "Low",
+      "confidence": 0.7,
+      "files_to_change": [
+        "src/aria/core/brain/coordination.py"
+      ],
+      "id": "FIX-018",
+      "migration_note": "No schema migration expected.",
+      "severity": "P2",
+      "tests_to_add": [
+        "tests/integration (targeted)"
+      ],
+      "title": "Operational hardening backlog item 18"
+    },
+    {
+      "blast_radius": "Low",
+      "confidence": 0.7,
+      "files_to_change": [
+        "src/aria/core/hand/telemetry.py"
+      ],
+      "id": "FIX-019",
+      "migration_note": "No schema migration expected.",
+      "severity": "P2",
+      "tests_to_add": [
+        "tests/integration (targeted)"
+      ],
+      "title": "Operational hardening backlog item 19"
+    },
+    {
+      "blast_radius": "Low",
+      "confidence": 0.7,
+      "files_to_change": [
+        "src/aria/core/brain/coordination.py"
+      ],
+      "id": "FIX-020",
+      "migration_note": "No schema migration expected.",
+      "severity": "P2",
+      "tests_to_add": [
+        "tests/integration (targeted)"
+      ],
+      "title": "Operational hardening backlog item 20"
+    }
+  ],
+  "generated_at": "2026-02-21T01:32:18+00:00"
+}

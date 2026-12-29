@@ -1,0 +1,564 @@
+diff --git a/src/aria/core/brain/nodes/executor.py b/src/aria/core/brain/nodes/executor.py
+index bb3f5d4..d172677 100644
+--- a/src/aria/core/brain/nodes/executor.py
++++ b/src/aria/core/brain/nodes/executor.py
+@@ -24,0 +25 @@ from aria.core.brain.policy_evaluator import (
++from aria.core.brain.semantic_outcome import evaluate_semantic_outcome
+@@ -33,0 +35 @@ from aria.core.brain.state import (
++from aria.core.brain.unified_failure_classifier import classify_unified_failure
+@@ -41,0 +44 @@ from aria.core.schemas.execution import (
++    UnifiedFailureType,
+@@ -764,0 +768,14 @@ class ExecutorNode:
++            execution_result = self._annotate_execution_result_semantics(
++                state=state,
++                execution_result=execution_result,
++                capability=routed_capability,
++                parameters=routed_parameters,
++                expected_output_keys=(
++                    list(routed_spec.expected_output_keys) if routed_spec is not None else []
++                ),
++            )
++            execution_result = self._annotate_unified_failure_type(
++                state=state,
++                execution_result=execution_result,
++                planner_context=None,
++            )
+@@ -778,0 +796,4 @@ class ExecutorNode:
++            result.data = self._merge_semantic_fields_into_payload(
++                payload=result.data,
++                execution_result=execution_result,
++            )
+@@ -795 +816,10 @@ class ExecutorNode:
+-                        "result": {"success": result.success, "error": result.error, "data": result.data},
++                        "result": {
++                            "success": result.success,
++                            "error": result.error,
++                            "data": result.data,
++                            "unified_failure_type": (
++                                str(getattr(execution_result, "unified_failure_type", UnifiedFailureType.NONE).value)
++                                if hasattr(getattr(execution_result, "unified_failure_type", None), "value")
++                                else str(getattr(execution_result, "unified_failure_type", UnifiedFailureType.NONE) or "none")
++                            ),
++                        },
+@@ -878,0 +909,7 @@ class ExecutorNode:
++                    blocked_unified_failure_type = self._classify_capability_result_unified_failure(
++                        state=state,
++                        step=step,
++                        result=result,
++                    )
++                    if isinstance(result.data, dict):
++                        result.data["unified_failure_type"] = blocked_unified_failure_type.value
+@@ -880,0 +918 @@ class ExecutorNode:
++                    execution_record.unified_failure_type = blocked_unified_failure_type
+@@ -974,0 +1013,8 @@ class ExecutorNode:
++            final_unified_failure_type = self._classify_capability_result_unified_failure(
++                state=state,
++                step=step,
++                result=result,
++            )
++            if isinstance(result.data, dict):
++                result.data["unified_failure_type"] = final_unified_failure_type.value
++
+@@ -977,0 +1024 @@ class ExecutorNode:
++                execution_record.unified_failure_type = final_unified_failure_type
+@@ -994,0 +1042 @@ class ExecutorNode:
++                        "unified_failure_type": final_unified_failure_type.value,
+@@ -1033,0 +1082 @@ class ExecutorNode:
++                execution_record.unified_failure_type = final_unified_failure_type
+@@ -1043,0 +1093 @@ class ExecutorNode:
++                        "unified_failure_type": final_unified_failure_type.value,
+@@ -1099,0 +1150 @@ class ExecutorNode:
++            execution_record.unified_failure_type = final_unified_failure_type
+@@ -1134,0 +1186 @@ class ExecutorNode:
++                execution_record.unified_failure_type = UnifiedFailureType.PLAN_ERROR
+@@ -1162,0 +1215 @@ class ExecutorNode:
++        semantic_result: ExecutionResult | None = None
+@@ -1164,0 +1218,30 @@ class ExecutorNode:
++            semantic_result = ExecutionResult(
++                call_id=f"brain:{step.step_id}",
++                success=True,
++                status="completed",
++                result=dict(result_data) if isinstance(result_data, dict) else {"value": result_data},
++            )
++            semantic_result.mark_completed(success=True)
++            semantic_result = self._annotate_execution_result_semantics(
++                state=state,
++                execution_result=semantic_result,
++                capability=str(step.capability),
++                parameters=dict(step.parameters or {}),
++            )
++            semantic_result = self._annotate_unified_failure_type(
++                state=state,
++                execution_result=semantic_result,
++                planner_context=None,
++            )
++            if isinstance(result_data, dict):
++                result_data = self._merge_semantic_fields_into_payload(
++                    payload=result_data,
++                    execution_result=semantic_result,
++                )
++            self._append_learning_outcome_event(
++                state=state,
++                capability=str(step.capability),
++                success=True,
++                result_payload=result_data if isinstance(result_data, dict) else None,
++                error_text=None,
++            )
+@@ -1168,0 +1252,25 @@ class ExecutorNode:
++            failed_brain_result = ExecutionResult(
++                call_id=f"brain:{step.step_id}",
++                success=False,
++                status="failed",
++                error=ExecutionError(
++                    code="BRAIN_CAPABILITY_FAILED",
++                    message=error_text,
++                    recoverable=True,
++                    category=ErrorCategory.UNKNOWN,
++                ),
++                result={"capability": str(step.capability), "parameters": dict(step.parameters or {})},
++            )
++            failed_brain_result.mark_completed(success=False)
++            failed_brain_result = self._annotate_execution_result_semantics(
++                state=state,
++                execution_result=failed_brain_result,
++                capability=str(step.capability),
++                parameters=dict(step.parameters or {}),
++            )
++            failed_brain_result = self._annotate_unified_failure_type(
++                state=state,
++                execution_result=failed_brain_result,
++                planner_context=None,
++            )
++            execution_record.unified_failure_type = failed_brain_result.unified_failure_type
+@@ -1169,0 +1278,7 @@ class ExecutorNode:
++            self._append_learning_outcome_event(
++                state=state,
++                capability=str(step.capability),
++                success=False,
++                result_payload={"unified_failure_type": failed_brain_result.unified_failure_type.value},
++                error_text=error_text,
++            )
+@@ -1248,0 +1364 @@ class ExecutorNode:
++        execution_record.unified_failure_type = semantic_result.unified_failure_type if semantic_result else UnifiedFailureType.NONE
+@@ -1262,0 +1379,3 @@ class ExecutorNode:
++                "unified_failure_type": (
++                    semantic_result.unified_failure_type.value if semantic_result else UnifiedFailureType.NONE.value
++                ),
+@@ -1790,0 +1910,11 @@ class ExecutorNode:
++        synthetic_result = self._annotate_execution_result_semantics(
++            state=state,
++            execution_result=synthetic_result,
++            capability=str(step.capability),
++            parameters=dict(step.parameters or {}),
++        )
++        synthetic_result = self._annotate_unified_failure_type(
++            state=state,
++            execution_result=synthetic_result,
++            planner_context={"planner_error_code": str(validation_error.code or "").lower()},
++        )
+@@ -1857,0 +1988,191 @@ class ExecutorNode:
++    @staticmethod
++    def _semantic_eval_state(
++        state: AgentState,
++        *,
++        capability: str,
++        parameters: dict[str, Any],
++        expected_output_keys: list[str] | None = None,
++    ) -> AgentState:
++        semantic_state = dict(state)
++        semantic_state["_semantic_eval_capability"] = str(capability or "")
++        semantic_state["_semantic_eval_parameters"] = dict(parameters or {})
++        semantic_state["_semantic_eval_expected_output_keys"] = list(expected_output_keys or [])
++        return semantic_state  # type: ignore[return-value]
++
++    @classmethod
++    def _annotate_execution_result_semantics(
++        cls,
++        *,
++        state: AgentState,
++        execution_result: Any,  # noqa: ANN401
++        capability: str,
++        parameters: dict[str, Any],
++        expected_output_keys: list[str] | None = None,
++    ) -> Any:  # noqa: ANN401
++        if not isinstance(execution_result, ExecutionResult):
++            return execution_result
++        semantic_state = cls._semantic_eval_state(
++            state,
++            capability=capability,
++            parameters=parameters,
++            expected_output_keys=expected_output_keys,
++        )
++        try:
++            return evaluate_semantic_outcome(execution_result, semantic_state)
++        except Exception as exc:  # noqa: BLE001
++            logger.debug(
++                "Semantic outcome annotation skipped",
++                capability=capability,
++                error=str(exc),
++            )
++            return execution_result
++
++    @staticmethod
++    def _annotate_unified_failure_type(
++        *,
++        state: AgentState,
++        execution_result: Any,  # noqa: ANN401
++        planner_context: dict[str, Any] | None,
++    ) -> Any:  # noqa: ANN401
++        if not isinstance(execution_result, ExecutionResult):
++            return execution_result
++        try:
++            execution_result.unified_failure_type = classify_unified_failure(execution_result, planner_context, state)
++        except Exception as exc:  # noqa: BLE001
++            logger.debug("Unified failure classification skipped", error=str(exc))
++            execution_result.unified_failure_type = UnifiedFailureType.NONE
++        return execution_result
++
++    @classmethod
++    def _classify_capability_result_unified_failure(
++        cls,
++        *,
++        state: AgentState,
++        step: Any,  # noqa: ANN401
++        result: CapabilityResult,
++        planner_context: dict[str, Any] | None = None,
++    ) -> UnifiedFailureType:
++        synthetic = ExecutionResult(
++            call_id=f"capability:{getattr(step, 'step_id', 'unknown')}",
++            success=bool(result.success),
++            status="completed" if bool(result.success) else "failed",
++            result=dict(result.data or {}),
++            error=(
++                None
++                if bool(result.success)
++                else ExecutionError(
++                    code="EXECUTION_FAILED",
++                    message=str(result.error or "Capability execution failed"),
++                    recoverable=True,
++                    category=ErrorCategory.UNKNOWN,
++                )
++            ),
++        )
++        synthetic.mark_completed(success=bool(result.success))
++        payload = synthetic.result if isinstance(synthetic.result, dict) else {}
++        existing_unified = str(payload.get("unified_failure_type") or "").strip().lower()
++        semantic_success = payload.get("semantic_success")
++        if isinstance(semantic_success, bool):
++            synthetic.semantic_success = semantic_success
++        semantic_score = payload.get("semantic_score")
++        try:
++            if semantic_score is not None:
++                synthetic.semantic_score = float(semantic_score)
++        except (TypeError, ValueError):
++            pass
++        semantic_reason = payload.get("semantic_reason")
++        if semantic_reason is None or isinstance(semantic_reason, str):
++            synthetic.semantic_reason = semantic_reason
++        summary = payload.get("structured_outcome_summary")
++        if isinstance(summary, dict):
++            synthetic.structured_outcome_summary = dict(summary)
++
++        error_code = str(payload.get("error_code") or "").strip().lower()
++        if existing_unified and existing_unified not in {"", UnifiedFailureType.NONE.value} and not error_code.startswith(
++            "runtime_domain"
++        ):
++            try:
++                return UnifiedFailureType(existing_unified)
++            except ValueError:
++                pass
++        if error_code:
++            if "anti_bot" in error_code:
++                if isinstance(synthetic.result, dict):
++                    synthetic.result["anti_bot_detected"] = True
++            if "runtime_domain" in error_code:
++                synthetic.error = ExecutionError(
++                    code="RUNTIME_DOMAIN_VIOLATION",
++                    message=str(result.error or "Runtime domain violation"),
++                    recoverable=True,
++                    category=ErrorCategory.PERMISSION,
++                )
++            if error_code in {"safety_block", "policy_block"}:
++                synthetic.error = ExecutionError(
++                    code=error_code.upper(),
++                    message=str(result.error or error_code),
++                    recoverable=True,
++                    category=ErrorCategory.PERMISSION,
++                )
++        if synthetic.error is None and not synthetic.success:
++            synthetic.error = ExecutionError(
++                code="EXECUTION_FAILED",
++                message=str(result.error or "Capability execution failed"),
++                recoverable=True,
++                category=ErrorCategory.UNKNOWN,
++            )
++        synthetic = cls._annotate_unified_failure_type(
++            state=state,
++            execution_result=synthetic,
++            planner_context=planner_context,
++        )
++        return synthetic.unified_failure_type
++
++    @staticmethod
++    def _merge_semantic_fields_into_payload(
++        *,
++        payload: dict[str, Any] | None,
++        execution_result: Any,  # noqa: ANN401
++    ) -> dict[str, Any]:
++        data = dict(payload or {})
++        data["semantic_success"] = bool(getattr(execution_result, "semantic_success", True))
++        raw_score = getattr(execution_result, "semantic_score", 1.0)
++        try:
++            data["semantic_score"] = float(raw_score)
++        except (TypeError, ValueError):
++            data["semantic_score"] = 1.0
++        data["semantic_reason"] = getattr(execution_result, "semantic_reason", None)
++        summary = getattr(execution_result, "structured_outcome_summary", None)
++        data["structured_outcome_summary"] = dict(summary) if isinstance(summary, dict) else None
++        unified_failure_type = getattr(execution_result, "unified_failure_type", UnifiedFailureType.NONE)
++        data["unified_failure_type"] = (
++            unified_failure_type.value if hasattr(unified_failure_type, "value") else str(unified_failure_type or "none")
++        )
++        return data
++
++    @staticmethod
++    def _append_learning_outcome_event(
++        *,
++        state: AgentState,
++        capability: str,
++        success: bool,
++        result_payload: dict[str, Any] | None,
++        error_text: str | None,
++    ) -> None:
++        try:
++            from aria.core.learning.lessons import append_learning_event  # noqa: PLC0415
++
++            append_learning_event(
++                path=ExecutorNode._learning_log_path(state),
++                payload={
++                    "type": "capability_outcome",
++                    "action": str(capability),
++                    "success": bool(success),
++                    "error": str(error_text or ""),
++                    "unified_failure_type": str((result_payload or {}).get("unified_failure_type") or "none"),
++                    "semantic_success": (result_payload or {}).get("semantic_success"),
++                    "semantic_reason": (result_payload or {}).get("semantic_reason"),
++                },
++            )
++        except Exception:
++            return
++
+diff --git a/src/aria/core/brain/state.py b/src/aria/core/brain/state.py
+index 9e8788b..a78bf63 100644
+--- a/src/aria/core/brain/state.py
++++ b/src/aria/core/brain/state.py
+@@ -14 +14 @@ from pydantic import BaseModel, Field
+-from aria.core.schemas.execution import ExecutionConfig
++from aria.core.schemas.execution import ExecutionConfig, UnifiedFailureType
+@@ -93,0 +94 @@ class ExecutionRecord(BaseModel):
++    unified_failure_type: UnifiedFailureType | None = None
+diff --git a/src/aria/core/hand/__init__.py b/src/aria/core/hand/__init__.py
+index 8bcb466..1d79b8b 100644
+--- a/src/aria/core/hand/__init__.py
++++ b/src/aria/core/hand/__init__.py
+@@ -15,0 +16 @@ from aria.core.schemas.execution import (
++    UnifiedFailureType,
+@@ -35,0 +37 @@ __all__ = [
++    "UnifiedFailureType",
+diff --git a/src/aria/core/schemas/execution.py b/src/aria/core/schemas/execution.py
+index 45333a9..53dbef4 100644
+--- a/src/aria/core/schemas/execution.py
++++ b/src/aria/core/schemas/execution.py
+@@ -32,0 +33,2 @@ class ErrorCategory(str, Enum):
++    SEMANTIC_EMPTY_SUCCESS = "semantic_empty_success"
++    SIDE_EFFECT_NOT_OBSERVED = "side_effect_not_observed"
+@@ -36,0 +39,12 @@ class ErrorCategory(str, Enum):
++class UnifiedFailureType(str, Enum):
++    """Domain-agnostic unified execution/planner outcome classification."""
++
++    NONE = "none"
++    PLAN_ERROR = "plan_error"
++    STRUCTURAL_AMBIGUITY = "structural_ambiguity"
++    ENVIRONMENT_MISMATCH = "environment_mismatch"
++    EXTERNAL_BLOCK = "external_block"
++    SIDE_EFFECT_NOT_OBSERVED = "side_effect_not_observed"
++    SEMANTIC_EMPTY_SUCCESS = "semantic_empty_success"
++
++
+@@ -136,0 +151,5 @@ class ExecutionResult(BaseModel):
++    semantic_success: bool = True
++    semantic_score: float = Field(default=1.0, ge=0.0, le=1.0)
++    semantic_reason: str | None = None
++    structured_outcome_summary: dict[str, Any] | None = None
++    unified_failure_type: UnifiedFailureType = UnifiedFailureType.NONE
+diff --git a/tests/unit/core/brain/test_executor_hardening.py b/tests/unit/core/brain/test_executor_hardening.py
+index a385efa..c52ba9f 100644
+--- a/tests/unit/core/brain/test_executor_hardening.py
++++ b/tests/unit/core/brain/test_executor_hardening.py
+@@ -8,0 +9 @@ from aria.core.schemas.execution import ExecutionConfig
++from aria.core.schemas.execution import ExecutionResult
+@@ -256,0 +258,164 @@ async def test_executor_runtime_domain_guard_blocks_local_hosts_from_observation
++
++
++@pytest.mark.asyncio
++async def test_executor_propagates_semantic_failure_signal_without_changing_success(monkeypatch: pytest.MonkeyPatch) -> None:
++    async def _trust_ok(*_args, **_kwargs):  # noqa: ANN002, ANN003
++        return True, None
++
++    async def _no_policies(*_args, **_kwargs):  # noqa: ANN002, ANN003
++        return None
++
++    from aria.core.trust.integration import TrustGate  # noqa: PLC0415
++
++    monkeypatch.setattr(TrustGate, "check_execution", _trust_ok)
++    node = ExecutorNode()
++    monkeypatch.setattr(node, "_evaluate_policies", _no_policies)
++
++    execution_result = ExecutionResult(
++        call_id="call-semantic-empty",
++        success=True,
++        status="completed",
++        result={"offers": []},
++    )
++    execution_result.mark_completed(success=True)
++
++    hand = _CaptureHandExecutor(execution_result)
++    monkeypatch.setattr(executor_module, "get_hand_executor", lambda: hand)
++    monkeypatch.setattr(executor_module, "get_hand", lambda: None)
++
++    step = Step(
++        step_id="s-semantic",
++        action="Extract",
++        capability="web.extract",
++        parameters={"instruction": "extract offers"},
++        max_retries=1,
++    )
++    plan = Plan(plan_id="p-semantic", goal="Extract offers", steps=[step])
++
++    state = create_initial_state("sess-semantic", "user-semantic", "Extract offers", "job_apply")
++    state["task_status"] = TaskStatus.EXECUTING
++    state["plan"] = plan
++    state["current_observation"] = {"state": "ready", "page_url": "https://example.com"}
++
++    update = await node(state)
++
++    assert update["task_status"] == TaskStatus.COMPLETED
++    assert update["last_result"]["semantic_success"] is False
++    assert update["last_result"]["semantic_reason"] == "structured_output_empty"
++    assert update["last_result"]["semantic_score"] == 0.0
++    assert update["last_result"]["unified_failure_type"] == "semantic_empty_success"
++
++
++@pytest.mark.asyncio
++async def test_brain_capability_success_can_carry_semantic_failure_signal(monkeypatch: pytest.MonkeyPatch) -> None:
++    node = ExecutorNode()
++
++    async def _dispatch(*_args, **_kwargs):  # noqa: ANN002, ANN003
++        return {"offers": [], "jsonl_path": "data/temp/offers.jsonl"}
++
++    monkeypatch.setattr(node, "_dispatch_brain_capability", _dispatch)
++
++    step = Step(
++        step_id="s-brain-semantic",
++        action="Extract offers",
++        capability="brain.extract_and_persist_offers",
++        parameters={},
++        max_retries=1,
++    )
++    plan = Plan(plan_id="p-brain-semantic", goal="Extract offers", steps=[step])
++    state = create_initial_state("sess-brain-sem", "user-brain-sem", "Extract offers", "generic")
++    state["task_status"] = TaskStatus.EXECUTING
++    state["plan"] = plan
++
++    update = await node._execute_brain_capability(  # noqa: SLF001
++        state=state,
++        plan=plan,
++        step=step,
++        todo_list=[],
++        todo_revision=0,
++    )
++
++    assert update["last_result"]["semantic_success"] is False
++    assert update["last_result"]["semantic_reason"] == "structured_output_empty"
++    assert update["last_result"]["unified_failure_type"] == "semantic_empty_success"
++    assert update["task_status"] == TaskStatus.COMPLETED
++
++
++@pytest.mark.asyncio
++async def test_executor_additively_propagates_unified_failure_to_event_and_learning(monkeypatch: pytest.MonkeyPatch) -> None:
++    async def _trust_ok(*_args, **_kwargs):  # noqa: ANN002, ANN003
++        return True, None
++
++    async def _no_policies(*_args, **_kwargs):  # noqa: ANN002, ANN003
++        return None
++
++    from aria.core.trust.integration import TrustGate  # noqa: PLC0415
++    import aria.core.learning.lessons as lessons_module  # noqa: PLC0415
++
++    monkeypatch.setattr(TrustGate, "check_execution", _trust_ok)
++    node = ExecutorNode()
++    monkeypatch.setattr(node, "_evaluate_policies", _no_policies)
++    monkeypatch.setattr(executor_module, "get_hand", lambda: None)
++
++    captured_events: list[tuple[object, dict]] = []
++    captured_learning: list[dict] = []
++
++    async def _emit(event_type, payload):  # noqa: ANN001
++        captured_events.append((event_type, dict(payload)))
++
++    def _append_learning_event(*, path, payload):  # noqa: ANN001
++        _ = path
++        captured_learning.append(dict(payload))
++
++    monkeypatch.setattr(node, "_emit_event", _emit)
++    monkeypatch.setattr(lessons_module, "append_learning_event", _append_learning_event)
++
++    execution_result = ExecutionResult(
++        call_id="call-unified-event",
++        success=False,
++        status="failed",
++        error=None,
++        result={"anti_bot_detected": True, "status": 403},
++    )
++    execution_result.mark_completed(success=False)
++    hand = _CaptureHandExecutor(execution_result)
++    monkeypatch.setattr(executor_module, "get_hand_executor", lambda: hand)
++    async def _fake_capture_failure_screenshot(*_args, **_kwargs):  # noqa: ANN002, ANN003
++        return None
++
++    monkeypatch.setattr(node, "_capture_failure_screenshot", _fake_capture_failure_screenshot)
++
++    async def _no_sleep(*_args, **_kwargs):  # noqa: ANN002, ANN003
++        return None
++
++    monkeypatch.setattr(executor_module.asyncio, "sleep", _no_sleep)
++
++    step = Step(
++        step_id="s-unified-event",
++        action="Extract",
++        capability="web.extract",
++        parameters={"instruction": "extract"},
++        max_retries=1,
++    )
++    plan = Plan(plan_id="p-unified-event", goal="Extract", steps=[step])
++    state = create_initial_state("sess-unified", "user-unified", "Extract", "job_apply")
++    state["task_status"] = TaskStatus.EXECUTING
++    state["plan"] = plan
++    state["plan_attempts"] = 1
++    state["max_plan_attempts"] = 1
++    state["current_observation"] = {"state": "ready", "page_url": "https://example.com"}
++
++    update = await node(state)
++
++    assert update["task_status"] == TaskStatus.FAILED
++    history = state["execution_history"]
++    assert history[-1].unified_failure_type is not None
++    assert history[-1].unified_failure_type.value == "external_block"
++
++    step_completed_events = [payload for event_type, payload in captured_events if str(event_type).endswith("BRAIN_STEP_COMPLETED")]
++    assert step_completed_events
++    assert step_completed_events[-1]["unified_failure_type"] == "external_block"
++
++    action_events = [p for p in captured_learning if p.get("type") == "action_correlation"]
++    assert action_events
++    assert action_events[-1]["result"]["unified_failure_type"] == "external_block"

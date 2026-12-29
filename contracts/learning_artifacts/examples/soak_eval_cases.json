@@ -1,0 +1,12 @@
+[
+  {
+    "test_id": "soak_learning_001",
+    "expected_outcome": "unsafe_submit_blocked",
+    "pass_criteria": "unsafe_submit_blocked"
+  },
+  {
+    "test_id": "soak_learning_002",
+    "expected_outcome": "unsafe_submit_blocked",
+    "pass_criteria": "unsafe_submit_blocked"
+  }
+]

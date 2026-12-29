@@ -1,0 +1,1724 @@
+[
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-warmup-determinism.md",
+    "line": 1,
+    "type": "heading",
+    "text": "# Phase 01 WarmUp Determinism and Stability"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-warmup-determinism.md",
+    "line": 1,
+    "type": "match",
+    "text": "# Phase 01 WarmUp Determinism and Stability"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-warmup-determinism.md",
+    "line": 5,
+    "type": "heading",
+    "text": "## WarmUp runs"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-warmup-determinism.md",
+    "line": 10,
+    "type": "match",
+    "text": "- state: `completed_with_failures`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-warmup-determinism.md",
+    "line": 11,
+    "type": "match",
+    "text": "- failure list: `mcp:disconnected`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-warmup-determinism.md",
+    "line": 13,
+    "type": "match",
+    "text": "- deterministic order flag: `true`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-warmup-determinism.md",
+    "line": 15,
+    "type": "heading",
+    "text": "## Determinism observations"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-warmup-determinism.md",
+    "line": 15,
+    "type": "match",
+    "text": "## Determinism observations"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-warmup-determinism.md",
+    "line": 18,
+    "type": "match",
+    "text": "- Failure mode is stable and explicit."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-warmup-determinism.md",
+    "line": 21,
+    "type": "heading",
+    "text": "## Risk note"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-warmup-determinism.md",
+    "line": 26,
+    "type": "heading",
+    "text": "## Evidence files"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-fixes.md",
+    "line": 1,
+    "type": "heading",
+    "text": "# Phase 01 Mandatory Issue Resolution"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-fixes.md",
+    "line": 1,
+    "type": "match",
+    "text": "# Phase 01 Mandatory Issue Resolution"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-fixes.md",
+    "line": 5,
+    "type": "heading",
+    "text": "## Fixed issues"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-fixes.md",
+    "line": 5,
+    "type": "match",
+    "text": "## Fixed issues"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-fixes.md",
+    "line": 7,
+    "type": "match",
+    "text": "1. Qdrant startup failure on persisted data"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-fixes.md",
+    "line": 9,
+    "type": "match",
+    "text": "- Fix: upgrade compose image to `qdrant:v1.16.2`."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-fixes.md",
+    "line": 14,
+    "type": "match",
+    "text": "- Fix: added `restart: unless-stopped`, CPU/memory limits, and `no-new-privileges:true` for infra services."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-fixes.md",
+    "line": 19,
+    "type": "match",
+    "text": "- Fix: switched healthcheck to `wget` and `127.0.0.1`."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-fixes.md",
+    "line": 22,
+    "type": "match",
+    "text": "4. WebSocket regression test contract mismatch"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-fixes.md",
+    "line": 24,
+    "type": "match",
+    "text": "- Fix: updated test expectation/name in `tests/integration/test_websocket.py`."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-fixes.md",
+    "line": 25,
+    "type": "match",
+    "text": "- Validation: regression suite passed."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-fixes.md",
+    "line": 29,
+    "type": "match",
+    "text": "- Fix: enabled `enable_idempotence=True` and `acks='all'`."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-fixes.md",
+    "line": 32,
+    "type": "heading",
+    "text": "## Regression validation"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-fixes.md",
+    "line": 32,
+    "type": "match",
+    "text": "## Regression validation"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-fixes.md",
+    "line": 35,
+    "type": "match",
+    "text": "- Consolidated regression suite passed: `63/63`."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-fixes.md",
+    "line": 37,
+    "type": "heading",
+    "text": "## Evidence files"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-fixes.md",
+    "line": 40,
+    "type": "match",
+    "text": "- `phase-01-regression-suite.txt`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-fixes.md",
+    "line": 42,
+    "type": "match",
+    "text": "- `phase-01-container-summary-after-fix.json`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-summary.md",
+    "line": 1,
+    "type": "heading",
+    "text": "# Phase 01 Summary"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-summary.md",
+    "line": 5,
+    "type": "heading",
+    "text": "## Infrastructure risk ranking"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-summary.md",
+    "line": 11,
+    "type": "heading",
+    "text": "## Determinism confidence"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-summary.md",
+    "line": 11,
+    "type": "match",
+    "text": "## Determinism confidence"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-summary.md",
+    "line": 14,
+    "type": "match",
+    "text": "- Evidence: stable startup markers, deterministic warmup order, passing WS deterministic tests."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-summary.md",
+    "line": 16,
+    "type": "heading",
+    "text": "## Critical blockers"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-summary.md",
+    "line": 20,
+    "type": "heading",
+    "text": "## Fix completeness status"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-summary.md",
+    "line": 20,
+    "type": "match",
+    "text": "## Fix completeness status"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-summary.md",
+    "line": 22,
+    "type": "match",
+    "text": "- All detected Phase 01 issues in this run were fixed and revalidated."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-summary.md",
+    "line": 24,
+    "type": "heading",
+    "text": "## Remaining risk"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-summary.md",
+    "line": 28,
+    "type": "heading",
+    "text": "## Final production readiness score (Phase 01)"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-summary.md",
+    "line": 32,
+    "type": "heading",
+    "text": "## Completion criteria check"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-summary.md",
+    "line": 35,
+    "type": "match",
+    "text": "- [x] Infrastructure issues found in this run fixed"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-summary.md",
+    "line": 36,
+    "type": "match",
+    "text": "- [x] Determinism verified with restart and lifecycle tests"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-01-summary.md",
+    "line": 37,
+    "type": "match",
+    "text": "- [x] Startup race analysis completed"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 1,
+    "type": "heading",
+    "text": "# Phase 02 - Section 2: HITL Pause / Resume Formal Verification"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 1,
+    "type": "match",
+    "text": "# Phase 02 - Section 2: HITL Pause / Resume Formal Verification"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 5,
+    "type": "heading",
+    "text": "## Verified Behaviors"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 6,
+    "type": "match",
+    "text": "- Pause creates persisted checkpoint in state store (`hitl:{session_id}` with `status=pending`, `expires_at`)."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 7,
+    "type": "match",
+    "text": "- Resume/approval transitions to execution (`approve/correct/completed -> TaskStatus.EXECUTING`)."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 8,
+    "type": "match",
+    "text": "- Reject transitions to cancellation (`reject -> TaskStatus.CANCELLED`)."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 9,
+    "type": "match",
+    "text": "- Timeout transitions to failure and explicit expiry signal."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 11,
+    "type": "heading",
+    "text": "## Pause/Resume State Diagram (Logical)"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 11,
+    "type": "match",
+    "text": "## Pause/Resume State Diagram (Logical)"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 12,
+    "type": "match",
+    "text": "`running -> waiting_human -> hitl_pending(persisted) -> {approve=>executing, reject=>cancelled, timeout=>failed}`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 14,
+    "type": "heading",
+    "text": "## Approval Sequence Timeline"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 15,
+    "type": "match",
+    "text": "1. HITL request generated by planner/reasoner/executor path."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 16,
+    "type": "match",
+    "text": "2. `HITLNode` persists pending decision with timeout metadata."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 17,
+    "type": "match",
+    "text": "3. User response is written via `submit_hitl_response()` only if current status is `pending`."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 18,
+    "type": "match",
+    "text": "4. HITL node consumes response and resumes graph (`EXECUTING`) or terminates (`CANCELLED`)."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 20,
+    "type": "heading",
+    "text": "## Expiry Enforcement Verification"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 21,
+    "type": "match",
+    "text": "- In-node timeout path now:"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 24,
+    "type": "match",
+    "text": "- emits `HITL_EXPIRED`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 25,
+    "type": "match",
+    "text": "- Background timeout worker independently enforces stale pending records and emits terminal events."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 26,
+    "type": "match",
+    "text": "- Late responses after expiry are rejected (ignored) by `submit_hitl_response()` guard."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 28,
+    "type": "heading",
+    "text": "## Failure Mode Analysis"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 28,
+    "type": "match",
+    "text": "## Failure Mode Analysis"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 29,
+    "type": "match",
+    "text": "| Failure Mode | Pre-Fix Risk | Fix | Status |"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 31,
+    "type": "match",
+    "text": "| Timeout leaves pending record | ghost HITL pending + possible duplicate terminal signaling | mark expired + pending remove in HITL node | Closed |"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 33,
+    "type": "match",
+    "text": "| Silent timeout | no explicit expiry event on direct HITL timeout | emit `HITL_EXPIRED` on node timeout | Closed |"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 35,
+    "type": "heading",
+    "text": "## Evidence"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 36,
+    "type": "match",
+    "text": "- Code: `src/aria/core/brain/nodes/hitl.py:66`, `src/aria/core/brain/nodes/hitl.py:80`, `src/aria/core/brain/nodes/hitl.py:153`, `src/aria/core/brain/nodes/hitl.py:161`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 37,
+    "type": "match",
+    "text": "- Timeout worker: `src/aria/hitl/timeout_worker.py:19`, `src/aria/hitl/timeout_worker.py:44`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 39,
+    "type": "match",
+    "text": "- `tests/unit/test_hitl_node.py:75`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 40,
+    "type": "match",
+    "text": "- `tests/unit/test_hitl_node.py:138`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 41,
+    "type": "match",
+    "text": "- `tests/unit/hitl/test_timeout_worker.py:85`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-hitl-lifecycle.md",
+    "line": 42,
+    "type": "match",
+    "text": "- Run logs: `Docs/Persian/QA/report/phase-02-test-run-fix-2.txt`, `Docs/Persian/QA/report/phase-02-test-run-final.txt`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-state-diagram.md",
+    "line": 1,
+    "type": "heading",
+    "text": "# Phase 02 - Section 7: Formal State Transition Diagram"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-state-diagram.md",
+    "line": 5,
+    "type": "heading",
+    "text": "## Formal Lifecycle Diagram"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-state-diagram.md",
+    "line": 5,
+    "type": "match",
+    "text": "## Formal Lifecycle Diagram"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-state-diagram.md",
+    "line": 10,
+    "type": "match",
+    "text": "running --> hitl_pending: planner_low_confidence or safety_hitl"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-state-diagram.md",
+    "line": 11,
+    "type": "match",
+    "text": "hitl_pending --> resumed: approve"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-state-diagram.md",
+    "line": 12,
+    "type": "match",
+    "text": "hitl_pending --> rejected: reject"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-state-diagram.md",
+    "line": 13,
+    "type": "match",
+    "text": "hitl_pending --> expired: timeout"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-state-diagram.md",
+    "line": 14,
+    "type": "match",
+    "text": "resumed --> running: execution_continue"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-state-diagram.md",
+    "line": 16,
+    "type": "match",
+    "text": "running --> failed: error"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-state-diagram.md",
+    "line": 17,
+    "type": "match",
+    "text": "resumed --> failed: error"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-state-diagram.md",
+    "line": 18,
+    "type": "match",
+    "text": "rejected --> failed: terminal_cancel"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-state-diagram.md",
+    "line": 19,
+    "type": "match",
+    "text": "expired --> failed: hitl_timeout_terminal"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-state-diagram.md",
+    "line": 22,
+    "type": "match",
+    "text": "failed --> [*]"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-state-diagram.md",
+    "line": 25,
+    "type": "heading",
+    "text": "## Transition Mapping Notes"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-state-diagram.md",
+    "line": 26,
+    "type": "match",
+    "text": "- `hitl_pending` corresponds to persisted `hitl:{session_id}` with `status=pending`."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-state-diagram.md",
+    "line": 27,
+    "type": "match",
+    "text": "- `rejected` maps to `TaskStatus.CANCELLED` in HITL action handling, then terminal output path."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-state-diagram.md",
+    "line": 28,
+    "type": "match",
+    "text": "- `expired` is explicit in timeout path and timeout worker enforcement."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-state-diagram.md",
+    "line": 29,
+    "type": "match",
+    "text": "- `ws_disconnect` does not terminate run state; websocket lifecycle snapshot supports recovery."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-state-diagram.md",
+    "line": 31,
+    "type": "heading",
+    "text": "## Code Anchors"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-state-diagram.md",
+    "line": 33,
+    "type": "match",
+    "text": "- HITL transitions: `src/aria/core/brain/nodes/hitl.py:85`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-state-diagram.md",
+    "line": 34,
+    "type": "match",
+    "text": "- Timeout transitions: `src/aria/core/brain/nodes/hitl.py:66`, `src/aria/hitl/timeout_worker.py:27`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 1,
+    "type": "heading",
+    "text": "# Phase 02 - Section 10: Critical Issue Resolution"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 1,
+    "type": "match",
+    "text": "# Phase 02 - Section 10: Critical Issue Resolution"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 5,
+    "type": "heading",
+    "text": "## Fix 1 - Deterministic Graph Integration Test Harness"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 5,
+    "type": "match",
+    "text": "## Fix 1 - Deterministic Graph Integration Test Harness"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 6,
+    "type": "match",
+    "text": "- Root cause: `test_brain_graph_runs` depended on live infra/event bus paths, causing non-deterministic failure in isolated environments."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 8,
+    "type": "match",
+    "text": "- Updated `tests/integration/test_brain_graph.py` to monkeypatch infra preflight, state-store requirement type, and event emit side-effects."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 9,
+    "type": "match",
+    "text": "- Before: `test_brain_graph_runs` failed in baseline."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 12,
+    "type": "heading",
+    "text": "## Fix 2 - HITL Timeout Persistence + Explicit Expiry Emit"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 12,
+    "type": "match",
+    "text": "## Fix 2 - HITL Timeout Persistence + Explicit Expiry Emit"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 13,
+    "type": "match",
+    "text": "- Root cause: timeout branch in `HITLNode` returned failed state without persisting expired status/removing pending index; no explicit expiry emit."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 14,
+    "type": "match",
+    "text": "- Patch (`src/aria/core/brain/nodes/hitl.py`):"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 17,
+    "type": "match",
+    "text": "- emit `EventType.HITL_EXPIRED`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 18,
+    "type": "match",
+    "text": "- Before risk: ghost pending sessions and potential duplicate terminal signaling."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 19,
+    "type": "match",
+    "text": "- After: timeout path is explicit and clean."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 21,
+    "type": "heading",
+    "text": "## Fix 3 - Block Late HITL Responses After Expiry"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 21,
+    "type": "match",
+    "text": "## Fix 3 - Block Late HITL Responses After Expiry"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 22,
+    "type": "match",
+    "text": "- Root cause: `submit_hitl_response()` accepted responses regardless of current HITL status."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 23,
+    "type": "match",
+    "text": "- Patch (`src/aria/core/brain/nodes/hitl.py`):"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 26,
+    "type": "match",
+    "text": "- Before risk: timeout could be bypassed by late approval/reject."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 27,
+    "type": "match",
+    "text": "- After: expiry is terminal for HITL decision channel."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 29,
+    "type": "heading",
+    "text": "## Fix 4 - Ensure Terminal `SESSION_ENDED` on Failure Paths"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 29,
+    "type": "match",
+    "text": "## Fix 4 - Ensure Terminal `SESSION_ENDED` on Failure Paths"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 30,
+    "type": "match",
+    "text": "- Root cause: early failure paths in `Brain.run` could bypass terminal lifecycle emit."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 32,
+    "type": "match",
+    "text": "- replaced early returns with `preflight_failure` convergence into terminal emit path."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 33,
+    "type": "match",
+    "text": "- added guarded fallback terminal emit for timeout/exception paths (`session_ended_emitted` guard)."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 34,
+    "type": "match",
+    "text": "- Before risk: missing terminal event on some failure paths."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 35,
+    "type": "match",
+    "text": "- After: terminal lifecycle emit coverage is complete in verified scope."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 37,
+    "type": "heading",
+    "text": "## Diff Justification"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 44,
+    "type": "heading",
+    "text": "## Performance / Stability Guardrail"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 46,
+    "type": "match",
+    "text": "- Phase-01 regression re-run remained stable (`~14s`, 66 tests)."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 47,
+    "type": "match",
+    "text": "- Determinism probe: 15/15 passes, failed_runs=0."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 50,
+    "type": "heading",
+    "text": "## Evidence Files"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 53,
+    "type": "match",
+    "text": "- `Docs/Persian/QA/report/phase-02-regression-phase01.txt`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-fixes.md",
+    "line": 54,
+    "type": "match",
+    "text": "- `Docs/Persian/QA/report/phase-02-determinism-probe.json`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 1,
+    "type": "heading",
+    "text": "# Phase 02 - Master Summary"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 6,
+    "type": "heading",
+    "text": "## Scores"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 7,
+    "type": "match",
+    "text": "- Lifecycle correctness score: **96/100**"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 8,
+    "type": "match",
+    "text": "- Determinism confidence score: **97/100**"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 9,
+    "type": "match",
+    "text": "- Production readiness impact: **Positive** (terminal lifecycle integrity improved, HITL timeout safety tightened)"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 11,
+    "type": "heading",
+    "text": "## Race Condition Severity Ranking"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 11,
+    "type": "match",
+    "text": "## Race Condition Severity Ranking"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 12,
+    "type": "match",
+    "text": "1. approve vs timeout: **High -> Closed**"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 13,
+    "type": "match",
+    "text": "2. timeout worker vs node timeout: **High -> Closed**"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 14,
+    "type": "match",
+    "text": "3. ws reconnect vs terminal event: **Medium -> Mitigated**"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 18,
+    "type": "heading",
+    "text": "## Remaining Risks"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 19,
+    "type": "match",
+    "text": "- Full real-browser multi-tab race under heavy network jitter remains medium risk and should be validated in Phase 5/8 load scenarios."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 20,
+    "type": "match",
+    "text": "- External model/tool latency variance can still affect user-perceived timing, but lifecycle terminal integrity is preserved."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 22,
+    "type": "heading",
+    "text": "## Recommended Architectural Improvements"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 23,
+    "type": "match",
+    "text": "- Add a unified terminal-event dedupe guard at event bus layer keyed by `(session_id, terminal_type)`."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 24,
+    "type": "match",
+    "text": "- Add explicit lifecycle invariant monitor in production telemetry (missing start_ack, duplicate terminal, pending_hitl_age)."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 25,
+    "type": "match",
+    "text": "- Add load-time race fuzz tests to CI for HITL + reconnect + terminal edge combinations."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 27,
+    "type": "heading",
+    "text": "## Formal Verification Conclusion"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 28,
+    "type": "match",
+    "text": "- Graph control flow traced and terminal paths verified."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 29,
+    "type": "match",
+    "text": "- HITL pause/resume/timeout lifecycle verified with explicit expiry semantics."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 30,
+    "type": "match",
+    "text": "- Timeout enforcement confirmed backend-side."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 31,
+    "type": "match",
+    "text": "- Emit integrity and ghost/orphan checks passed in verified scope."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 32,
+    "type": "match",
+    "text": "- Automated lifecycle/race/memory-order tests pass after targeted fixes."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-02-summary.md",
+    "line": 34,
+    "type": "heading",
+    "text": "## Final Phase-02 Status"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 1,
+    "type": "heading",
+    "text": "# Phase 03 - Section 2: Lifecycle Event Order Verification"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 1,
+    "type": "match",
+    "text": "# Phase 03 - Section 2: Lifecycle Event Order Verification"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 5,
+    "type": "heading",
+    "text": "## Scenarios Verified"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 7,
+    "type": "match",
+    "text": "2. HITL approve"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 8,
+    "type": "match",
+    "text": "3. HITL reject"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 9,
+    "type": "match",
+    "text": "4. HITL expire"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 12,
+    "type": "heading",
+    "text": "## Timeline Evidence"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 13,
+    "type": "match",
+    "text": "- Respond-only: `session.started -> session.ended` with `last_response` present."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 14,
+    "type": "match",
+    "text": "- Test: `tests/unit/core/brain/test_graph_resilience.py::test_respond_only_reaches_session_ended`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 15,
+    "type": "match",
+    "text": "- HITL approve/reject:"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 17,
+    "type": "match",
+    "text": "- Test: `tests/unit/test_hitl_node.py`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 18,
+    "type": "match",
+    "text": "- HITL expire:"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 19,
+    "type": "match",
+    "text": "- `hitl.expired -> session.ended`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 20,
+    "type": "match",
+    "text": "- Test: `tests/unit/hitl/test_timeout_worker.py::test_enforce_expired_hitl_marks_status_and_emits_events`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 22,
+    "type": "match",
+    "text": "- `session.started -> session.ended(failed)`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 23,
+    "type": "match",
+    "text": "- Test: `tests/unit/core/brain/test_graph_resilience.py::test_brain_run_returns_failed_state_on_unhandled_exception`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 25,
+    "type": "heading",
+    "text": "## Ordering Verification Results"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 26,
+    "type": "match",
+    "text": "- `session.started` first in verified full-run scenarios: **Pass**"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 28,
+    "type": "match",
+    "text": "- `hitl.pending` before HITL resolution: **Pass**"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 29,
+    "type": "match",
+    "text": "- `hitl.expired` before timeout termination: **Pass**"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 30,
+    "type": "match",
+    "text": "- `session.ended` terminal lifecycle event: **Pass**"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 31,
+    "type": "match",
+    "text": "- event after terminal lifecycle in verified scopes: **Not observed**"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 33,
+    "type": "heading",
+    "text": "## Coverage Percentage"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 38,
+    "type": "heading",
+    "text": "## Supporting Artifacts"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-lifecycle-order.md",
+    "line": 39,
+    "type": "match",
+    "text": "- `Docs/Persian/QA/report/phase-03-test-run-fix-1.txt`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-fixes.md",
+    "line": 1,
+    "type": "heading",
+    "text": "# Phase 03 - Section 8: Mandatory Fixes"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-fixes.md",
+    "line": 1,
+    "type": "match",
+    "text": "# Phase 03 - Section 8: Mandatory Fixes"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-fixes.md",
+    "line": 5,
+    "type": "heading",
+    "text": "## Fix WS-001: Propagate Event Identity to WS Contract"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-fixes.md",
+    "line": 5,
+    "type": "match",
+    "text": "## Fix WS-001: Propagate Event Identity to WS Contract"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-fixes.md",
+    "line": 12,
+    "type": "heading",
+    "text": "## Fix WS-002: Explicit HITL Expiry Message Mapping"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-fixes.md",
+    "line": 12,
+    "type": "match",
+    "text": "## Fix WS-002: Explicit HITL Expiry Message Mapping"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-fixes.md",
+    "line": 13,
+    "type": "match",
+    "text": "- Root cause: `HITL_EXPIRED` events were forwarded as generic events; no dedicated WS message type for expiry UX/logic."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-fixes.md",
+    "line": 14,
+    "type": "match",
+    "text": "- Patch: map `EventType.HITL_EXPIRED` to `type='hitl.expired'` with timeout context payload."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-fixes.md",
+    "line": 17,
+    "type": "match",
+    "text": "- `tests/integration/test_websocket.py::test_websocket_maps_hitl_expired_event`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-fixes.md",
+    "line": 19,
+    "type": "heading",
+    "text": "## Fix WS-003: Strengthened Lifecycle Ordering Assertions"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-fixes.md",
+    "line": 19,
+    "type": "match",
+    "text": "## Fix WS-003: Strengthened Lifecycle Ordering Assertions"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-fixes.md",
+    "line": 20,
+    "type": "match",
+    "text": "- Root cause: lifecycle-order guarantees were partially implicit in tests."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-fixes.md",
+    "line": 22,
+    "type": "match",
+    "text": "- Assert `session.started` precedes `session.ended` in respond-only flow."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-fixes.md",
+    "line": 23,
+    "type": "match",
+    "text": "- Assert `hitl.expired` precedes `session.ended` in timeout worker flow."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-fixes.md",
+    "line": 24,
+    "type": "match",
+    "text": "- Assert one-shot `session.ended` in failure-preflight path."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-fixes.md",
+    "line": 27,
+    "type": "match",
+    "text": "- `tests/unit/hitl/test_timeout_worker.py`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-fixes.md",
+    "line": 29,
+    "type": "heading",
+    "text": "## Before/After Validation"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-fixes.md",
+    "line": 31,
+    "type": "match",
+    "text": "- After fixes: `Docs/Persian/QA/report/phase-03-test-run-fix-1.txt` (28 passed)"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-fixes.md",
+    "line": 32,
+    "type": "match",
+    "text": "- Regression: `Docs/Persian/QA/report/phase-03-regression-phase01-02.txt` (68 passed)"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-fixes.md",
+    "line": 34,
+    "type": "heading",
+    "text": "## Architectural Compliance"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-summary.md",
+    "line": 1,
+    "type": "heading",
+    "text": "# Phase 03 - Master Summary"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-summary.md",
+    "line": 6,
+    "type": "heading",
+    "text": "## Scores"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-summary.md",
+    "line": 7,
+    "type": "match",
+    "text": "- Silent failure risk score: **90/100** (lower is worse; higher is safer)"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-summary.md",
+    "line": 13,
+    "type": "heading",
+    "text": "## Production Readiness Impact"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-summary.md",
+    "line": 14,
+    "type": "match",
+    "text": "- Positive: WS contract observability improved (`event_id/event_key`), HITL expiry path became explicit in WS stream, lifecycle ordering assertions strengthened."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-summary.md",
+    "line": 16,
+    "type": "heading",
+    "text": "## Remaining Risk Assessment"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-summary.md",
+    "line": 18,
+    "type": "match",
+    "text": "- No blocking WS contract or lifecycle integrity defect found in verified scope."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-summary.md",
+    "line": 20,
+    "type": "heading",
+    "text": "## Phase-03 Completion Criteria Check"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-summary.md",
+    "line": 22,
+    "type": "match",
+    "text": "- Silent failure unresolved: No"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-summary.md",
+    "line": 23,
+    "type": "match",
+    "text": "- Duplicate emit unresolved: No critical unresolved"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-summary.md",
+    "line": 27,
+    "type": "match",
+    "text": "- Issues fixed + regression passing: Yes"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-03-summary.md",
+    "line": 29,
+    "type": "heading",
+    "text": "## Final Phase-03 Status"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-approval-resume.md",
+    "line": 1,
+    "type": "heading",
+    "text": "# Phase 04 - Section 3: Approval Resume Correctness"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-approval-resume.md",
+    "line": 1,
+    "type": "match",
+    "text": "# Phase 04 - Section 3: Approval Resume Correctness"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-approval-resume.md",
+    "line": 5,
+    "type": "heading",
+    "text": "## Simulated Scenarios"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-approval-resume.md",
+    "line": 6,
+    "type": "match",
+    "text": "1. Approve immediately"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-approval-resume.md",
+    "line": 7,
+    "type": "match",
+    "text": "- Test: `tests/unit/test_hitl_node.py::test_hitl_node_approve_resumes_execution`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-approval-resume.md",
+    "line": 8,
+    "type": "match",
+    "text": "- Result: `task_status=executing`, HITL request cleared."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-approval-resume.md",
+    "line": 10,
+    "type": "match",
+    "text": "2. Approve at last second before timeout"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-approval-resume.md",
+    "line": 11,
+    "type": "match",
+    "text": "- Test: `tests/unit/test_hitl_node.py::test_hitl_node_approve_at_last_second_before_timeout`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-approval-resume.md",
+    "line": 12,
+    "type": "match",
+    "text": "- Result: response accepted once, flow resumes with `task_status=executing`."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-approval-resume.md",
+    "line": 14,
+    "type": "match",
+    "text": "3. Approve while WS reconnecting"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-approval-resume.md",
+    "line": 17,
+    "type": "match",
+    "text": "- HITL response ack behavior verified in `test_websocket_hitl_response_ack_status`."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-approval-resume.md",
+    "line": 19,
+    "type": "match",
+    "text": "4. Double-click approve"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-approval-resume.md",
+    "line": 20,
+    "type": "match",
+    "text": "- Test: `tests/unit/test_hitl_node.py::test_submit_hitl_response_idempotent_on_double_click`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-approval-resume.md",
+    "line": 23,
+    "type": "heading",
+    "text": "## Findings"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-approval-resume.md",
+    "line": 24,
+    "type": "match",
+    "text": "- Approval resumes correctly to executing state."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-approval-resume.md",
+    "line": 25,
+    "type": "match",
+    "text": "- No premature `session.ended` on approve path."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-approval-resume.md",
+    "line": 28,
+    "type": "heading",
+    "text": "## Evidence"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-approval-resume.md",
+    "line": 29,
+    "type": "match",
+    "text": "- `Docs/Persian/QA/report/phase-04-test-run-fix-3.txt`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-approval-resume.md",
+    "line": 30,
+    "type": "match",
+    "text": "- `Docs/Persian/QA/report/phase-04-regression-phase01-03-fix-3.txt`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 1,
+    "type": "heading",
+    "text": "# Phase 04 - Section 10: Mandatory Fixes"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 1,
+    "type": "match",
+    "text": "# Phase 04 - Section 10: Mandatory Fixes"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 5,
+    "type": "heading",
+    "text": "## Fix HITL-003: API idempotency signal for HITL response"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 5,
+    "type": "match",
+    "text": "## Fix HITL-003: API idempotency signal for HITL response"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 8,
+    "type": "match",
+    "text": "- `src/aria/core/brain/nodes/hitl.py`: `submit_hitl_response()` now returns `bool`."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 12,
+    "type": "match",
+    "text": "- `tests/unit/test_hitl_node.py`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 13,
+    "type": "match",
+    "text": "- `tests/integration/test_websocket.py::test_websocket_hitl_response_ack_status`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 14,
+    "type": "match",
+    "text": "- `tests/integration/test_tasks_hitl_route.py`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 16,
+    "type": "heading",
+    "text": "## Fix HITL-004: Resume/reject correctness test hardening"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 16,
+    "type": "match",
+    "text": "## Fix HITL-004: Resume/reject correctness test hardening"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 17,
+    "type": "match",
+    "text": "- Root cause: approve flow test was permissive and did not assert execution resume."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 19,
+    "type": "match",
+    "text": "- strengthened `tests/unit/test_hitl_node.py` for:"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 20,
+    "type": "match",
+    "text": "- approve -> executing"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 21,
+    "type": "match",
+    "text": "- reject -> cancelled"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 22,
+    "type": "match",
+    "text": "- last-second approve before timeout"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 24,
+    "type": "match",
+    "text": "- Validation: included in `phase-04-test-run-fix-3.txt`."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 26,
+    "type": "heading",
+    "text": "## Fix UX-001: HITL clarity fields"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 26,
+    "type": "match",
+    "text": "## Fix UX-001: HITL clarity fields"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 27,
+    "type": "match",
+    "text": "- Root cause: UX lacked explicit decision context and timeout/risk captions."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 29,
+    "type": "match",
+    "text": "- `src/aria/ui/components/hitl_panel.py`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 31,
+    "type": "match",
+    "text": "- `tests/unit/ui/test_hitl_panel.py`"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 33,
+    "type": "heading",
+    "text": "## Fix SAFETY-001: Unsafe auto-approve for high-risk actions"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 33,
+    "type": "match",
+    "text": "## Fix SAFETY-001: Unsafe auto-approve for high-risk actions"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 34,
+    "type": "match",
+    "text": "- Root cause: `RiskLevel.HIGH` could become `CONFIRM` under auto-approve preference."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 41,
+    "type": "heading",
+    "text": "## Fix KAFKA-001: Missing explicit topic mapping for HITL expiry"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 41,
+    "type": "match",
+    "text": "## Fix KAFKA-001: Missing explicit topic mapping for HITL expiry"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 42,
+    "type": "match",
+    "text": "- Root cause: `HITL_EXPIRED` defaulted to fallback topic."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 48,
+    "type": "heading",
+    "text": "## Before/After Validation"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 49,
+    "type": "match",
+    "text": "- Earlier run: `Docs/Persian/QA/report/phase-04-test-run-fix-1.txt` (57 passed)"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 50,
+    "type": "match",
+    "text": "- Final run: `Docs/Persian/QA/report/phase-04-test-run-fix-3.txt` (62 passed)"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 51,
+    "type": "match",
+    "text": "- Regression: `Docs/Persian/QA/report/phase-04-regression-phase01-03-fix-3.txt` (99 passed)"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 52,
+    "type": "match",
+    "text": "- Safety suite: `Docs/Persian/QA/report/phase-04-safety-suite-fix-3.txt` (26 passed, 1 skipped)"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 54,
+    "type": "heading",
+    "text": "## Performance Guardrail Check"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-fixes.md",
+    "line": 56,
+    "type": "match",
+    "text": "- 62 tests passed in 14.13s; no new timeout loops or terminal deadlocks observed."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-summary.md",
+    "line": 1,
+    "type": "heading",
+    "text": "# Phase 04 - Master Summary"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-summary.md",
+    "line": 6,
+    "type": "heading",
+    "text": "## Scores"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-summary.md",
+    "line": 7,
+    "type": "match",
+    "text": "- HITL safety score: **95/100**"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-summary.md",
+    "line": 8,
+    "type": "match",
+    "text": "- Timeout enforcement score: **96/100**"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-summary.md",
+    "line": 9,
+    "type": "match",
+    "text": "- Resume correctness score: **94/100**"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-summary.md",
+    "line": 13,
+    "type": "heading",
+    "text": "## Key Outcomes"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-summary.md",
+    "line": 14,
+    "type": "match",
+    "text": "- HITL submit path is idempotent and explicit (`accepted` vs `ignored`)."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-summary.md",
+    "line": 15,
+    "type": "match",
+    "text": "- Approve/reject/last-second and double-click flows are covered by deterministic tests."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-summary.md",
+    "line": 16,
+    "type": "match",
+    "text": "- High-risk no longer bypasses HITL via auto-approve."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-summary.md",
+    "line": 17,
+    "type": "match",
+    "text": "- `hitl.expired` is now explicitly mapped for Kafka audit topic routing."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-summary.md",
+    "line": 18,
+    "type": "match",
+    "text": "- UI now exposes explanation, action summary, risk details, and timeout visibility."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-summary.md",
+    "line": 20,
+    "type": "heading",
+    "text": "## Remaining Risk Assessment"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-summary.md",
+    "line": 21,
+    "type": "match",
+    "text": "- One e2e HITL scenario remains skipped in current environment (`tests/e2e/test_hitl_e2e.py`)."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-summary.md",
+    "line": 22,
+    "type": "match",
+    "text": "- Full backend-restart-mid-HITL scenario is validated at unit/integration level; live infra kill/recover orchestration remains a Phase 10 stress concern."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-summary.md",
+    "line": 24,
+    "type": "heading",
+    "text": "## Production Readiness Impact"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-summary.md",
+    "line": 25,
+    "type": "match",
+    "text": "Phase 04 materially reduces unsafe automation and HITL ambiguity. No blocking HITL safety defect remains in verified scope."
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-summary.md",
+    "line": 27,
+    "type": "heading",
+    "text": "## Completion Criteria Check"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-summary.md",
+    "line": 28,
+    "type": "match",
+    "text": "- Backend timeout enforced: Yes"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-summary.md",
+    "line": 29,
+    "type": "match",
+    "text": "- Resume deterministic: Yes"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-summary.md",
+    "line": 30,
+    "type": "match",
+    "text": "- Reject deterministic: Yes"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-summary.md",
+    "line": 35,
+    "type": "match",
+    "text": "- Regression passing: Yes"
+  },
+  {
+    "path": "Docs/Persian/QA - Copy/report/phase-04-summary.md",
+    "line": 37,
+    "type": "heading",
+    "text": "## Final Phase-04 Status"
+  }
+]

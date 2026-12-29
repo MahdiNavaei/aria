@@ -1,0 +1,50 @@
+llm_optimization:
+  tiers:
+    tiny:
+      models:
+        - aria-brain
+      max_context: 2048
+      quantization: int4
+    small:
+      models:
+        - aria-persian-chat
+      max_context: 4096
+      quantization: int8
+    medium:
+      models:
+        - aria-brain
+      max_context: 8192
+      quantization: int4
+    large:
+      models:
+        - aria-brain-persian
+      max_context: 8192
+      enabled: false
+
+  routing:
+    default_tier: medium
+    enable_speculative: false
+    enable_cache: true
+    task_types:
+      classification: tiny
+      extraction: small
+      planning: medium
+      coding: medium
+
+  speculative:
+    enabled: false
+    draft_model: aria-brain
+    speculation_length: 4
+    acceptance_threshold: 0.85
+
+  cache:
+    enabled: true
+    max_entries: 200
+    ttl_minutes: 30
+    cache_system_prompts: true
+
+  resources:
+    max_vram_gb: 8
+    max_ram_gb: 16
+    max_concurrent_models: 2
+    offload_to_cpu: true

@@ -1,0 +1,218 @@
+{
+  "enabled": true,
+  "files": {
+    "brain": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\runtime-production-path-baseline\\diagnostics\\scenario2_brain_diagnostics.jsonl",
+    "eye": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\runtime-production-path-baseline\\diagnostics\\scenario2_eye_diagnostics.jsonl",
+    "learning": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\runtime-production-path-baseline\\diagnostics\\scenario2_learning_diagnostics.jsonl",
+    "teacher_judge": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\runtime-production-path-baseline\\diagnostics\\scenario2_teacher_judge_diagnostics.jsonl",
+    "events": "D:\\Projects\\WorkFinder\\docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\runtime-production-path-baseline\\diagnostics\\scenario2_event_diagnostics.jsonl"
+  },
+  "record_counts": {
+    "brain": 75,
+    "eye": 24,
+    "learning": 17,
+    "teacher_judge": 6,
+    "events": 9
+  },
+  "category_counts": {
+    "brain": {
+      "diagnostics_enabled": 1,
+      "node_enter": 34,
+      "node_exit": 34,
+      "hand_execute_exit": 6
+    },
+    "eye": {
+      "eye_observe_enter": 6,
+      "vlm_analyze_enter": 6,
+      "vlm_analyze_cancelled": 6,
+      "eye_observe_cancelled": 6
+    },
+    "learning": {
+      "retrieve_cross_session_lessons_enter": 5,
+      "retrieve_cross_session_lessons_exit": 5,
+      "append_learning_event": 7
+    },
+    "teacher_judge": {
+      "judge_auto_approval_injected": 6
+    },
+    "events": {
+      "event_emit": 9
+    }
+  },
+  "patch_failures": [],
+  "phase43_55_runtime_signal_summary": {
+    "available": true,
+    "execution_history_count": 6,
+    "records_with_semantic_signal": 6,
+    "records_with_unified_failure": 6,
+    "records_with_state_diff": 6,
+    "records_with_world_model": 6,
+    "records_with_adaptive_decision": 6,
+    "records_with_learning_driven_summary": 6,
+    "records_with_state_sufficiency": 6,
+    "records_with_observation_fabric": 6,
+    "examples": [
+      {
+        "index": 0,
+        "capability": "web.navigate",
+        "success": true,
+        "signal_flags": {
+          "semantic": true,
+          "unified_failure": true,
+          "state_diff": true,
+          "world_model": true,
+          "adaptive": true,
+          "learning53": true,
+          "state_sufficiency": true,
+          "observation_fabric": true
+        }
+      },
+      {
+        "index": 1,
+        "capability": "web.agent",
+        "success": false,
+        "signal_flags": {
+          "semantic": true,
+          "unified_failure": true,
+          "state_diff": true,
+          "world_model": true,
+          "adaptive": true,
+          "learning53": true,
+          "state_sufficiency": true,
+          "observation_fabric": true
+        }
+      },
+      {
+        "index": 2,
+        "capability": "web.navigate",
+        "success": true,
+        "signal_flags": {
+          "semantic": true,
+          "unified_failure": true,
+          "state_diff": true,
+          "world_model": true,
+          "adaptive": true,
+          "learning53": true,
+          "state_sufficiency": true,
+          "observation_fabric": true
+        }
+      },
+      {
+        "index": 3,
+        "capability": "web.navigate",
+        "success": true,
+        "signal_flags": {
+          "semantic": true,
+          "unified_failure": true,
+          "state_diff": true,
+          "world_model": true,
+          "adaptive": true,
+          "learning53": true,
+          "state_sufficiency": true,
+          "observation_fabric": true
+        }
+      },
+      {
+        "index": 4,
+        "capability": "web.navigate",
+        "success": true,
+        "signal_flags": {
+          "semantic": true,
+          "unified_failure": true,
+          "state_diff": true,
+          "world_model": true,
+          "adaptive": true,
+          "learning53": true,
+          "state_sufficiency": true,
+          "observation_fabric": true
+        }
+      },
+      {
+        "index": 5,
+        "capability": "web.navigate",
+        "success": true,
+        "signal_flags": {
+          "semantic": true,
+          "unified_failure": true,
+          "state_diff": true,
+          "world_model": true,
+          "adaptive": true,
+          "learning53": true,
+          "state_sufficiency": true,
+          "observation_fabric": true
+        }
+      }
+    ],
+    "last_result_keys_sample": [
+      "adaptive_decision_summary",
+      "api_synthesis_summary",
+      "cross_view_score_summary",
+      "current_url",
+      "drift_report",
+      "effect_fingerprint",
+      "evidence_pack",
+      "go_no_go_readiness_summary",
+      "hierarchical_planning_summary",
+      "idempotency_cache_hit",
+      "inferred_schema",
+      "learning_driven_planning_summary",
+      "learning_signal_fusion_summary",
+      "metadata",
+      "multi_view_prediction_summary",
+      "observation_fabric_summary",
+      "planner_policy_learning_summary",
+      "policy_application_summary",
+      "policy_evaluation",
+      "post_action_state",
+      "pre_action_state",
+      "predicted_trajectory_scores",
+      "redirect_chain",
+      "sandbox_decision",
+      "semantic_reason",
+      "semantic_score",
+      "semantic_success",
+      "simulation_divergence_summary",
+      "skill_admission_summary",
+      "skill_composition_summary",
+      "skill_extraction_summary",
+      "skill_influence_summary",
+      "skill_retrieval_summary",
+      "skill_reuse_summary",
+      "state_diff_report",
+      "state_sufficiency_summary",
+      "status",
+      "structure_representation",
+      "structured_observation",
+      "structured_outcome_summary",
+      "title",
+      "trust_resolution",
+      "unified_failure_type",
+      "url",
+      "world_model_delta_summary",
+      "world_model_influence_summary"
+    ]
+  },
+  "teacher_judge_signal_summary": {
+    "teacher_analyzer_calls": 0,
+    "teacher_client_calls": 0,
+    "teacher_judge_pipeline_calls": 0,
+    "teacher_judge_kafka_produce_calls": 0,
+    "judge_auto_approval_injected": 6
+  },
+  "eye_signal_summary": {
+    "eye_observe_enter": 6,
+    "eye_observe_exit": 0,
+    "eye_observe_cancelled": 6,
+    "eye_observe_error": 0,
+    "vlm_analyze_enter": 6,
+    "vlm_analyze_exit": 0,
+    "vlm_analyze_cancelled": 6,
+    "vlm_analyze_error": 0
+  },
+  "learning_signal_summary": {
+    "retrieve_calls": 5,
+    "append_runtime_lesson_calls": 0,
+    "append_learning_event_calls": 7,
+    "verify_learning_pipeline_calls": 0
+  }
+}

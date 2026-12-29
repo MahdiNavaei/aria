@@ -1,0 +1,77 @@
+name: phase4-security-wall-gates
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  security_policy_tests:
+    name: phase4/security_policy_tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+      - name: Run policy-wall and redaction unit slices
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m pytest tests/unit/core/policy_wall tests/unit/core/security/test_redaction_fail_closed.py tests/unit/scripts/test_phase4_security_gate_scripts.py -q
+          python -m pytest tests/integration/test_phase4_eye_to_hand_firewall_safe_path.py tests/integration/test_phase4_unknown_mcp_requires_user.py tests/integration/test_phase4_permission_denied_audit.py tests/integration/test_phase4_teacher_judge_payload_redaction.py tests/integration/test_phase4_replay_cannot_bypass_policy.py -q
+
+  security_supply_chain_gates:
+    name: phase4/security_supply_chain_gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install gate tooling
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyyaml semgrep
+      - name: SAST (Semgrep)
+        run: |
+          semgrep --config auto --error
+      - name: Supply-chain and security gates
+        env:
+          ARIA_SIGNING_KEY_REF: ${{ secrets.ARIA_SIGNING_KEY_REF }}
+          ARIA_PROVENANCE_BUILDER_ID: ${{ secrets.ARIA_PROVENANCE_BUILDER_ID }}
+        run: |
+          python scripts/ci/check_phase4_security_gates.py --repo-root .
+      - name: Upload SBOM and provenance artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase4-security-artifacts
+          path: |
+            outputs/security/sbom.json
+            outputs/security/provenance.json
+
+  security_governance_parity:
+    name: phase4/security_governance_parity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install minimal tooling
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pydantic pydantic-settings aiokafka redis pyyaml prometheus-client
+      - name: Keep previous gates green
+        env:
+          PYTHONPATH: src
+        run: |
+          python scripts/schema_check.py --repo-root .
+          python scripts/ci/check_topic_ownership.py --repo-root .
+          python scripts/capability_smoke_check.py --repo-root .
+          python scripts/ci/check_capability_presence.py --repo-root .
+          python scripts/ci/check_phase2_5_reliability_gates.py --repo-root .
+          python scripts/ci/check_report_evidence.py --report ARIA_MASTER_PIPELINE_REPORT.md --evidence outputs/master_pipeline_evidence

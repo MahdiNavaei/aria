@@ -1,0 +1,12 @@
+{
+  "version": "phase9-v1",
+  "integrations": {
+    "mcp": {
+      "base_scopes": ["mcp:read"],
+      "incremental_scopes": {
+        "tool_execute": ["mcp:execute"],
+        "tool_admin": ["mcp:admin"]
+      }
+    }
+  }
+}

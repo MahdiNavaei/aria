@@ -1,0 +1,7 @@
+2026-02-23 00:21:57 [info     ] WebSocket event consumer started
+2026-02-23 00:21:57 [info     ] Starting WebSocket event consumer loop
+2026-02-23 00:21:57 [info     ] ws_connect                     request_id=edee3218-051c-416a-8c09-38978ba372c2 run_id=tenant-a:before-run session_hash=5d4159e5a317 session_id=tenant-a:before-run tenant_id=tenant-b trace_id=70ce6e17-dfb6-4361-92c0-0b719d51b6c9
+2026-02-23 00:21:57 [info     ] ws_disconnect                  last_event_type=connected reason=client_disconnect request_id=edee3218-051c-416a-8c09-38978ba372c2 run_id=tenant-a:before-run session_hash=5d4159e5a317 session_id=tenant-a:before-run tenant_id=tenant-b trace_id=70ce6e17-dfb6-4361-92c0-0b719d51b6c9
+2026-02-23 00:21:57 [debug    ] WebSocket event consumer task cancelled
+2026-02-23 00:21:57 [info     ] WebSocket event consumer stopped
+{"mode": "before_legacy_no_enforce", "connected_type": "connected", "connected_ready": true}

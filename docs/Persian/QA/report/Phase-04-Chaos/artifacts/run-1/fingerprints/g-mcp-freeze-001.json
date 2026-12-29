@@ -1,0 +1,29 @@
+{
+  "assertions": {
+    "duplicate_execution": false,
+    "missing_terminal_emit": false,
+    "orphan_decision": false,
+    "stuck": false
+  },
+  "fingerprint_hash": "2145c0a9067c1510387a7d2b5347aeff789072eebe45f91309fe1ed589995ff1",
+  "idempotency_keys": [
+    "g-mcp-freeze-001"
+  ],
+  "ordered_kafka_events": [],
+  "ordered_state_transitions": [
+    "submitted",
+    "running",
+    "failed_safe"
+  ],
+  "ordered_ws_events": [
+    "session.started",
+    "session.ended"
+  ],
+  "run_id": "g-mcp-freeze-001",
+  "scenario": "G_mcp_freeze",
+  "terminal_reason": "mcp_timeout_handled",
+  "terminal_state": "failed_safe",
+  "tool_invocation_ids": [
+    "cursor.playwright_navigate"
+  ]
+}

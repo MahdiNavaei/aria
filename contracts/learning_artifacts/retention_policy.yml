@@ -1,0 +1,23 @@
+version: 1
+owner: aria-core-maintainers
+description: Tiered evidence retention policy for learning artifacts and rollout logs.
+hot:
+  ttl_days: 7
+  compress: false
+  keep_audit_metadata: true
+warm:
+  ttl_days: 30
+  compress: true
+  keep_audit_metadata: true
+archive:
+  ttl_days: 365
+  compress: true
+  keep_audit_metadata: true
+rules:
+  - name: no_raw_pii_in_evidence
+    required: true
+  - name: deterministic_digest_required
+    required: true
+  - name: audit_metadata_persist_longer_than_payload
+    required: true
+

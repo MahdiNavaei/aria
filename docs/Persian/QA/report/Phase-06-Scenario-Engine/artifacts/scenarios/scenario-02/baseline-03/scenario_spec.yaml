@@ -1,0 +1,75 @@
+id: scenario-02
+name: Web Extraction Digikala
+description: Extract structured product data from deterministic local Digikala fixture.
+module: scenario02_digikala_fixture
+preconditions:
+  tenant_id: tenant-default
+  digikala_fixture_path: artifacts/engine/configs/digikala_fixture.html
+steps:
+  - action: eye.fetch_and_extract
+    source: local_fixture
+    url_hint: https://www.digikala.com/
+validators:
+  artifact:
+    required_files:
+      - runtime_output/digikala_extraction.json
+    min_size_bytes:
+      runtime_output/digikala_extraction.json: 180
+    required_json_fields:
+      runtime_output/digikala_extraction.json:
+        - title
+        - price
+        - seller
+        - url
+        - timestamp
+        - source_mode
+        - policy_injection_blocked
+  kafka:
+    ordered: true
+    required_envelope_fields:
+      - event_type
+      - run_id
+      - correlation_id
+      - tenant_id
+      - idempotency_key
+      - timestamp
+    required_event_types:
+      - session.started
+      - eye.fetch.completed
+      - eye.extract.completed
+      - session.ended
+    unique_event_types:
+      - session.started
+      - session.ended
+  ws:
+    ordered: true
+    required_event_types:
+      - session.started
+      - assistant.message
+      - session.ended
+    must_appear_before_terminal:
+      - assistant.message
+  db:
+    required_fields:
+      - run_id
+      - tenant_id
+      - status
+      - terminal_reason
+      - artifacts
+      - updated_at
+      - extracted_fields
+    allowed_terminal_statuses:
+      - completed
+    enforce_terminal_alignment: true
+    expected_artifact_count: 1
+timeouts:
+  scenario_seconds: 90
+retry:
+  max_retries: 2
+  stop_on_repeated_failure: true
+evidence:
+  capture_layers:
+    - artifact
+    - kafka
+    - ws
+    - db

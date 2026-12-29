@@ -1,0 +1,48 @@
+name: E2E Tests
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+      redpanda:
+        image: docker.redpanda.com/redpandadata/redpanda:v24.1.1
+        ports:
+          - 9092:9092
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+
+      - name: Wait for services
+        run: sleep 10
+
+      - name: Run E2E pytest suite
+        run: pytest tests/e2e -v -m e2e --junitxml=reports/e2e-junit.xml
+        env:
+          ARIA_RUN_E2E: "1"
+          ARIA_RUN_REAL_E2E: "0"
+          KAFKA_BOOTSTRAP_SERVERS: localhost:9092
+          REDIS_HOST: localhost
+
+      - name: Upload E2E report
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-test-report
+          path: reports/e2e-junit.xml

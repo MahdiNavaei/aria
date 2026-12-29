@@ -1,0 +1,5 @@
+695e9b0 (HEAD -> audit/phase51_2-diff-reconcile, wip/local-full-state-14041204-203700) WIP: full local snapshot before push
+c394519 (fix/hitl-timeout-enforcement) feat(hitl): add user-facing explanation fields
+b0e2fca fix(coord): enforce final decider + conflict rules + loop budget
+dd37fbc feat(core): enterprise web-extraction hardening
+318605b chore: baseline snapshot

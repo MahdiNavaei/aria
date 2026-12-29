@@ -1,0 +1,8 @@
+{
+  "kafka_lag_max": 186,
+  "retry_tier_depth": 6,
+  "dlq_rate_per_1k": 1.4,
+  "redis_lock_contention_rate": 0.9,
+  "hitl_pending": 4,
+  "teacher_judge_latency_p95_ms": 740
+}

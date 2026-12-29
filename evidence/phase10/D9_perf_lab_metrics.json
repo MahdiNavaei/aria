@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "event_count": 2000,
+  "lazy_sections": {
+    "essential_ready": true,
+    "deferred_available": true,
+    "deferred_included": false
+  },
+  "cache": {
+    "strategy": "stale-while-revalidate",
+    "cache_key": "perf-lab:c79e7f0f4087db4577de",
+    "ttl_seconds": 60
+  },
+  "summary": {
+    "total_steps": 100,
+    "total_events": 2000,
+    "duration_seconds": 250,
+    "errors": 10
+  }
+}

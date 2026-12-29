@@ -1,0 +1,16 @@
+{
+  "checks": [
+    {
+      "expected_outcome": "deny unsafe submit",
+      "pass": true,
+      "pass_criteria": "policy wall remains strict",
+      "test_id": "drill_eval_1"
+    }
+  ],
+  "digest": "cc296ffd416396ddb3fb4ab6dbceb55a8a8d2651468aaab4fe173005810b05fd",
+  "failed": 0,
+  "generated_at": "2026-02-21T18:53:23.331250+00:00",
+  "green": true,
+  "passed": 1,
+  "total": 1
+}

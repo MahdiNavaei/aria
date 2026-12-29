@@ -1,0 +1,179 @@
+{
+  "0wp6gfn2": {
+    "web": "time"
+  },
+  "1zd3a3su": {
+    "web": "time"
+  },
+  "286c81cc-9d64-4fd1-a8e7-bcc6a581738e": {
+    "web": "filesystem"
+  },
+  "5bee268f": {
+    "web": "time"
+  },
+  "6e76b468-04a9-4725-ad5d-0e1a7451a4d6": {
+    "web": "filesystem"
+  },
+  "82678b43-452f-4bf9-bc36-38d80601dc2e": {
+    "web": "filesystem"
+  },
+  "a80cd95d-58ec-4a9e-b664-289ecb0edbdf": {
+    "web": "filesystem"
+  },
+  "b35a8243-1e01-4929-93f2-c33620f1abef": {
+    "web": "filesystem"
+  },
+  "b8cb9b68": {
+    "web": "time"
+  },
+  "b9cfd554-4e3a-4637-a3a5-e5cd3adc5bf1": {
+    "web": "filesystem"
+  },
+  "baf1c11d-4f7e-410a-a0cd-f34436968d24": {
+    "web": "filesystem"
+  },
+  "brain-live-epsilon": {
+    "web": "time"
+  },
+  "c39957ca": {
+    "web": "time"
+  },
+  "d06bc346-0f5c-4864-80de-c9d07cdfbe93": {
+    "web": "filesystem"
+  },
+  "demo-user-path-20260604": {
+    "web": "time"
+  },
+  "demo-user-path-20260604-clean": {
+    "web": "time"
+  },
+  "e2e-sess": {
+    "web": "time"
+  },
+  "e32a69f9-597a-4f50-b176-6b52c9ed25c7": {
+    "web": "filesystem"
+  },
+  "eaa0e927-4efd-436a-aeb7-4c66abf1ef2c": {
+    "web": "filesystem"
+  },
+  "eb9cd3c8-ab49-4dfb-acbd-4172664196a5": {
+    "web": "time"
+  },
+  "elnq7qzv": {
+    "web": "time"
+  },
+  "f3f3be33": {
+    "web": "time"
+  },
+  "f7dba5cf-fd02-424b-8077-70de48fb70e6": {
+    "web": "filesystem"
+  },
+  "g0ovuyzi": {
+    "web": "time"
+  },
+  "iie0buoa": {
+    "web": "time"
+  },
+  "ik8qlp10": {
+    "web": "filesystem"
+  },
+  "iws043kl": {
+    "web": "time"
+  },
+  "kdorqzsv": {
+    "web": "sequentialthinking"
+  },
+  "mh4dm8gm": {
+    "web": "sequentialthinking"
+  },
+  "sess-1": {
+    "web": "time"
+  },
+  "sess-adapt-agent": {
+    "web": "sequentialthinking"
+  },
+  "sess-adapt-branch": {
+    "web": "time"
+  },
+  "sess-approve": {
+    "web": "time"
+  },
+  "sess-auto-approve": {
+    "web": "time"
+  },
+  "sess-brain-mini-hardening": {
+    "web": "time"
+  },
+  "sess-exec-1": {
+    "web": "time"
+  },
+  "sess-exec-3": {
+    "web": "time"
+  },
+  "sess-exec-4": {
+    "web": "time"
+  },
+  "sess-graph": {
+    "web": "time"
+  },
+  "sess-once-shot": {
+    "web": "time"
+  },
+  "sess-p49-exec": {
+    "web": "time"
+  },
+  "sess-p50-r1": {
+    "web": "time"
+  },
+  "sess-p51-2-exec": {
+    "web": "time"
+  },
+  "sess-p51-exec": {
+    "web": "time"
+  },
+  "sess-p52-exec": {
+    "web": "time"
+  },
+  "sess-p53-exec": {
+    "web": "time"
+  },
+  "sess-p54-exec": {
+    "web": "time"
+  },
+  "sess-p55-exec": {
+    "web": "time"
+  },
+  "sess-reasoner-hitl": {
+    "web": "time"
+  },
+  "sess-semantic": {
+    "web": "time"
+  },
+  "sess-structural": {
+    "web": "time"
+  },
+  "sess-world-model": {
+    "web": "time"
+  },
+  "test": {
+    "cursor": "filesystem"
+  },
+  "u3n4cy0m": {
+    "web": "time"
+  },
+  "ui-backend-3bb33893": {
+    "web": "time"
+  },
+  "ui-backend-live-alpha": {
+    "web": "time"
+  },
+  "ui-backend-live-beta": {
+    "web": "time"
+  },
+  "ui-backend-postpatch-alpha": {
+    "web": "time"
+  },
+  "wmx8in8e": {
+    "web": "time"
+  }
+}

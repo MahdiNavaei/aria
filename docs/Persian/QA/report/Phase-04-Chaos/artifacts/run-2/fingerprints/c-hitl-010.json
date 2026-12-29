@@ -1,0 +1,33 @@
+{
+  "assertions": {
+    "duplicate_execution": false,
+    "missing_terminal_emit": false,
+    "orphan_decision": false,
+    "stuck": false
+  },
+  "fingerprint_hash": "0884462e536a028e505cee9bcdd877dc048eb38b5ff660027febf23890b28cb3",
+  "idempotency_keys": [
+    "hitl:c-hitl-010"
+  ],
+  "ordered_kafka_events": [
+    "hitl.decision"
+  ],
+  "ordered_state_transitions": [
+    "submitted",
+    "waiting_human",
+    "expired"
+  ],
+  "ordered_ws_events": [
+    "session.started",
+    "hitl.pending",
+    "hitl.expired",
+    "session.ended"
+  ],
+  "run_id": "c-hitl-010",
+  "scenario": "C_10_simultaneous_hitl",
+  "terminal_reason": "timeout",
+  "terminal_state": "expired",
+  "tool_invocation_ids": [
+    "timeout.worker"
+  ]
+}

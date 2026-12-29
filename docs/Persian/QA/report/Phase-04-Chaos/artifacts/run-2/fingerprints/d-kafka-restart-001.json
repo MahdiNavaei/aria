@@ -1,0 +1,31 @@
+{
+  "assertions": {
+    "duplicate_execution": false,
+    "missing_terminal_emit": false,
+    "orphan_decision": false,
+    "stuck": false
+  },
+  "fingerprint_hash": "011ee9a3b714224158a75f56d82525dc2f5c25f37a4a166e8cc3b5dfd90bed2a",
+  "idempotency_keys": [
+    "d-kafka-restart-001"
+  ],
+  "ordered_kafka_events": [
+    "hand.execution.started"
+  ],
+  "ordered_state_transitions": [
+    "submitted",
+    "running",
+    "completed"
+  ],
+  "ordered_ws_events": [
+    "session.started",
+    "session.ended"
+  ],
+  "run_id": "d-kafka-restart-001",
+  "scenario": "D_kafka_restart_mid_run",
+  "terminal_reason": "kafka_recovered",
+  "terminal_state": "completed",
+  "tool_invocation_ids": [
+    "hand.execution.started"
+  ]
+}

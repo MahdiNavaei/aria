@@ -1,0 +1,57 @@
+{
+  "action_id_count": 2,
+  "assertions": {
+    "I7_pause_checkpoint_created": true,
+    "I9_reject_irreversible": true,
+    "I9_reject_terminal": true
+  },
+  "canonical_scope": "hitl_subsequence",
+  "correlation_id": "e7c3e9f9-3f92-44a5-b6fa-724cb1c25863",
+  "events": [
+    {
+      "event_type": "human.action.received",
+      "metadata": {},
+      "payload": {
+        "action_summary": null,
+        "context": {
+          "action": "submit"
+        },
+        "created_at": "2026-02-22T14:03:20.429226Z",
+        "if_approved": null,
+        "if_rejected": null,
+        "options": null,
+        "reason": "manual_confirmation",
+        "request_id": "req-phase1-reject",
+        "risk_description": null,
+        "timeout_seconds": 2,
+        "user_explanation": null
+      }
+    },
+    {
+      "event_type": "human.feedback.received",
+      "metadata": {},
+      "payload": {
+        "request_id": "req-phase1-reject",
+        "response": {
+          "action": "reject",
+          "reason": "unsafe",
+          "request_id": "req-phase1-reject"
+        }
+      }
+    }
+  ],
+  "fingerprint_hash": "c564c4e750fab9a559395c6fc1dbb54a01f4e341336b4172d89b885168fb33af",
+  "generated_at": "2026-02-22T14:03:20+00:00",
+  "lifecycle_validation": "HITL sub-sequence canonicalized here; full lifecycle validated in tests/integration/qa_phase1/test_phase01_lifecycle_invariants.py and tests/integration/qa_phase1/test_phase01_hitl_race_matrix.py",
+  "ordered_event_types": [
+    "hitl.pending",
+    "human.feedback.received"
+  ],
+  "ordered_state_transitions": [
+    "waiting_human",
+    "cancelled"
+  ],
+  "run_id": "phase1-hitl-reject",
+  "scenario": "hitl_reject",
+  "terminal_reason": "rejected_by_human"
+}

@@ -1,0 +1,795 @@
+{
+  "web_early_capture": {
+    "profile": "SEARCH_RESULTS_READY",
+    "sufficiency_score": 0.2942222222222222,
+    "verdict": "INSUFFICIENT",
+    "blocking_reasons": [
+      "S-STATE-INSUFFICIENT-EARLY-CAPTURE",
+      "S-STATE-INSUFFICIENT-UNSTABLE-OBSERVATION"
+    ],
+    "supporting_signals": [
+      {
+        "name": "active_url_stable",
+        "value": true,
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "weight": 0.9,
+        "contribution": 0.9,
+        "metadata": {}
+      },
+      {
+        "name": "dom_mutation_rate",
+        "value": null,
+        "normalized": 0.0,
+        "present": false,
+        "source": "adapter",
+        "weight": 0.0,
+        "contribution": 0.0,
+        "metadata": {}
+      },
+      {
+        "name": "network_quiet_window_ms",
+        "value": 100,
+        "normalized": 0.06666666666666667,
+        "present": true,
+        "source": "adapter",
+        "weight": 0.8,
+        "contribution": 0.053333,
+        "metadata": {}
+      },
+      {
+        "name": "observation_age_ms",
+        "value": 120,
+        "normalized": 0.976,
+        "present": true,
+        "source": "adapter",
+        "weight": -0.5,
+        "contribution": 0.488,
+        "metadata": {}
+      },
+      {
+        "name": "repeated_capture_consistency",
+        "value": 0.0,
+        "normalized": 0.0,
+        "present": true,
+        "source": "adapter",
+        "weight": 1.0,
+        "contribution": 0.0,
+        "metadata": {}
+      },
+      {
+        "name": "result_count",
+        "value": 0,
+        "normalized": 0.0,
+        "present": true,
+        "source": "adapter",
+        "weight": 1.2,
+        "contribution": 0.0,
+        "metadata": {}
+      },
+      {
+        "name": "skeleton_count",
+        "value": 4,
+        "normalized": 0.2,
+        "present": true,
+        "source": "adapter",
+        "weight": -1.0,
+        "contribution": 0.2,
+        "metadata": {}
+      },
+      {
+        "name": "target_keyword_presence",
+        "value": false,
+        "normalized": 0.0,
+        "present": true,
+        "source": "adapter",
+        "weight": 0.0,
+        "contribution": 0.0,
+        "metadata": {}
+      },
+      {
+        "name": "title_stable",
+        "value": false,
+        "normalized": 0.0,
+        "present": true,
+        "source": "adapter",
+        "weight": 0.6,
+        "contribution": 0.0,
+        "metadata": {}
+      }
+    ],
+    "confidence": 0.6952,
+    "capture_attempt_index": 0,
+    "evaluation_mode": "active_guarded",
+    "evaluator_version": "phase54.state_sufficiency_engine.v1",
+    "schema_version": "phase54.state_sufficiency.summary.v1",
+    "diagnostics_compact": {
+      "summary_schema_version": "phase54.state_sufficiency.summary.v1",
+      "engine_version": "phase54.state_sufficiency_engine.v1",
+      "enabled": true,
+      "rollout_mode": "active_guarded",
+      "evaluation_mode": "active_guarded",
+      "profile": "SEARCH_RESULTS_READY",
+      "assessment": {
+        "blocking_reasons": [
+          "S-STATE-INSUFFICIENT-EARLY-CAPTURE",
+          "S-STATE-INSUFFICIENT-UNSTABLE-OBSERVATION"
+        ],
+        "capture_attempt_index": 0,
+        "confidence": 0.6952,
+        "required_signals_present": 2,
+        "sufficiency_score": 0.294222,
+        "verdict": "INSUFFICIENT"
+      },
+      "decision": {
+        "action_applied": true,
+        "attempts_remaining": 2,
+        "bounded": true,
+        "non_privileged": true,
+        "selected_action": "request_reassess_capture"
+      },
+      "config_fingerprint": "8ed16e1391198c68af0ecc4c",
+      "summary_fingerprint": "a0011fb43d5746e1a43ddede",
+      "summary_compaction": {
+        "truncated": true,
+        "truncated_fields": [
+          "root.signals",
+          "size_budget"
+        ],
+        "serialized_bytes": 718,
+        "max_bytes": 2048
+      }
+    },
+    "diagnostics_verbose": null
+  },
+  "web_stabilized": {
+    "profile": "LIST_EXTRACT_READY",
+    "sufficiency_score": 0.7606400000000001,
+    "verdict": "SUFFICIENT",
+    "blocking_reasons": [
+      "S-STATE-SUFFICIENT-WITH-WARNINGS"
+    ],
+    "supporting_signals": [
+      {
+        "name": "active_url_stable",
+        "value": true,
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "weight": 0.0,
+        "contribution": 0.0,
+        "metadata": {}
+      },
+      {
+        "name": "dom_mutation_rate",
+        "value": null,
+        "normalized": 0.0,
+        "present": false,
+        "source": "adapter",
+        "weight": -0.7,
+        "contribution": 0.0,
+        "metadata": {}
+      },
+      {
+        "name": "network_quiet_window_ms",
+        "value": 1900,
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "weight": 0.0,
+        "contribution": 0.0,
+        "metadata": {}
+      },
+      {
+        "name": "observation_age_ms",
+        "value": 40,
+        "normalized": 0.992,
+        "present": true,
+        "source": "adapter",
+        "weight": -0.4,
+        "contribution": 0.3968,
+        "metadata": {}
+      },
+      {
+        "name": "repeated_capture_consistency",
+        "value": 1.0,
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "weight": 1.2,
+        "contribution": 1.2,
+        "metadata": {}
+      },
+      {
+        "name": "result_count",
+        "value": 12,
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "weight": 1.1,
+        "contribution": 1.1,
+        "metadata": {}
+      },
+      {
+        "name": "skeleton_count",
+        "value": 0,
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "weight": -0.8,
+        "contribution": 0.8,
+        "metadata": {}
+      },
+      {
+        "name": "target_keyword_presence",
+        "value": true,
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "weight": 0.8,
+        "contribution": 0.8,
+        "metadata": {}
+      },
+      {
+        "name": "title_stable",
+        "value": true,
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "weight": 0.0,
+        "contribution": 0.0,
+        "metadata": {}
+      }
+    ],
+    "confidence": 0.9984000000000001,
+    "capture_attempt_index": 0,
+    "evaluation_mode": "active_guarded",
+    "evaluator_version": "phase54.state_sufficiency_engine.v1",
+    "schema_version": "phase54.state_sufficiency.summary.v1",
+    "diagnostics_compact": {
+      "adapter": {
+        "environment": "web",
+        "evidence_summary": {
+          "capture_signature": "",
+          "dom_signature": "",
+          "links_count_raw": 12
+        },
+        "fingerprint": "cf11b44955a02e9d28e31e15",
+        "readiness_hints": {
+          "current_url": "",
+          "has_captcha": false,
+          "has_next_data": false,
+          "has_product_cards": true,
+          "title": ""
+        }
+      },
+      "assessment": {
+        "blocking_reasons": [
+          "S-STATE-SUFFICIENT-WITH-WARNINGS"
+        ],
+        "capture_attempt_index": 0,
+        "confidence": 0.9984,
+        "required_signals_present": 2,
+        "sufficiency_score": 0.76064,
+        "verdict": "SUFFICIENT"
+      },
+      "config_fingerprint": "8ed16e1391198c68af0ecc4c",
+      "decision": {
+        "action_applied": false,
+        "selected_action": "proceed"
+      },
+      "enabled": true,
+      "engine_version": "phase54.state_sufficiency_engine.v1",
+      "evaluation_mode": "active_guarded",
+      "profile": "LIST_EXTRACT_READY",
+      "rollout_mode": "active_guarded",
+      "signals": [
+        {
+          "contribution": 0.0,
+          "metadata": {},
+          "name": "active_url_stable",
+          "normalized": 1.0,
+          "present": true,
+          "source": "adapter",
+          "value": true,
+          "weight": 0.0
+        },
+        {
+          "contribution": 0.0,
+          "metadata": {},
+          "name": "dom_mutation_rate",
+          "normalized": 0.0,
+          "present": false,
+          "source": "adapter",
+          "value": null,
+          "weight": -0.7
+        },
+        {
+          "contribution": 0.0,
+          "metadata": {},
+          "name": "network_quiet_window_ms",
+          "normalized": 1.0,
+          "present": true,
+          "source": "adapter",
+          "value": 1900,
+          "weight": 0.0
+        },
+        {
+          "contribution": 0.3968,
+          "metadata": {},
+          "name": "observation_age_ms",
+          "normalized": 0.992,
+          "present": true,
+          "source": "adapter",
+          "value": 40,
+          "weight": -0.4
+        },
+        {
+          "contribution": 1.2,
+          "metadata": {},
+          "name": "repeated_capture_consistency",
+          "normalized": 1.0,
+          "present": true,
+          "source": "adapter",
+          "value": 1.0,
+          "weight": 1.2
+        },
+        {
+          "contribution": 1.1,
+          "metadata": {},
+          "name": "result_count",
+          "normalized": 1.0,
+          "present": true,
+          "source": "adapter",
+          "value": 12,
+          "weight": 1.1
+        },
+        {
+          "contribution": 0.8,
+          "metadata": {},
+          "name": "skeleton_count",
+          "normalized": 1.0,
+          "present": true,
+          "source": "adapter",
+          "value": 0,
+          "weight": -0.8
+        },
+        {
+          "contribution": 0.8,
+          "metadata": {},
+          "name": "target_keyword_presence",
+          "normalized": 1.0,
+          "present": true,
+          "source": "adapter",
+          "value": true,
+          "weight": 0.8
+        }
+      ],
+      "summary_fingerprint": "6471186222c10299e3cd86e9",
+      "summary_schema_version": "phase54.state_sufficiency.summary.v1",
+      "summary_compaction": {
+        "truncated": true,
+        "truncated_fields": [
+          "root.signals"
+        ],
+        "serialized_bytes": 2004,
+        "max_bytes": 2048
+      }
+    },
+    "diagnostics_verbose": null
+  },
+  "file_write_completion": {
+    "profile": "SPREADSHEET_SCHEMA_READY",
+    "sufficiency_score": 0.8895319148936169,
+    "verdict": "SUFFICIENT",
+    "blocking_reasons": [],
+    "supporting_signals": [
+      {
+        "name": "artifact_hash_present",
+        "value": true,
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "weight": 0.0,
+        "contribution": 0.0,
+        "metadata": {}
+      },
+      {
+        "name": "expected_columns_present",
+        "value": 2,
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "weight": 1.2,
+        "contribution": 1.2,
+        "metadata": {}
+      },
+      {
+        "name": "file_exists",
+        "value": true,
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "weight": 0.9,
+        "contribution": 0.9,
+        "metadata": {}
+      },
+      {
+        "name": "file_parse_success",
+        "value": true,
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "weight": 1.0,
+        "contribution": 1.0,
+        "metadata": {}
+      },
+      {
+        "name": "file_size_stable",
+        "value": true,
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "weight": 1.0,
+        "contribution": 1.0,
+        "metadata": {}
+      },
+      {
+        "name": "observation_age_ms",
+        "value": 20,
+        "normalized": 0.996,
+        "present": true,
+        "source": "adapter",
+        "weight": -0.2,
+        "contribution": 0.1992,
+        "metadata": {}
+      },
+      {
+        "name": "repeated_capture_consistency",
+        "value": null,
+        "normalized": 0.0,
+        "present": false,
+        "source": "adapter",
+        "weight": 0.0,
+        "contribution": 0.0,
+        "metadata": {}
+      },
+      {
+        "name": "sheet_count",
+        "value": 1,
+        "normalized": 0.2,
+        "present": true,
+        "source": "adapter",
+        "weight": 0.4,
+        "contribution": 0.08,
+        "metadata": {}
+      }
+    ],
+    "confidence": 0.6992,
+    "capture_attempt_index": 0,
+    "evaluation_mode": "active_guarded",
+    "evaluator_version": "phase54.state_sufficiency_engine.v1",
+    "schema_version": "phase54.state_sufficiency.summary.v1",
+    "diagnostics_compact": {
+      "adapter": {
+        "environment": "filesystem",
+        "evidence_summary": {
+          "artifact_hash": "abc",
+          "size_bytes": 0
+        },
+        "fingerprint": "8ab7bfd9798c88a6881b9d77",
+        "readiness_hints": {
+          "parser": "",
+          "path": ""
+        }
+      },
+      "assessment": {
+        "blocking_reasons": [],
+        "capture_attempt_index": 0,
+        "confidence": 0.6992,
+        "required_signals_present": 2,
+        "sufficiency_score": 0.889532,
+        "verdict": "SUFFICIENT"
+      },
+      "config_fingerprint": "8ed16e1391198c68af0ecc4c",
+      "decision": {
+        "action_applied": false,
+        "selected_action": "proceed"
+      },
+      "enabled": true,
+      "engine_version": "phase54.state_sufficiency_engine.v1",
+      "evaluation_mode": "active_guarded",
+      "profile": "SPREADSHEET_SCHEMA_READY",
+      "rollout_mode": "active_guarded",
+      "signals": [
+        {
+          "contribution": 0.0,
+          "metadata": {},
+          "name": "artifact_hash_present",
+          "normalized": 1.0,
+          "present": true,
+          "source": "adapter",
+          "value": true,
+          "weight": 0.0
+        },
+        {
+          "contribution": 1.2,
+          "metadata": {},
+          "name": "expected_columns_present",
+          "normalized": 1.0,
+          "present": true,
+          "source": "adapter",
+          "value": 2,
+          "weight": 1.2
+        },
+        {
+          "contribution": 0.9,
+          "metadata": {},
+          "name": "file_exists",
+          "normalized": 1.0,
+          "present": true,
+          "source": "adapter",
+          "value": true,
+          "weight": 0.9
+        },
+        {
+          "contribution": 1.0,
+          "metadata": {},
+          "name": "file_parse_success",
+          "normalized": 1.0,
+          "present": true,
+          "source": "adapter",
+          "value": true,
+          "weight": 1.0
+        },
+        {
+          "contribution": 1.0,
+          "metadata": {},
+          "name": "file_size_stable",
+          "normalized": 1.0,
+          "present": true,
+          "source": "adapter",
+          "value": true,
+          "weight": 1.0
+        },
+        {
+          "contribution": 0.1992,
+          "metadata": {},
+          "name": "observation_age_ms",
+          "normalized": 0.996,
+          "present": true,
+          "source": "adapter",
+          "value": 20,
+          "weight": -0.2
+        },
+        {
+          "contribution": 0.0,
+          "metadata": {},
+          "name": "repeated_capture_consistency",
+          "normalized": 0.0,
+          "present": false,
+          "source": "adapter",
+          "value": null,
+          "weight": 0.0
+        },
+        {
+          "contribution": 0.08,
+          "metadata": {},
+          "name": "sheet_count",
+          "normalized": 0.2,
+          "present": true,
+          "source": "adapter",
+          "value": 1,
+          "weight": 0.4
+        }
+      ],
+      "summary_fingerprint": "c809829f319130fad7ecefd4",
+      "summary_schema_version": "phase54.state_sufficiency.summary.v1",
+      "summary_compaction": {
+        "truncated": false,
+        "truncated_fields": [],
+        "serialized_bytes": 1879,
+        "max_bytes": 2048
+      }
+    },
+    "diagnostics_verbose": null
+  },
+  "cli_tool_settled": {
+    "profile": "CLI_COMMAND_SETTLED",
+    "sufficiency_score": 0.9488205128205127,
+    "verdict": "SUFFICIENT",
+    "blocking_reasons": [],
+    "supporting_signals": [
+      {
+        "name": "artifact_hash_present",
+        "value": true,
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "weight": 0.7,
+        "contribution": 0.7,
+        "metadata": {}
+      },
+      {
+        "name": "connector_status_terminal",
+        "value": true,
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "weight": 1.0,
+        "contribution": 1.0,
+        "metadata": {}
+      },
+      {
+        "name": "exit_code_present",
+        "value": true,
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "weight": 1.0,
+        "contribution": 1.0,
+        "metadata": {}
+      },
+      {
+        "name": "observation_age_ms",
+        "value": 10,
+        "normalized": 0.998,
+        "present": true,
+        "source": "adapter",
+        "weight": -0.2,
+        "contribution": 0.1996,
+        "metadata": {}
+      },
+      {
+        "name": "repeated_capture_consistency",
+        "value": null,
+        "normalized": 0.0,
+        "present": false,
+        "source": "adapter",
+        "weight": 0.0,
+        "contribution": 0.0,
+        "metadata": {}
+      },
+      {
+        "name": "stdout_stable",
+        "value": true,
+        "normalized": 1.0,
+        "present": true,
+        "source": "adapter",
+        "weight": 1.0,
+        "contribution": 1.0,
+        "metadata": {}
+      },
+      {
+        "name": "tool_response_stable",
+        "value": null,
+        "normalized": 0.0,
+        "present": false,
+        "source": "adapter",
+        "weight": 0.0,
+        "contribution": 0.0,
+        "metadata": {}
+      }
+    ],
+    "confidence": 0.6996,
+    "capture_attempt_index": 0,
+    "evaluation_mode": "active_guarded",
+    "evaluator_version": "phase54.state_sufficiency_engine.v1",
+    "schema_version": "phase54.state_sufficiency.summary.v1",
+    "diagnostics_compact": {
+      "adapter": {
+        "environment": "tool",
+        "evidence_summary": {
+          "stderr_hash": "",
+          "stdout_hash": ""
+        },
+        "fingerprint": "959b6093539b26aa90cbdf98",
+        "readiness_hints": {
+          "connector_status": "succeeded",
+          "exit_code": 0,
+          "expected_artifact_path": ""
+        }
+      },
+      "assessment": {
+        "blocking_reasons": [],
+        "capture_attempt_index": 0,
+        "confidence": 0.6996,
+        "required_signals_present": 2,
+        "sufficiency_score": 0.948821,
+        "verdict": "SUFFICIENT"
+      },
+      "config_fingerprint": "8ed16e1391198c68af0ecc4c",
+      "decision": {
+        "action_applied": false,
+        "selected_action": "proceed"
+      },
+      "enabled": true,
+      "engine_version": "phase54.state_sufficiency_engine.v1",
+      "evaluation_mode": "active_guarded",
+      "profile": "CLI_COMMAND_SETTLED",
+      "rollout_mode": "active_guarded",
+      "signals": [
+        {
+          "contribution": 0.7,
+          "metadata": {},
+          "name": "artifact_hash_present",
+          "normalized": 1.0,
+          "present": true,
+          "source": "adapter",
+          "value": true,
+          "weight": 0.7
+        },
+        {
+          "contribution": 1.0,
+          "metadata": {},
+          "name": "connector_status_terminal",
+          "normalized": 1.0,
+          "present": true,
+          "source": "adapter",
+          "value": true,
+          "weight": 1.0
+        },
+        {
+          "contribution": 1.0,
+          "metadata": {},
+          "name": "exit_code_present",
+          "normalized": 1.0,
+          "present": true,
+          "source": "adapter",
+          "value": true,
+          "weight": 1.0
+        },
+        {
+          "contribution": 0.1996,
+          "metadata": {},
+          "name": "observation_age_ms",
+          "normalized": 0.998,
+          "present": true,
+          "source": "adapter",
+          "value": 10,
+          "weight": -0.2
+        },
+        {
+          "contribution": 0.0,
+          "metadata": {},
+          "name": "repeated_capture_consistency",
+          "normalized": 0.0,
+          "present": false,
+          "source": "adapter",
+          "value": null,
+          "weight": 0.0
+        },
+        {
+          "contribution": 1.0,
+          "metadata": {},
+          "name": "stdout_stable",
+          "normalized": 1.0,
+          "present": true,
+          "source": "adapter",
+          "value": true,
+          "weight": 1.0
+        },
+        {
+          "contribution": 0.0,
+          "metadata": {},
+          "name": "tool_response_stable",
+          "normalized": 0.0,
+          "present": false,
+          "source": "adapter",
+          "value": null,
+          "weight": 0.0
+        }
+      ],
+      "summary_fingerprint": "ce9aa82bc412c485d41e6070",
+      "summary_schema_version": "phase54.state_sufficiency.summary.v1",
+      "summary_compaction": {
+        "truncated": false,
+        "truncated_fields": [],
+        "serialized_bytes": 1795,
+        "max_bytes": 2048
+      }
+    },
+    "diagnostics_verbose": null
+  }
+}

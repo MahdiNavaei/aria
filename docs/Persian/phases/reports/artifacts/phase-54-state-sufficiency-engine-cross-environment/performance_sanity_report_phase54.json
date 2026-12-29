@@ -1,0 +1,4 @@
+{
+  "engine_calls_per_assessment": 1,
+  "notes": "Phase54 engine is pure/no network and bounded by reassess budget + payload caps"
+}

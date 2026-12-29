@@ -1,0 +1,21 @@
+{
+  "details": {
+    "snapshot": {
+      "artifacts": [
+        "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-02/runtime_output/replay_pre_fix.json",
+        "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-02/runtime_output/replay_post_fix.json",
+        "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-05/baseline-02/runtime_output/replay_diff.json"
+      ],
+      "replay_fingerprint_post_fix": "56683f13384958671fcc2642a8d4961af8837bf078f01359ba85720db92fdb19",
+      "replay_fingerprint_pre_fix": "ccc5134d854f9c499a8ee8331503b6309af07e81d853828f3310989feeafd6a2",
+      "run_id": "scenario-05-baseline-02",
+      "status": "completed",
+      "tenant_id": "tenant-default",
+      "terminal_reason": "replay_validated",
+      "updated_at": "2026-02-23T19:32:15.895910+00:00"
+    }
+  },
+  "failures": [],
+  "name": "db",
+  "passed": true
+}

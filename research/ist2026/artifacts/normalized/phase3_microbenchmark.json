@@ -1,0 +1,43 @@
+{
+  "experiment_id": "ist2026-phase3-p1-governance-overhead",
+  "scope": "deterministic in-process governance overhead; excludes model, adapter, persistence, queue, websocket, and approval wait",
+  "n_per_mechanism": 500,
+  "results": {
+    "bare_capability_dispatch": {
+      "n": 500,
+      "median_ms": 0.0002,
+      "p95_ms": 0.0002,
+      "p99_ms": 0.0003
+    },
+    "rbac_preflight": {
+      "n": 500,
+      "median_ms": 0.4334,
+      "p95_ms": 1.3086,
+      "p99_ms": 2.8973
+    },
+    "policy_firewall": {
+      "n": 500,
+      "median_ms": 0.01045,
+      "p95_ms": 0.0151,
+      "p99_ms": 0.0715
+    },
+    "safety_matrix": {
+      "n": 500,
+      "median_ms": 0.0023,
+      "p95_ms": 0.0026,
+      "p99_ms": 0.0035
+    },
+    "evidence_serialization": {
+      "n": 500,
+      "median_ms": 0.0069,
+      "p95_ms": 0.0105,
+      "p99_ms": 0.1351
+    },
+    "full_local_governance": {
+      "n": 500,
+      "median_ms": 0.53545,
+      "p95_ms": 2.1732,
+      "p99_ms": 4.0236
+    }
+  }
+}

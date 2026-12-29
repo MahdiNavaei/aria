@@ -1,0 +1,37 @@
+{
+  "before": {
+    "ok": true
+  },
+  "after": {
+    "ok": true,
+    "semantic_success": true,
+    "semantic_score": 1.0,
+    "semantic_reason": null,
+    "structured_outcome_summary": null,
+    "unified_failure_type": "none",
+    "structured_observation": null,
+    "structure_representation": null,
+    "inferred_schema": null,
+    "drift_report": null,
+    "pre_action_state": null,
+    "post_action_state": null,
+    "state_diff_report": null,
+    "predicted_trajectory_scores": [],
+    "world_model_delta_summary": null,
+    "adaptive_decision_summary": null,
+    "hierarchical_planning_summary": {
+      "enabled": true,
+      "mode": "active",
+      "top_hierarchical_path_id": "hp1",
+      "top_hierarchical_composite_score": 2.42,
+      "ranked_hierarchical_path_count": 4
+    },
+    "simulation_divergence_summary": {
+      "divergence_score": 0.71,
+      "divergence_severity": "high",
+      "recovery_strategy": {
+        "selected_recovery_action": "replan"
+      }
+    }
+  }
+}

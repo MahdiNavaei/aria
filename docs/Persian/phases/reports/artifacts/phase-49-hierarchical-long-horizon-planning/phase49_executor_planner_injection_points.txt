@@ -1,0 +1,21 @@
+src/aria/core/brain/simulation_divergence_recovery.py:10:def evaluate_simulation_divergence(
+src/aria/core/brain/simulation_divergence_recovery.py:107:def decide_recovery_strategy(
+src/aria/core/brain/simulation_divergence_recovery.py:162:def update_incremental_world_model_loop(
+src/aria/core/brain/nodes/planner.py:13:from aria.core.brain.hierarchical_long_horizon_planner import generate_hierarchical_long_horizon_plan
+src/aria/core/brain/nodes/planner.py:253:            hierarchical_diag = self._build_hierarchical_planning_diagnostics(state=state, plan=plan)
+src/aria/core/brain/nodes/planner.py:387:        hierarchical_diag = self._build_hierarchical_planning_diagnostics(state=state, plan=plan)
+src/aria/core/brain/nodes/planner.py:809:    def _build_hierarchical_planning_diagnostics(self, *, state: AgentState, plan: Plan) -> dict[str, Any]:
+src/aria/core/brain/nodes/planner.py:848:        ranked = generate_hierarchical_long_horizon_plan(
+src/aria/core/brain/nodes/executor.py:36:    decide_recovery_strategy,
+src/aria/core/brain/nodes/executor.py:37:    evaluate_simulation_divergence,
+src/aria/core/brain/nodes/executor.py:38:    update_incremental_world_model_loop,
+src/aria/core/brain/nodes/executor.py:773:            hierarchical_early = await self._hierarchical_recovery_pre_execution_gate_update(
+src/aria/core/brain/nodes/executor.py:932:            execution_result = self._annotate_execution_result_hierarchical_phase49(
+src/aria/core/brain/nodes/executor.py:1449:            semantic_result = self._annotate_execution_result_hierarchical_phase49(
+src/aria/core/brain/nodes/executor.py:1537:            failed_brain_result = self._annotate_execution_result_hierarchical_phase49(
+src/aria/core/brain/nodes/executor.py:2713:    def _annotate_execution_result_hierarchical_phase49(
+src/aria/core/brain/nodes/executor.py:2748:            divergence = evaluate_simulation_divergence(
+src/aria/core/brain/nodes/executor.py:2759:            recovery = decide_recovery_strategy(
+src/aria/core/brain/nodes/executor.py:2765:            loop_summary = update_incremental_world_model_loop(
+src/aria/core/brain/nodes/executor.py:2924:    async def _hierarchical_recovery_pre_execution_gate_update(
+src/aria/core/brain/hierarchical_long_horizon_planner.py:16:def generate_hierarchical_long_horizon_plan(

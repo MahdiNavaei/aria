@@ -1,0 +1,18 @@
+{
+  "id": null,
+  "uid": "aria-kafka-health",
+  "title": "ARIA Kafka Health",
+  "tags": ["phase8", "kafka"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": {"from": "now-6h", "to": "now"},
+  "panels": [
+    {"type": "timeseries", "title": "Consumer Lag (Top)", "targets": [{"expr": "topk(10, sum by (group, topic) (kafka_consumergroup_lag))"}]},
+    {"type": "timeseries", "title": "Partition Skew", "targets": [{"expr": "stddev by (topic) (kafka_consumergroup_lag)"}]},
+    {"type": "timeseries", "title": "Retry Stream Routed", "targets": [{"expr": "sum by (tier,route) (rate(aria_reliability_retry_stream_routed_total[5m]))"}]},
+    {"type": "timeseries", "title": "Ordered Retry Barrier Events", "targets": [{"expr": "sum by (action) (rate(aria_reliability_ordered_retry_barrier_events_total[5m]))"}]},
+    {"type": "timeseries", "title": "DLQ Rate by Reason", "targets": [{"expr": "sum by (reason_code) (rate(aria_reliability_dlq_rate_total[5m]))"}]}
+  ]
+}

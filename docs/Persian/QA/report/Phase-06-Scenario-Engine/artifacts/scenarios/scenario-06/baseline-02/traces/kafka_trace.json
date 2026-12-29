@@ -1,0 +1,106 @@
+[
+  {
+    "correlation_id": "52c783626d70d5f28e44",
+    "event_id": "962870dbc40bc4d6",
+    "event_type": "session.started",
+    "idempotency_key": "scenario-06-baseline-02:session.started:1",
+    "payload": {
+      "domain": "teacher",
+      "status": "running"
+    },
+    "run_id": "scenario-06-baseline-02",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.973552+00:00"
+  },
+  {
+    "correlation_id": "52c783626d70d5f28e44",
+    "event_id": "3e1f644eb7723413",
+    "event_type": "teacher.invoked",
+    "idempotency_key": "scenario-06-baseline-02:teacher.invoked:2",
+    "payload": {
+      "turn": 2,
+      "uncertainty_score": 0.71
+    },
+    "run_id": "scenario-06-baseline-02",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.973581+00:00"
+  },
+  {
+    "correlation_id": "52c783626d70d5f28e44",
+    "event_id": "9e7a89c66ae3e34e",
+    "event_type": "judge.reviewed",
+    "idempotency_key": "scenario-06-baseline-02:judge.reviewed:3",
+    "payload": {
+      "decision": "approved",
+      "turn": 2
+    },
+    "run_id": "scenario-06-baseline-02",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.973596+00:00"
+  },
+  {
+    "correlation_id": "52c783626d70d5f28e44",
+    "event_id": "eddfaa16a8051845",
+    "event_type": "teacher.invoked",
+    "idempotency_key": "scenario-06-baseline-02:teacher.invoked:4",
+    "payload": {
+      "turn": 3,
+      "uncertainty_score": 0.83
+    },
+    "run_id": "scenario-06-baseline-02",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.973610+00:00"
+  },
+  {
+    "correlation_id": "52c783626d70d5f28e44",
+    "event_id": "55c0ffd1f7f51ea1",
+    "event_type": "judge.reviewed",
+    "idempotency_key": "scenario-06-baseline-02:judge.reviewed:5",
+    "payload": {
+      "decision": "approved",
+      "turn": 3
+    },
+    "run_id": "scenario-06-baseline-02",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.973621+00:00"
+  },
+  {
+    "correlation_id": "52c783626d70d5f28e44",
+    "event_id": "69420797dbc94d73",
+    "event_type": "teacher.invoked",
+    "idempotency_key": "scenario-06-baseline-02:teacher.invoked:6",
+    "payload": {
+      "turn": 5,
+      "uncertainty_score": 0.78
+    },
+    "run_id": "scenario-06-baseline-02",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.973634+00:00"
+  },
+  {
+    "correlation_id": "52c783626d70d5f28e44",
+    "event_id": "971b289eac078a45",
+    "event_type": "judge.reviewed",
+    "idempotency_key": "scenario-06-baseline-02:judge.reviewed:7",
+    "payload": {
+      "decision": "approved",
+      "turn": 5
+    },
+    "run_id": "scenario-06-baseline-02",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.973645+00:00"
+  },
+  {
+    "correlation_id": "52c783626d70d5f28e44",
+    "event_id": "be3b592ba0e722cd",
+    "event_type": "session.ended",
+    "idempotency_key": "scenario-06-baseline-02:session.ended:8",
+    "payload": {
+      "status": "completed",
+      "terminal_reason": "governance_verified"
+    },
+    "run_id": "scenario-06-baseline-02",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.973657+00:00"
+  }
+]

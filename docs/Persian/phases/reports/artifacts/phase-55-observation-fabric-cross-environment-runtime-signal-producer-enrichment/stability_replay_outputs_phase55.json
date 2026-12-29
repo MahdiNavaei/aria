@@ -1,0 +1,38 @@
+{
+  "web_stable": {
+    "changed_keys": [],
+    "comparison_fingerprint": "cc5f7d086e2a10595be85132",
+    "consistency_score": 1.0,
+    "convergence_verdict": "converged",
+    "repeated_capture_count": 2,
+    "stabilization_window_ms": 1200,
+    "stable_keys": [
+      "link_count",
+      "result_count",
+      "skeleton_count",
+      "title"
+    ],
+    "unstable_keys": []
+  },
+  "web_stable_replay_equal": true,
+  "web_unstable": {
+    "changed_keys": [
+      "link_count",
+      "result_count",
+      "skeleton_count"
+    ],
+    "comparison_fingerprint": "519b517a0d71021d1ca4ef35",
+    "consistency_score": 0.25,
+    "convergence_verdict": "unstable",
+    "repeated_capture_count": 3,
+    "stabilization_window_ms": 1200,
+    "stable_keys": [
+      "title"
+    ],
+    "unstable_keys": [
+      "link_count",
+      "result_count",
+      "skeleton_count"
+    ]
+  }
+}

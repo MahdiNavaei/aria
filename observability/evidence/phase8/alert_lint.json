@@ -1,0 +1,78 @@
+{
+  "errors": [],
+  "alerts": [
+    {
+      "alert": "AriaRunCompletionSLOBurn",
+      "severity": "page",
+      "dashboard": "aria-overview-golden-signals",
+      "runbook": "Docs/ops/runbooks/run-completion-slo-burn.md"
+    },
+    {
+      "alert": "AriaUserLatencyP95High",
+      "severity": "ticket",
+      "dashboard": "aria-overview-golden-signals",
+      "runbook": "Docs/ops/runbooks/high-latency.md"
+    },
+    {
+      "alert": "AriaKafkaConsumerLagHigh",
+      "severity": "ticket",
+      "dashboard": "aria-kafka-health",
+      "runbook": "Docs/ops/runbooks/kafka-lag.md"
+    },
+    {
+      "alert": "AriaDLQSpikeSustained",
+      "severity": "page",
+      "dashboard": "aria-kafka-health",
+      "runbook": "Docs/ops/runbooks/dlq-spike.md"
+    },
+    {
+      "alert": "AriaRetryBarrierPressure",
+      "severity": "ticket",
+      "dashboard": "aria-kafka-health",
+      "runbook": "Docs/ops/runbooks/ordered-retry-pressure.md"
+    },
+    {
+      "alert": "AriaBreakerStuckOpen",
+      "severity": "page",
+      "dashboard": "aria-tool-adapter-sandbox",
+      "runbook": "Docs/ops/runbooks/breaker-stuck-open.md"
+    },
+    {
+      "alert": "AriaRedisLatencySpike",
+      "severity": "ticket",
+      "dashboard": "aria-redis-hitl-health",
+      "runbook": "Docs/ops/runbooks/redis-latency.md"
+    },
+    {
+      "alert": "AriaHITLPendingTooLong",
+      "severity": "page",
+      "dashboard": "aria-redis-hitl-health",
+      "runbook": "Docs/ops/runbooks/hitl-pending-backlog.md"
+    },
+    {
+      "alert": "AriaTeacherJudgeLatencyDrift",
+      "severity": "ticket",
+      "dashboard": "aria-teacher-judge-observability",
+      "runbook": "Docs/ops/runbooks/teacher-judge-latency.md"
+    },
+    {
+      "alert": "AriaJudgeAcceptRateCollapse",
+      "severity": "page",
+      "dashboard": "aria-teacher-judge-observability",
+      "runbook": "Docs/ops/runbooks/judge-accept-rate-collapse.md"
+    },
+    {
+      "alert": "AriaTeacherCallExplosion",
+      "severity": "ticket",
+      "dashboard": "aria-teacher-judge-observability",
+      "runbook": "Docs/ops/runbooks/teacher-call-explosion.md"
+    },
+    {
+      "alert": "AriaPotentialSecretLeakPattern",
+      "severity": "page",
+      "dashboard": "aria-overview-golden-signals",
+      "runbook": "Docs/ops/runbooks/secret-leak-response.md"
+    }
+  ],
+  "checks": 12
+}

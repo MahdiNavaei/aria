@@ -1,0 +1,17 @@
+{
+  "captured_at": "2026-02-22T00:00:00Z",
+  "source": "phase9_baseline_seed",
+  "resource_metrics": {
+    "js_total_kb": 320,
+    "critical_path_kb": 210,
+    "images_total_kb": 250
+  },
+  "cwv": {
+    "lcp_seconds": 2.3,
+    "inp_ms": 170,
+    "cls": 0.07
+  },
+  "lighthouse": {
+    "performance_score": 83
+  }
+}

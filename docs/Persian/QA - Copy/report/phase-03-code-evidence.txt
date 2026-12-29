@@ -1,0 +1,61 @@
+=== Event type definitions ===
+20:    BRAIN_STEP_COMPLETED = "brain.step.completed"
+29:    HUMAN_ACTION_RECEIVED = "human.action.received"
+32:    HITL_EXPIRED = "hitl.expired"
+35:    SESSION_STARTED = "session.started"
+36:    SESSION_ENDED = "session.ended"
+54:    event_key: str | None = Field(default=None, description="Idempotency key for event consumers.")
+
+=== WS mapping ===
+244:def _reduce_lifecycle_snapshot(
+276:            snapshot["error_code"] = "terminal_without_start_ack"
+299:        snapshot["error_code"] = "ended_idle_without_failure"
+343:        snapshot = _reduce_lifecycle_snapshot(
+352:async def _map_event_to_ws_message(event: EventEnvelope) -> dict[str, Any]:
+357:        "event_id": event.event_id,
+358:        "event_key": event.event_key or event.event_id,
+378:            ws_message["type"] = "hitl.pending_created"
+400:        ws_message["type"] = "hitl.expired"
+407:        EventType.SESSION_STARTED,
+408:        EventType.SESSION_ENDED,
+414:            incoming_status=("running" if event.event_type == EventType.SESSION_STARTED else payload_status),
+415:            start_ack=(event.event_type == EventType.SESSION_STARTED),
+420:            "start_ack": bool(event.event_type == EventType.SESSION_STARTED),
+468:                ws_message = await _map_event_to_ws_message(event)
+
+=== Graph emit points ===
+322:        session_ended_emitted = False
+325:            nonlocal final_state, last_checkpoint, session_ended_emitted
+386:                            EventType.SESSION_STARTED,
+393:                    # Store result and continue to SESSION_ENDED emit (no early return).
+415:                            completed["last_response"] = reply
+476:                        EventType.SESSION_ENDED,
+482:                            "last_response": (final_state or {}).get("last_response"),
+485:                    session_ended_emitted = True
+536:            if not session_ended_emitted:
+540:                            EventType.SESSION_ENDED,
+546:                                "last_response": failed_state.get("last_response"),
+563:            if not session_ended_emitted:
+567:                            EventType.SESSION_ENDED,
+573:                                "last_response": failed_state.get("last_response"),
+
+=== HITL timeout/expiry ===
+src/aria/core/brain/nodes/hitl.py:66:                current["status"] = "expired"
+src/aria/core/brain/nodes/hitl.py:67:                current["expired_at"] = datetime.now(UTC).timestamp()
+src/aria/core/brain/nodes/hitl.py:80:                EventType.HITL_EXPIRED,
+src/aria/core/brain/nodes/hitl.py:153:async def submit_hitl_response(session_id: str, response: dict) -> None:
+src/aria/core/brain/nodes/hitl.py:161:                "Ignoring non-pending HITL response",
+src/aria/hitl/timeout_worker.py:19:async def _enforce_expired_hitl(session_id: str) -> None:
+src/aria/hitl/timeout_worker.py:20:    """Mark a single HITL as expired and emit events."""
+src/aria/hitl/timeout_worker.py:27:    current["status"] = "expired"
+src/aria/hitl/timeout_worker.py:28:    current["expired_at"] = time.time()
+src/aria/hitl/timeout_worker.py:36:                EventType.HITL_EXPIRED,
+src/aria/hitl/timeout_worker.py:55:    logger.info("HITL expired and marked failed", session_id=session_id)
+src/aria/hitl/timeout_worker.py:59:    """Background loop: every 5 seconds, check expired HITL decisions."""
+src/aria/hitl/timeout_worker.py:92:                        await _enforce_expired_hitl(session_id)
+
+=== Phase-03 tests ===
+tests/integration/test_websocket.py:559:def test_websocket_event_messages_include_event_identity(monkeypatch) -> None:  # noqa: ANN001
+tests/integration/test_websocket.py:588:def test_websocket_maps_hitl_expired_event(monkeypatch) -> None:  # noqa: ANN001
+tests/unit/core/brain/test_graph_resilience.py:61:async def test_state_store_requirement_failure_emits_session_ended(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/unit/core/brain/test_graph_resilience.py:124:async def test_respond_only_reaches_session_ended(

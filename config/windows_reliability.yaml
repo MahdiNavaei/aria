@@ -1,0 +1,42 @@
+﻿windows_reliability:
+  enabled: true
+
+  uiref_resolution:
+    max_retries: 3
+    retry_delay_ms: 500
+    fallback_strategies:
+      - accessibility_id
+      - automation_id
+      - name
+      - class_name
+      - xpath
+    pre_action_validation:
+      enabled: true
+      checks:
+        element_exists: true
+        element_visible: true
+        element_enabled: true
+
+  action_execution:
+    click:
+      pre_wait_ms: 100
+      post_wait_ms: 200
+      verify_click: true
+      max_attempts: 3
+    type:
+      char_delay_ms: 50
+      verify_input: true
+      clear_before_type: true
+      max_attempts: 3
+    scroll:
+      step_size: 100
+      wait_between_steps_ms: 50
+
+  window_state:
+    ensure_foreground: true
+    wait_for_idle: true
+    idle_timeout_ms: 5000
+    dialog_handlers:
+      uac: wait_for_user
+      save_dialog: dismiss
+      error_dialog: log_and_dismiss

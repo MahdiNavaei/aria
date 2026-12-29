@@ -1,0 +1,23 @@
+{
+  "adapter_fill_submit_waits_ms": [
+    1500,
+    1500,
+    1200
+  ],
+  "bridge_extra_wait_ms_before_snapshot": 1800,
+  "explicit_results_container_wait": false,
+  "explicit_product_card_count_wait": false,
+  "explicit_nonempty_links_wait": false,
+  "retry_on_empty_snapshot_before_scoring": false,
+  "networkidle_wait_in_search_to_snapshot_path": false,
+  "runtime_snapshot_titles": [
+    "فروشگاه اینترنتی دیجی‌کالا",
+    "فروشگاه اینترنتی دیجی‌کالا"
+  ],
+  "runtime_rows_after_snapshot": [
+    0,
+    0
+  ],
+  "supports_early_capture_risk": true,
+  "certainty_limit": "raw snapshot.links and runtime search DOM/screenshot are not persisted"
+}

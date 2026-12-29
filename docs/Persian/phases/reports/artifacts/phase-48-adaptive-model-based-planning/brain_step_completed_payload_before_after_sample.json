@@ -1,0 +1,33 @@
+{
+  "before": {
+    "ok": true
+  },
+  "after": {
+    "ok": true,
+    "semantic_success": true,
+    "semantic_score": 0.91,
+    "semantic_reason": "structured_output_nonempty",
+    "structured_outcome_summary": {
+      "offers_count": 1
+    },
+    "unified_failure_type": "none",
+    "structured_observation": null,
+    "structure_representation": null,
+    "inferred_schema": null,
+    "drift_report": null,
+    "pre_action_state": null,
+    "post_action_state": null,
+    "state_diff_report": null,
+    "predicted_trajectory_scores": [],
+    "world_model_delta_summary": null,
+    "adaptive_decision_summary": {
+      "enabled": true,
+      "selected_action": "simulate_alternative_path",
+      "selected_candidate_id": "alt_agent",
+      "selected_rank": 1,
+      "top_score": 4.2,
+      "current_score": 2.7,
+      "score_delta_vs_current": 1.5
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "command": "Docs\\Persian\\QA\\report\\Phase-05-Performance\\scripts\\load_generator.py --repo-root . --out-root Docs\\Persian\\QA\\report\\Phase-05-Performance\\artifacts\\phase-05\\run-50 --label run-50-final-20260223 --mode load --concurrency 50 --total-requests 250 --respond-ratio 0.8 --warmup 5 --seed 5050 --metrics-interval 0.5 --llm-timeout-rate 0 --llm-spike-rate 0.03",
+  "cwd": "D:/Projects/WorkFinder",
+  "generated_at": "2026-02-23T07:01:21.099927+00:00",
+  "status": "ok"
+}

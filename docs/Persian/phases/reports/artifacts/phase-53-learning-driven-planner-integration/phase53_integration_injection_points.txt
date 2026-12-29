@@ -1,0 +1,29 @@
+src/aria/core/brain/nodes/executor.py:3042:            memory_context["learning_signal_fusion_phase53"] = (
+src/aria/core/brain/nodes/executor.py:3045:                else memory_context.get("learning_signal_fusion_phase53")
+src/aria/core/brain/nodes/executor.py:3047:            memory_context["learning_driven_planning_phase53"] = (
+src/aria/core/brain/nodes/executor.py:3050:                else memory_context.get("learning_driven_planning_phase53")
+src/aria/core/brain/nodes/executor.py:3052:            memory_context["policy_application_phase53"] = (
+src/aria/core/brain/nodes/executor.py:3055:                else memory_context.get("policy_application_phase53")
+src/aria/core/brain/nodes/executor.py:3057:            memory_context["skill_influence_phase53"] = (
+src/aria/core/brain/nodes/executor.py:3060:                else memory_context.get("skill_influence_phase53")
+src/aria/core/brain/nodes/executor.py:3062:            memory_context["world_model_influence_phase53"] = (
+src/aria/core/brain/nodes/executor.py:3065:                else memory_context.get("world_model_influence_phase53")
+src/aria/core/brain/nodes/executor.py:3067:            memory_context["go_no_go_readiness_phase53"] = (
+src/aria/core/brain/nodes/executor.py:3070:                else memory_context.get("go_no_go_readiness_phase53")
+src/aria/core/brain/nodes/planner.py:286:            phase53_learning_ctx = self._build_learning_driven_phase53_planner_context(
+src/aria/core/brain/nodes/planner.py:375:                    "learning_signal_fusion_phase53": (
+src/aria/core/brain/nodes/planner.py:380:                    "learning_signal_fusion_phase53_compact": (
+src/aria/core/brain/nodes/planner.py:385:                    "learning_driven_planning_phase53": (
+src/aria/core/brain/nodes/planner.py:390:                    "policy_application_phase53": (
+src/aria/core/brain/nodes/planner.py:395:                    "skill_influence_phase53": (
+src/aria/core/brain/nodes/planner.py:400:                    "world_model_influence_phase53": (
+src/aria/core/brain/nodes/planner.py:405:                    "go_no_go_readiness_phase53": (
+src/aria/core/brain/nodes/planner.py:535:        phase53_learning_ctx = self._build_learning_driven_phase53_planner_context(
+src/aria/core/brain/nodes/planner.py:619:        enriched_context["learning_signal_fusion_phase53"] = (
+src/aria/core/brain/nodes/planner.py:624:        enriched_context["learning_signal_fusion_phase53_compact"] = (
+src/aria/core/brain/nodes/planner.py:629:        enriched_context["learning_driven_planning_phase53"] = (
+src/aria/core/brain/nodes/planner.py:634:        enriched_context["policy_application_phase53"] = (
+src/aria/core/brain/nodes/planner.py:639:        enriched_context["skill_influence_phase53"] = (
+src/aria/core/brain/nodes/planner.py:644:        enriched_context["world_model_influence_phase53"] = (
+src/aria/core/brain/nodes/planner.py:649:        enriched_context["go_no_go_readiness_phase53"] = (
+src/aria/core/brain/nodes/planner.py:1107:    def _build_learning_driven_phase53_planner_context(

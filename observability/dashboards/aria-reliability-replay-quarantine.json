@@ -1,0 +1,17 @@
+{
+  "id": null,
+  "uid": "aria-reliability-replay-quarantine",
+  "title": "ARIA Reliability / Replay / Quarantine",
+  "tags": ["phase8", "reliability", "replay"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": {"from": "now-24h", "to": "now"},
+  "panels": [
+    {"type": "timeseries", "title": "Quarantine by Reason", "targets": [{"expr": "sum by (reason_code,state) (rate(aria_reliability_quarantine_events_total[15m]))"}]},
+    {"type": "timeseries", "title": "Replay Rate by Mode", "targets": [{"expr": "sum by (mode,status) (rate(aria_reliability_replay_rate_total[10m]))"}]},
+    {"type": "timeseries", "title": "Deterministic Replay Drift (CI)", "targets": [{"expr": "aria_phase7_replay_hash_mismatch_total"}]},
+    {"type": "timeseries", "title": "Retry Success vs DLQ", "targets": [{"expr": "sum(rate(aria_reliability_retry_stream_routed_total{route=\"retry\"}[5m]))"}, {"expr": "sum(rate(aria_reliability_dlq_rate_total[5m]))"}]}
+  ]
+}

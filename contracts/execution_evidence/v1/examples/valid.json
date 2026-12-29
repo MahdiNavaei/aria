@@ -1,0 +1,34 @@
+{
+  "pack_id": "evp_1234567890ab",
+  "pack_version": "v1",
+  "intent": {
+    "run_id": "sess-1",
+    "session_id": "sess-1",
+    "step_id": "step-1",
+    "trace_id": "trace-1",
+    "action_id": "call-1",
+    "capability": "web.click",
+    "requested_at": "2026-02-21T00:00:00+00:00"
+  },
+  "before_state": {
+    "context_digest": "sha256:demo",
+    "before_url": "https://www.linkedin.com/jobs"
+  },
+  "parameters": {
+    "canonical": {"text": "Apply"},
+    "schema_version": "v1",
+    "validation_status": "valid"
+  },
+  "outcome": {
+    "success": true,
+    "status": "completed",
+    "error_code": null,
+    "result_digest": "c2fbb9153f63f96f08919f3f4b43d5f7075f6f43f6a0f6f53f8eafde9a0f3f25",
+    "completed_at": "2026-02-21T00:00:01+00:00"
+  },
+  "artifacts": [],
+  "policy_evaluation": {"decision": "allow"},
+  "sandbox": {"allowed": true},
+  "trust": {"tier": "high"},
+  "evidence_hash": "a5c64aa8c7d934f4378c9bc53cbf4d8b4aa9f0c8bcb2407de4c4f21f2d4b3c11"
+}

@@ -1,0 +1,180 @@
+src/aria/core/brain/state.py:118:    learning_signal_fusion_summary: dict[str, Any] | None = None
+src/aria/core/brain/state.py:119:    learning_driven_planning_summary: dict[str, Any] | None = None
+src/aria/core/brain/state.py:120:    policy_application_summary: dict[str, Any] | None = None
+src/aria/core/brain/state.py:121:    skill_influence_summary: dict[str, Any] | None = None
+src/aria/core/brain/state.py:122:    world_model_influence_summary: dict[str, Any] | None = None
+src/aria/core/brain/state.py:123:    go_no_go_readiness_summary: dict[str, Any] | None = None
+src/aria/core/schemas/execution.py:408:    learning_signal_fusion_summary: dict[str, Any] | None = None
+src/aria/core/schemas/execution.py:409:    learning_driven_planning_summary: dict[str, Any] | None = None
+src/aria/core/schemas/execution.py:410:    policy_application_summary: dict[str, Any] | None = None
+src/aria/core/schemas/execution.py:411:    skill_influence_summary: dict[str, Any] | None = None
+src/aria/core/schemas/execution.py:412:    world_model_influence_summary: dict[str, Any] | None = None
+src/aria/core/schemas/execution.py:413:    go_no_go_readiness_summary: dict[str, Any] | None = None
+src/aria/core/brain\learning_driven_planner_phase53.py:9:from aria.core.brain.learning_driven_planner_config import LearningDrivenPlannerConfig, load_learning_driven_planner_phase53_config
+src/aria/core/brain\learning_driven_planner_phase53.py:10:from aria.core.brain.learning_signal_fusion_phase53 import LearningSignalFusionPhase53Engine
+src/aria/core/brain\learning_driven_planner_phase53.py:186:                "learning_signal_fusion_summary_verbose": disabled,
+src/aria/core/brain\learning_driven_planner_phase53.py:187:                "learning_signal_fusion_summary_compact": disabled_compact,
+src/aria/core/brain\learning_driven_planner_phase53.py:188:                "learning_driven_planning_summary_verbose": {**disabled, "decision": {"selected_action": "legacy_plan", "decision_changed": False}},
+src/aria/core/brain\learning_driven_planner_phase53.py:189:                "learning_driven_planning_summary_compact": self.compact_summary_for_payload({**disabled, "decision": {"selected_action": "legacy_plan", "decision_changed": False}}),
+src/aria/core/brain\learning_driven_planner_phase53.py:190:                "policy_application_summary_verbose": {**disabled, "decision": {"applied": False, "reason": "phase53_disabled"}},
+src/aria/core/brain\learning_driven_planner_phase53.py:191:                "policy_application_summary_compact": self.compact_summary_for_payload({**disabled, "decision": {"applied": False, "reason": "phase53_disabled"}}),
+src/aria/core/brain\learning_driven_planner_phase53.py:192:                "skill_influence_summary_verbose": {**disabled, "decision": {"skill_selected": False, "reason": "phase53_disabled", "can_bypass_gates": False}},
+src/aria/core/brain\learning_driven_planner_phase53.py:193:                "skill_influence_summary_compact": self.compact_summary_for_payload({**disabled, "decision": {"skill_selected": False, "reason": "phase53_disabled", "can_bypass_gates": False}}),
+src/aria/core/brain\learning_driven_planner_phase53.py:194:                "world_model_influence_summary_verbose": {**disabled, "decision": {"used": False, "reason": "phase53_disabled"}},
+src/aria/core/brain\learning_driven_planner_phase53.py:195:                "world_model_influence_summary_compact": self.compact_summary_for_payload({**disabled, "decision": {"used": False, "reason": "phase53_disabled"}}),
+src/aria/core/brain\learning_driven_planner_phase53.py:196:                "go_no_go_readiness_summary_verbose": {**disabled, "decision": {"go_no_go": "go", "reason": "phase53_disabled"}, "checks": {"gate_bypass_detected": False, "payload_budget_ok": True}},
+src/aria/core/brain\learning_driven_planner_phase53.py:197:                "go_no_go_readiness_summary_compact": self.compact_summary_for_payload({**disabled, "decision": {"go_no_go": "go", "reason": "phase53_disabled"}, "checks": {"gate_bypass_detected": False, "payload_budget_ok": True}}),
+src/aria/core/brain\learning_driven_planner_phase53.py:213:        fused_verbose = _as_dict(fused.get("learning_signal_fusion_summary_verbose"))
+src/aria/core/brain\learning_driven_planner_phase53.py:214:        fused_compact = _as_dict(fused.get("learning_signal_fusion_summary_compact"))
+src/aria/core/brain\learning_driven_planner_phase53.py:237:            name="policy_application_summary",
+src/aria/core/brain\learning_driven_planner_phase53.py:248:            name="skill_influence_summary",
+src/aria/core/brain\learning_driven_planner_phase53.py:263:            name="world_model_influence_summary",
+src/aria/core/brain\learning_driven_planner_phase53.py:286:            name="learning_driven_planning_summary",
+src/aria/core/brain\learning_driven_planner_phase53.py:320:            name="go_no_go_readiness_summary",
+src/aria/core/brain\learning_driven_planner_phase53.py:335:            "learning_signal_fusion_summary_verbose": self.sanitize_summary(fused_verbose) or fused_verbose,
+src/aria/core/brain\learning_driven_planner_phase53.py:336:            "learning_signal_fusion_summary_compact": self.sanitize_summary(fused_compact) or fused_compact,
+src/aria/core/brain\learning_driven_planner_phase53.py:337:            "learning_driven_planning_summary_verbose": self.sanitize_summary(planning_verbose) or planning_verbose,
+src/aria/core/brain\learning_driven_planner_phase53.py:338:            "learning_driven_planning_summary_compact": self.sanitize_summary(planning_compact) or planning_compact,
+src/aria/core/brain\learning_driven_planner_phase53.py:339:            "policy_application_summary_verbose": self.sanitize_summary(policy_verbose) or policy_verbose,
+src/aria/core/brain\learning_driven_planner_phase53.py:340:            "policy_application_summary_compact": self.sanitize_summary(policy_compact) or policy_compact,
+src/aria/core/brain\learning_driven_planner_phase53.py:341:            "skill_influence_summary_verbose": self.sanitize_summary(skill_verbose) or skill_verbose,
+src/aria/core/brain\learning_driven_planner_phase53.py:342:            "skill_influence_summary_compact": self.sanitize_summary(skill_compact) or skill_compact,
+src/aria/core/brain\learning_driven_planner_phase53.py:343:            "world_model_influence_summary_verbose": self.sanitize_summary(world_verbose) or world_verbose,
+src/aria/core/brain\learning_driven_planner_phase53.py:344:            "world_model_influence_summary_compact": self.sanitize_summary(world_compact) or world_compact,
+src/aria/core/brain\learning_driven_planner_phase53.py:345:            "go_no_go_readiness_summary_verbose": self.sanitize_summary(gongo_verbose) or gongo_verbose,
+src/aria/core/brain\learning_driven_planner_phase53.py:346:            "go_no_go_readiness_summary_compact": self.sanitize_summary(gongo_compact) or gongo_compact,
+src/aria/core/brain\learning_driven_planner_phase53.py:355:        fused_v = _as_dict(memory_context.get("learning_signal_fusion_phase53"))
+src/aria/core/brain\learning_driven_planner_phase53.py:363:            name="learning_driven_planning_summary",
+src/aria/core/brain\learning_driven_planner_phase53.py:369:            name="go_no_go_readiness_summary",
+src/aria/core/brain\learning_driven_planner_phase53.py:375:            "learning_signal_fusion_summary_verbose": fused_v if fused_v else None,
+src/aria/core/brain\learning_driven_planner_phase53.py:376:            "learning_signal_fusion_summary_compact": self.fusion.compact_summary_for_payload(fused_v) if fused_v else None,
+src/aria/core/brain\learning_driven_planner_phase53.py:377:            "learning_driven_planning_summary_verbose": runtime_planning_verbose,
+src/aria/core/brain\learning_driven_planner_phase53.py:378:            "learning_driven_planning_summary_compact": runtime_planning_compact,
+src/aria/core/brain\learning_driven_planner_phase53.py:379:            "policy_application_summary_verbose": policy_v if policy_v else None,
+src/aria/core/brain\learning_driven_planner_phase53.py:380:            "policy_application_summary_compact": self.compact_summary_for_payload(policy_v) if policy_v else None,
+src/aria/core/brain\learning_driven_planner_phase53.py:381:            "skill_influence_summary_verbose": skill_v if skill_v else None,
+src/aria/core/brain\learning_driven_planner_phase53.py:382:            "skill_influence_summary_compact": self.compact_summary_for_payload(skill_v) if skill_v else None,
+src/aria/core/brain\learning_driven_planner_phase53.py:383:            "world_model_influence_summary_verbose": world_v if world_v else None,
+src/aria/core/brain\learning_driven_planner_phase53.py:384:            "world_model_influence_summary_compact": self.compact_summary_for_payload(world_v) if world_v else None,
+src/aria/core/brain\learning_driven_planner_phase53.py:385:            "go_no_go_readiness_summary_verbose": gongo_verbose,
+src/aria/core/brain\learning_driven_planner_phase53.py:386:            "go_no_go_readiness_summary_compact": gongo_compact,
+src/aria/core/brain\learning_driven_planner_phase53.py:392:    return LearningDrivenPlannerPhase53Engine(load_learning_driven_planner_phase53_config(state))
+src/aria/core/brain\state.py:118:    learning_signal_fusion_summary: dict[str, Any] | None = None
+src/aria/core/brain\state.py:119:    learning_driven_planning_summary: dict[str, Any] | None = None
+src/aria/core/brain\state.py:120:    policy_application_summary: dict[str, Any] | None = None
+src/aria/core/brain\state.py:121:    skill_influence_summary: dict[str, Any] | None = None
+src/aria/core/brain\state.py:122:    world_model_influence_summary: dict[str, Any] | None = None
+src/aria/core/brain\state.py:123:    go_no_go_readiness_summary: dict[str, Any] | None = None
+src/aria/core/brain\learning_driven_planner_config.py:88:def load_learning_driven_planner_phase53_config(
+src/aria/core/brain\learning_driven_planner_config.py:102:            candidate = user_prefs.get("learning_driven_planner_phase53") or user_prefs.get("phase53_learning_driven_planner")
+src/aria/core/brain\learning_driven_planner_config.py:106:            candidate = payload["memory_context"].get("learning_driven_planner_phase53_config")
+src/aria/core/brain\learning_signal_fusion_phase53.py:269:            "learning_signal_fusion_summary_verbose": summary,
+src/aria/core/brain\learning_signal_fusion_phase53.py:270:            "learning_signal_fusion_summary_compact": compact,
+src/aria/core/brain\nodes\executor.py:24:from aria.core.brain.learning_driven_planner_config import load_learning_driven_planner_phase53_config
+src/aria/core/brain\nodes\executor.py:25:from aria.core.brain.learning_driven_planner_phase53 import LearningDrivenPlannerPhase53Engine
+src/aria/core/brain\nodes\executor.py:2979:        learning_signal_fusion_summary: dict[str, Any] | None = None,
+src/aria/core/brain\nodes\executor.py:2980:        learning_driven_planning_summary: dict[str, Any] | None = None,
+src/aria/core/brain\nodes\executor.py:2981:        policy_application_summary: dict[str, Any] | None = None,
+src/aria/core/brain\nodes\executor.py:2982:        skill_influence_summary: dict[str, Any] | None = None,
+src/aria/core/brain\nodes\executor.py:2983:        world_model_influence_summary: dict[str, Any] | None = None,
+src/aria/core/brain\nodes\executor.py:2984:        go_no_go_readiness_summary: dict[str, Any] | None = None,
+src/aria/core/brain\nodes\executor.py:2989:            ("learning_signal_fusion_summary", learning_signal_fusion_summary),
+src/aria/core/brain\nodes\executor.py:2990:            ("learning_driven_planning_summary", learning_driven_planning_summary),
+src/aria/core/brain\nodes\executor.py:2991:            ("policy_application_summary", policy_application_summary),
+src/aria/core/brain\nodes\executor.py:2992:            ("skill_influence_summary", skill_influence_summary),
+src/aria/core/brain\nodes\executor.py:2993:            ("world_model_influence_summary", world_model_influence_summary),
+src/aria/core/brain\nodes\executor.py:2994:            ("go_no_go_readiness_summary", go_no_go_readiness_summary),
+src/aria/core/brain\nodes\executor.py:3016:            cfg = load_learning_driven_planner_phase53_config(state)
+src/aria/core/brain\nodes\executor.py:3028:                "learning_signal_fusion_summary_verbose",
+src/aria/core/brain\nodes\executor.py:3029:                "learning_driven_planning_summary_verbose",
+src/aria/core/brain\nodes\executor.py:3030:                "policy_application_summary_verbose",
+src/aria/core/brain\nodes\executor.py:3031:                "skill_influence_summary_verbose",
+src/aria/core/brain\nodes\executor.py:3032:                "world_model_influence_summary_verbose",
+src/aria/core/brain\nodes\executor.py:3033:                "go_no_go_readiness_summary_verbose",
+src/aria/core/brain\nodes\executor.py:3038:                memory_context["learning_driven_planner_phase53_runtime"] = {
+src/aria/core/brain\nodes\executor.py:3042:            memory_context["learning_signal_fusion_phase53"] = (
+src/aria/core/brain\nodes\executor.py:3043:                phase53.get("learning_signal_fusion_summary_verbose")
+src/aria/core/brain\nodes\executor.py:3044:                if isinstance(phase53.get("learning_signal_fusion_summary_verbose"), dict)
+src/aria/core/brain\nodes\executor.py:3045:                else memory_context.get("learning_signal_fusion_phase53")
+src/aria/core/brain\nodes\executor.py:3048:                phase53.get("learning_driven_planning_summary_verbose")
+src/aria/core/brain\nodes\executor.py:3049:                if isinstance(phase53.get("learning_driven_planning_summary_verbose"), dict)
+src/aria/core/brain\nodes\executor.py:3053:                phase53.get("policy_application_summary_verbose")
+src/aria/core/brain\nodes\executor.py:3054:                if isinstance(phase53.get("policy_application_summary_verbose"), dict)
+src/aria/core/brain\nodes\executor.py:3058:                phase53.get("skill_influence_summary_verbose")
+src/aria/core/brain\nodes\executor.py:3059:                if isinstance(phase53.get("skill_influence_summary_verbose"), dict)
+src/aria/core/brain\nodes\executor.py:3063:                phase53.get("world_model_influence_summary_verbose")
+src/aria/core/brain\nodes\executor.py:3064:                if isinstance(phase53.get("world_model_influence_summary_verbose"), dict)
+src/aria/core/brain\nodes\executor.py:3068:                phase53.get("go_no_go_readiness_summary_verbose")
+src/aria/core/brain\nodes\executor.py:3069:                if isinstance(phase53.get("go_no_go_readiness_summary_verbose"), dict)
+src/aria/core/brain\nodes\executor.py:3076:                learning_signal_fusion_summary=cls._sanitize_phase53_summary(phase53.get("learning_signal_fusion_summary_compact")),
+src/aria/core/brain\nodes\executor.py:3077:                learning_driven_planning_summary=cls._sanitize_phase53_summary(phase53.get("learning_driven_planning_summary_compact")),
+src/aria/core/brain\nodes\executor.py:3078:                policy_application_summary=cls._sanitize_phase53_summary(phase53.get("policy_application_summary_compact")),
+src/aria/core/brain\nodes\executor.py:3079:                skill_influence_summary=cls._sanitize_phase53_summary(phase53.get("skill_influence_summary_compact")),
+src/aria/core/brain\nodes\executor.py:3080:                world_model_influence_summary=cls._sanitize_phase53_summary(phase53.get("world_model_influence_summary_compact")),
+src/aria/core/brain\nodes\executor.py:3081:                go_no_go_readiness_summary=cls._sanitize_phase53_summary(phase53.get("go_no_go_readiness_summary_compact")),
+src/aria/core/brain\nodes\executor.py:4019:            "learning_signal_fusion_summary",
+src/aria/core/brain\nodes\executor.py:4020:            "learning_driven_planning_summary",
+src/aria/core/brain\nodes\executor.py:4021:            "policy_application_summary",
+src/aria/core/brain\nodes\executor.py:4022:            "skill_influence_summary",
+src/aria/core/brain\nodes\executor.py:4023:            "world_model_influence_summary",
+src/aria/core/brain\nodes\executor.py:4024:            "go_no_go_readiness_summary",
+src/aria/core/brain\nodes\executor.py:4180:            "learning_signal_fusion_summary",
+src/aria/core/brain\nodes\executor.py:4181:            "learning_driven_planning_summary",
+src/aria/core/brain\nodes\executor.py:4182:            "policy_application_summary",
+src/aria/core/brain\nodes\executor.py:4183:            "skill_influence_summary",
+src/aria/core/brain\nodes\executor.py:4184:            "world_model_influence_summary",
+src/aria/core/brain\nodes\executor.py:4185:            "go_no_go_readiness_summary",
+src/aria/core/brain\nodes\executor.py:4333:                    "phase53_mode": ((result_payload or {}).get("learning_driven_planning_summary") or {}).get("mode"),
+src/aria/core/brain\nodes\executor.py:4335:                        (((result_payload or {}).get("learning_driven_planning_summary") or {}).get("decision") or {}).get(
+src/aria/core/brain\nodes\executor.py:4340:                        (((result_payload or {}).get("policy_application_summary") or {}).get("decision") or {}).get("applied")
+src/aria/core/brain\nodes\executor.py:4343:                        (((result_payload or {}).get("policy_application_summary") or {}).get("decision") or {}).get("freeze_reason")
+src/aria/core/brain\nodes\executor.py:4346:                        (((result_payload or {}).get("skill_influence_summary") or {}).get("decision") or {}).get("selected_skill_id")
+src/aria/core/brain\nodes\executor.py:4349:                        (((result_payload or {}).get("world_model_influence_summary") or {}).get("decision") or {}).get("used")
+src/aria/core/brain\nodes\executor.py:4352:                        (((result_payload or {}).get("go_no_go_readiness_summary") or {}).get("decision") or {}).get("go_no_go")
+src/aria/core/brain\nodes\planner.py:15:from aria.core.brain.learning_driven_planner_config import load_learning_driven_planner_phase53_config
+src/aria/core/brain\nodes\planner.py:16:from aria.core.brain.learning_driven_planner_phase53 import LearningDrivenPlannerPhase53Engine
+src/aria/core/brain\nodes\planner.py:375:                    "learning_signal_fusion_phase53": (
+src/aria/core/brain\nodes\planner.py:376:                        phase53_learning_ctx.get("learning_signal_fusion_summary_verbose")
+src/aria/core/brain\nodes\planner.py:377:                        if isinstance(phase53_learning_ctx.get("learning_signal_fusion_summary_verbose"), dict)
+src/aria/core/brain\nodes\planner.py:380:                    "learning_signal_fusion_phase53_compact": (
+src/aria/core/brain\nodes\planner.py:381:                        phase53_learning_ctx.get("learning_signal_fusion_summary_compact")
+src/aria/core/brain\nodes\planner.py:382:                        if isinstance(phase53_learning_ctx.get("learning_signal_fusion_summary_compact"), dict)
+src/aria/core/brain\nodes\planner.py:386:                        phase53_learning_ctx.get("learning_driven_planning_summary_verbose")
+src/aria/core/brain\nodes\planner.py:387:                        if isinstance(phase53_learning_ctx.get("learning_driven_planning_summary_verbose"), dict)
+src/aria/core/brain\nodes\planner.py:391:                        phase53_learning_ctx.get("policy_application_summary_verbose")
+src/aria/core/brain\nodes\planner.py:392:                        if isinstance(phase53_learning_ctx.get("policy_application_summary_verbose"), dict)
+src/aria/core/brain\nodes\planner.py:396:                        phase53_learning_ctx.get("skill_influence_summary_verbose")
+src/aria/core/brain\nodes\planner.py:397:                        if isinstance(phase53_learning_ctx.get("skill_influence_summary_verbose"), dict)
+src/aria/core/brain\nodes\planner.py:401:                        phase53_learning_ctx.get("world_model_influence_summary_verbose")
+src/aria/core/brain\nodes\planner.py:402:                        if isinstance(phase53_learning_ctx.get("world_model_influence_summary_verbose"), dict)
+src/aria/core/brain\nodes\planner.py:406:                        phase53_learning_ctx.get("go_no_go_readiness_summary_verbose")
+src/aria/core/brain\nodes\planner.py:407:                        if isinstance(phase53_learning_ctx.get("go_no_go_readiness_summary_verbose"), dict)
+src/aria/core/brain\nodes\planner.py:619:        enriched_context["learning_signal_fusion_phase53"] = (
+src/aria/core/brain\nodes\planner.py:620:            phase53_learning_ctx.get("learning_signal_fusion_summary_verbose")
+src/aria/core/brain\nodes\planner.py:621:            if isinstance(phase53_learning_ctx.get("learning_signal_fusion_summary_verbose"), dict)
+src/aria/core/brain\nodes\planner.py:624:        enriched_context["learning_signal_fusion_phase53_compact"] = (
+src/aria/core/brain\nodes\planner.py:625:            phase53_learning_ctx.get("learning_signal_fusion_summary_compact")
+src/aria/core/brain\nodes\planner.py:626:            if isinstance(phase53_learning_ctx.get("learning_signal_fusion_summary_compact"), dict)
+src/aria/core/brain\nodes\planner.py:630:            phase53_learning_ctx.get("learning_driven_planning_summary_verbose")
+src/aria/core/brain\nodes\planner.py:631:            if isinstance(phase53_learning_ctx.get("learning_driven_planning_summary_verbose"), dict)
+src/aria/core/brain\nodes\planner.py:635:            phase53_learning_ctx.get("policy_application_summary_verbose")
+src/aria/core/brain\nodes\planner.py:636:            if isinstance(phase53_learning_ctx.get("policy_application_summary_verbose"), dict)
+src/aria/core/brain\nodes\planner.py:640:            phase53_learning_ctx.get("skill_influence_summary_verbose")
+src/aria/core/brain\nodes\planner.py:641:            if isinstance(phase53_learning_ctx.get("skill_influence_summary_verbose"), dict)
+src/aria/core/brain\nodes\planner.py:645:            phase53_learning_ctx.get("world_model_influence_summary_verbose")
+src/aria/core/brain\nodes\planner.py:646:            if isinstance(phase53_learning_ctx.get("world_model_influence_summary_verbose"), dict)
+src/aria/core/brain\nodes\planner.py:650:            phase53_learning_ctx.get("go_no_go_readiness_summary_verbose")
+src/aria/core/brain\nodes\planner.py:651:            if isinstance(phase53_learning_ctx.get("go_no_go_readiness_summary_verbose"), dict)
+src/aria/core/brain\nodes\planner.py:1119:        cfg = load_learning_driven_planner_phase53_config(state)
+src/aria/core/brain\nodes\planner.py:1135:                "learning_signal_fusion_summary_verbose": {
+src/aria/core/brain\nodes\planner.py:1142:                "learning_signal_fusion_summary_compact": {"enabled": False},
+src/aria/core/brain\nodes\planner.py:1143:                "learning_driven_planning_summary_verbose": {
+src/aria/core/brain\nodes\planner.py:1151:                "learning_driven_planning_summary_compact": {"enabled": False},
+src/aria/core/brain\nodes\planner.py:1152:                "policy_application_summary_verbose": {"enabled": False, "decision": {"applied": False, "reason": "phase53_error"}},
+src/aria/core/brain\nodes\planner.py:1153:                "policy_application_summary_compact": {"enabled": False},
+src/aria/core/brain\nodes\planner.py:1154:                "skill_influence_summary_verbose": {
+src/aria/core/brain\nodes\planner.py:1158:                "skill_influence_summary_compact": {"enabled": False},
+src/aria/core/brain\nodes\planner.py:1159:                "world_model_influence_summary_verbose": {"enabled": False, "decision": {"used": False, "reason": "phase53_error"}},
+src/aria/core/brain\nodes\planner.py:1160:                "world_model_influence_summary_compact": {"enabled": False},
+src/aria/core/brain\nodes\planner.py:1161:                "go_no_go_readiness_summary_verbose": {
+src/aria/core/brain\nodes\planner.py:1166:                "go_no_go_readiness_summary_compact": {"enabled": False},

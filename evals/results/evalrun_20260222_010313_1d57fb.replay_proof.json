@@ -1,0 +1,14 @@
+{
+  "run_id": "evalrun_20260222_010313_1d57fb",
+  "suite": "nightly",
+  "subset": "adapter",
+  "replays": [
+    {
+      "scenario_id": "dlq_quarantine_and_replay",
+      "trace_fixture": "evals/golden/traces/retry_recovery_trace.json",
+      "replay_hash": "f302bcbcd313e2d965fb5a276258ab2f58b9a32d107755b6a12c74111cce03ce",
+      "expected_hash": "f302bcbcd313e2d965fb5a276258ab2f58b9a32d107755b6a12c74111cce03ce",
+      "matched": true
+    }
+  ]
+}

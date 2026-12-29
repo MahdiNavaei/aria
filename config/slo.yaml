@@ -1,0 +1,56 @@
+slo:
+  global:
+    default_percentile: p95
+    violation_alert_threshold_percent: 50
+    rebalance_threshold_percent: 80
+
+  user_facing:
+    job_apply:
+      name: "Apply to Job"
+      target_ms: 120000
+      percentile: p95
+      business_impact: high
+      service_budgets:
+        brain: 15
+        eye: 25
+        hand: 40
+        network: 15
+        buffer: 5
+
+    desktop_task:
+      name: "Desktop Task"
+      target_ms: 30000
+      percentile: p95
+      business_impact: medium
+      service_budgets:
+        brain: 20
+        eye: 30
+        hand: 40
+        buffer: 10
+
+    quick_action:
+      name: "Quick Action"
+      target_ms: 5000
+      percentile: p95
+      business_impact: low
+      service_budgets:
+        brain: 20
+        hand: 60
+        buffer: 20
+
+  service:
+    brain:
+      latency_p95_ms: 10000
+      latency_p50_ms: 5000
+    eye:
+      latency_p95_ms: 3000
+      latency_p50_ms: 1500
+    hand:
+      latency_p95_ms: 500
+      latency_p50_ms: 200
+    llm:
+      latency_p95_ms: 5000
+      latency_p50_ms: 2000
+    vlm:
+      latency_p95_ms: 2000
+      latency_p50_ms: 1000

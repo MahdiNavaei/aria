@@ -1,0 +1,54 @@
+{
+  "decision": {
+    "selected_skill_id": "skill_931bf8376a522be6e836",
+    "selection_mode": "guarded_reuse_candidate"
+  },
+  "diagnostics": {
+    "goal_token_count": 9,
+    "registry_fingerprint": "b29f5e5d24d53e4d88fb45fe"
+  },
+  "enabled": true,
+  "engine_version": "phase52.skill_library_engine.v1",
+  "ranked_candidates": [
+    {
+      "admission_status": "active",
+      "capability_compatibility": 1.0,
+      "capability_sequence": [
+        "web.extract"
+      ],
+      "confidence": 0.81,
+      "domain": "web",
+      "freshness_score": 0.86,
+      "intent_similarity": 0.230769,
+      "preconditions_ok": true,
+      "quality_score": 0.84,
+      "retrieval_score": 0.750169,
+      "schema_compatibility": 1.0,
+      "semantic_alignment_score": 0.86,
+      "skill_id": "skill_931bf8376a522be6e836",
+      "version": 1
+    }
+  ],
+  "retrieved_skills": [
+    {
+      "admission_status": "active",
+      "capability_compatibility": 1.0,
+      "capability_sequence": [
+        "web.extract"
+      ],
+      "confidence": 0.81,
+      "domain": "web",
+      "freshness_score": 0.86,
+      "intent_similarity": 0.230769,
+      "preconditions_ok": true,
+      "quality_score": 0.84,
+      "retrieval_score": 0.750169,
+      "schema_compatibility": 1.0,
+      "semantic_alignment_score": 0.86,
+      "skill_id": "skill_931bf8376a522be6e836",
+      "version": 1
+    }
+  ],
+  "rollout_mode": "planner_assisted_skill_reuse",
+  "summary_schema_version": "phase52.summary.v1"
+}

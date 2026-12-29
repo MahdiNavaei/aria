@@ -1,0 +1,105 @@
+{
+  "contract": {
+    "families": [
+      {
+        "contains_pii": false,
+        "default_ttl_seconds": 86400,
+        "key_family": "session",
+        "notes": "Session and HITL state blobs.",
+        "owner_subsystem": "brain_hitl",
+        "prefix": "session",
+        "retention_strategy": "rolling_ttl",
+        "ttl_required": true
+      },
+      {
+        "contains_pii": false,
+        "default_ttl_seconds": 14400,
+        "key_family": "memory",
+        "notes": "Working memory list.",
+        "owner_subsystem": "memory",
+        "prefix": "memory",
+        "retention_strategy": "bounded_list",
+        "ttl_required": true
+      },
+      {
+        "contains_pii": false,
+        "default_ttl_seconds": 3600,
+        "key_family": "cache",
+        "notes": "Generic cache bucket.",
+        "owner_subsystem": "core_cache",
+        "prefix": "cache",
+        "retention_strategy": "ttl_cache",
+        "ttl_required": true
+      },
+      {
+        "contains_pii": false,
+        "default_ttl_seconds": 600,
+        "key_family": "flag",
+        "notes": "Runtime boolean feature flags.",
+        "owner_subsystem": "runtime",
+        "prefix": "flag",
+        "retention_strategy": "toggle",
+        "ttl_required": false
+      },
+      {
+        "contains_pii": false,
+        "default_ttl_seconds": null,
+        "key_family": "hitl",
+        "notes": "HITL pending indexes and operational markers.",
+        "owner_subsystem": "hitl",
+        "prefix": "aria:hitl",
+        "retention_strategy": "indexed_pending_set_zset",
+        "ttl_required": false
+      },
+      {
+        "contains_pii": false,
+        "default_ttl_seconds": 3600,
+        "key_family": "idempotency",
+        "notes": "Shared idempotency records.",
+        "owner_subsystem": "hand_executor",
+        "prefix": "idempotency",
+        "retention_strategy": "ttl_record",
+        "ttl_required": true
+      },
+      {
+        "contains_pii": false,
+        "default_ttl_seconds": 30,
+        "key_family": "lock",
+        "notes": "Lease records for leader/critical sections.",
+        "owner_subsystem": "distributed_locking",
+        "prefix": "aria:lock",
+        "retention_strategy": "short_lease",
+        "ttl_required": true
+      },
+      {
+        "contains_pii": false,
+        "default_ttl_seconds": null,
+        "key_family": "fence",
+        "notes": "Monotonic fencing counters.",
+        "owner_subsystem": "distributed_locking",
+        "prefix": "aria:fence",
+        "retention_strategy": "monotonic_counter",
+        "ttl_required": false
+      },
+      {
+        "contains_pii": false,
+        "default_ttl_seconds": 600,
+        "key_family": "retry",
+        "notes": "Ordered retry marker and pending-event queue keys.",
+        "owner_subsystem": "event_fabric_reliability",
+        "prefix": "aria:retry",
+        "retention_strategy": "bounded_retry_queue_with_marker",
+        "ttl_required": true
+      }
+    ],
+    "owners": [
+      {
+        "subsystem": "state_store",
+        "team": "aria-data-plane-maintainers"
+      }
+    ],
+    "version": 1
+  },
+  "contract_path": "D:/Projects/WorkFinder/contracts/redis/key_taxonomy.yml",
+  "generated_at": "2026-02-22T18:49:41.073002+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "ended_at": "2026-02-22T18:49:48.548800+00:00",
+  "last_event_seq": 2,
+  "run_id": "phase1-hitl-approve",
+  "scenario": "hitl_approve",
+  "started_at": "2026-02-22T18:49:48.548711+00:00",
+  "status": "running",
+  "status_messages_count": 0,
+  "terminal_reason": "approved_resume",
+  "timestamp_source": "ws_trace",
+  "trace_events_count": 2
+}

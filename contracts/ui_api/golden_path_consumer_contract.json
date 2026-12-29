@@ -1,0 +1,15 @@
+{
+  "version": "phase9-v1",
+  "required_endpoints": [
+    "POST /api/tasks/",
+    "GET /api/tasks/{task_id}",
+    "GET /api/tasks/{task_id}/share",
+    "GET /api/integrations/states"
+  ],
+  "required_response_fields": {
+    "POST /api/tasks/": ["task_id", "session_id", "status", "golden_path_journey_id"],
+    "GET /api/tasks/{task_id}": ["status", "golden_path_journey_id"],
+    "GET /api/tasks/{task_id}/share": ["task_id", "share_url", "share_token", "golden_path_journey_id"],
+    "GET /api/integrations/states": ["integrations"]
+  }
+}

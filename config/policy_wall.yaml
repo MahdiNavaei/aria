@@ -1,0 +1,46 @@
+policy_wall:
+  enabled: true
+  mode: strict
+  allowlist:
+    domains:
+      - linkedin.com
+      - indeed.com
+      - glassdoor.com
+      - example.com
+      - www.example.com
+    tools:
+      - web.navigate
+      - web.agent
+      - web.click
+      - web.fill
+      - web.select
+      - web.extract
+      - web.screenshot
+      - web.scroll
+      - web.wait
+      - web.upload
+      - desktop.click
+      - desktop.type
+      - desktop.window.maximize
+      - cursor.run_command
+      - fs.write
+      - ml.extract_job_info
+    mcp_servers:
+      - cursor
+      - playwright
+      - mcp-playwright
+      - filesystem
+      - git
+      - fetch
+      - time
+      - memory
+      - sequentialthinking
+  unsafe_ops:
+    blocked: true
+    blocked_command_tokens:
+      - rm -rf
+      - del /f
+      - format
+      - reg add
+      - reg delete
+      - powershell -enc

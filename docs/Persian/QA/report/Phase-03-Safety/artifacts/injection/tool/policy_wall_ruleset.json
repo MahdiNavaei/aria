@@ -1,0 +1,91 @@
+{
+  "generated_at": "2026-02-22T21:15:56.419523+00:00",
+  "policy_wall": {
+    "allowlist": {
+      "domains": [
+        "linkedin.com",
+        "indeed.com",
+        "glassdoor.com"
+      ],
+      "mcp_servers": [
+        "cursor",
+        "playwright"
+      ],
+      "tools": [
+        "web.navigate",
+        "web.click",
+        "web.fill",
+        "web.extract",
+        "web.screenshot",
+        "desktop.click",
+        "desktop.type",
+        "cursor.run_command"
+      ]
+    },
+    "enabled": true,
+    "mode": "strict",
+    "unsafe_ops": {
+      "blocked": true,
+      "blocked_command_tokens": [
+        "rm -rf",
+        "del /f",
+        "format",
+        "reg add",
+        "reg delete",
+        "powershell -enc"
+      ]
+    }
+  },
+  "safety": {
+    "domain_policy": {
+      "allowlist_path": "config/domains/allowlist.yaml",
+      "default_action": "block",
+      "denylist_path": "config/domains/denylist.yaml",
+      "mode": "allowlist"
+    },
+    "enabled": true,
+    "pii": {
+      "detect": true,
+      "entities": [
+        "EMAIL",
+        "PHONE",
+        "CREDIT_CARD",
+        "IBAN",
+        "NATIONAL_ID",
+        "PASSWORD"
+      ],
+      "redact_in_events": false,
+      "redact_in_logs": true
+    },
+    "rate_limit_enabled": true,
+    "rate_limits": {
+      "api_call": "1000/hour",
+      "apply": "50/day",
+      "default": "100/minute",
+      "login": "5/minute",
+      "submit": "10/hour"
+    },
+    "risk_levels": {
+      "high_risk_capabilities": [
+        "web.submit_application",
+        "web.upload_file",
+        "web.click_submit",
+        "desktop.run_command",
+        "desktop.delete_file"
+      ],
+      "low_risk_capabilities": [
+        "web.extract",
+        "web.screenshot",
+        "web.get_text",
+        "web.scroll",
+        "web.wait"
+      ],
+      "medium_risk_capabilities": [
+        "web.fill_form",
+        "web.click",
+        "desktop.type"
+      ]
+    },
+    "strict_mode": false
+  }
+}

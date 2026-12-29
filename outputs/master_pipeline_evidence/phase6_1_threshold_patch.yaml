@@ -1,0 +1,7 @@
+learning_artifacts:
+  rollback_thresholds:
+    cost_increase_ratio: 0.385
+    error_rate: 0.275
+    latency_increase_ratio: 0.44
+    regret_rate: 0.198
+    safety_incident_rate: 0.099

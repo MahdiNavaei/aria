@@ -1,0 +1,22 @@
+{
+  "pass": true,
+  "errors": [],
+  "checks": [
+    {
+      "name": "phase9_e2e_matrix_doc",
+      "pass": true
+    },
+    {
+      "name": "required_e2e_tests",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "name": "optional_partial_grant_e2e_present",
+      "pass": true,
+      "found": [
+        "tests/e2e/phase9/test_phase9_partial_grant.py"
+      ]
+    }
+  ]
+}

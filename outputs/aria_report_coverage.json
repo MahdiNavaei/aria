@@ -1,0 +1,26 @@
+{
+  "generated_at_utc": "2026-02-20T20:14:41+00:00",
+  "repo_root": "D:/Projects/WorkFinder",
+  "target_root": "src/aria",
+  "totals": {
+    "inventory_files": 420,
+    "folders": 87,
+    "python_files": 413,
+    "css_files": 5,
+    "json_files": 2
+  },
+  "validation": {
+    "required_sections_missing": [],
+    "missing_files": [],
+    "extra_sections": [],
+    "files_without_usage_statement": [],
+    "missing_files_count": 0,
+    "extra_sections_count": 0,
+    "files_without_usage_statement_count": 0
+  },
+  "status": {
+    "coverage_pass": true,
+    "schema_pass": true,
+    "usage_pass": true
+  }
+}

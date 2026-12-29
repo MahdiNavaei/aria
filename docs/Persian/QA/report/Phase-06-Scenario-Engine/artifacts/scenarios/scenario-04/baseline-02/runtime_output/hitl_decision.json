@@ -1,0 +1,8 @@
+{
+  "approved_at": "2026-02-23T19:32:15.817174+00:00",
+  "approved_by": "human.qa.owner",
+  "decision": "approve",
+  "idempotency_key": "approve:scenario-04-baseline-02",
+  "request_id": "scenario-04-baseline-02:hitl-request",
+  "requested_action": "send_application"
+}

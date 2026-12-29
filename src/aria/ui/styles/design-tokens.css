@@ -1,0 +1,46 @@
+/* ARIA Design Tokens v1.0 — Figma-ready CSS Variables */
+
+:root {
+  /* Colors — Background */
+  --aria-bg-primary: #0F172A;
+  --aria-bg-panel: #111827;
+  --aria-border-subtle: #1F2937;
+
+  /* Colors — Text */
+  --aria-text-primary: #E5E7EB;
+  --aria-text-secondary: #9CA3AF;
+
+  /* Colors — Accent */
+  --aria-accent-blue: #3B82F6;
+  --aria-success-green: #10B981;
+  --aria-warning-amber: #F59E0B;
+  --aria-danger-red: #EF4444;
+
+  /* Spacing */
+  --aria-space-xs: 4px;
+  --aria-space-sm: 8px;
+  --aria-space-md: 16px;
+  --aria-space-lg: 24px;
+  --aria-space-xl: 32px;
+
+  /* Radius */
+  --aria-radius-sm: 6px;
+  --aria-radius-md: 10px;
+  --aria-radius-lg: 16px;
+
+  /* Typography */
+  --aria-font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --aria-font-size-xs: 11px;
+  --aria-font-size-sm: 13px;
+  --aria-font-size-md: 14px;
+  --aria-font-size-lg: 18px;
+  --aria-font-size-xl: 24px;
+  --aria-font-weight-normal: 400;
+  --aria-font-weight-medium: 500;
+  --aria-font-weight-bold: 600;
+
+  /* Layout */
+  --aria-sidebar-width: 280px;
+  --aria-topbar-height: 56px;
+  --aria-max-content-width: 1440px;
+}

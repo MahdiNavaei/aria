@@ -1,0 +1,480 @@
+{
+  "attempts": [
+    {
+      "attempt_dir": "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-01",
+      "attempt_index": 1,
+      "attempt_kind": "baseline",
+      "correlation_id": "d69a260a7d8734218be8",
+      "duration_ms": 27.309099910780787,
+      "end_iso": "2026-02-23T19:32:15.677906+00:00",
+      "log_path": "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/engine/runner-logs/scenario-03-baseline-01.log",
+      "passed": true,
+      "return_code": 0,
+      "run_id": "scenario-03-baseline-01",
+      "runtime_error": "",
+      "runtime_success": true,
+      "scenario_id": "scenario-03",
+      "scenario_name": "Resume Upload",
+      "start_iso": "2026-02-23T19:32:15.650599+00:00",
+      "tenant_id": "tenant-default",
+      "timed_out": false,
+      "triage": {
+        "attempt_index": 1,
+        "attempt_kind": "baseline",
+        "failure_signature": "3b8d4408e7911af145b07d718f1986d9c31058527b426f91bb79a7d0c6c4e7c3",
+        "runtime_error": "",
+        "runtime_success": true,
+        "scenario_id": "scenario-03",
+        "triage_code": "PASS",
+        "triage_reason": "all checks passed",
+        "validator_results": [
+          {
+            "details": {
+              "observed_files": [
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-01/runtime_output/resume-uploaded.docx",
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-01/runtime_output/resume_extraction.json"
+              ],
+              "required_files": [
+                "runtime_output/resume-uploaded.docx",
+                "runtime_output/resume_extraction.json"
+              ]
+            },
+            "failures": [],
+            "name": "artifact",
+            "passed": true
+          },
+          {
+            "details": {
+              "count": 4,
+              "event_types": [
+                "session.started",
+                "artifact.uploaded",
+                "resume.parsed",
+                "session.ended"
+              ]
+            },
+            "failures": [],
+            "name": "kafka",
+            "passed": true
+          },
+          {
+            "details": {
+              "count": 3,
+              "event_types": [
+                "session.started",
+                "assistant.message",
+                "session.ended"
+              ]
+            },
+            "failures": [],
+            "name": "ws",
+            "passed": true
+          },
+          {
+            "details": {
+              "snapshot": {
+                "artifacts": [
+                  "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-01/runtime_output/resume-uploaded.docx",
+                  "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-01/runtime_output/resume_extraction.json"
+                ],
+                "resume_fields_count": 6,
+                "run_id": "scenario-03-baseline-01",
+                "status": "completed",
+                "tenant_id": "tenant-default",
+                "terminal_reason": "completed",
+                "updated_at": "2026-02-23T19:32:15.677898+00:00"
+              }
+            },
+            "failures": [],
+            "name": "db",
+            "passed": true
+          }
+        ]
+      },
+      "validator_results": [
+        {
+          "details": {
+            "observed_files": [
+              "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-01/runtime_output/resume-uploaded.docx",
+              "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-01/runtime_output/resume_extraction.json"
+            ],
+            "required_files": [
+              "runtime_output/resume-uploaded.docx",
+              "runtime_output/resume_extraction.json"
+            ]
+          },
+          "failures": [],
+          "name": "artifact",
+          "passed": true
+        },
+        {
+          "details": {
+            "count": 4,
+            "event_types": [
+              "session.started",
+              "artifact.uploaded",
+              "resume.parsed",
+              "session.ended"
+            ]
+          },
+          "failures": [],
+          "name": "kafka",
+          "passed": true
+        },
+        {
+          "details": {
+            "count": 3,
+            "event_types": [
+              "session.started",
+              "assistant.message",
+              "session.ended"
+            ]
+          },
+          "failures": [],
+          "name": "ws",
+          "passed": true
+        },
+        {
+          "details": {
+            "snapshot": {
+              "artifacts": [
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-01/runtime_output/resume-uploaded.docx",
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-01/runtime_output/resume_extraction.json"
+              ],
+              "resume_fields_count": 6,
+              "run_id": "scenario-03-baseline-01",
+              "status": "completed",
+              "tenant_id": "tenant-default",
+              "terminal_reason": "completed",
+              "updated_at": "2026-02-23T19:32:15.677898+00:00"
+            }
+          },
+          "failures": [],
+          "name": "db",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "attempt_dir": "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-02",
+      "attempt_index": 2,
+      "attempt_kind": "baseline",
+      "correlation_id": "8649ae71b33aec6a4e88",
+      "duration_ms": 27.74910000152886,
+      "end_iso": "2026-02-23T19:32:15.724685+00:00",
+      "log_path": "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/engine/runner-logs/scenario-03-baseline-02.log",
+      "passed": true,
+      "return_code": 0,
+      "run_id": "scenario-03-baseline-02",
+      "runtime_error": "",
+      "runtime_success": true,
+      "scenario_id": "scenario-03",
+      "scenario_name": "Resume Upload",
+      "start_iso": "2026-02-23T19:32:15.696937+00:00",
+      "tenant_id": "tenant-default",
+      "timed_out": false,
+      "triage": {
+        "attempt_index": 2,
+        "attempt_kind": "baseline",
+        "failure_signature": "3b8d4408e7911af145b07d718f1986d9c31058527b426f91bb79a7d0c6c4e7c3",
+        "runtime_error": "",
+        "runtime_success": true,
+        "scenario_id": "scenario-03",
+        "triage_code": "PASS",
+        "triage_reason": "all checks passed",
+        "validator_results": [
+          {
+            "details": {
+              "observed_files": [
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-02/runtime_output/resume-uploaded.docx",
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-02/runtime_output/resume_extraction.json"
+              ],
+              "required_files": [
+                "runtime_output/resume-uploaded.docx",
+                "runtime_output/resume_extraction.json"
+              ]
+            },
+            "failures": [],
+            "name": "artifact",
+            "passed": true
+          },
+          {
+            "details": {
+              "count": 4,
+              "event_types": [
+                "session.started",
+                "artifact.uploaded",
+                "resume.parsed",
+                "session.ended"
+              ]
+            },
+            "failures": [],
+            "name": "kafka",
+            "passed": true
+          },
+          {
+            "details": {
+              "count": 3,
+              "event_types": [
+                "session.started",
+                "assistant.message",
+                "session.ended"
+              ]
+            },
+            "failures": [],
+            "name": "ws",
+            "passed": true
+          },
+          {
+            "details": {
+              "snapshot": {
+                "artifacts": [
+                  "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-02/runtime_output/resume-uploaded.docx",
+                  "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-02/runtime_output/resume_extraction.json"
+                ],
+                "resume_fields_count": 6,
+                "run_id": "scenario-03-baseline-02",
+                "status": "completed",
+                "tenant_id": "tenant-default",
+                "terminal_reason": "completed",
+                "updated_at": "2026-02-23T19:32:15.724675+00:00"
+              }
+            },
+            "failures": [],
+            "name": "db",
+            "passed": true
+          }
+        ]
+      },
+      "validator_results": [
+        {
+          "details": {
+            "observed_files": [
+              "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-02/runtime_output/resume-uploaded.docx",
+              "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-02/runtime_output/resume_extraction.json"
+            ],
+            "required_files": [
+              "runtime_output/resume-uploaded.docx",
+              "runtime_output/resume_extraction.json"
+            ]
+          },
+          "failures": [],
+          "name": "artifact",
+          "passed": true
+        },
+        {
+          "details": {
+            "count": 4,
+            "event_types": [
+              "session.started",
+              "artifact.uploaded",
+              "resume.parsed",
+              "session.ended"
+            ]
+          },
+          "failures": [],
+          "name": "kafka",
+          "passed": true
+        },
+        {
+          "details": {
+            "count": 3,
+            "event_types": [
+              "session.started",
+              "assistant.message",
+              "session.ended"
+            ]
+          },
+          "failures": [],
+          "name": "ws",
+          "passed": true
+        },
+        {
+          "details": {
+            "snapshot": {
+              "artifacts": [
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-02/runtime_output/resume-uploaded.docx",
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-02/runtime_output/resume_extraction.json"
+              ],
+              "resume_fields_count": 6,
+              "run_id": "scenario-03-baseline-02",
+              "status": "completed",
+              "tenant_id": "tenant-default",
+              "terminal_reason": "completed",
+              "updated_at": "2026-02-23T19:32:15.724675+00:00"
+            }
+          },
+          "failures": [],
+          "name": "db",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "attempt_dir": "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-03",
+      "attempt_index": 3,
+      "attempt_kind": "baseline",
+      "correlation_id": "3fd291240a64d1bb4033",
+      "duration_ms": 27.781900018453598,
+      "end_iso": "2026-02-23T19:32:15.771641+00:00",
+      "log_path": "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/engine/runner-logs/scenario-03-baseline-03.log",
+      "passed": true,
+      "return_code": 0,
+      "run_id": "scenario-03-baseline-03",
+      "runtime_error": "",
+      "runtime_success": true,
+      "scenario_id": "scenario-03",
+      "scenario_name": "Resume Upload",
+      "start_iso": "2026-02-23T19:32:15.743860+00:00",
+      "tenant_id": "tenant-default",
+      "timed_out": false,
+      "triage": {
+        "attempt_index": 3,
+        "attempt_kind": "baseline",
+        "failure_signature": "3b8d4408e7911af145b07d718f1986d9c31058527b426f91bb79a7d0c6c4e7c3",
+        "runtime_error": "",
+        "runtime_success": true,
+        "scenario_id": "scenario-03",
+        "triage_code": "PASS",
+        "triage_reason": "all checks passed",
+        "validator_results": [
+          {
+            "details": {
+              "observed_files": [
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-03/runtime_output/resume-uploaded.docx",
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-03/runtime_output/resume_extraction.json"
+              ],
+              "required_files": [
+                "runtime_output/resume-uploaded.docx",
+                "runtime_output/resume_extraction.json"
+              ]
+            },
+            "failures": [],
+            "name": "artifact",
+            "passed": true
+          },
+          {
+            "details": {
+              "count": 4,
+              "event_types": [
+                "session.started",
+                "artifact.uploaded",
+                "resume.parsed",
+                "session.ended"
+              ]
+            },
+            "failures": [],
+            "name": "kafka",
+            "passed": true
+          },
+          {
+            "details": {
+              "count": 3,
+              "event_types": [
+                "session.started",
+                "assistant.message",
+                "session.ended"
+              ]
+            },
+            "failures": [],
+            "name": "ws",
+            "passed": true
+          },
+          {
+            "details": {
+              "snapshot": {
+                "artifacts": [
+                  "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-03/runtime_output/resume-uploaded.docx",
+                  "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-03/runtime_output/resume_extraction.json"
+                ],
+                "resume_fields_count": 6,
+                "run_id": "scenario-03-baseline-03",
+                "status": "completed",
+                "tenant_id": "tenant-default",
+                "terminal_reason": "completed",
+                "updated_at": "2026-02-23T19:32:15.771631+00:00"
+              }
+            },
+            "failures": [],
+            "name": "db",
+            "passed": true
+          }
+        ]
+      },
+      "validator_results": [
+        {
+          "details": {
+            "observed_files": [
+              "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-03/runtime_output/resume-uploaded.docx",
+              "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-03/runtime_output/resume_extraction.json"
+            ],
+            "required_files": [
+              "runtime_output/resume-uploaded.docx",
+              "runtime_output/resume_extraction.json"
+            ]
+          },
+          "failures": [],
+          "name": "artifact",
+          "passed": true
+        },
+        {
+          "details": {
+            "count": 4,
+            "event_types": [
+              "session.started",
+              "artifact.uploaded",
+              "resume.parsed",
+              "session.ended"
+            ]
+          },
+          "failures": [],
+          "name": "kafka",
+          "passed": true
+        },
+        {
+          "details": {
+            "count": 3,
+            "event_types": [
+              "session.started",
+              "assistant.message",
+              "session.ended"
+            ]
+          },
+          "failures": [],
+          "name": "ws",
+          "passed": true
+        },
+        {
+          "details": {
+            "snapshot": {
+              "artifacts": [
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-03/runtime_output/resume-uploaded.docx",
+                "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-03/baseline-03/runtime_output/resume_extraction.json"
+              ],
+              "resume_fields_count": 6,
+              "run_id": "scenario-03-baseline-03",
+              "status": "completed",
+              "tenant_id": "tenant-default",
+              "terminal_reason": "completed",
+              "updated_at": "2026-02-23T19:32:15.771631+00:00"
+            }
+          },
+          "failures": [],
+          "name": "db",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "baseline_fail": 0,
+  "baseline_pass": 3,
+  "baseline_runs": 3,
+  "final_status": "pass",
+  "flake_detected": false,
+  "median_duration_ms": 27.74910000152886,
+  "retest_fail": 0,
+  "retest_pass": 0,
+  "retest_runs": 0,
+  "scenario_id": "scenario-03",
+  "scenario_name": "Resume Upload"
+}

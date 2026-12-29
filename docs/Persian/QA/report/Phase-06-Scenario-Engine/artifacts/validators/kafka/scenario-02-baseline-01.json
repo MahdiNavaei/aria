@@ -1,0 +1,14 @@
+{
+  "details": {
+    "count": 4,
+    "event_types": [
+      "session.started",
+      "eye.fetch.completed",
+      "eye.extract.completed",
+      "session.ended"
+    ]
+  },
+  "failures": [],
+  "name": "kafka",
+  "passed": true
+}

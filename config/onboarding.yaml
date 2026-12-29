@@ -1,0 +1,9 @@
+onboarding:
+  enabled: true
+  steps:
+    - welcome
+    - safety_intro
+    - profile_setup
+    - first_task
+  safety_intro_skippable: false
+  first_run_detection: true

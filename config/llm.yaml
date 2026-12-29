@@ -1,0 +1,120 @@
+llm:
+  provider: ollama
+  models_path: "E:/Programs/.ollama/models"
+  adaptive_routing:
+    enabled: true
+    state_path: "data/llm/adaptive_router_state.json"
+    min_samples: 3
+    exploration_rate: 0.06
+    latency_budget_ms:
+      default: 4000
+      coding: 5000
+      math_logic: 4500
+      planning: 4500
+      vision: 5500
+      audio: 3500
+
+  ollama:
+    base_url: http://localhost:11434
+
+    resource_guard:
+      enabled: true
+      max_concurrent_requests: 1
+      cpu_max_percent: 70.0
+      gpu_max_percent: 70.0
+      poll_interval_seconds: 0.5
+      sample_interval_seconds: 0.15
+      max_wait_seconds: 20.0
+      enforce_hard_cap: true
+      require_cpu_signal: true
+      require_gpu_signal: true
+      allow_when_telemetry_unavailable: false
+
+    startup_warmup:
+      enabled: true
+      run_on_startup: true
+      block_startup: false
+      include_embedding: false
+      include_stt: false
+      include_fallback_models: false
+      max_models_per_run: 8
+      per_model_timeout_seconds: 90
+      inter_model_delay_seconds: 0.35
+      retry_count: 1
+      use_resource_guard: true
+      request_keep_alive: "45m"
+      skip_environments:
+        - test
+
+    models:
+      # Core runtime aliases
+      brain: aria-brain
+      brain_persian: aria-persian-chat
+      brain_persian_reasoning: aria-brain-persian
+      eye: aria-eye
+      coder: aria-coder
+      embedding: null
+      audio: null
+
+    # Ordered fallback models per role
+    fallbacks:
+      brain:
+        - qwen3:8b
+        - deepseek-r1:7b
+        - aria-persian-chat
+      brain_persian:
+        - aya-expanse:8b
+        - aria-brain
+        - qwen3:8b
+      brain_persian_reasoning:
+        - aria-reasoning
+        - aria-persian-chat
+        - aria-brain
+      coder:
+        - aria-brain
+      eye:
+        - qwen3-vl:4b
+        - gemma3:4b
+      ml:
+        - aria-brain
+
+    # Global defaults
+    options:
+      temperature: 0.4
+      num_predict: 1200
+      top_p: 0.9
+      top_k: 40
+      num_batch: 256
+      num_thread: 8
+      num_gpu: 99
+
+    # Role-specific overrides
+    model_options:
+      brain:
+        temperature: 0.35
+        num_predict: 1200
+        num_ctx: 4096
+        top_p: 0.9
+        top_k: 40
+        num_gpu: 99
+      brain_persian:
+        temperature: 0.45
+        num_predict: 1200
+        num_ctx: 4096
+        num_gpu: 99
+      brain_persian_reasoning:
+        temperature: 0.3
+        num_predict: 1200
+        num_ctx: 4096
+        num_gpu: 99
+      coder:
+        temperature: 0.15
+        num_predict: 3000
+        num_ctx: 8192
+        num_gpu: 99
+      eye:
+        temperature: 0.05
+        num_predict: 800
+        num_ctx: 2048
+        num_batch: 64
+        num_gpu: 99

@@ -1,0 +1,51 @@
+{
+  "artifact_id": "policy_patch_7e02ea462870ed21",
+  "latest_eval_report": null,
+  "latest_event": {
+    "actor": "learning-shadow",
+    "artifact_id": "policy_patch_7e02ea462870ed21",
+    "at": "2026-02-26T07:44:21.764056+00:00",
+    "attribution": {
+      "comparison_window": {
+        "end": "",
+        "label": "current",
+        "start": ""
+      },
+      "contributing_run_ids": [
+        "nm6llol1"
+      ],
+      "slice": {
+        "domain": "global",
+        "segment": "default",
+        "tenant": "default",
+        "tool": "learning"
+      },
+      "trigger_metric": "shadow_would_have_fired"
+    },
+    "from_state": "judged",
+    "metrics_snapshot": {
+      "artifact_id": "policy_patch_7e02ea462870ed21",
+      "context_digest": "sha256:687d7543b790f671c815da5c1728174d544922d3f09f3188cd4a3e168c0f587f",
+      "estimated_benefit": 0.4,
+      "false_positive_risk": 0.5,
+      "matched_signals": [
+        "policy"
+      ],
+      "version": 1,
+      "would_have_fired": true
+    },
+    "reason_code": "shadow_evaluation_completed",
+    "rollout_percent": 0,
+    "segments": [],
+    "to_state": "shadow",
+    "transition_id": "shadow_ed76b2fa4e0b9ff8",
+    "version": 1
+  },
+  "rollback_reasons": [],
+  "rollout_percent": 0,
+  "segments": [],
+  "state": "shadow",
+  "transition_count": 2,
+  "updated_at": "2026-02-26T07:44:21.764072+00:00",
+  "version": 1
+}

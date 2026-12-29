@@ -1,0 +1,14 @@
+{
+  "artifact_count": 7,
+  "consistency_overall_pass": true,
+  "consistency_timestamp_tolerance_ms": 2000.0,
+  "failed_suites_all": [
+    "Docs/Persian/QA/report/artifacts/phase-02/logs/phase02_suite_integration_kafka_dlq.log"
+  ],
+  "failed_suites_gate": [],
+  "missing_artifacts": [],
+  "missing_reports": [],
+  "overall_pass": true,
+  "report_count": 10,
+  "certificate_exists": true
+}

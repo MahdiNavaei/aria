@@ -1,0 +1,6 @@
+ M src/aria/core/brain/nodes/executor.py
+ M src/aria/core/schemas/execution.py
+ M tests/unit/core/brain/test_executor_hardening.py
+?? src/aria/core/brain/semantic_outcome.py
+?? tests/unit/core/brain/test_semantic_outcome_phase43.py
+?? tests/unit/core/hand/test_contracts_semantic_phase43.py

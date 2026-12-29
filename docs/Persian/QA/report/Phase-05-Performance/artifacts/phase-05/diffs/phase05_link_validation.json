@@ -1,0 +1,21 @@
+{
+  "checked_reports": [
+    "phase-05-benchmark-design.md",
+    "phase-05-boundaries.md",
+    "phase-05-breakpoints-and-envelope.md",
+    "phase-05-budgets-and-slos.md",
+    "phase-05-context-understanding.md",
+    "phase-05-fixes.md",
+    "phase-05-kafka-backlog.md",
+    "phase-05-llm-variance.md",
+    "phase-05-load-10-concurrency.md",
+    "phase-05-load-50-concurrency.md",
+    "phase-05-retest.md",
+    "phase-05-soak-20min.md",
+    "phase-05-summary.md",
+    "phase-05-ws-latency.md"
+  ],
+  "reference_count": 67,
+  "missing_count": 0,
+  "missing": []
+}

@@ -1,0 +1,11 @@
+{
+  "ended_at": "2026-02-22T18:49:48.556342+00:00",
+  "last_event_seq": 2,
+  "run_id": "phase1-hitl-expire",
+  "scenario": "hitl_expire",
+  "source": "phase01_fingerprint_state_machine",
+  "started_at": "2026-02-22T18:49:48.556216+00:00",
+  "status": "failed",
+  "terminal_reason": "timeout",
+  "timestamp_source": "ws_projection_for_redis_equivalent"
+}

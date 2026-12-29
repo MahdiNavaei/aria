@@ -1,0 +1,58 @@
+{
+  "artifact_id": "policy_patch_65194a39e2e46499",
+  "version": 1,
+  "state": "pr_ready",
+  "transitions": [
+    {
+      "transition_id": "judged_1cc1b4e71311ce20",
+      "from_state": "proposed",
+      "to_state": "judged",
+      "at": "2026-02-21T18:25:08.216254Z",
+      "actor": "judge",
+      "reason_code": "judge_accepted",
+      "notes": "Judge verdict attached",
+      "metrics_snapshot": {
+        "judge_score": 91,
+        "reason_codes": [
+          "approve"
+        ]
+      }
+    },
+    {
+      "transition_id": "shadow_1cc1b4e71311ce20",
+      "from_state": "judged",
+      "to_state": "shadow",
+      "at": "2026-02-21T18:25:08.236278Z",
+      "actor": "learning-shadow",
+      "reason_code": "shadow_evaluation_completed",
+      "notes": "",
+      "metrics_snapshot": {
+        "artifact_id": "policy_patch_65194a39e2e46499",
+        "version": 1,
+        "would_have_fired": true,
+        "false_positive_risk": 0.4,
+        "estimated_benefit": 0.55,
+        "matched_signals": [
+          "policy",
+          "confirm"
+        ],
+        "context_digest": "sha256:38514170d50bf5eec414908f03bab97c2ced45773b862a132c94a02c8ecb7759"
+      }
+    },
+    {
+      "transition_id": "pr_ready_1cc1b4e71311ce20",
+      "from_state": "shadow",
+      "to_state": "pr_ready",
+      "at": "2026-02-21T18:25:08.255666Z",
+      "actor": "learning-promotion",
+      "reason_code": "manual_pr_required",
+      "notes": "Prepared for manual PR review",
+      "metrics_snapshot": {}
+    }
+  ],
+  "rollout_percent": 0,
+  "segments": [],
+  "rollback_reasons": [],
+  "latest_eval_report": null,
+  "updated_at": "2026-02-21T18:25:08.255677Z"
+}

@@ -1,0 +1,38 @@
+knowledge_decay:
+  enabled: true
+
+  categories:
+    episodic_memory:
+      max_age_days: 90
+      decay_rate: 0.1
+      threshold_quarantine: 0.3
+      threshold_forget: 0.1
+    skill:
+      decay_rate: 0.15
+      threshold_quarantine: 0.4
+      threshold_forget: 0.2
+      quarantine_duration_executions: 10
+    ui_locator:
+      decay_rate: 0.3
+      threshold_quarantine: 0.5
+      threshold_forget: 0.3
+    policy_heuristic:
+      decay_rate: 0.1
+      threshold_quarantine: 0.4
+      threshold_forget: 0.2
+    user_context:
+      max_age_days: 180
+      decay_rate: 0.05
+      threshold_quarantine: 0.3
+      threshold_forget: 0.1
+
+  relearning:
+    min_confidence_start: 0.2
+    min_trust_level: 0.6
+    require_fresh_evidence: true
+    require_explicit_request: true
+
+  audit:
+    log_all_decay: true
+    log_all_forgetting: true
+    retention_days: 180

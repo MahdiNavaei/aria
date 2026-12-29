@@ -1,0 +1,33 @@
+rbac:
+  enabled: true
+  default_role: assistant
+
+  context:
+    default_duration_minutes: 30
+    max_duration_minutes: 120
+    auto_revoke_on_completion: true
+
+  trust_role_mapping:
+    low: observer
+    medium: assistant
+    high: executor
+
+  task_type_roles:
+    job_search: observer
+    job_apply: executor
+    document_edit: assistant
+    file_upload: executor
+
+  restrictions:
+    sensitive_domains:
+      - payment
+      - credentials
+      - account_settings
+    audit_actions:
+      - submit
+      - delete
+      - update_credentials
+
+  quotas:
+    max_contexts_per_session: 10
+    max_permissions_per_context: 100

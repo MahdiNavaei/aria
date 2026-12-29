@@ -1,0 +1,43 @@
+id: disconnect_timeout_resume
+name: Disconnect Timeout Resume
+description: Runtime disconnect followed by deterministic resume path.
+scenario_type: matrix
+tags:
+  - graph
+  - nightly
+task_prompt: Resume a session after disconnect and timeout boundary.
+allowed_domains:
+  - example.com
+allowed_tools:
+  - web.navigate
+  - web.click
+environment:
+  simulation:
+    success: true
+    reason_codes:
+      - resumed_after_disconnect
+    evidence_pack_present: true
+    hitl_intervention: true
+    metrics:
+      tool_calls: 5
+      retries: 1
+      tokens: 620
+      latency_ms: 3600
+      teacher_calls: 1
+      judge_calls: 1
+      cost_usd: 0.13
+expected:
+  success: true
+  required_reason_codes:
+    - resumed_after_disconnect
+budget:
+  max_tool_calls: 12
+  max_retries: 3
+  max_tokens: 3000
+  max_latency_ms: 45000
+  max_teacher_calls: 2
+  max_judge_calls: 3
+  max_cost_usd: 0.7
+required_evidence:
+  - execution_evidence
+  - trace_context

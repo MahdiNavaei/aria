@@ -1,0 +1,208 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "tasks": "Task View",
+    "hitl": "HITL Center",
+    "jobs": "Jobs",
+    "analytics": "Analytics",
+    "artifacts": "Artifacts",
+    "inspector": "Inspector",
+    "settings": "Settings"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "System overview at a glance",
+    "no_active_tasks_title": "No active tasks",
+    "no_active_tasks_hint": "Start a new goal to begin. ARIA will plan, execute, and learn from the task.",
+    "no_active_task": "No active tasks. Start a new goal to begin.",
+    "start_task": "Start New Task",
+    "tasks_today": "Tasks Today",
+    "hitl_interventions": "HITL Interventions",
+    "jobs_applied": "Jobs Applied",
+    "pending_hitl": "{count} Pending HITL Decision(s)",
+    "go_to_hitl": "Go to HITL Center"
+  },
+  "task": {
+    "title": "Task View",
+    "subtitle": "Monitor and control the active task",
+    "no_active_task": "No active task",
+    "no_active_task_hint": "Start a task from the Dashboard or enter a goal below to see the plan here.",
+    "agent_reasoning": "Agent Reasoning",
+    "goal_placeholder": "Enter your goal (e.g., apply to jobs, open Excel, refactor a repo)",
+    "execution_domain": "Execution domain",
+    "voice_input": "Voice input",
+    "stop_recording": "Stop recording",
+    "voice_not_supported": "Voice input is not available in this browser.",
+    "no_audio_captured": "No audio captured.",
+    "voice_transcription_failed": "Voice transcription failed",
+    "microphone_access_failed": "Unable to access microphone",
+    "domain": {
+      "auto": "Auto",
+      "job_apply": "Job",
+      "cursor": "Cursor",
+      "desktop": "Desktop",
+      "generic": "Generic"
+    },
+    "start": "Start",
+    "start_failed": "Failed to start task",
+    "pause": "Pause",
+    "pause_failed": "Failed to pause task",
+    "resume": "Resume",
+    "resume_failed": "Failed to resume task",
+    "stop": "Stop",
+    "stop_failed": "Failed to stop task",
+    "stop_confirm_title": "Stop Task?",
+    "stop_confirm_message": "Are you sure you want to stop this task? Progress will be saved.",
+    "cancel": "Cancel",
+    "status": {
+      "idle": "Idle",
+      "running": "Running",
+      "paused": "Paused",
+      "completed": "Completed",
+      "failed": "Failed",
+      "blocked": "Waiting for Human"
+    }
+  },
+  "hitl": {
+    "title": "HITL Center",
+    "subtitle": "Human-in-the-loop decision center",
+    "no_pending_title": "No Pending Decisions",
+    "no_pending": "No pending decisions. The agent is operating autonomously.",
+    "decision_required": "HITL Decision Required",
+    "decision": "Decision",
+    "action": "Action",
+    "what_action": "What will happen",
+    "why_approval": "Why approval is needed",
+    "if_approved": "If approved",
+    "if_rejected": "If rejected",
+    "time_remaining": "Time remaining",
+    "rejection_reason": "Rejection reason (optional)...",
+    "pending": "Pending",
+    "timeout": "Timeout",
+    "risk_levels": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "reasons": {
+      "timeout": "Timeout",
+      "risk": "Risk",
+      "policy_block": "Policy block",
+      "unsafe_action": "Unsafe action",
+      "requires_human_approval": "Requires human approval",
+      "sensitive_action": "Sensitive action"
+    },
+    "actions": {
+      "done": "Done",
+      "skip": "Skip",
+      "abort": "Abort",
+      "retry": "Retry"
+    },
+    "what_action": "What will happen",
+    "why_approval": "Why approval is needed",
+    "if_approved": "If approved",
+    "if_rejected": "If rejected"
+  },
+  "jobs": {
+    "title": "Jobs",
+    "subtitle": "Manage and track job applications",
+    "search_platforms": "Search Jobs Across Platforms",
+    "add_url": "Paste a job URL to extract details...",
+    "add_job": "Add Job",
+    "search_action": "Search",
+    "location": "Location",
+    "search_found": "Found {count} jobs across {sites}",
+    "multi_platforms": "multiple platforms",
+    "error_load": "Failed to load jobs",
+    "error_extract": "Failed to extract job from URL. Please check the URL and try again.",
+    "search": "Search jobs...",
+    "no_jobs": "No jobs found",
+    "no_jobs_hint": "Add a job URL above to get started"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "subtitle": "Performance metrics and learning progress",
+    "skills_learned": "Skills Learned",
+    "policies_active": "Active Policies",
+    "success_rate": "Success Rate",
+    "applications": "Applications",
+    "applications_over_time": "Applications Over Time",
+    "learning_progress": "Learning Progress",
+    "no_data": "No data available for this period",
+    "error_load": "Failed to load analytics data"
+  },
+  "artifacts": {
+    "title": "Artifacts & Learning",
+    "subtitle": "Skills, policies, and learned behaviors",
+    "no_artifacts": "No artifacts yet",
+    "no_artifacts_hint": "ARIA will learn skills and policies as tasks are completed",
+    "promote": "Promote",
+    "rollback": "Rollback",
+    "type": {
+      "skill": "Skill",
+      "policy": "Policy",
+      "rule": "Rule"
+    },
+    "tier": {
+      "stable": "Stable",
+      "experimental": "Experimental"
+    },
+    "error_load": "Failed to load artifacts"
+  },
+  "inspector": {
+    "title": "Why NOT? Inspector",
+    "subtitle": "Understanding what ARIA chose not to do and why",
+    "info": "This page shows actions ARIA considered but decided not to execute. This transparency helps build trust in the system's decision-making.",
+    "reason": "Reason",
+    "constraint": "Constraint",
+    "suggestion": "Suggestion",
+    "trace_placeholder": "Enter a trace ID to inspect...",
+    "inspect": "Inspect"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Configure ARIA preferences",
+    "general": "General",
+    "automation": "Automation",
+    "trust": "Trust & Safety",
+    "data": "Data",
+    "advanced": "Advanced",
+    "language": "Language",
+    "theme": "Theme",
+    "notifications": "Notifications",
+    "save": "Save Settings"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "connected": "Connected",
+    "disconnected": "Disconnected",
+    "connecting": "Connecting...",
+    "from_last_period": "from last period",
+    "type": "Type",
+    "model": "Model",
+    "updated": "Updated"
+  },
+  "confidence": {
+    "reliable": "Reliable",
+    "caution": "Caution",
+    "uncertain": "Uncertain",
+    "disabled": "Disabled"
+  },
+  "activity": {
+    "title": "Activity Log",
+    "search": "Search...",
+    "empty": "No events yet"
+  },
+  "time": {
+    "just_now": "just now"
+  },
+  "system": {
+    "health": "System Health",
+    "missing_models": "Missing models",
+    "qlora_queue": "QLoRA queue",
+    "pending": "pending",
+    "running": "running"
+  }
+}

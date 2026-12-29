@@ -1,0 +1,1 @@
+Phase55 artifacts use a scoped tracked `git diff` export. Untracked new files under `src/aria/core/observation/` and new tests may not appear in `scoped_git_patch.patch` / `diff_stat.txt`; see `touched_files.txt` and `git_status_short_scoped_phase55.txt` for full scope visibility.

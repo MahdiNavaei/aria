@@ -1,0 +1,27 @@
+{
+  "all_reports_present": true,
+  "artifact_checks": {
+    "backlog_summary": true,
+    "run10_summary": true,
+    "run50_summary": true,
+    "soak_summary": true
+  },
+  "generated_at": "2026-02-23T07:37:57.836121+00:00",
+  "missing_reports": [],
+  "required_reports": [
+    "phase-05-context-understanding.md",
+    "phase-05-budgets-and-slos.md",
+    "phase-05-benchmark-design.md",
+    "phase-05-load-10-concurrency.md",
+    "phase-05-load-50-concurrency.md",
+    "phase-05-soak-20min.md",
+    "phase-05-ws-latency.md",
+    "phase-05-llm-variance.md",
+    "phase-05-kafka-backlog.md",
+    "phase-05-breakpoints-and-envelope.md",
+    "phase-05-fixes.md",
+    "phase-05-retest.md",
+    "phase-05-boundaries.md",
+    "phase-05-summary.md"
+  ]
+}

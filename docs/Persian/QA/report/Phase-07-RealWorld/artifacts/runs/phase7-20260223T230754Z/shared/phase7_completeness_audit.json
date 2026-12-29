@@ -1,0 +1,18 @@
+{
+  "run_id": "phase7-20260223T230754Z",
+  "generated_at": "2026-02-25T23:38:44.553570+00:00",
+  "required": [
+    "phase-07-chaos-strategy.md",
+    "phase-07-scenario-01-indeed.md",
+    "phase-07-scenario-02-digikala.md",
+    "phase-07-budget-and-telemetry-audit.md",
+    "phase-07-hallucination-report.md",
+    "phase-07-final-agency-certificate.md",
+    "verify_indeed.py",
+    "verify_digikala.py",
+    "validation_stdout.log"
+  ],
+  "missing": [],
+  "overall_pass": true,
+  "final_verdict": "FAIL"
+}

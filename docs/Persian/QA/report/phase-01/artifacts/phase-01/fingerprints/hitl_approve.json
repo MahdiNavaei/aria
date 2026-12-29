@@ -1,0 +1,56 @@
+{
+  "action_id_count": 2,
+  "assertions": {
+    "I7_pause_checkpoint_created": true,
+    "I8_approve_resumes_correct_node": true,
+    "I8_no_premature_terminal": true
+  },
+  "canonical_scope": "hitl_subsequence",
+  "correlation_id": "d79f77e8-be9a-46a0-821b-6dfa5e3d2bba",
+  "events": [
+    {
+      "event_type": "human.action.received",
+      "metadata": {},
+      "payload": {
+        "action_summary": null,
+        "context": {
+          "action": "submit"
+        },
+        "created_at": "2026-02-22T14:03:20.370347Z",
+        "if_approved": null,
+        "if_rejected": null,
+        "options": null,
+        "reason": "manual_confirmation",
+        "request_id": "req-phase1-approve",
+        "risk_description": null,
+        "timeout_seconds": 2,
+        "user_explanation": null
+      }
+    },
+    {
+      "event_type": "human.feedback.received",
+      "metadata": {},
+      "payload": {
+        "request_id": "req-phase1-approve",
+        "response": {
+          "action": "approve",
+          "request_id": "req-phase1-approve"
+        }
+      }
+    }
+  ],
+  "fingerprint_hash": "248ec59dc0c36a1788c5127c3bfbbe1b531383c17c7eb797fb0ca7b7fbc2321b",
+  "generated_at": "2026-02-22T14:03:20+00:00",
+  "lifecycle_validation": "HITL sub-sequence canonicalized here; full lifecycle validated in tests/integration/qa_phase1/test_phase01_lifecycle_invariants.py and tests/integration/qa_phase1/test_phase01_hitl_race_matrix.py",
+  "ordered_event_types": [
+    "hitl.pending",
+    "human.feedback.received"
+  ],
+  "ordered_state_transitions": [
+    "waiting_human",
+    "executing"
+  ],
+  "run_id": "phase1-hitl-approve",
+  "scenario": "hitl_approve",
+  "terminal_reason": "approved_resume"
+}

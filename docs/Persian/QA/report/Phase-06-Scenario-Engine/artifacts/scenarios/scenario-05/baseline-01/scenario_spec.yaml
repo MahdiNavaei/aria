@@ -1,0 +1,88 @@
+id: scenario-05
+name: Replay Historical Failures
+description: Replay golden failure trace then validate corrected deterministic outcome.
+module: scenario05_replay_failures
+preconditions:
+  tenant_id: tenant-default
+steps:
+  - action: replay.pre_fix_failure
+  - action: replay.post_fix_validation
+validators:
+  artifact:
+    required_files:
+      - runtime_output/replay_pre_fix.json
+      - runtime_output/replay_post_fix.json
+      - runtime_output/replay_diff.json
+    min_size_bytes:
+      runtime_output/replay_pre_fix.json: 120
+      runtime_output/replay_post_fix.json: 120
+      runtime_output/replay_diff.json: 120
+    required_json_fields:
+      runtime_output/replay_pre_fix.json:
+        - run_id
+        - source_scenario
+        - source_event_types
+        - fingerprint
+        - reproduced
+      runtime_output/replay_post_fix.json:
+        - run_id
+        - event_types
+        - fingerprint
+        - status
+      runtime_output/replay_diff.json:
+        - run_id
+        - pre_fix_fingerprint
+        - post_fix_fingerprint
+        - deterministic_replay_passed
+  kafka:
+    ordered: true
+    required_envelope_fields:
+      - event_type
+      - run_id
+      - correlation_id
+      - tenant_id
+      - idempotency_key
+      - timestamp
+    required_event_types:
+      - session.started
+      - replay.failure.reproduced
+      - replay.fix.validated
+      - session.ended
+    unique_event_types:
+      - session.started
+      - session.ended
+  ws:
+    ordered: true
+    required_event_types:
+      - session.started
+      - assistant.message
+      - session.ended
+    unique_event_types:
+      - session.ended
+    must_appear_before_terminal:
+      - assistant.message
+  db:
+    required_fields:
+      - run_id
+      - tenant_id
+      - status
+      - terminal_reason
+      - artifacts
+      - updated_at
+      - replay_fingerprint_pre_fix
+      - replay_fingerprint_post_fix
+    allowed_terminal_statuses:
+      - completed
+    enforce_terminal_alignment: true
+    expected_artifact_count: 3
+timeouts:
+  scenario_seconds: 120
+retry:
+  max_retries: 2
+  stop_on_repeated_failure: true
+evidence:
+  capture_layers:
+    - artifact
+    - kafka
+    - ws
+    - db

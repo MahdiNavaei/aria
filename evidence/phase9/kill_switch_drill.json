@@ -1,0 +1,54 @@
+{
+  "pass": true,
+  "errors": [],
+  "checks": [
+    {
+      "name": "kill_switch_quarantine_new_runs",
+      "pass": true,
+      "status_code": 200,
+      "payload": {
+        "task_id": "370c9dba-5af4-4987-992b-55ac6994413a",
+        "session_id": "370c9dba-5af4-4987-992b-55ac6994413a",
+        "goal": "phase9 drill",
+        "domain": "generic",
+        "status": "quarantined",
+        "golden_path_journey_id": "journey-7fe1fe3417658c48",
+        "rollout_cohort": "phase9-enabled",
+        "flag_set_version": "phase9-v1.0.0"
+      }
+    },
+    {
+      "name": "kill_switch_disable_hand_execution",
+      "pass": true,
+      "result": {
+        "success": false,
+        "status": "blocked",
+        "error_code": "PHASE9_KILL_SWITCH_DISABLE_HAND_EXECUTION",
+        "reason": "Hand execution disabled by kill switch"
+      }
+    },
+    {
+      "name": "kill_switch_force_safe_mode_confirm",
+      "pass": true,
+      "result": {
+        "success": false,
+        "status": "blocked",
+        "error_code": "PHASE9_FORCE_SAFE_MODE_CONFIRM",
+        "reason": "Kill-switch forced confirmation for high-impact action"
+      }
+    },
+    {
+      "name": "kill_switch_disable_teacher_judge",
+      "pass": true,
+      "result": {
+        "reason": "phase9_kill_switch_disable_teacher_judge",
+        "judge_error": "phase9_kill_switch_disable_teacher_judge"
+      }
+    },
+    {
+      "name": "kill_switch_disable_learning_apply",
+      "pass": true,
+      "reason_code": "phase9_kill_switch_disable_learning_apply"
+    }
+  ]
+}

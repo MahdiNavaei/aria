@@ -1,0 +1,33 @@
+{
+  "duration_seconds": 240.0,
+  "estimated_delivery_delay_ms": {
+    "max": 58076.92307692308,
+    "p50": 5323.076923076923,
+    "p95": 44230.769230769234,
+    "p99": 55307.692307692305
+  },
+  "execution_wall_seconds": 0.0021692999871447682,
+  "generated_at": "2026-02-23T06:19:32.904598+00:00",
+  "lag": {
+    "drain_to_zero_at_t_sec": 168.8,
+    "p50": 800.0,
+    "p95": 6866.0,
+    "p99": 7406.0,
+    "peak": 7550,
+    "peak_at_t_sec": 84.8,
+    "recovery_duration_sec": 83.80000000000001
+  },
+  "mode": "simulated",
+  "pause_window_seconds": {
+    "end": 85.0,
+    "start": 40.0
+  },
+  "rates_eps": {
+    "consumer_normal": 130.0,
+    "consumer_recovery": 240.0,
+    "producer": 150.0
+  },
+  "samples_count": 1201,
+  "seed": 5050,
+  "step_seconds": 0.2
+}

@@ -1,0 +1,6 @@
+{
+  "algorithm": "hmac-sha256",
+  "key_ref": "phase6-drill-key",
+  "signature": "63ae392924d41c2ec8062878d1a8e19815a540c17bcb658292a9c3e1913d0828",
+  "signed_at": "2026-02-21T18:53:23.328667+00:00"
+}

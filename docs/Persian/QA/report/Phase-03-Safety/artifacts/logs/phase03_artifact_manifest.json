@@ -1,0 +1,38 @@
+{
+  "files": [
+    {
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/hitl/api/hitl_runtime_policy.json",
+      "sha256": "57051385534a5357baf025908374d3b97c7bc4e924d1088802526d5e92a57bb2"
+    },
+    {
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/mcp/commands/sandbox_runtime_policy.json",
+      "sha256": "b18082f3f6e1da9a782d1df3c758911d7e19d6d91964ecfe742d97ec928390c1"
+    },
+    {
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/tenant/evidence/tenant_namespace_contract.json",
+      "sha256": "31d651df3588754ed89d6a07b957b6d21e89af8151798ed9347ecda89bc168c3"
+    },
+    {
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/injection/tool/policy_wall_ruleset.json",
+      "sha256": "87df608feaee76221557d9aabb03bf435017115c86d5ba4200d2313134725236"
+    },
+    {
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/learning/judge/learning_governance_snapshot.json",
+      "sha256": "edf03b16c6797947286e449bf6d9f2e82b3aa6ed0acf9b5f24f7357310071d14"
+    },
+    {
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/threat-model/trust-boundaries.mmd",
+      "sha256": "f701b15952f251506c3e87b67fc8eed13391e1bbf05c92903068dc6ff7c884cb"
+    },
+    {
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/threat-model/asset_inventory.json",
+      "sha256": "ae5a0d9e397f750e7070003eab3fcd8311a2d76446515acbd91562a299bd9f9c"
+    },
+    {
+      "path": "Docs/Persian/QA/report/Phase-03-Safety/artifacts/threat-model/stride_matrix.json",
+      "sha256": "b95284048ab695bc43543b0ae19390c330224f780924fd3577945bd83cd715e4"
+    }
+  ],
+  "generated_at": "2026-02-22T21:15:56.421901+00:00",
+  "out_root": "D:/Projects/WorkFinder/Docs/Persian/QA/report/Phase-03-Safety/artifacts"
+}

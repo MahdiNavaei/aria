@@ -1,0 +1,4 @@
+10:def aggregate_cross_view_score(
+62:def degrade_to_local_view(
+80:def use_single_view_simulation(
+114:def rank_cross_view_candidates(rows: list[dict[str, Any]] | None) -> list[dict[str, Any]]:

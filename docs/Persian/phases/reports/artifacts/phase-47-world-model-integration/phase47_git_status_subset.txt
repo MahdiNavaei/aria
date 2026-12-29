@@ -1,0 +1,11 @@
+ M Docs/AGENTS_LEDGER.md
+ M src/aria/core/brain/nodes/executor.py
+ M src/aria/core/brain/nodes/planner.py
+ M src/aria/core/brain/state.py
+ M tests/unit/core/brain/test_executor_hardening.py
+?? src/aria/core/brain/predictive_planner.py
+?? src/aria/core/brain/world_memory.py
+?? src/aria/core/brain/world_model.py
+?? tests/unit/core/brain/test_planner_world_model_phase47.py
+?? tests/unit/core/brain/test_world_model_phase47.py
+?? tests/unit/core/hand/test_contracts_world_model_phase47.py

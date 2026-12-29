@@ -1,0 +1,74 @@
+[
+  {
+    "scenario": "run-10",
+    "concurrency": 10,
+    "request_count": 120,
+    "respond_only_p95_ms": 3656.6243000212125,
+    "respond_only_p99_ms": 3901.6890198993497,
+    "hitl_resume_p95_ms": 6173.471180023624,
+    "hitl_resume_p99_ms": 7687.468555988744,
+    "ws_p95_ms": 1456.9521499999998,
+    "ws_p99_ms": 2245.107493,
+    "llm_p95_ms": 3262.428775022272,
+    "system_cpu_p95": 71.58999999999997,
+    "rss_slope_bytes_per_sec": 75704.46232817716,
+    "error_rate": 0.0,
+    "budget_eval": {
+      "cpu_under_80_sustained": true,
+      "hitl_resume_under_3s": false,
+      "memory_slope_flat": true,
+      "respond_only_under_5s": true,
+      "tail_p99_lte_2x_p95": true,
+      "ws_under_200ms": false
+    },
+    "suite_hash": "50dd683d0cfa07f8a8066d9b33edaa46a2cc3891007af71add84ad0fd8d1aeb2"
+  },
+  {
+    "scenario": "run-50",
+    "concurrency": 50,
+    "request_count": 250,
+    "respond_only_p95_ms": 15094.42137998994,
+    "respond_only_p99_ms": 16242.637882058043,
+    "hitl_resume_p95_ms": 27864.669279998634,
+    "hitl_resume_p99_ms": 37296.43541805443,
+    "ws_p95_ms": 11155.201199999996,
+    "ws_p99_ms": 13726.812684999984,
+    "llm_p95_ms": 14653.790719975948,
+    "system_cpu_p95": 74.58500000000001,
+    "rss_slope_bytes_per_sec": 69712.19595476957,
+    "error_rate": 0.0,
+    "budget_eval": {
+      "cpu_under_80_sustained": true,
+      "hitl_resume_under_3s": false,
+      "memory_slope_flat": true,
+      "respond_only_under_5s": false,
+      "tail_p99_lte_2x_p95": true,
+      "ws_under_200ms": false
+    },
+    "suite_hash": "3598188d6c8b4b487bfa59e6fdbc87f3b1e34f62f3680db558492aeb38483c65"
+  },
+  {
+    "scenario": "soak-20min",
+    "concurrency": 10,
+    "request_count": 3324,
+    "respond_only_p95_ms": 3667.5284399883803,
+    "respond_only_p99_ms": 4191.870299959556,
+    "hitl_resume_p95_ms": 5161.812949972227,
+    "hitl_resume_p99_ms": 5955.749571998604,
+    "ws_p95_ms": 1831.1191749999966,
+    "ws_p99_ms": 2418.3034810000004,
+    "llm_p95_ms": 3204.969214979791,
+    "system_cpu_p95": 76.53999999999999,
+    "rss_slope_bytes_per_sec": 13545.94649902317,
+    "error_rate": 0.0,
+    "budget_eval": {
+      "cpu_under_80_sustained": true,
+      "hitl_resume_under_3s": false,
+      "memory_slope_flat": true,
+      "respond_only_under_5s": true,
+      "tail_p99_lte_2x_p95": true,
+      "ws_under_200ms": false
+    },
+    "suite_hash": "30a9b0d8e5c31a08b171b489538d77b4ddebff42cfc5a2159818f3b4e55bf905"
+  }
+]

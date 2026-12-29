@@ -1,0 +1,16 @@
+{
+  "redis": {
+    "before": "running healthy 0",
+    "after_crash": "running healthy 0",
+    "recovered": true,
+    "recovery_elapsed_sec": 0,
+    "final": "running healthy 0"
+  },
+  "redpanda": {
+    "before": "running healthy 0",
+    "after_crash": "running healthy 0",
+    "recovered": true,
+    "recovery_elapsed_sec": 0,
+    "final": "running healthy 0"
+  }
+}

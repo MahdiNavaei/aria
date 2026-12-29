@@ -1,0 +1,34 @@
+src/aria/core/brain/nodes/executor.py:778:            pre_action_state_snapshot = self._capture_pre_action_state_snapshot(
+src/aria/core/brain/nodes/executor.py:784:            execution_result = self._attach_pre_action_state_snapshot(
+src/aria/core/brain/nodes/executor.py:814:            execution_result = self._annotate_execution_result_state_diff(
+src/aria/core/brain/nodes/executor.py:870:                                (result.data or {}).get("state_diff_report") or {}
+src/aria/core/brain/nodes/executor.py:875:                                (result.data or {}).get("state_diff_report") or {}
+src/aria/core/brain/nodes/executor.py:1269:        pre_action_state_snapshot = self._capture_pre_action_state_snapshot(
+src/aria/core/brain/nodes/executor.py:1284:            semantic_result = self._attach_pre_action_state_snapshot(
+src/aria/core/brain/nodes/executor.py:1311:            semantic_result = self._annotate_execution_result_state_diff(
+src/aria/core/brain/nodes/executor.py:1352:            failed_brain_result = self._attach_pre_action_state_snapshot(
+src/aria/core/brain/nodes/executor.py:1379:            failed_brain_result = self._annotate_execution_result_state_diff(
+src/aria/core/brain/nodes/executor.py:2025:        synthetic_result = self._attach_pre_action_state_snapshot(
+src/aria/core/brain/nodes/executor.py:2027:            pre_action_state=self._capture_pre_action_state_snapshot(
+src/aria/core/brain/nodes/executor.py:2056:        synthetic_result = self._annotate_execution_result_state_diff(
+src/aria/core/brain/nodes/executor.py:2145:    def _capture_pre_action_state_snapshot(
+src/aria/core/brain/nodes/executor.py:2168:    def _attach_pre_action_state_snapshot(
+src/aria/core/brain/nodes/executor.py:2180:    def _capture_post_action_state_snapshot(
+src/aria/core/brain/nodes/executor.py:2208:    def _annotate_execution_result_state_diff(
+src/aria/core/brain/nodes/executor.py:2219:        post_state = cls._capture_post_action_state_snapshot(
+src/aria/core/brain/nodes/executor.py:2231:            state_diff_report = diff_states(pre_state, post_state)
+src/aria/core/brain/nodes/executor.py:2232:            execution_result.state_diff_report = state_diff_report
+src/aria/core/brain/nodes/executor.py:2233:            if execution_record is not None and hasattr(execution_record, "state_diff_report"):
+src/aria/core/brain/nodes/executor.py:2234:                execution_record.state_diff_report = state_diff_report
+src/aria/core/brain/nodes/executor.py:2443:        state_diff_report = payload.get("state_diff_report")
+src/aria/core/brain/nodes/executor.py:2444:        if isinstance(state_diff_report, dict):
+src/aria/core/brain/nodes/executor.py:2445:            synthetic.state_diff_report = state_diff_report
+src/aria/core/brain/nodes/executor.py:2543:        state_diff_report = getattr(execution_result, "state_diff_report", None)
+src/aria/core/brain/nodes/executor.py:2544:        data["state_diff_report"] = (
+src/aria/core/brain/nodes/executor.py:2545:            state_diff_report.model_dump(mode="json")
+src/aria/core/brain/nodes/executor.py:2546:            if hasattr(state_diff_report, "model_dump")
+src/aria/core/brain/nodes/executor.py:2547:            else (dict(state_diff_report) if isinstance(state_diff_report, dict) else None)
+src/aria/core/brain/nodes/executor.py:2582:                    "observable_effect_occurred": ((result_payload or {}).get("state_diff_report") or {}).get("effect_occurred"),
+src/aria/core/brain/nodes/executor.py:2583:                    "observable_state_diff_type": ((result_payload or {}).get("state_diff_report") or {}).get("diff_type"),
+src/aria/core/brain/nodes/executor.py:2584:                    "observable_state_diff_significance": ((result_payload or {}).get("state_diff_report") or {}).get(
+src/aria/core/brain/state.py:96:    state_diff_report: StateDiffReport | None = None

@@ -1,0 +1,16 @@
+[browser]
+# Disable the automatic opening of a new browser tab
+gatherUsageStats = false
+
+[server]
+# Enable CORS
+enableCORS = true
+enableXsrfProtection = false
+
+[runner]
+# Fast reruns
+fastReruns = true
+
+[client]
+# Show error details
+showErrorDetails = true

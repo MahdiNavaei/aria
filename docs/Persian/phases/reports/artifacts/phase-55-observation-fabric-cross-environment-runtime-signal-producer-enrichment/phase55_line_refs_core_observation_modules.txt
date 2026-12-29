@@ -1,0 +1,41 @@
+src/aria/core/observation/observation_bundle_models.py:10: class ObservationSignalRecord(BaseModel):
+src/aria/core/observation/observation_bundle_models.py:23: class ObservationChannel(BaseModel):
+src/aria/core/observation/observation_bundle_models.py:32: class ObservationStabilitySummary(BaseModel):
+src/aria/core/observation/observation_bundle_models.py:43: class ObservationBundle(BaseModel):
+
+src/aria/core/observation/observation_fabric_config.py:10: class ObservationCapturePolicy(BaseModel):
+src/aria/core/observation/observation_fabric_config.py:28: class ObservationFabricConfig(BaseModel):
+src/aria/core/observation/observation_fabric_config.py:80: def load_observation_fabric_config(state_or_context: dict[str, Any] | None) -> ObservationFabricConfig:
+
+src/aria/core/observation/observation_fabric_engine.py:31: class ObservationFabricEngine:
+src/aria/core/observation/observation_fabric_engine.py:147: def capture_bundle(
+src/aria/core/observation/observation_fabric_engine.py:234: def _phase54_handshake_payload(self, compact_summary: dict[str, Any] | None) -> dict[str, Any]:
+src/aria/core/observation/observation_fabric_engine.py:244: def build_planner_context(self, *, state: dict[str, Any], plan: Any) -> dict[str, Any]:  # noqa: ANN401
+src/aria/core/observation/observation_fabric_engine.py:268: "phase54_handshake": self._phase54_handshake_payload(compact),
+src/aria/core/observation/observation_fabric_engine.py:279: def build_executor_feedback(
+src/aria/core/observation/observation_fabric_engine.py:319: "phase54_handshake": self._phase54_handshake_payload(compact),
+
+src/aria/core/observation/observation_channels.py:41: def build_channels_for_environment(
+src/aria/core/observation/observation_channels.py:66: def _web_channels(data: dict[str, Any]) -> list[ObservationChannel]:
+src/aria/core/observation/observation_channels.py:93: def _desktop_channels(data: dict[str, Any]) -> list[ObservationChannel]:
+src/aria/core/observation/observation_channels.py:112: def _filesystem_channels(data: dict[str, Any]) -> list[ObservationChannel]:
+src/aria/core/observation/observation_channels.py:137: def _tool_channels(data: dict[str, Any]) -> list[ObservationChannel]:
+src/aria/core/observation/observation_channels.py:157: def _generic_channels(data: dict[str, Any]) -> list[ObservationChannel]:
+
+src/aria/core/observation/observation_normalization.py:63: def normalize_observation_value(
+src/aria/core/observation/observation_normalization.py:101: def canonical_json(value: Any) -> str:
+src/aria/core/observation/observation_normalization.py:105: def normalize_signal_key(key: Any) -> str:
+
+src/aria/core/observation/observation_redaction.py:26: def redact_observation_value(value: Any, *, mode: str = "standard", max_list_items: int = 8, max_str_chars: int = 256) -> Any:  # noqa: ANN401
+
+src/aria/core/observation/observation_serialization.py:10: def deterministic_fingerprint(value: Any) -> str:
+src/aria/core/observation/observation_serialization.py:14: def canonical_bundle_json(bundle: ObservationBundle | dict[str, Any]) -> str:
+src/aria/core/observation/observation_serialization.py:19: def sanitize_compact_summary(value: Any) -> dict[str, Any] | None:  # noqa: ANN401
+src/aria/core/observation/observation_serialization.py:26: def parse_bundle_best_effort(value: Any) -> dict[str, Any] | None:  # noqa: ANN401
+
+src/aria/core/observation/observation_stability.py:10: def analyze_capture_stability(
+
+src/aria/core/observation/observation_integration_helpers.py:6: def infer_environment_family(capability: str | None, payload: dict[str, Any] | None = None, *, state_domain: str | None = None) -> str:
+src/aria/core/observation/observation_integration_helpers.py:24: def build_source_context(*, state: dict[str, Any], capability: str | None = None, step_id: str | None = None, origin: str) -> dict[str, Any]:
+src/aria/core/observation/observation_integration_helpers.py:36: def build_planner_observation_payload(*, state: dict[str, Any], plan: Any) -> dict[str, Any]:  # noqa: ANN401
+src/aria/core/observation/observation_integration_helpers.py:50: def build_executor_observation_payload(

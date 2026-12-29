@@ -1,0 +1,1245 @@
+[
+  {
+    "ts": "2026-02-25T23:11:50.700073+00:00",
+    "instruction_excerpt": "Use the website's navigation/search to open the exact product page described in the goal below.\nGOAL:\nلطفا برو توی سایت www.digikala.com و دقیقا برای محصول \"گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام\" تمام فروشنده ها را پیدا کن و برای هر فروشنده نام فروشنده، وضعیت تخفیف، مبلغ تخفیف، قیمت قبل از تخفیف، قیمت نهایی و لینک محصول را استخراج کن و نتیجه ",
+    "current_url_before": "https://www.digikala.com/",
+    "steps": [
+      {
+        "action": "search_query",
+        "success": true,
+        "meta": {
+          "url": "https://www.digikala.com/search/?q=%DA%AF%D9%88%D8%B4%DB%8C+%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84+%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF+%D9%85%D8%AF%D9%84+Galaxy+A17+4G+%D8%AF%D9%88+%D8%B3%DB%8C%D9%85+%DA%A9%D8%A7%D8%B1%D8%AA+%D8%B8%D8%B1%D9%81%DB%8C%D8%AA+256+%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA+%D9%88+%D8%B1%D9%85+8+%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA+-+%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85"
+        }
+      },
+      {
+        "action": "snapshot_after_search",
+        "success": true,
+        "error": "",
+        "url": "https://www.digikala.com/search/?q=%DA%AF%D9%88%D8%B4%DB%8C+%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84+%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF+%D9%85%D8%AF%D9%84+Galaxy+A17+4G+%D8%AF%D9%88+%D8%B3%DB%8C%D9%85+%DA%A9%D8%A7%D8%B1%D8%AA+%D8%B8%D8%B1%D9%81%DB%8C%D8%AA+256+%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA+%D9%88+%D8%B1%D9%85+8+%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA+-+%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85",
+        "title": "فروشگاه اینترنتی دیجی‌کالا",
+        "readiness_probe": {
+          "url": "https://www.digikala.com/search/?q=%DA%AF%D9%88%D8%B4%DB%8C+%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84+%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF+%D9%85%D8%AF%D9%84+Galaxy+A17+4G+%D8%AF%D9%88+%D8%B3%DB%8C%D9%85+%DA%A9%D8%A7%D8%B1%D8%AA+%D8%B8%D8%B1%D9%81%DB%8C%D8%AA+256+%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA+%D9%88+%D8%B1%D9%85+8+%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA+-+%D9%88%DB%8C%",
+          "title": "فروشگاه اینترنتی دیجی‌کالا",
+          "ready_state": "complete",
+          "next_data_present": true,
+          "anchor_count": 115,
+          "product_like_anchor_count": 21,
+          "body_text_len": 16653,
+          "body_child_count": 29,
+          "loading_marker_count": 0,
+          "search_keyword_hits": [
+            "فیلتر"
+          ],
+          "sample_product_hrefs": [
+            "https://www.digikala.com/product/dkp-20490734/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%",
+            "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%",
+            "https://www.digikala.com/product/dkp-20490825/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA/",
+            "https://www.digikala.com/product/dkp-20490714/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-128-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-6-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%",
+            "https://www.digikala.com/product/dkp-17464492/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a16-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%",
+            "https://www.digikala.com/product/dkp-20490694/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-128-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-4-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%",
+            "https://www.digikala.com/product/dkp-20135132/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-s25-fe-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%",
+            "https://www.digikala.com/product/dkp-18575915/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a56-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88%"
+          ],
+          "stage": "after_search_before_snapshot"
+        },
+        "capture_signals": {
+          "url": "https://www.digikala.com/search/?q=%DA%AF%D9%88%D8%B4%DB%8C+%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84+%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF+%D9%85%D8%AF%D9%84+Galaxy+A17+4G+%D8%AF%D9%88+%D8%B3%DB%8C%D9%85+%DA%A9%D8%A7%D8%B1%D8%AA+%D8%B8%D8%B1%D9%81%DB%8C%D8%AA+256+%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA+%D9%88+%D8%B1%D9%85+8+%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA+-+%D9%88%DB%8C%",
+          "title": "فروشگاه اینترنتی دیجی‌کالا",
+          "links_count": 118,
+          "actions_count": 84,
+          "inputs_count": 5,
+          "text_length": 15000,
+          "has_next_data_text_marker": false,
+          "target_token_count": 15,
+          "product_like_links_count": 23,
+          "product_like_links_top": [
+            {
+              "index": 13,
+              "href": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%",
+              "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگتنها ۱ عدد در انبار باقی مانده۴.۴۳۲,۰۰۰,۰۰۰",
+              "target_overlap": 15
+            },
+            {
+              "index": 12,
+              "href": "https://www.digikala.com/product/dkp-20490734/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%",
+              "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنامتنها ۳ عدد در انبار باقی مانده۴.۵۲۹,۷۸۰,۰۰۰",
+              "target_overlap": 14
+            },
+            {
+              "index": 14,
+              "href": "https://www.digikala.com/product/dkp-20490825/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%",
+              "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایتتنها ۱ عدد در انبار باقی مانده۴.۲۳۰,۵۸۰,۰۰۰",
+              "target_overlap": 14
+            },
+            {
+              "index": 22,
+              "href": "https://www.digikala.com/product/dkp-20514223/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%",
+              "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 128 گیگابایت و رم 4 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ ارسال سریع دیجی‌کالا۴.۲۲۳,۲۹۹,۰۰۰",
+              "target_overlap": 14
+            },
+            {
+              "index": 23,
+              "href": "https://www.digikala.com/product/dkp-18344710/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a16-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%",
+              "text": "گوشی موبایل سامسونگ مدل Galaxy A16 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگتنها ۱ عدد در انبار باقی مانده۴.۴۳۲,۸۹۹,۰۰۰",
+              "target_overlap": 14
+            },
+            {
+              "index": 24,
+              "href": "https://www.digikala.com/product/dkp-20514773/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%",
+              "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 128 گیگابایت و رم 6 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ ارسال سریع دیجی‌کالا۴.۱۲۶,۶۵۱,۰۱۰",
+              "target_overlap": 14
+            },
+            {
+              "index": 31,
+              "href": "https://www.digikala.com/product/dkp-20514772/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%",
+              "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 128 گیگابایت و رم 6 گیگابایت - ویتنام به همراه شارژر 25 وات سامسونگتنها ۳ عدد در انبار باقی مانده۴.۱۲۶,۵۹۰,۰۰۰",
+              "target_overlap": 14
+            },
+            {
+              "index": 15,
+              "href": "https://www.digikala.com/product/dkp-20490714/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%",
+              "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 128 گیگابایت و رم 6 گیگابایت - ویتنامارسال سریع دیجی‌کالا۴.۴۲٪۲۵,۶۸۹,۸۰۰۲۶,۲۰۳,۵۰۰",
+              "target_overlap": 13
+            },
+            {
+              "index": 16,
+              "href": "https://www.digikala.com/product/dkp-17464492/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a16-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%",
+              "text": "گوشی موبایل سامسونگ مدل Galaxy A16 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنامتنها ۲ عدد در انبار باقی مانده۴.۵۲٪۳۲,۹۹۹,۰۰۰۳۳,۷۹۹,۰۰۰",
+              "target_overlap": 13
+            },
+            {
+              "index": 17,
+              "href": "https://www.digikala.com/product/dkp-20490694/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%",
+              "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 128 گیگابایت و رم 4 گیگابایت - ویتنامارسال سریع دیجی‌کالا۴.۵۲٪۲۲,۳۸۲,۷۰۰۲۲,۸۳۰,۳۰۰",
+              "target_overlap": 13
+            },
+            {
+              "index": 25,
+              "href": "https://www.digikala.com/product/dkp-18909423/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a56-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%",
+              "text": "گوشی موبایل سامسونگ مدل Galaxy A56 دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگارسال سریع دیجی‌کالا۴.۵۶۱,۹۹۹,۰۰۰",
+              "target_overlap": 13
+            },
+            {
+              "index": 27,
+              "href": "https://www.digikala.com/product/dkp-20037443/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a36-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%",
+              "text": "گوشی موبایل سامسونگ مدل Galaxy A36 دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 45 وات سامسونگتنها ۲ عدد در انبار باقی مانده۴.۴۴۹,۱۲۰,۰۰۰",
+              "target_overlap": 13
+            }
+          ]
+        }
+      },
+      {
+        "action": "extract_snapshot_rows",
+        "success": true,
+        "rows_found": 0,
+        "total_rows": 0
+      },
+      {
+        "action": "candidate_ranking_snapshot_links",
+        "success": true,
+        "links_count": 118,
+        "selected_url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%D8%A7%D8%B1%DA%98%D8%B1-25-%D9%88%D8%A7%D8%AA-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF/",
+        "selection_confidence": "high",
+        "selected_rank": 1,
+        "selected_score": 342,
+        "score_gap_top1_top2": 24,
+        "top_candidates": [
+          {
+            "index": 13,
+            "href": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%",
+            "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگتنها ۱ عدد در انبار باقی مانده۴.۴۳۲,۰۰۰,۰۰۰",
+            "score_total": 342,
+            "terms": {
+              "overlap": 15,
+              "strong_overlap": 9,
+              "numeric_overlap": 3,
+              "penalty_no_strong": 0,
+              "penalty_no_numeric": 0,
+              "penalty_non_product": 0,
+              "bonus_detailish": 8,
+              "bonus_host": 3,
+              "bonus_absolute_url": 1
+            },
+            "hints": {
+              "looks_like_product_url": true,
+              "contains_samsung": true,
+              "contains_a17": true,
+              "contains_redmi": false,
+              "contains_xiaomi": false
+            }
+          },
+          {
+            "index": 12,
+            "href": "https://www.digikala.com/product/dkp-20490734/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%",
+            "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنامتنها ۳ عدد در انبار باقی مانده۴.۵۲۹,۷۸۰,۰۰۰",
+            "score_total": 318,
+            "terms": {
+              "overlap": 14,
+              "strong_overlap": 8,
+              "numeric_overlap": 3,
+              "penalty_no_strong": 0,
+              "penalty_no_numeric": 0,
+              "penalty_non_product": 0,
+              "bonus_detailish": 8,
+              "bonus_host": 3,
+              "bonus_absolute_url": 1
+            },
+            "hints": {
+              "looks_like_product_url": true,
+              "contains_samsung": true,
+              "contains_a17": true,
+              "contains_redmi": false,
+              "contains_xiaomi": false
+            }
+          },
+          {
+            "index": 14,
+            "href": "https://www.digikala.com/product/dkp-20490825/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%",
+            "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایتتنها ۱ عدد در انبار باقی مانده۴.۲۳۰,۵۸۰,۰۰۰",
+            "score_total": 318,
+            "terms": {
+              "overlap": 14,
+              "strong_overlap": 8,
+              "numeric_overlap": 3,
+              "penalty_no_strong": 0,
+              "penalty_no_numeric": 0,
+              "penalty_non_product": 0,
+              "bonus_detailish": 8,
+              "bonus_host": 3,
+              "bonus_absolute_url": 1
+            },
+            "hints": {
+              "looks_like_product_url": true,
+              "contains_samsung": true,
+              "contains_a17": true,
+              "contains_redmi": false,
+              "contains_xiaomi": false
+            }
+          },
+          {
+            "index": 22,
+            "href": "https://www.digikala.com/product/dkp-20514223/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%",
+            "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 128 گیگابایت و رم 4 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ ارسال سریع دیجی‌کالا۴.۲۲۳,۲۹۹,۰۰۰",
+            "score_total": 300,
+            "terms": {
+              "overlap": 14,
+              "strong_overlap": 8,
+              "numeric_overlap": 2,
+              "penalty_no_strong": 0,
+              "penalty_no_numeric": 0,
+              "penalty_non_product": 0,
+              "bonus_detailish": 8,
+              "bonus_host": 3,
+              "bonus_absolute_url": 1
+            },
+            "hints": {
+              "looks_like_product_url": true,
+              "contains_samsung": true,
+              "contains_a17": true,
+              "contains_redmi": false,
+              "contains_xiaomi": false
+            }
+          },
+          {
+            "index": 23,
+            "href": "https://www.digikala.com/product/dkp-18344710/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a16-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%",
+            "text": "گوشی موبایل سامسونگ مدل Galaxy A16 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگتنها ۱ عدد در انبار باقی مانده۴.۴۳۲,۸۹۹,۰۰۰",
+            "score_total": 300,
+            "terms": {
+              "overlap": 14,
+              "strong_overlap": 8,
+              "numeric_overlap": 2,
+              "penalty_no_strong": 0,
+              "penalty_no_numeric": 0,
+              "penalty_non_product": 0,
+              "bonus_detailish": 8,
+              "bonus_host": 3,
+              "bonus_absolute_url": 1
+            },
+            "hints": {
+              "looks_like_product_url": true,
+              "contains_samsung": true,
+              "contains_a17": false,
+              "contains_redmi": false,
+              "contains_xiaomi": false
+            }
+          },
+          {
+            "index": 24,
+            "href": "https://www.digikala.com/product/dkp-20514773/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%",
+            "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 128 گیگابایت و رم 6 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ ارسال سریع دیجی‌کالا۴.۱۲۶,۶۵۱,۰۱۰",
+            "score_total": 300,
+            "terms": {
+              "overlap": 14,
+              "strong_overlap": 8,
+              "numeric_overlap": 2,
+              "penalty_no_strong": 0,
+              "penalty_no_numeric": 0,
+              "penalty_non_product": 0,
+              "bonus_detailish": 8,
+              "bonus_host": 3,
+              "bonus_absolute_url": 1
+            },
+            "hints": {
+              "looks_like_product_url": true,
+              "contains_samsung": true,
+              "contains_a17": true,
+              "contains_redmi": false,
+              "contains_xiaomi": false
+            }
+          },
+          {
+            "index": 31,
+            "href": "https://www.digikala.com/product/dkp-20514772/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%",
+            "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 128 گیگابایت و رم 6 گیگابایت - ویتنام به همراه شارژر 25 وات سامسونگتنها ۳ عدد در انبار باقی مانده۴.۱۲۶,۵۹۰,۰۰۰",
+            "score_total": 300,
+            "terms": {
+              "overlap": 14,
+              "strong_overlap": 8,
+              "numeric_overlap": 2,
+              "penalty_no_strong": 0,
+              "penalty_no_numeric": 0,
+              "penalty_non_product": 0,
+              "bonus_detailish": 8,
+              "bonus_host": 3,
+              "bonus_absolute_url": 1
+            },
+            "hints": {
+              "looks_like_product_url": true,
+              "contains_samsung": true,
+              "contains_a17": true,
+              "contains_redmi": false,
+              "contains_xiaomi": false
+            }
+          },
+          {
+            "index": 15,
+            "href": "https://www.digikala.com/product/dkp-20490714/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%",
+            "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 128 گیگابایت و رم 6 گیگابایت - ویتنامارسال سریع دیجی‌کالا۴.۴۲٪۲۵,۶۸۹,۸۰۰۲۶,۲۰۳,۵۰۰",
+            "score_total": 276,
+            "terms": {
+              "overlap": 13,
+              "strong_overlap": 7,
+              "numeric_overlap": 2,
+              "penalty_no_strong": 0,
+              "penalty_no_numeric": 0,
+              "penalty_non_product": 0,
+              "bonus_detailish": 8,
+              "bonus_host": 3,
+              "bonus_absolute_url": 1
+            },
+            "hints": {
+              "looks_like_product_url": true,
+              "contains_samsung": true,
+              "contains_a17": true,
+              "contains_redmi": false,
+              "contains_xiaomi": false
+            }
+          },
+          {
+            "index": 16,
+            "href": "https://www.digikala.com/product/dkp-17464492/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a16-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%",
+            "text": "گوشی موبایل سامسونگ مدل Galaxy A16 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنامتنها ۲ عدد در انبار باقی مانده۴.۵۲٪۳۲,۹۹۹,۰۰۰۳۳,۷۹۹,۰۰۰",
+            "score_total": 276,
+            "terms": {
+              "overlap": 13,
+              "strong_overlap": 7,
+              "numeric_overlap": 2,
+              "penalty_no_strong": 0,
+              "penalty_no_numeric": 0,
+              "penalty_non_product": 0,
+              "bonus_detailish": 8,
+              "bonus_host": 3,
+              "bonus_absolute_url": 1
+            },
+            "hints": {
+              "looks_like_product_url": true,
+              "contains_samsung": true,
+              "contains_a17": false,
+              "contains_redmi": false,
+              "contains_xiaomi": false
+            }
+          },
+          {
+            "index": 17,
+            "href": "https://www.digikala.com/product/dkp-20490694/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%",
+            "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 128 گیگابایت و رم 4 گیگابایت - ویتنامارسال سریع دیجی‌کالا۴.۵۲٪۲۲,۳۸۲,۷۰۰۲۲,۸۳۰,۳۰۰",
+            "score_total": 276,
+            "terms": {
+              "overlap": 13,
+              "strong_overlap": 7,
+              "numeric_overlap": 2,
+              "penalty_no_strong": 0,
+              "penalty_no_numeric": 0,
+              "penalty_non_product": 0,
+              "bonus_detailish": 8,
+              "bonus_host": 3,
+              "bonus_absolute_url": 1
+            },
+            "hints": {
+              "looks_like_product_url": true,
+              "contains_samsung": true,
+              "contains_a17": true,
+              "contains_redmi": false,
+              "contains_xiaomi": false
+            }
+          },
+          {
+            "index": 25,
+            "href": "https://www.digikala.com/product/dkp-18909423/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a56-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%",
+            "text": "گوشی موبایل سامسونگ مدل Galaxy A56 دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگارسال سریع دیجی‌کالا۴.۵۶۱,۹۹۹,۰۰۰",
+            "score_total": 258,
+            "terms": {
+              "overlap": 13,
+              "strong_overlap": 7,
+              "numeric_overlap": 1,
+              "penalty_no_strong": 0,
+              "penalty_no_numeric": 0,
+              "penalty_non_product": 0,
+              "bonus_detailish": 8,
+              "bonus_host": 3,
+              "bonus_absolute_url": 1
+            },
+            "hints": {
+              "looks_like_product_url": true,
+              "contains_samsung": true,
+              "contains_a17": false,
+              "contains_redmi": false,
+              "contains_xiaomi": false
+            }
+          },
+          {
+            "index": 27,
+            "href": "https://www.digikala.com/product/dkp-20037443/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a36-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%",
+            "text": "گوشی موبایل سامسونگ مدل Galaxy A36 دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 45 وات سامسونگتنها ۲ عدد در انبار باقی مانده۴.۴۴۹,۱۲۰,۰۰۰",
+            "score_total": 258,
+            "terms": {
+              "overlap": 13,
+              "strong_overlap": 7,
+              "numeric_overlap": 1,
+              "penalty_no_strong": 0,
+              "penalty_no_numeric": 0,
+              "penalty_non_product": 0,
+              "bonus_detailish": 8,
+              "bonus_host": 3,
+              "bonus_absolute_url": 1
+            },
+            "hints": {
+              "looks_like_product_url": true,
+              "contains_samsung": true,
+              "contains_a17": false,
+              "contains_redmi": false,
+              "contains_xiaomi": false
+            }
+          }
+        ]
+      },
+      {
+        "action": "navigate_candidate",
+        "success": true,
+        "error": "",
+        "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%D8%A7%D8%B1%DA%98%D8%B1-25-%D9%88%D8%A7%D8%AA-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF"
+      },
+      {
+        "action": "snapshot_after_candidate_nav",
+        "success": true,
+        "error": "",
+        "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%D8%A7%D8%B1%DA%98%D8%B1-25-%D9%88%D8%A7%D8%AA-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF/",
+        "title": "قیمت و خرید گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ",
+        "readiness_probe": {
+          "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%",
+          "title": "قیمت و خرید گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ",
+          "ready_state": "complete",
+          "next_data_present": true,
+          "anchor_count": 114,
+          "product_like_anchor_count": 1,
+          "body_text_len": 16071,
+          "body_child_count": 44,
+          "loading_marker_count": 0,
+          "search_keyword_hits": [
+            "جستجو",
+            "فروشگاه اینترنتی دیجی‌کالا"
+          ],
+          "sample_product_hrefs": [
+            "https://www.digikala.com/product/dkp-17580036/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B4%DB%8C%D8%A7%D8%A6%D9%88%D9%85%DB%8C-%D9%85%D8%AF%D9%84-redmi-note-14-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA"
+          ],
+          "stage": "after_candidate_nav_before_snapshot"
+        },
+        "capture_signals": {
+          "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%",
+          "title": "قیمت و خرید گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ",
+          "links_count": 114,
+          "actions_count": 89,
+          "inputs_count": 2,
+          "text_length": 15000,
+          "has_next_data_text_marker": false,
+          "target_token_count": 15,
+          "product_like_links_count": 1,
+          "product_like_links_top": [
+            {
+              "index": 59,
+              "href": "https://www.digikala.com/product/dkp-17580036/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B4%DB%8C%D8%A7%D8%A6%D9%88%D9%85%DB%8C-%D9%85%D8%AF%D9%84-redmi-note-14-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%",
+              "text": "شیائومی نوت ۱۴",
+              "target_overlap": 2
+            }
+          ]
+        }
+      },
+      {
+        "action": "extract_snapshot_rows_after_candidate_nav",
+        "success": true,
+        "rows_found": 0,
+        "total_rows": 0
+      },
+      {
+        "action": "seller_surface_click_probe",
+        "label": "مشاهده همه ویژگی‌ها",
+        "success": true,
+        "error": ""
+      },
+      {
+        "action": "snapshot_after_seller_probe_click",
+        "label": "مشاهده همه ویژگی‌ها",
+        "success": true,
+        "error": "",
+        "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%D8%A7%D8%B1%DA%98%D8%B1-25-%D9%88%D8%A7%D8%AA-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF/",
+        "title": "قیمت و خرید گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ",
+        "readiness_probe": {
+          "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%",
+          "title": "قیمت و خرید گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ",
+          "ready_state": "complete",
+          "next_data_present": true,
+          "anchor_count": 123,
+          "product_like_anchor_count": 2,
+          "body_text_len": 17452,
+          "body_child_count": 91,
+          "loading_marker_count": 0,
+          "search_keyword_hits": [
+            "جستجو",
+            "فروشگاه اینترنتی دیجی‌کالا"
+          ],
+          "sample_product_hrefs": [
+            "https://www.digikala.com/users/login/?backUrl=/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%",
+            "https://www.digikala.com/product/dkp-17580036/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B4%DB%8C%D8%A7%D8%A6%D9%88%D9%85%DB%8C-%D9%85%D8%AF%D9%84-redmi-note-14-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA"
+          ],
+          "stage": "after_seller_probe_click:مشاهده همه ویژگی‌ها"
+        },
+        "capture_signals": {
+          "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%",
+          "title": "قیمت و خرید گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ",
+          "links_count": 123,
+          "actions_count": 100,
+          "inputs_count": 2,
+          "text_length": 15000,
+          "has_next_data_text_marker": false,
+          "target_token_count": 15,
+          "product_like_links_count": 2,
+          "product_like_links_top": [
+            {
+              "index": 4,
+              "href": "https://www.digikala.com/users/login/?backUrl=/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%",
+              "text": "ورود | ثبت‌نام",
+              "target_overlap": 4
+            },
+            {
+              "index": 68,
+              "href": "https://www.digikala.com/product/dkp-17580036/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B4%DB%8C%D8%A7%D8%A6%D9%88%D9%85%DB%8C-%D9%85%D8%AF%D9%84-redmi-note-14-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%",
+              "text": "شیائومی نوت ۱۴",
+              "target_overlap": 2
+            }
+          ]
+        }
+      },
+      {
+        "action": "extract_rows_after_seller_probe_click",
+        "label": "مشاهده همه ویژگی‌ها",
+        "success": true,
+        "rows_found": 0,
+        "total_rows": 0
+      },
+      {
+        "action": "seller_surface_click_probe",
+        "label": "فروشنده‌ها",
+        "success": false,
+        "error": "text not clickable: فروشنده‌ها"
+      },
+      {
+        "action": "seller_surface_click_probe",
+        "label": "فروشنده ها",
+        "success": true,
+        "error": ""
+      },
+      {
+        "action": "snapshot_after_seller_probe_click",
+        "label": "فروشنده ها",
+        "success": true,
+        "error": "",
+        "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%D8%A7%D8%B1%DA%98%D8%B1-25-%D9%88%D8%A7%D8%AA-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF/",
+        "title": "قیمت و خرید گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ",
+        "readiness_probe": {
+          "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%",
+          "title": "قیمت و خرید گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ",
+          "ready_state": "complete",
+          "next_data_present": true,
+          "anchor_count": 123,
+          "product_like_anchor_count": 2,
+          "body_text_len": 17452,
+          "body_child_count": 100,
+          "loading_marker_count": 0,
+          "search_keyword_hits": [
+            "جستجو",
+            "فروشگاه اینترنتی دیجی‌کالا"
+          ],
+          "sample_product_hrefs": [
+            "https://www.digikala.com/users/login/?backUrl=/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%",
+            "https://www.digikala.com/product/dkp-17580036/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B4%DB%8C%D8%A7%D8%A6%D9%88%D9%85%DB%8C-%D9%85%D8%AF%D9%84-redmi-note-14-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA"
+          ],
+          "stage": "after_seller_probe_click:فروشنده ها"
+        },
+        "capture_signals": {
+          "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%",
+          "title": "قیمت و خرید گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ",
+          "links_count": 123,
+          "actions_count": 100,
+          "inputs_count": 2,
+          "text_length": 15000,
+          "has_next_data_text_marker": false,
+          "target_token_count": 15,
+          "product_like_links_count": 2,
+          "product_like_links_top": [
+            {
+              "index": 4,
+              "href": "https://www.digikala.com/users/login/?backUrl=/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%",
+              "text": "ورود | ثبت‌نام",
+              "target_overlap": 4
+            },
+            {
+              "index": 68,
+              "href": "https://www.digikala.com/product/dkp-17580036/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B4%DB%8C%D8%A7%D8%A6%D9%88%D9%85%DB%8C-%D9%85%D8%AF%D9%84-redmi-note-14-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%",
+              "text": "شیائومی نوت ۱۴",
+              "target_overlap": 2
+            }
+          ]
+        }
+      },
+      {
+        "action": "extract_rows_after_seller_probe_click",
+        "label": "فروشنده ها",
+        "success": true,
+        "rows_found": 0,
+        "total_rows": 0
+      },
+      {
+        "action": "seller_surface_click_probe",
+        "label": "همه فروشندگان",
+        "success": false,
+        "error": "text not clickable: همه فروشندگان"
+      },
+      {
+        "action": "seller_surface_click_probe",
+        "label": "مشاهده همه فروشندگان",
+        "success": false,
+        "error": "text not clickable: مشاهده همه فروشندگان"
+      },
+      {
+        "action": "seller_surface_click_probe",
+        "label": "مشاهده فروشندگان",
+        "success": false,
+        "error": "text not clickable: مشاهده فروشندگان"
+      },
+      {
+        "action": "seller_surface_click_probe",
+        "label": "خرید از دیجی‌کالا",
+        "success": true,
+        "error": ""
+      },
+      {
+        "action": "snapshot_after_seller_probe_click",
+        "label": "خرید از دیجی‌کالا",
+        "success": true,
+        "error": "",
+        "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%D8%A7%D8%B1%DA%98%D8%B1-25-%D9%88%D8%A7%D8%AA-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF/",
+        "title": "قیمت و خرید گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ",
+        "readiness_probe": {
+          "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%",
+          "title": "قیمت و خرید گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ",
+          "ready_state": "complete",
+          "next_data_present": true,
+          "anchor_count": 123,
+          "product_like_anchor_count": 2,
+          "body_text_len": 17452,
+          "body_child_count": 100,
+          "loading_marker_count": 0,
+          "search_keyword_hits": [
+            "جستجو",
+            "فروشگاه اینترنتی دیجی‌کالا"
+          ],
+          "sample_product_hrefs": [
+            "https://www.digikala.com/users/login/?backUrl=/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%",
+            "https://www.digikala.com/product/dkp-17580036/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B4%DB%8C%D8%A7%D8%A6%D9%88%D9%85%DB%8C-%D9%85%D8%AF%D9%84-redmi-note-14-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA"
+          ],
+          "stage": "after_seller_probe_click:خرید از دیجی‌کالا"
+        },
+        "capture_signals": {
+          "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%",
+          "title": "قیمت و خرید گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ",
+          "links_count": 123,
+          "actions_count": 100,
+          "inputs_count": 2,
+          "text_length": 15000,
+          "has_next_data_text_marker": false,
+          "target_token_count": 15,
+          "product_like_links_count": 2,
+          "product_like_links_top": [
+            {
+              "index": 4,
+              "href": "https://www.digikala.com/users/login/?backUrl=/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%",
+              "text": "ورود | ثبت‌نام",
+              "target_overlap": 4
+            },
+            {
+              "index": 68,
+              "href": "https://www.digikala.com/product/dkp-17580036/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B4%DB%8C%D8%A7%D8%A6%D9%88%D9%85%DB%8C-%D9%85%D8%AF%D9%84-redmi-note-14-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%",
+              "text": "شیائومی نوت ۱۴",
+              "target_overlap": 2
+            }
+          ]
+        }
+      },
+      {
+        "action": "extract_rows_after_seller_probe_click",
+        "label": "خرید از دیجی‌کالا",
+        "success": true,
+        "rows_found": 0,
+        "total_rows": 0
+      },
+      {
+        "action": "seller_surface_click_probe",
+        "label": "خرید از دیجی کالا",
+        "success": true,
+        "error": ""
+      },
+      {
+        "action": "snapshot_after_seller_probe_click",
+        "label": "خرید از دیجی کالا",
+        "success": true,
+        "error": "",
+        "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%D8%A7%D8%B1%DA%98%D8%B1-25-%D9%88%D8%A7%D8%AA-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF/",
+        "title": "قیمت و خرید گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ",
+        "readiness_probe": {
+          "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%",
+          "title": "قیمت و خرید گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ",
+          "ready_state": "complete",
+          "next_data_present": true,
+          "anchor_count": 123,
+          "product_like_anchor_count": 2,
+          "body_text_len": 17452,
+          "body_child_count": 100,
+          "loading_marker_count": 0,
+          "search_keyword_hits": [
+            "جستجو",
+            "فروشگاه اینترنتی دیجی‌کالا"
+          ],
+          "sample_product_hrefs": [
+            "https://www.digikala.com/users/login/?backUrl=/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%",
+            "https://www.digikala.com/product/dkp-17580036/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B4%DB%8C%D8%A7%D8%A6%D9%88%D9%85%DB%8C-%D9%85%D8%AF%D9%84-redmi-note-14-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA"
+          ],
+          "stage": "after_seller_probe_click:خرید از دیجی کالا"
+        },
+        "capture_signals": {
+          "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%",
+          "title": "قیمت و خرید گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ",
+          "links_count": 123,
+          "actions_count": 100,
+          "inputs_count": 2,
+          "text_length": 15000,
+          "has_next_data_text_marker": false,
+          "target_token_count": 15,
+          "product_like_links_count": 2,
+          "product_like_links_top": [
+            {
+              "index": 4,
+              "href": "https://www.digikala.com/users/login/?backUrl=/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%",
+              "text": "ورود | ثبت‌نام",
+              "target_overlap": 4
+            },
+            {
+              "index": 68,
+              "href": "https://www.digikala.com/product/dkp-17580036/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B4%DB%8C%D8%A7%D8%A6%D9%88%D9%85%DB%8C-%D9%85%D8%AF%D9%84-redmi-note-14-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%",
+              "text": "شیائومی نوت ۱۴",
+              "target_overlap": 2
+            }
+          ]
+        }
+      },
+      {
+        "action": "extract_rows_after_seller_probe_click",
+        "label": "خرید از دیجی کالا",
+        "success": true,
+        "rows_found": 0,
+        "total_rows": 0
+      },
+      {
+        "action": "seller_surface_scroll_probe",
+        "index": 1,
+        "success": true,
+        "error": ""
+      },
+      {
+        "action": "snapshot_after_scroll_probe",
+        "index": 1,
+        "success": true,
+        "error": "",
+        "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%D8%A7%D8%B1%DA%98%D8%B1-25-%D9%88%D8%A7%D8%AA-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF/",
+        "readiness_probe": {
+          "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%",
+          "title": "قیمت و خرید گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ",
+          "ready_state": "complete",
+          "next_data_present": true,
+          "anchor_count": 123,
+          "product_like_anchor_count": 2,
+          "body_text_len": 17452,
+          "body_child_count": 100,
+          "loading_marker_count": 0,
+          "search_keyword_hits": [
+            "جستجو",
+            "فروشگاه اینترنتی دیجی‌کالا"
+          ],
+          "sample_product_hrefs": [
+            "https://www.digikala.com/users/login/?backUrl=/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%",
+            "https://www.digikala.com/product/dkp-17580036/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B4%DB%8C%D8%A7%D8%A6%D9%88%D9%85%DB%8C-%D9%85%D8%AF%D9%84-redmi-note-14-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA"
+          ],
+          "stage": "after_scroll_probe:1"
+        },
+        "capture_signals": {
+          "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%",
+          "title": "قیمت و خرید گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ",
+          "links_count": 123,
+          "actions_count": 100,
+          "inputs_count": 2,
+          "text_length": 15000,
+          "has_next_data_text_marker": false,
+          "target_token_count": 15,
+          "product_like_links_count": 2,
+          "product_like_links_top": [
+            {
+              "index": 4,
+              "href": "https://www.digikala.com/users/login/?backUrl=/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%",
+              "text": "ورود | ثبت‌نام",
+              "target_overlap": 4
+            },
+            {
+              "index": 68,
+              "href": "https://www.digikala.com/product/dkp-17580036/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B4%DB%8C%D8%A7%D8%A6%D9%88%D9%85%DB%8C-%D9%85%D8%AF%D9%84-redmi-note-14-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%",
+              "text": "شیائومی نوت ۱۴",
+              "target_overlap": 2
+            }
+          ]
+        }
+      },
+      {
+        "action": "extract_rows_after_scroll_probe",
+        "index": 1,
+        "success": true,
+        "rows_found": 0,
+        "total_rows": 0
+      },
+      {
+        "action": "seller_surface_scroll_probe",
+        "index": 2,
+        "success": true,
+        "error": ""
+      },
+      {
+        "action": "snapshot_after_scroll_probe",
+        "index": 2,
+        "success": true,
+        "error": "",
+        "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%D8%A7%D8%B1%DA%98%D8%B1-25-%D9%88%D8%A7%D8%AA-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF/",
+        "readiness_probe": {
+          "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%",
+          "title": "قیمت و خرید گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ",
+          "ready_state": "complete",
+          "next_data_present": true,
+          "anchor_count": 123,
+          "product_like_anchor_count": 2,
+          "body_text_len": 17452,
+          "body_child_count": 100,
+          "loading_marker_count": 0,
+          "search_keyword_hits": [
+            "جستجو",
+            "فروشگاه اینترنتی دیجی‌کالا"
+          ],
+          "sample_product_hrefs": [
+            "https://www.digikala.com/users/login/?backUrl=/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%",
+            "https://www.digikala.com/product/dkp-17580036/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B4%DB%8C%D8%A7%D8%A6%D9%88%D9%85%DB%8C-%D9%85%D8%AF%D9%84-redmi-note-14-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA"
+          ],
+          "stage": "after_scroll_probe:2"
+        },
+        "capture_signals": {
+          "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%",
+          "title": "قیمت و خرید گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ",
+          "links_count": 123,
+          "actions_count": 100,
+          "inputs_count": 2,
+          "text_length": 15000,
+          "has_next_data_text_marker": false,
+          "target_token_count": 15,
+          "product_like_links_count": 2,
+          "product_like_links_top": [
+            {
+              "index": 4,
+              "href": "https://www.digikala.com/users/login/?backUrl=/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%",
+              "text": "ورود | ثبت‌نام",
+              "target_overlap": 4
+            },
+            {
+              "index": 68,
+              "href": "https://www.digikala.com/product/dkp-17580036/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B4%DB%8C%D8%A7%D8%A6%D9%88%D9%85%DB%8C-%D9%85%D8%AF%D9%84-redmi-note-14-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%",
+              "text": "شیائومی نوت ۱۴",
+              "target_overlap": 2
+            }
+          ]
+        }
+      },
+      {
+        "action": "extract_rows_after_scroll_probe",
+        "index": 2,
+        "success": true,
+        "rows_found": 0,
+        "total_rows": 0
+      }
+    ],
+    "rows_found": 0,
+    "selection_diagnostics": {
+      "links_count_input": 118,
+      "scored_count": 118,
+      "product_like_scored_count": 23,
+      "target_token_count": 15,
+      "selected_url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%D8%A7%D8%B1%DA%98%D8%B1-25-%D9%88%D8%A7%D8%AA-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF/",
+      "selected_rank": 1,
+      "selected_score": 342,
+      "top_scores": [
+        342,
+        318,
+        318
+      ],
+      "score_gap_top1_top2": 24,
+      "selection_confidence": "high",
+      "top_candidates": [
+        {
+          "index": 13,
+          "href": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA",
+          "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگتنها ۱ عدد در انبار باقی مانده۴.۴۳۲,۰۰۰,۰۰۰",
+          "score_total": 342,
+          "terms": {
+            "overlap": 15,
+            "strong_overlap": 9,
+            "numeric_overlap": 3,
+            "penalty_no_strong": 0,
+            "penalty_no_numeric": 0,
+            "penalty_non_product": 0,
+            "bonus_detailish": 8,
+            "bonus_host": 3,
+            "bonus_absolute_url": 1
+          },
+          "hints": {
+            "looks_like_product_url": true,
+            "contains_samsung": true,
+            "contains_a17": true,
+            "contains_redmi": false,
+            "contains_xiaomi": false
+          }
+        },
+        {
+          "index": 12,
+          "href": "https://www.digikala.com/product/dkp-20490734/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA",
+          "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنامتنها ۳ عدد در انبار باقی مانده۴.۵۲۹,۷۸۰,۰۰۰",
+          "score_total": 318,
+          "terms": {
+            "overlap": 14,
+            "strong_overlap": 8,
+            "numeric_overlap": 3,
+            "penalty_no_strong": 0,
+            "penalty_no_numeric": 0,
+            "penalty_non_product": 0,
+            "bonus_detailish": 8,
+            "bonus_host": 3,
+            "bonus_absolute_url": 1
+          },
+          "hints": {
+            "looks_like_product_url": true,
+            "contains_samsung": true,
+            "contains_a17": true,
+            "contains_redmi": false,
+            "contains_xiaomi": false
+          }
+        },
+        {
+          "index": 14,
+          "href": "https://www.digikala.com/product/dkp-20490825/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA",
+          "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایتتنها ۱ عدد در انبار باقی مانده۴.۲۳۰,۵۸۰,۰۰۰",
+          "score_total": 318,
+          "terms": {
+            "overlap": 14,
+            "strong_overlap": 8,
+            "numeric_overlap": 3,
+            "penalty_no_strong": 0,
+            "penalty_no_numeric": 0,
+            "penalty_non_product": 0,
+            "bonus_detailish": 8,
+            "bonus_host": 3,
+            "bonus_absolute_url": 1
+          },
+          "hints": {
+            "looks_like_product_url": true,
+            "contains_samsung": true,
+            "contains_a17": true,
+            "contains_redmi": false,
+            "contains_xiaomi": false
+          }
+        },
+        {
+          "index": 22,
+          "href": "https://www.digikala.com/product/dkp-20514223/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA",
+          "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 128 گیگابایت و رم 4 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ ارسال سریع دیجی‌کالا۴.۲۲۳,۲۹۹,۰۰۰",
+          "score_total": 300,
+          "terms": {
+            "overlap": 14,
+            "strong_overlap": 8,
+            "numeric_overlap": 2,
+            "penalty_no_strong": 0,
+            "penalty_no_numeric": 0,
+            "penalty_non_product": 0,
+            "bonus_detailish": 8,
+            "bonus_host": 3,
+            "bonus_absolute_url": 1
+          },
+          "hints": {
+            "looks_like_product_url": true,
+            "contains_samsung": true,
+            "contains_a17": true,
+            "contains_redmi": false,
+            "contains_xiaomi": false
+          }
+        },
+        {
+          "index": 23,
+          "href": "https://www.digikala.com/product/dkp-18344710/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a16-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA",
+          "text": "گوشی موبایل سامسونگ مدل Galaxy A16 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگتنها ۱ عدد در انبار باقی مانده۴.۴۳۲,۸۹۹,۰۰۰",
+          "score_total": 300,
+          "terms": {
+            "overlap": 14,
+            "strong_overlap": 8,
+            "numeric_overlap": 2,
+            "penalty_no_strong": 0,
+            "penalty_no_numeric": 0,
+            "penalty_non_product": 0,
+            "bonus_detailish": 8,
+            "bonus_host": 3,
+            "bonus_absolute_url": 1
+          },
+          "hints": {
+            "looks_like_product_url": true,
+            "contains_samsung": true,
+            "contains_a17": false,
+            "contains_redmi": false,
+            "contains_xiaomi": false
+          }
+        },
+        {
+          "index": 24,
+          "href": "https://www.digikala.com/product/dkp-20514773/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA",
+          "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 128 گیگابایت و رم 6 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگ ارسال سریع دیجی‌کالا۴.۱۲۶,۶۵۱,۰۱۰",
+          "score_total": 300,
+          "terms": {
+            "overlap": 14,
+            "strong_overlap": 8,
+            "numeric_overlap": 2,
+            "penalty_no_strong": 0,
+            "penalty_no_numeric": 0,
+            "penalty_non_product": 0,
+            "bonus_detailish": 8,
+            "bonus_host": 3,
+            "bonus_absolute_url": 1
+          },
+          "hints": {
+            "looks_like_product_url": true,
+            "contains_samsung": true,
+            "contains_a17": true,
+            "contains_redmi": false,
+            "contains_xiaomi": false
+          }
+        },
+        {
+          "index": 31,
+          "href": "https://www.digikala.com/product/dkp-20514772/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA",
+          "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 128 گیگابایت و رم 6 گیگابایت - ویتنام به همراه شارژر 25 وات سامسونگتنها ۳ عدد در انبار باقی مانده۴.۱۲۶,۵۹۰,۰۰۰",
+          "score_total": 300,
+          "terms": {
+            "overlap": 14,
+            "strong_overlap": 8,
+            "numeric_overlap": 2,
+            "penalty_no_strong": 0,
+            "penalty_no_numeric": 0,
+            "penalty_non_product": 0,
+            "bonus_detailish": 8,
+            "bonus_host": 3,
+            "bonus_absolute_url": 1
+          },
+          "hints": {
+            "looks_like_product_url": true,
+            "contains_samsung": true,
+            "contains_a17": true,
+            "contains_redmi": false,
+            "contains_xiaomi": false
+          }
+        },
+        {
+          "index": 15,
+          "href": "https://www.digikala.com/product/dkp-20490714/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA",
+          "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 128 گیگابایت و رم 6 گیگابایت - ویتنامارسال سریع دیجی‌کالا۴.۴۲٪۲۵,۶۸۹,۸۰۰۲۶,۲۰۳,۵۰۰",
+          "score_total": 276,
+          "terms": {
+            "overlap": 13,
+            "strong_overlap": 7,
+            "numeric_overlap": 2,
+            "penalty_no_strong": 0,
+            "penalty_no_numeric": 0,
+            "penalty_non_product": 0,
+            "bonus_detailish": 8,
+            "bonus_host": 3,
+            "bonus_absolute_url": 1
+          },
+          "hints": {
+            "looks_like_product_url": true,
+            "contains_samsung": true,
+            "contains_a17": true,
+            "contains_redmi": false,
+            "contains_xiaomi": false
+          }
+        },
+        {
+          "index": 16,
+          "href": "https://www.digikala.com/product/dkp-17464492/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a16-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA",
+          "text": "گوشی موبایل سامسونگ مدل Galaxy A16 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنامتنها ۲ عدد در انبار باقی مانده۴.۵۲٪۳۲,۹۹۹,۰۰۰۳۳,۷۹۹,۰۰۰",
+          "score_total": 276,
+          "terms": {
+            "overlap": 13,
+            "strong_overlap": 7,
+            "numeric_overlap": 2,
+            "penalty_no_strong": 0,
+            "penalty_no_numeric": 0,
+            "penalty_non_product": 0,
+            "bonus_detailish": 8,
+            "bonus_host": 3,
+            "bonus_absolute_url": 1
+          },
+          "hints": {
+            "looks_like_product_url": true,
+            "contains_samsung": true,
+            "contains_a17": false,
+            "contains_redmi": false,
+            "contains_xiaomi": false
+          }
+        },
+        {
+          "index": 17,
+          "href": "https://www.digikala.com/product/dkp-20490694/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA",
+          "text": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 128 گیگابایت و رم 4 گیگابایت - ویتنامارسال سریع دیجی‌کالا۴.۵۲٪۲۲,۳۸۲,۷۰۰۲۲,۸۳۰,۳۰۰",
+          "score_total": 276,
+          "terms": {
+            "overlap": 13,
+            "strong_overlap": 7,
+            "numeric_overlap": 2,
+            "penalty_no_strong": 0,
+            "penalty_no_numeric": 0,
+            "penalty_non_product": 0,
+            "bonus_detailish": 8,
+            "bonus_host": 3,
+            "bonus_absolute_url": 1
+          },
+          "hints": {
+            "looks_like_product_url": true,
+            "contains_samsung": true,
+            "contains_a17": true,
+            "contains_redmi": false,
+            "contains_xiaomi": false
+          }
+        },
+        {
+          "index": 25,
+          "href": "https://www.digikala.com/product/dkp-18909423/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a56-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D",
+          "text": "گوشی موبایل سامسونگ مدل Galaxy A56 دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 25 وات سامسونگارسال سریع دیجی‌کالا۴.۵۶۱,۹۹۹,۰۰۰",
+          "score_total": 258,
+          "terms": {
+            "overlap": 13,
+            "strong_overlap": 7,
+            "numeric_overlap": 1,
+            "penalty_no_strong": 0,
+            "penalty_no_numeric": 0,
+            "penalty_non_product": 0,
+            "bonus_detailish": 8,
+            "bonus_host": 3,
+            "bonus_absolute_url": 1
+          },
+          "hints": {
+            "looks_like_product_url": true,
+            "contains_samsung": true,
+            "contains_a17": false,
+            "contains_redmi": false,
+            "contains_xiaomi": false
+          }
+        },
+        {
+          "index": 27,
+          "href": "https://www.digikala.com/product/dkp-20037443/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a36-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D",
+          "text": "گوشی موبایل سامسونگ مدل Galaxy A36 دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام - به همراه شارژر 45 وات سامسونگتنها ۲ عدد در انبار باقی مانده۴.۴۴۹,۱۲۰,۰۰۰",
+          "score_total": 258,
+          "terms": {
+            "overlap": 13,
+            "strong_overlap": 7,
+            "numeric_overlap": 1,
+            "penalty_no_strong": 0,
+            "penalty_no_numeric": 0,
+            "penalty_non_product": 0,
+            "bonus_detailish": 8,
+            "bonus_host": 3,
+            "bonus_absolute_url": 1
+          },
+          "hints": {
+            "looks_like_product_url": true,
+            "contains_samsung": true,
+            "contains_a17": false,
+            "contains_redmi": false,
+            "contains_xiaomi": false
+          }
+        }
+      ]
+    },
+    "derived_query": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام",
+    "candidate_url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%D8%A7%D8%B1%DA%98%D8%B1-25-%D9%88%D8%A7%D8%AA-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF/",
+    "current_url_after": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%D8%A7%D8%B1%DA%98%D8%B1-25-%D9%88%D8%A7%D8%AA-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF/",
+    "failure_classification": {
+      "code": "seller_surface_interaction_succeeded_but_rows_zero",
+      "reason": "seller_probe_click_success_without_rows"
+    },
+    "qa_bridge_compliance": {
+      "producer_name": "qa_bridge.phase7.digikala.web_agent",
+      "contract_version": "learning_plane.v1.qa_bridge.phase7",
+      "required_presence": {
+        "evidence_bundle_ref": true,
+        "decision_context_summary": true,
+        "root_cause_features": true
+      },
+      "missing_required_fields": [],
+      "compliant": true,
+      "compliance_score": 0.85,
+      "notes": [
+        "teacher_trigger_trace_not_supported",
+        "learning_effect_trace_not_supported"
+      ],
+      "evidence_bundle_id": "evb_7f740aded9e34526"
+    }
+  }
+]

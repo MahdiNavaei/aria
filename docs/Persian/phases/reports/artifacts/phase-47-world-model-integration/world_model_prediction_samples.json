@@ -1,0 +1,346 @@
+{
+  "world_model_summary": {
+    "model_version": "phase47.world_model.v1",
+    "transition_count": 4,
+    "domain_transition_counts": {
+      "web": 4
+    },
+    "action_pattern_count": 2,
+    "mean_prediction_similarity": 1.0,
+    "recent_prediction_similarity": 1.0,
+    "memory_retrieval_count": 0,
+    "update_fingerprint": "a8ff70ed05a543265c0f07f1",
+    "notes": [
+      "deterministic_transition_frequency_model",
+      "advisory_only_no_runtime_policy_change"
+    ]
+  },
+  "predict_next_state_sample": {
+    "domain": "web",
+    "predicted_state_signature": "w1",
+    "predicted_diff_type": "web",
+    "semantic_success_likelihood": 1.0,
+    "failure_risk": 0.0,
+    "structural_drift_risk": 0.2,
+    "effect_score": 1.0,
+    "confidence": 0.375,
+    "latent_key": "4e9495178d36da08cd90f9f5"
+  },
+  "candidate_sequences": [
+    [
+      {
+        "kind": "capability",
+        "capability": "web.navigate",
+        "parameters": {
+          "url": "https://digikala.com"
+        },
+        "intent": "Open site"
+      },
+      {
+        "kind": "capability",
+        "capability": "web.extract",
+        "parameters": {
+          "kind": "offers"
+        },
+        "intent": "Extract offers"
+      }
+    ],
+    [
+      {
+        "kind": "capability",
+        "capability": "web.navigate",
+        "parameters": {
+          "url": "https://digikala.com"
+        },
+        "intent": "Open site"
+      }
+    ],
+    [
+      {
+        "kind": "capability",
+        "capability": "web.extract",
+        "parameters": {
+          "kind": "offers"
+        },
+        "intent": "Extract offers"
+      },
+      {
+        "kind": "capability",
+        "capability": "web.navigate",
+        "parameters": {
+          "url": "https://digikala.com"
+        },
+        "intent": "Open site"
+      }
+    ]
+  ],
+  "predicted_trajectories": [
+    {
+      "horizon": 2,
+      "initial_state_signature": "w0",
+      "predicted_states": [
+        {
+          "domain": "web",
+          "predicted_state_signature": "w1",
+          "confidence": 0.375,
+          "latent_key": "4e9495178d36da08cd90f9f5"
+        },
+        {
+          "domain": "web",
+          "predicted_state_signature": "w1",
+          "confidence": 0.0,
+          "latent_key": "c905213ae7925de0d02bbcad"
+        }
+      ],
+      "predicted_diffs": [
+        {
+          "diff_type": "web",
+          "failure_risk": 0.0,
+          "structural_drift_risk": 0.2,
+          "effect_score": 1.0
+        },
+        {
+          "diff_type": "generic",
+          "failure_risk": 0.5,
+          "structural_drift_risk": 0.5,
+          "effect_score": 0.5
+        }
+      ],
+      "predicted_semantic_success_likelihood": 0.75,
+      "predicted_failure_risk": 0.25,
+      "predicted_effect_score": 0.75,
+      "trajectory_fingerprint": "f040ff6b27a07ae475f1a5d1"
+    },
+    {
+      "horizon": 1,
+      "initial_state_signature": "w0",
+      "predicted_states": [
+        {
+          "domain": "web",
+          "predicted_state_signature": "w1",
+          "confidence": 0.375,
+          "latent_key": "4e9495178d36da08cd90f9f5"
+        }
+      ],
+      "predicted_diffs": [
+        {
+          "diff_type": "web",
+          "failure_risk": 0.0,
+          "structural_drift_risk": 0.2,
+          "effect_score": 1.0
+        }
+      ],
+      "predicted_semantic_success_likelihood": 1.0,
+      "predicted_failure_risk": 0.0,
+      "predicted_effect_score": 1.0,
+      "trajectory_fingerprint": "4680cbf874c06f82ca4b590b"
+    },
+    {
+      "horizon": 2,
+      "initial_state_signature": "w0",
+      "predicted_states": [
+        {
+          "domain": "web",
+          "predicted_state_signature": "w0",
+          "confidence": 0.0,
+          "latent_key": "0be41818b6331475d7a73b3f"
+        },
+        {
+          "domain": "web",
+          "predicted_state_signature": "w0",
+          "confidence": 0.0,
+          "latent_key": "856fa80506ee245fba55de79"
+        }
+      ],
+      "predicted_diffs": [
+        {
+          "diff_type": "generic",
+          "failure_risk": 0.5,
+          "structural_drift_risk": 0.5,
+          "effect_score": 0.5
+        },
+        {
+          "diff_type": "generic",
+          "failure_risk": 0.5,
+          "structural_drift_risk": 0.5,
+          "effect_score": 0.5
+        }
+      ],
+      "predicted_semantic_success_likelihood": 0.5,
+      "predicted_failure_risk": 0.5,
+      "predicted_effect_score": 0.5,
+      "trajectory_fingerprint": "d0364d335c2d5f14391f8ee3"
+    }
+  ],
+  "scored_sequences": [
+    {
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.navigate",
+          "parameters": {
+            "url": "https://digikala.com"
+          },
+          "intent": "Open site"
+        }
+      ],
+      "horizon": 1,
+      "score": 1.3,
+      "semantic_success_likelihood": 1.0,
+      "unified_failure_risk": 0.0,
+      "structural_drift_risk": 0.2,
+      "environment_effect_score": 1.0,
+      "predicted_trajectory": {
+        "horizon": 1,
+        "initial_state_signature": "w0",
+        "predicted_states": [
+          {
+            "domain": "web",
+            "predicted_state_signature": "w1",
+            "confidence": 0.375,
+            "latent_key": "4e9495178d36da08cd90f9f5"
+          }
+        ],
+        "predicted_diffs": [
+          {
+            "diff_type": "web",
+            "failure_risk": 0.0,
+            "structural_drift_risk": 0.2,
+            "effect_score": 1.0
+          }
+        ],
+        "predicted_semantic_success_likelihood": 1.0,
+        "predicted_failure_risk": 0.0,
+        "predicted_effect_score": 1.0,
+        "trajectory_fingerprint": "4680cbf874c06f82ca4b590b"
+      },
+      "rationale": "semantic=1.000, failure_risk=0.000, drift_risk=0.200, effect=1.000"
+    },
+    {
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.navigate",
+          "parameters": {
+            "url": "https://digikala.com"
+          },
+          "intent": "Open site"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.extract",
+          "parameters": {
+            "kind": "offers"
+          },
+          "intent": "Extract offers"
+        }
+      ],
+      "horizon": 2,
+      "score": 0.675,
+      "semantic_success_likelihood": 0.75,
+      "unified_failure_risk": 0.25,
+      "structural_drift_risk": 0.35,
+      "environment_effect_score": 0.75,
+      "predicted_trajectory": {
+        "horizon": 2,
+        "initial_state_signature": "w0",
+        "predicted_states": [
+          {
+            "domain": "web",
+            "predicted_state_signature": "w1",
+            "confidence": 0.375,
+            "latent_key": "4e9495178d36da08cd90f9f5"
+          },
+          {
+            "domain": "web",
+            "predicted_state_signature": "w1",
+            "confidence": 0.0,
+            "latent_key": "c905213ae7925de0d02bbcad"
+          }
+        ],
+        "predicted_diffs": [
+          {
+            "diff_type": "web",
+            "failure_risk": 0.0,
+            "structural_drift_risk": 0.2,
+            "effect_score": 1.0
+          },
+          {
+            "diff_type": "generic",
+            "failure_risk": 0.5,
+            "structural_drift_risk": 0.5,
+            "effect_score": 0.5
+          }
+        ],
+        "predicted_semantic_success_likelihood": 0.75,
+        "predicted_failure_risk": 0.25,
+        "predicted_effect_score": 0.75,
+        "trajectory_fingerprint": "f040ff6b27a07ae475f1a5d1"
+      },
+      "rationale": "semantic=0.750, failure_risk=0.250, drift_risk=0.350, effect=0.750"
+    },
+    {
+      "action_sequence": [
+        {
+          "kind": "capability",
+          "capability": "web.extract",
+          "parameters": {
+            "kind": "offers"
+          },
+          "intent": "Extract offers"
+        },
+        {
+          "kind": "capability",
+          "capability": "web.navigate",
+          "parameters": {
+            "url": "https://digikala.com"
+          },
+          "intent": "Open site"
+        }
+      ],
+      "horizon": 2,
+      "score": 0.05,
+      "semantic_success_likelihood": 0.5,
+      "unified_failure_risk": 0.5,
+      "structural_drift_risk": 0.5,
+      "environment_effect_score": 0.5,
+      "predicted_trajectory": {
+        "horizon": 2,
+        "initial_state_signature": "w0",
+        "predicted_states": [
+          {
+            "domain": "web",
+            "predicted_state_signature": "w0",
+            "confidence": 0.0,
+            "latent_key": "0be41818b6331475d7a73b3f"
+          },
+          {
+            "domain": "web",
+            "predicted_state_signature": "w0",
+            "confidence": 0.0,
+            "latent_key": "856fa80506ee245fba55de79"
+          }
+        ],
+        "predicted_diffs": [
+          {
+            "diff_type": "generic",
+            "failure_risk": 0.5,
+            "structural_drift_risk": 0.5,
+            "effect_score": 0.5
+          },
+          {
+            "diff_type": "generic",
+            "failure_risk": 0.5,
+            "structural_drift_risk": 0.5,
+            "effect_score": 0.5
+          }
+        ],
+        "predicted_semantic_success_likelihood": 0.5,
+        "predicted_failure_risk": 0.5,
+        "predicted_effect_score": 0.5,
+        "trajectory_fingerprint": "d0364d335c2d5f14391f8ee3"
+      },
+      "rationale": "semantic=0.500, failure_risk=0.500, drift_risk=0.500, effect=0.500"
+    }
+  ]
+}

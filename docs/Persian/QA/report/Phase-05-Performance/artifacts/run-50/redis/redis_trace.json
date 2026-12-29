@@ -1,0 +1,5 @@
+{
+  "generated_at": "2026-02-23T07:01:21.099090+00:00",
+  "note": "State operations executed via FakeStateStore (StateStore subclass) for deterministic local benchmark.",
+  "session_records_estimate": 43
+}

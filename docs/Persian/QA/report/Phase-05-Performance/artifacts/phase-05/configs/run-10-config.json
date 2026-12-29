@@ -1,0 +1,13 @@
+{
+  "script": "scripts/load_generator.py",
+  "mode": "load",
+  "label": "run-10",
+  "concurrency": 10,
+  "total_requests": 120,
+  "respond_ratio": 0.8,
+  "warmup": 5,
+  "seed": 5050,
+  "metrics_interval": 0.5,
+  "llm_timeout_rate": 0.0,
+  "llm_spike_rate": 0.02
+}

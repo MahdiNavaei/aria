@@ -1,0 +1,12 @@
+{
+  "raw_response": "",
+  "parsed_json": null,
+  "llm_meta": {
+    "used": false,
+    "tokens_used": null,
+    "error": null
+  },
+  "deterministic_best": {
+    "available": false
+  }
+}

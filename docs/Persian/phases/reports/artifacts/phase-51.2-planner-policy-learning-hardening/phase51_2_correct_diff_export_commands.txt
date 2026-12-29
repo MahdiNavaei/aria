@@ -1,0 +1,38 @@
+# Phase 51.2 correct diff export (NON-DESTRUCTIVE, no reset/clean/stash-discard)
+# Goal: include BOTH tracked modifications and untracked files in a scoped export.
+
+# 1) Define scoped file list (prefer the touched-files artifact if present)
+$paths = Get-Content 'docs/Persian/phases/reports/artifacts/phase-51.2-planner-policy-learning-hardening/phase51_2_touched_files.txt'
+
+# 2) Record tracked vs untracked split (read-only)
+$tracked = @()
+$untracked = @()
+foreach ($p in $paths) {
+  git ls-files --error-unmatch -- $p *> $null
+  if ($LASTEXITCODE -eq 0) { $tracked += $p } else { $untracked += $p }
+}
+
+# 3) Export tracked diff/stat (worktree vs HEAD) for tracked files only
+if ($tracked.Count -gt 0) {
+  git diff --stat -- @tracked > '.../git_diff_stat_tracked.txt'
+  git diff -- @tracked > '.../git_diff_tracked.patch'
+}
+
+# 4) Export untracked files NON-DESTRUCTIVELY (no index modifications)
+# Use git diff --no-index against an empty temp file per untracked path.
+$tmp = Join-Path $env:TEMP 'codex_phase51_2_empty.txt'
+Set-Content -Path $tmp -Value '' -NoNewline
+foreach ($p in $untracked) {
+  $safe = ($p -replace '[:\\/ ]','_')
+  git diff --no-index -- $tmp $p > (".../untracked_" + $safe + ".patch")
+}
+Remove-Item $tmp -ErrorAction SilentlyContinue
+
+# 5) Optional combined manifest/index for audit traceability
+$tracked | Set-Content '.../tracked_files_scope.txt'
+$untracked | Set-Content '.../untracked_files_scope.txt'
+
+# NOTE:
+# - Do NOT rely on `git diff -- <paths>` alone when the scope includes untracked files.
+# - If you want one unified patch in the future, you can stage with `git add -N` (intent-to-add),
+#   but that changes the index and is NOT strictly read-only. Prefer the split export above for audits.

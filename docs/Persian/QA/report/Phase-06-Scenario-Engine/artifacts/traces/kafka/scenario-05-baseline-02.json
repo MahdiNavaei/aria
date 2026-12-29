@@ -1,0 +1,52 @@
+[
+  {
+    "correlation_id": "2db8336f08c3bbe42e9b",
+    "event_id": "a5b34249cda83bf1",
+    "event_type": "session.started",
+    "idempotency_key": "scenario-05-baseline-02:session.started:1",
+    "payload": {
+      "domain": "replay",
+      "status": "running"
+    },
+    "run_id": "scenario-05-baseline-02",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.895827+00:00"
+  },
+  {
+    "correlation_id": "2db8336f08c3bbe42e9b",
+    "event_id": "5fa2f700e3769c10",
+    "event_type": "replay.failure.reproduced",
+    "idempotency_key": "scenario-05-baseline-02:replay.failure.reproduced:2",
+    "payload": {
+      "fingerprint": "ccc5134d854f9c499a8ee8331503b6309af07e81d853828f3310989feeafd6a2"
+    },
+    "run_id": "scenario-05-baseline-02",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.895847+00:00"
+  },
+  {
+    "correlation_id": "2db8336f08c3bbe42e9b",
+    "event_id": "24268b497e98e703",
+    "event_type": "replay.fix.validated",
+    "idempotency_key": "scenario-05-baseline-02:replay.fix.validated:3",
+    "payload": {
+      "fingerprint": "56683f13384958671fcc2642a8d4961af8837bf078f01359ba85720db92fdb19"
+    },
+    "run_id": "scenario-05-baseline-02",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.895865+00:00"
+  },
+  {
+    "correlation_id": "2db8336f08c3bbe42e9b",
+    "event_id": "928e82675381dc77",
+    "event_type": "session.ended",
+    "idempotency_key": "scenario-05-baseline-02:session.ended:4",
+    "payload": {
+      "status": "completed",
+      "terminal_reason": "replay_validated"
+    },
+    "run_id": "scenario-05-baseline-02",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.895876+00:00"
+  }
+]

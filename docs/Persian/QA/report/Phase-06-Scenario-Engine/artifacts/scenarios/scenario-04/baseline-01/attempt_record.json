@@ -1,0 +1,163 @@
+{
+  "attempt_dir": "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-04/baseline-01",
+  "attempt_index": 1,
+  "attempt_kind": "baseline",
+  "correlation_id": "52a7286001a81081e937",
+  "duration_ms": 2.1204999648034573,
+  "end_iso": "2026-02-23T19:32:15.791930+00:00",
+  "log_path": "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/engine/runner-logs/scenario-04-baseline-01.log",
+  "passed": true,
+  "return_code": 0,
+  "run_id": "scenario-04-baseline-01",
+  "runtime_error": "",
+  "runtime_success": true,
+  "scenario_id": "scenario-04",
+  "scenario_name": "Mixed HITL Automation",
+  "start_iso": "2026-02-23T19:32:15.789811+00:00",
+  "tenant_id": "tenant-default",
+  "timed_out": false,
+  "triage": {
+    "attempt_index": 1,
+    "attempt_kind": "baseline",
+    "failure_signature": "3b8d4408e7911af145b07d718f1986d9c31058527b426f91bb79a7d0c6c4e7c3",
+    "runtime_error": "",
+    "runtime_success": true,
+    "scenario_id": "scenario-04",
+    "triage_code": "PASS",
+    "triage_reason": "all checks passed",
+    "validator_results": [
+      {
+        "details": {
+          "observed_files": [
+            "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-04/baseline-01/runtime_output/automation_resume_result.json",
+            "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-04/baseline-01/runtime_output/hitl_decision.json"
+          ],
+          "required_files": [
+            "runtime_output/hitl_decision.json",
+            "runtime_output/automation_resume_result.json"
+          ]
+        },
+        "failures": [],
+        "name": "artifact",
+        "passed": true
+      },
+      {
+        "details": {
+          "count": 5,
+          "event_types": [
+            "session.started",
+            "hitl.pending",
+            "human.feedback.received",
+            "automation.resumed",
+            "session.ended"
+          ]
+        },
+        "failures": [],
+        "name": "kafka",
+        "passed": true
+      },
+      {
+        "details": {
+          "count": 5,
+          "event_types": [
+            "session.started",
+            "hitl.pending",
+            "human.feedback.received",
+            "assistant.message",
+            "session.ended"
+          ]
+        },
+        "failures": [],
+        "name": "ws",
+        "passed": true
+      },
+      {
+        "details": {
+          "snapshot": {
+            "artifacts": [
+              "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-04/baseline-01/runtime_output/hitl_decision.json",
+              "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-04/baseline-01/runtime_output/automation_resume_result.json"
+            ],
+            "hitl_decision": "approve",
+            "hitl_request_id": "scenario-04-baseline-01:hitl-request",
+            "run_id": "scenario-04-baseline-01",
+            "status": "completed",
+            "tenant_id": "tenant-default",
+            "terminal_reason": "approved",
+            "updated_at": "2026-02-23T19:32:15.791921+00:00"
+          }
+        },
+        "failures": [],
+        "name": "db",
+        "passed": true
+      }
+    ]
+  },
+  "validator_results": [
+    {
+      "details": {
+        "observed_files": [
+          "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-04/baseline-01/runtime_output/automation_resume_result.json",
+          "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-04/baseline-01/runtime_output/hitl_decision.json"
+        ],
+        "required_files": [
+          "runtime_output/hitl_decision.json",
+          "runtime_output/automation_resume_result.json"
+        ]
+      },
+      "failures": [],
+      "name": "artifact",
+      "passed": true
+    },
+    {
+      "details": {
+        "count": 5,
+        "event_types": [
+          "session.started",
+          "hitl.pending",
+          "human.feedback.received",
+          "automation.resumed",
+          "session.ended"
+        ]
+      },
+      "failures": [],
+      "name": "kafka",
+      "passed": true
+    },
+    {
+      "details": {
+        "count": 5,
+        "event_types": [
+          "session.started",
+          "hitl.pending",
+          "human.feedback.received",
+          "assistant.message",
+          "session.ended"
+        ]
+      },
+      "failures": [],
+      "name": "ws",
+      "passed": true
+    },
+    {
+      "details": {
+        "snapshot": {
+          "artifacts": [
+            "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-04/baseline-01/runtime_output/hitl_decision.json",
+            "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-04/baseline-01/runtime_output/automation_resume_result.json"
+          ],
+          "hitl_decision": "approve",
+          "hitl_request_id": "scenario-04-baseline-01:hitl-request",
+          "run_id": "scenario-04-baseline-01",
+          "status": "completed",
+          "tenant_id": "tenant-default",
+          "terminal_reason": "approved",
+          "updated_at": "2026-02-23T19:32:15.791921+00:00"
+        }
+      },
+      "failures": [],
+      "name": "db",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+[
+  {
+    "events": [
+      "human.action.received",
+      "human.feedback.received"
+    ],
+    "run_id": "b-hitl-001",
+    "scenario": "B_20_concurrent_mixed"
+  },
+  {
+    "events": [
+      "human.action.received",
+      "human.feedback.received"
+    ],
+    "run_id": "b-hitl-002",
+    "scenario": "B_20_concurrent_mixed"
+  },
+  {
+    "events": [
+      "human.action.received",
+      "human.feedback.received"
+    ],
+    "run_id": "b-hitl-003",
+    "scenario": "B_20_concurrent_mixed"
+  },
+  {
+    "events": [
+      "human.action.received",
+      "human.feedback.received"
+    ],
+    "run_id": "b-hitl-004",
+    "scenario": "B_20_concurrent_mixed"
+  },
+  {
+    "events": [
+      "human.action.received",
+      "human.feedback.received"
+    ],
+    "run_id": "b-hitl-005",
+    "scenario": "B_20_concurrent_mixed"
+  },
+  {
+    "events": [
+      "hitl.decision"
+    ],
+    "run_id": "c-hitl-001",
+    "scenario": "C_10_simultaneous_hitl"
+  },
+  {
+    "events": [
+      "hitl.decision"
+    ],
+    "run_id": "c-hitl-002",
+    "scenario": "C_10_simultaneous_hitl"
+  },
+  {
+    "events": [
+      "hitl.decision"
+    ],
+    "run_id": "c-hitl-003",
+    "scenario": "C_10_simultaneous_hitl"
+  },
+  {
+    "events": [
+      "hitl.decision"
+    ],
+    "run_id": "c-hitl-004",
+    "scenario": "C_10_simultaneous_hitl"
+  },
+  {
+    "events": [
+      "hitl.decision"
+    ],
+    "run_id": "c-hitl-005",
+    "scenario": "C_10_simultaneous_hitl"
+  },
+  {
+    "events": [
+      "hitl.decision"
+    ],
+    "run_id": "c-hitl-006",
+    "scenario": "C_10_simultaneous_hitl"
+  },
+  {
+    "events": [
+      "hitl.decision"
+    ],
+    "run_id": "c-hitl-007",
+    "scenario": "C_10_simultaneous_hitl"
+  },
+  {
+    "events": [
+      "hitl.decision"
+    ],
+    "run_id": "c-hitl-008",
+    "scenario": "C_10_simultaneous_hitl"
+  },
+  {
+    "events": [
+      "hitl.decision"
+    ],
+    "run_id": "c-hitl-009",
+    "scenario": "C_10_simultaneous_hitl"
+  },
+  {
+    "events": [
+      "hitl.decision"
+    ],
+    "run_id": "c-hitl-010",
+    "scenario": "C_10_simultaneous_hitl"
+  },
+  {
+    "events": [
+      "hand.execution.started"
+    ],
+    "run_id": "d-kafka-restart-001",
+    "scenario": "D_kafka_restart_mid_run"
+  },
+  {
+    "events": [
+      "hitl.expired"
+    ],
+    "run_id": "e-redis-restart-001",
+    "scenario": "E_redis_restart_mid_hitl"
+  }
+]

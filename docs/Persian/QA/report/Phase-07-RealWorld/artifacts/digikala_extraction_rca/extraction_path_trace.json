@@ -1,0 +1,52 @@
+{
+  "scenario": "phase7_scenario2_digikala",
+  "path": [
+    {
+      "step": "derive_query",
+      "function": "BrowserAdapter._derive_query_from_instruction",
+      "code_ref": "src/aria/adapters/browser/adapter.py:1707-1716",
+      "runtime_evidence": {
+        "derived_query": "گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام"
+      }
+    },
+    {
+      "step": "search",
+      "function": "BrowserAdapter._run_search_query -> _fill_search_input_and_submit",
+      "code_ref": "src/aria/adapters/browser/adapter.py:2010-2029, 2134-2188",
+      "runtime_evidence": {
+        "search_query_urls": [
+          "https://www.digikala.com/search/?q=%DA%AF%D9%88%D8%B4%DB%8C%20%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84%20%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF%20%D9%85%D8%AF%D9%84%20Galaxy%20A17%204G%20%D8%AF%D9%88%20%D8%B3%DB%8C%D9%85%20%DA%A9%D8%A7%D8%B1%D8%AA%20%D8%B8%D8%B1%D9%81%DB%8C%D8%AA%20256%20%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA%20%D9%88%20%D8%B1%D9%85%208%20%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA%20-%20%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85",
+          "https://www.digikala.com/product/dkp-17580036/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B4%DB%8C%D8%A7%D8%A6%D9%88%D9%85%DB%8C-%D9%85%D8%AF%D9%84-redmi-note-14-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA/#search"
+        ]
+      }
+    },
+    {
+      "step": "bridge_wait_then_snapshot",
+      "function": "WEB_WAIT + rw._capture_page_snapshot",
+      "code_ref": "Docs/Persian/QA/report/Phase-07-RealWorld/scripts/run_phase7_scenario2_digikala.py:1020-1029",
+      "runtime_evidence": {
+        "wait_ms": 1800,
+        "snapshot_urls": [
+          "https://www.digikala.com/search/?q=%DA%AF%D9%88%D8%B4%DB%8C%20%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84%20%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF%20%D9%85%D8%AF%D9%84%20Galaxy%20A17%204G%20%D8%AF%D9%88%20%D8%B3%DB%8C%D9%85%20%DA%A9%D8%A7%D8%B1%D8%AA%20%D8%B8%D8%B1%D9%81%DB%8C%D8%AA%20256%20%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA%20%D9%88%20%D8%B1%D9%85%208%20%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA%20-%20%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85",
+          "https://www.digikala.com/search/?q=%DA%AF%D9%88%D8%B4%DB%8C%20%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84%20%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF%20%D9%85%D8%AF%D9%84%20Galaxy%20A17%204G%20%D8%AF%D9%88%20%D8%B3%DB%8C%D9%85%20%DA%A9%D8%A7%D8%B1%D8%AA%20%D8%B8%D8%B1%D9%81%DB%8C%D8%AA%20256%20%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA%20%D9%88%20%D8%B1%D9%85%208%20%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA%20-%20%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85"
+        ],
+        "snapshot_titles": [
+          "فروشگاه اینترنتی دیجی‌کالا",
+          "فروشگاه اینترنتی دیجی‌کالا"
+        ]
+      }
+    },
+    {
+      "step": "zero_rows_then_score",
+      "function": "snapshot parse -> _pick_best_target_link",
+      "code_ref": "Docs/Persian/QA/report/Phase-07-RealWorld/scripts/run_phase7_scenario2_digikala.py:1038-1068",
+      "runtime_evidence": {
+        "rows_after_snapshot": [
+          0,
+          0
+        ],
+        "selected_candidate": "https://www.digikala.com/product/dkp-17580036/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B4%DB%8C%D8%A7%D8%A6%D9%88%D9%85%DB%8C-%D9%85%D8%AF%D9%84-redmi-note-14-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA"
+      }
+    }
+  ]
+}

@@ -1,0 +1,750 @@
+{
+  "engines": [
+    {
+      "engine": "sqlite",
+      "references": [
+        {
+          "line": 314,
+          "path": "scripts/generate_aria_master_pipeline_report.py",
+          "snippet": "'sqlite': r'\\bsqlite\\b|sqlite3',"
+        },
+        {
+          "line": 334,
+          "path": "scripts/generate_aria_master_pipeline_report.py",
+          "snippet": "persistence_refs = run_rg(repo_root, r'(kafka|redis|state_store|event_bus|sqlite|qdrant)', ['src/aria/core/teacher_judge', 'src/aria/teacher'])"
+        },
+        {
+          "line": 605,
+          "path": "Docs/Persian/unified-memory.md",
+          "snippet": "| Episodic | SQLite + sqlite-vss | Single file |"
+        },
+        {
+          "line": 606,
+          "path": "Docs/Persian/unified-memory.md",
+          "snippet": "| Semantic | SQLite + sqlite-vss | Single file |"
+        },
+        {
+          "line": 113,
+          "path": "config/resilience.yaml",
+          "snippet": "type: \"sqlite\""
+        },
+        {
+          "line": 4149,
+          "path": "src/aria/ARIA_CODEBASE_SCHEMATIC_REPORT.md",
+          "snippet": "- Dependencies: internal=`aria.core.resilience`, `aria.utils.logging` | external=`__future__`, `dataclasses`, `datetime`, `enum`, `json`, `pathlib`, `sqlite3`, `time`"
+        },
+        {
+          "line": 5,
+          "path": "src/aria/core/resilience/offline_queue.py",
+          "snippet": "import sqlite3"
+        },
+        {
+          "line": 45,
+          "path": "src/aria/core/resilience/offline_queue.py",
+          "snippet": "self._conn = sqlite3.connect(self._db_path)"
+        },
+        {
+          "line": 46,
+          "path": "src/aria/core/resilience/offline_queue.py",
+          "snippet": "self._conn.row_factory = sqlite3.Row"
+        },
+        {
+          "line": 605,
+          "path": "Docs/English/unified-memory.md",
+          "snippet": "| Episodic | SQLite + sqlite-vss | Single file |"
+        },
+        {
+          "line": 606,
+          "path": "Docs/English/unified-memory.md",
+          "snippet": "| Semantic | SQLite + sqlite-vss | Single file |"
+        },
+        {
+          "line": 249,
+          "path": "src/aria/core/brain/graph.py",
+          "snippet": "\"\"\"Get a process-wide async sqlite checkpointer for runtime graph streaming.\"\"\""
+        },
+        {
+          "line": 255,
+          "path": "src/aria/core/brain/graph.py",
+          "snippet": "from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver  # noqa: PLC0415"
+        },
+        {
+          "line": 483,
+          "path": "Docs/English/phases/phase-00-foundation.md",
+          "snippet": "- Data: data/, *.db, *.sqlite"
+        },
+        {
+          "line": 483,
+          "path": "Docs/Persian/phases/phase-00-foundation.md",
+          "snippet": "- Data: data/, *.db, *.sqlite"
+        },
+        {
+          "line": 5257,
+          "path": "Docs/Persian/phases/phase-12-completion.md",
+          "snippet": "type: \"sqlite\""
+        }
+      ],
+      "search_pattern": "\\bsqlite\\b|sqlite3",
+      "status": "FOUND"
+    },
+    {
+      "engine": "postgres",
+      "references": [
+        {
+          "line": 315,
+          "path": "scripts/generate_aria_master_pipeline_report.py",
+          "snippet": "'postgres': r'\\bpostgres\\b|psycopg|sqlalchemy',"
+        },
+        {
+          "line": 785,
+          "path": "Docs/English/phases/phase-18-matching.md",
+          "snippet": "\"postgresql\": [\"postgres\", \"psql\"],"
+        },
+        {
+          "line": 787,
+          "path": "Docs/Persian/phases/phase-28-matching.md",
+          "snippet": "\"postgresql\": [\"postgres\", \"psql\"],"
+        }
+      ],
+      "search_pattern": "\\bpostgres\\b|psycopg|sqlalchemy",
+      "status": "FOUND"
+    },
+    {
+      "engine": "mongodb",
+      "references": [
+        {
+          "line": 316,
+          "path": "scripts/generate_aria_master_pipeline_report.py",
+          "snippet": "'mongodb': r'\\bmongo\\b|pymongo',"
+        }
+      ],
+      "search_pattern": "\\bmongo\\b|pymongo",
+      "status": "FOUND"
+    },
+    {
+      "engine": "qdrant",
+      "references": [
+        {
+          "line": 3,
+          "path": "scripts/windows/run-dev.ps1",
+          "snippet": "[string[]]$Services = @(\"redis\", \"redpanda\", \"qdrant\"),"
+        },
+        {
+          "line": 5,
+          "path": "scripts/windows/dev.ps1",
+          "snippet": "$services = @(\"aria-redpanda\", \"aria-redis\", \"aria-qdrant\")"
+        },
+        {
+          "line": 677,
+          "path": "Docs/English/unified-memory.md",
+          "snippet": "\"provider\": \"qdrant\","
+        },
+        {
+          "line": 680,
+          "path": "Docs/English/unified-memory.md",
+          "snippet": "\"path\": config.get(\"qdrant_path\", \"./data/qdrant\"),"
+        },
+        {
+          "line": 911,
+          "path": "Docs/English/unified-memory.md",
+          "snippet": "provider: qdrant"
+        },
+        {
+          "line": 913,
+          "path": "Docs/English/unified-memory.md",
+          "snippet": "path: ./data/qdrant"
+        },
+        {
+          "line": 926,
+          "path": "Docs/English/unified-memory.md",
+          "snippet": "backend: qdrant"
+        },
+        {
+          "line": 950,
+          "path": "Docs/English/unified-memory.md",
+          "snippet": "backend: qdrant"
+        },
+        {
+          "line": 32,
+          "path": "scripts/setup_production.sh",
+          "snippet": "docker-compose -f docker-compose.prod.yml up -d redpanda redis qdrant"
+        },
+        {
+          "line": 370,
+          "path": "Docs/English/project-structure.md",
+          "snippet": "├── qdrant.py          # Qdrant implementation"
+        },
+        {
+          "line": 677,
+          "path": "Docs/Persian/unified-memory.md",
+          "snippet": "\"provider\": \"qdrant\","
+        },
+        {
+          "line": 680,
+          "path": "Docs/Persian/unified-memory.md",
+          "snippet": "\"path\": config.get(\"qdrant_path\", \"./data/qdrant\"),"
+        },
+        {
+          "line": 911,
+          "path": "Docs/Persian/unified-memory.md",
+          "snippet": "provider: qdrant"
+        },
+        {
+          "line": 913,
+          "path": "Docs/Persian/unified-memory.md",
+          "snippet": "path: ./data/qdrant"
+        },
+        {
+          "line": 926,
+          "path": "Docs/Persian/unified-memory.md",
+          "snippet": "backend: qdrant"
+        },
+        {
+          "line": 950,
+          "path": "Docs/Persian/unified-memory.md",
+          "snippet": "backend: qdrant"
+        },
+        {
+          "line": 317,
+          "path": "scripts/generate_aria_master_pipeline_report.py",
+          "snippet": "'qdrant': r'\\bqdrant\\b',"
+        },
+        {
+          "line": 334,
+          "path": "scripts/generate_aria_master_pipeline_report.py",
+          "snippet": "persistence_refs = run_rg(repo_root, r'(kafka|redis|state_store|event_bus|sqlite|qdrant)', ['src/aria/core/teacher_judge', 'src/aria/teacher'])"
+        },
+        {
+          "line": 184,
+          "path": "src/aria/ui/pages/1_Dashboard.py",
+          "snippet": "\"qdrant\": health.get(\"qdrant\", \"unknown\"),"
+        },
+        {
+          "line": 193,
+          "path": "src/aria/ui/pages/1_Dashboard.py",
+          "snippet": "\"qdrant\": \"unknown\","
+        },
+        {
+          "line": 169,
+          "path": "Docs/English/phases/README.md",
+          "snippet": "docker compose up -d redpanda redis qdrant"
+        },
+        {
+          "line": 47,
+          "path": "Docs/English/phases/phase-09-testing.md",
+          "snippet": "# - qdrant        ✓"
+        },
+        {
+          "line": 972,
+          "path": "Docs/English/phases/phase-09-testing.md",
+          "snippet": "qdrant:"
+        },
+        {
+          "line": 973,
+          "path": "Docs/English/phases/phase-09-testing.md",
+          "snippet": "image: qdrant/qdrant:v1.7.4"
+        },
+        {
+          "line": 977,
+          "path": "Docs/English/phases/phase-09-testing.md",
+          "snippet": "- qdrant_data:/qdrant/storage"
+        },
+        {
+          "line": 604,
+          "path": "Docs/English/phases/phase-08-ui.md",
+          "snippet": "# ✅ qdrant - port 6333"
+        },
+        {
+          "line": 39,
+          "path": "Docs/English/phases/phase-07-learning.md",
+          "snippet": "# - qdrant"
+        },
+        {
+          "line": 666,
+          "path": "Docs/English/phases/phase-20-cli-deployment-flags.md",
+          "snippet": "docker-compose -f docker-compose.prod.yml up -d redis qdrant"
+        },
+        {
+          "line": 38,
+          "path": "Docs/English/phases/phase-03-brain.md",
+          "snippet": "# - qdrant (Vector DB)"
+        },
+        {
+          "line": 38,
+          "path": "Docs/English/phases/phase-02-memory.md",
+          "snippet": "docker compose up -d redpanda redis qdrant"
+        },
+        {
+          "line": 46,
+          "path": "Docs/English/phases/phase-02-memory.md",
+          "snippet": "# - qdrant (port 6333) ← New for Mem0"
+        },
+        {
+          "line": 57,
+          "path": "Docs/English/phases/phase-02-memory.md",
+          "snippet": "pip install qdrant-client>=1.7.0"
+        },
+        {
+          "line": 69,
+          "path": "Docs/English/phases/phase-02-memory.md",
+          "snippet": "qdrant:"
+        },
+        {
+          "line": 70,
+          "path": "Docs/English/phases/phase-02-memory.md",
+          "snippet": "image: qdrant/qdrant:v1.7.4"
+        },
+        {
+          "line": 75,
+          "path": "Docs/English/phases/phase-02-memory.md",
+          "snippet": "- qdrant_data:/qdrant/storage"
+        },
+        {
+          "line": 97,
+          "path": "Docs/English/phases/phase-02-memory.md",
+          "snippet": "provider: qdrant"
+        },
+        {
+          "line": 368,
+          "path": "Docs/English/phases/phase-02-memory.md",
+          "snippet": "└── docker-compose.yml            # updated with qdrant"
+        },
+        {
+          "line": 399,
+          "path": "Docs/English/phases/phase-02-memory.md",
+          "snippet": "- qdrant-client>=1.7.0 (or chromadb>=0.4.0 for local)"
+        },
+        {
+          "line": 403,
+          "path": "Docs/English/phases/phase-02-memory.md",
+          "snippet": "qdrant:"
+        },
+        {
+          "line": 404,
+          "path": "Docs/English/phases/phase-02-memory.md",
+          "snippet": "image: qdrant/qdrant:v1.7.4"
+        },
+        {
+          "line": 409,
+          "path": "Docs/English/phases/phase-02-memory.md",
+          "snippet": "- qdrant_data:/qdrant/storage"
+        },
+        {
+          "line": 422,
+          "path": "Docs/English/phases/phase-02-memory.md",
+          "snippet": "provider: qdrant"
+        },
+        {
+          "line": 1339,
+          "path": "Docs/English/phases/phase-02-memory.md",
+          "snippet": "docker-compose.yml (updated with qdrant)"
+        },
+        {
+          "line": 307,
+          "path": "Docs/English/phases/phase-00-foundation.md",
+          "snippet": "5. qdrant (Vector Database for Memory) 🆕"
+        },
+        {
+          "line": 308,
+          "path": "Docs/English/phases/phase-00-foundation.md",
+          "snippet": "- Image: qdrant/qdrant:v1.7.4"
+        },
+        {
+          "line": 6,
+          "path": "config/memory.yaml",
+          "snippet": "provider: qdrant"
+        },
+        {
+          "line": 370,
+          "path": "Docs/Persian/project-structure.md",
+          "snippet": "├── qdrant.py          # Qdrant implementation"
+        },
+        {
+          "line": 271,
+          "path": "Docs/Persian/phases/README.md",
+          "snippet": "docker compose up -d redpanda redis qdrant"
+        },
+        {
+          "line": 668,
+          "path": "Docs/Persian/phases/phase-30-cli-deployment-flags.md",
+          "snippet": "docker-compose -f docker-compose.prod.yml up -d redis qdrant"
+        },
+        {
+          "line": 47,
+          "path": "Docs/Persian/phases/phase-09-testing.md",
+          "snippet": "# - qdrant        ✓"
+        },
+        {
+          "line": 972,
+          "path": "Docs/Persian/phases/phase-09-testing.md",
+          "snippet": "qdrant:"
+        },
+        {
+          "line": 973,
+          "path": "Docs/Persian/phases/phase-09-testing.md",
+          "snippet": "image: qdrant/qdrant:v1.7.4"
+        },
+        {
+          "line": 977,
+          "path": "Docs/Persian/phases/phase-09-testing.md",
+          "snippet": "- qdrant_data:/qdrant/storage"
+        },
+        {
+          "line": 603,
+          "path": "Docs/Persian/phases/phase-08-ui.md",
+          "snippet": "# ✅ qdrant - port 6333"
+        },
+        {
+          "line": 39,
+          "path": "Docs/Persian/phases/phase-07-learning.md",
+          "snippet": "# - qdrant"
+        },
+        {
+          "line": 1267,
+          "path": "Docs/Persian/phases/phase-07-learning.md",
+          "snippet": "- **فایل جدید:** `src/aria/adapters/qdrant/__init__.py`"
+        },
+        {
+          "line": 28,
+          "path": "Docs/Persian/QA/report/phase-05-root-report-read-summary.txt",
+          "snippet": "phase-01-inspect-aria-qdrant.json              13028 01/12/1404 03:37:27 ق.ظ"
+        },
+        {
+          "line": 38,
+          "path": "Docs/Persian/phases/phase-03-brain.md",
+          "snippet": "# - qdrant (Vector DB)"
+        },
+        {
+          "line": 38,
+          "path": "Docs/Persian/phases/phase-02-memory.md",
+          "snippet": "docker compose up -d redpanda redis qdrant"
+        },
+        {
+          "line": 46,
+          "path": "Docs/Persian/phases/phase-02-memory.md",
+          "snippet": "# - qdrant (port 6333) ← جدید برای Mem0"
+        },
+        {
+          "line": 57,
+          "path": "Docs/Persian/phases/phase-02-memory.md",
+          "snippet": "pip install qdrant-client>=1.7.0"
+        },
+        {
+          "line": 69,
+          "path": "Docs/Persian/phases/phase-02-memory.md",
+          "snippet": "qdrant:"
+        },
+        {
+          "line": 70,
+          "path": "Docs/Persian/phases/phase-02-memory.md",
+          "snippet": "image: qdrant/qdrant:v1.7.4"
+        },
+        {
+          "line": 75,
+          "path": "Docs/Persian/phases/phase-02-memory.md",
+          "snippet": "- qdrant_data:/qdrant/storage"
+        },
+        {
+          "line": 97,
+          "path": "Docs/Persian/phases/phase-02-memory.md",
+          "snippet": "provider: qdrant"
+        },
+        {
+          "line": 368,
+          "path": "Docs/Persian/phases/phase-02-memory.md",
+          "snippet": "└── docker-compose.yml            # به‌روز شده با qdrant"
+        },
+        {
+          "line": 399,
+          "path": "Docs/Persian/phases/phase-02-memory.md",
+          "snippet": "- qdrant-client>=1.7.0 (or chromadb>=0.4.0 for local)"
+        },
+        {
+          "line": 403,
+          "path": "Docs/Persian/phases/phase-02-memory.md",
+          "snippet": "qdrant:"
+        },
+        {
+          "line": 404,
+          "path": "Docs/Persian/phases/phase-02-memory.md",
+          "snippet": "image: qdrant/qdrant:v1.7.4"
+        },
+        {
+          "line": 409,
+          "path": "Docs/Persian/phases/phase-02-memory.md",
+          "snippet": "- qdrant_data:/qdrant/storage"
+        },
+        {
+          "line": 422,
+          "path": "Docs/Persian/phases/phase-02-memory.md",
+          "snippet": "provider: qdrant"
+        },
+        {
+          "line": 1339,
+          "path": "Docs/Persian/phases/phase-02-memory.md",
+          "snippet": "docker-compose.yml (updated with qdrant)"
+        },
+        {
+          "line": 307,
+          "path": "Docs/Persian/phases/phase-00-foundation.md",
+          "snippet": "5. qdrant (Vector Database for Memory) 🆕"
+        },
+        {
+          "line": 308,
+          "path": "Docs/Persian/phases/phase-00-foundation.md",
+          "snippet": "- Image: qdrant/qdrant:v1.7.4"
+        },
+        {
+          "line": 6,
+          "path": "scripts/dev.sh",
+          "snippet": "services=(aria-redpanda aria-redis aria-qdrant)"
+        },
+        {
+          "line": 2,
+          "path": "Docs/Persian/QA/report/phase-01-compose-ps.txt",
+          "snippet": "aria-qdrant     qdrant/qdrant:v1.16.2           \"./entrypoint.sh\"        qdrant     4 days ago   Up About an hour (healthy)   0.0.0.0:6333-6334->6333-6334/tcp, [::]:6333-6334->6333-6334/tcp"
+        },
+        {
+          "line": 2,
+          "path": "Docs/Persian/QA/report/phase-01-compose-ps-final.txt",
+          "snippet": "aria-qdrant             qdrant/qdrant:v1.16.2           \"./entrypoint.sh\"        qdrant             4 hours ago          Up 4 hours (healthy)          0.0.0.0:6333-6334->6333-6334/tcp, [::]:6333-6334->6333-6334/tcp"
+        },
+        {
+          "line": 6,
+          "path": "Docs/Persian/QA/report/fix-log.md",
+          "snippet": "- Root cause: `docker-compose.yml` pinned `qdrant:v1.7.4` but persisted collection metadata was newer."
+        },
+        {
+          "line": 7,
+          "path": "Docs/Persian/QA/report/fix-log.md",
+          "snippet": "- Patch: set image to `qdrant:v1.16.2`."
+        },
+        {
+          "line": 27,
+          "path": "Docs/Persian/QA/report/phase-01-inspect-aria-qdrant.json",
+          "snippet": "\"Output\": \"qdrant 1.16.2\\n\""
+        },
+        {
+          "line": 33,
+          "path": "Docs/Persian/QA/report/phase-01-inspect-aria-qdrant.json",
+          "snippet": "\"Output\": \"qdrant 1.16.2\\n\""
+        },
+        {
+          "line": 39,
+          "path": "Docs/Persian/QA/report/phase-01-inspect-aria-qdrant.json",
+          "snippet": "\"Output\": \"qdrant 1.16.2\\n\""
+        },
+        {
+          "line": 45,
+          "path": "Docs/Persian/QA/report/phase-01-inspect-aria-qdrant.json",
+          "snippet": "\"Output\": \"qdrant 1.16.2\\n\""
+        },
+        {
+          "line": 51,
+          "path": "Docs/Persian/QA/report/phase-01-inspect-aria-qdrant.json",
+          "snippet": "\"Output\": \"qdrant 1.16.2\\n\""
+        },
+        {
+          "line": 61,
+          "path": "Docs/Persian/QA/report/phase-01-inspect-aria-qdrant.json",
+          "snippet": "\"Name\": \"/aria-qdrant\","
+        },
+        {
+          "line": 71,
+          "path": "Docs/Persian/QA/report/phase-01-inspect-aria-qdrant.json",
+          "snippet": "\"workfinder_qdrant-data:/qdrant/storage:rw\""
+        },
+        {
+          "line": 189,
+          "path": "Docs/Persian/QA/report/phase-01-inspect-aria-qdrant.json",
+          "snippet": "\"Destination\": \"/qdrant/storage\","
+        },
+        {
+          "line": 249,
+          "path": "Docs/Persian/QA/report/phase-01-inspect-aria-qdrant.json",
+          "snippet": "\"/qdrant/qdrant\","
+        },
+        {
+          "line": 257,
+          "path": "Docs/Persian/QA/report/phase-01-inspect-aria-qdrant.json",
+          "snippet": "\"Image\": \"qdrant/qdrant:v1.16.2\","
+        },
+        {
+          "line": 259,
+          "path": "Docs/Persian/QA/report/phase-01-inspect-aria-qdrant.json",
+          "snippet": "\"WorkingDir\": \"/qdrant\","
+        },
+        {
+          "line": 270,
+          "path": "Docs/Persian/QA/report/phase-01-inspect-aria-qdrant.json",
+          "snippet": "\"com.docker.compose.replace\": \"aria-qdrant\","
+        },
+        {
+          "line": 271,
+          "path": "Docs/Persian/QA/report/phase-01-inspect-aria-qdrant.json",
+          "snippet": "\"com.docker.compose.service\": \"qdrant\","
+        },
+        {
+          "line": 274,
+          "path": "Docs/Persian/QA/report/phase-01-inspect-aria-qdrant.json",
+          "snippet": "\"org.opencontainers.image.documentation\": \"https://qdrant.com/docs\","
+        },
+        {
+          "line": 275,
+          "path": "Docs/Persian/QA/report/phase-01-inspect-aria-qdrant.json",
+          "snippet": "\"org.opencontainers.image.source\": \"https://github.com/qdrant/qdrant\","
+        },
+        {
+          "line": 277,
+          "path": "Docs/Persian/QA/report/phase-01-inspect-aria-qdrant.json",
+          "snippet": "\"org.opencontainers.image.url\": \"https://qdrant.com/\","
+        },
+        {
+          "line": 313,
+          "path": "Docs/Persian/QA/report/phase-01-inspect-aria-qdrant.json",
+          "snippet": "\"aria-qdrant\","
+        },
+        {
+          "line": 314,
+          "path": "Docs/Persian/QA/report/phase-01-inspect-aria-qdrant.json",
+          "snippet": "\"qdrant\""
+        },
+        {
+          "line": 328,
+          "path": "Docs/Persian/QA/report/phase-01-inspect-aria-qdrant.json",
+          "snippet": "\"aria-qdrant\","
+        },
+        {
+          "line": 329,
+          "path": "Docs/Persian/QA/report/phase-01-inspect-aria-qdrant.json",
+          "snippet": "\"qdrant\","
+        },
+        {
+          "line": 8,
+          "path": "Docs/Persian/QA/report/phase-01-fixes.md",
+          "snippet": "- Root cause: compose pinned `qdrant:v1.7.4` while persisted volume schema was newer."
+        },
+        {
+          "line": 9,
+          "path": "Docs/Persian/QA/report/phase-01-fixes.md",
+          "snippet": "- Fix: upgrade compose image to `qdrant:v1.16.2`."
+        },
+        {
+          "line": 3,
+          "path": "Docs/Persian/QA/report/phase-01-docker-stats.txt",
+          "snippet": "aria-qdrant        0.07%     66.95MiB / 15.58GiB   0.42%     9.91kB / 17.8kB   54.4MB / 3.83MB   40"
+        },
+        {
+          "line": 5,
+          "path": "Docs/Persian/QA/report/phase-01-docker-stats-after-fix.txt",
+          "snippet": "aria-qdrant             2.99%     30.36MiB / 1GiB       2.96%     26.1kB / 47.3kB   21"
+        },
+        {
+          "line": 3,
+          "path": "Docs/Persian/QA/report/phase-01-docker-ps.txt",
+          "snippet": "aria-qdrant        Up About an hour (healthy)   qdrant/qdrant:v1.16.2           0.0.0.0:6333-6334->6333-6334/tcp, [::]:6333-6334->6333-6334/tcp"
+        },
+        {
+          "line": 5,
+          "path": "Docs/Persian/QA/report/phase-01-docker-ps-final.txt",
+          "snippet": "aria-qdrant             Up 4 hours (healthy)          0.0.0.0:6333-6334->6333-6334/tcp, [::]:6333-6334->6333-6334/tcp"
+        },
+        {
+          "line": 20,
+          "path": "Docs/Persian/QA/report/phase-01-docker-integrity.md",
+          "snippet": "| qdrant | running | healthy | unless-stopped |"
+        },
+        {
+          "line": 32,
+          "path": "Docs/Persian/QA/report/phase-01-docker-integrity.md",
+          "snippet": "| qdrant | 2.0 | 1g |"
+        },
+        {
+          "line": 44,
+          "path": "Docs/Persian/QA/report/phase-01-docker-integrity.md",
+          "snippet": "| qdrant | false | true |"
+        },
+        {
+          "line": 58,
+          "path": "Docs/Persian/QA/report/phase-01-docker-integrity.md",
+          "snippet": "- `qdrant` runs as `0:0`."
+        },
+        {
+          "line": 3,
+          "path": "Docs/Persian/QA/report/phase-01-docker-compose-config.txt",
+          "snippet": "qdrant:"
+        },
+        {
+          "line": 4,
+          "path": "Docs/Persian/QA/report/phase-01-docker-compose-config.txt",
+          "snippet": "container_name: aria-qdrant"
+        },
+        {
+          "line": 36,
+          "path": "Docs/Persian/QA/report/phase-01-docker-compose-config.txt",
+          "snippet": "- /qdrant/qdrant"
+        },
+        {
+          "line": 42,
+          "path": "Docs/Persian/QA/report/phase-01-docker-compose-config.txt",
+          "snippet": "image: qdrant/qdrant:v1.7.4"
+        },
+        {
+          "line": 56,
+          "path": "Docs/Persian/QA/report/phase-01-docker-compose-config.txt",
+          "snippet": "source: qdrant-data"
+        },
+        {
+          "line": 57,
+          "path": "Docs/Persian/QA/report/phase-01-docker-compose-config.txt",
+          "snippet": "target: /qdrant/storage"
+        },
+        {
+          "line": 299,
+          "path": "Docs/Persian/QA/report/phase-01-docker-compose-config.txt",
+          "snippet": "qdrant-data:"
+        },
+        {
+          "line": 3,
+          "path": "Docs/Persian/QA/report/phase-01-docker-compose-config-final.txt",
+          "snippet": "qdrant:"
+        },
+        {
+          "line": 5,
+          "path": "Docs/Persian/QA/report/phase-01-docker-compose-config-final.txt",
+          "snippet": "container_name: aria-qdrant"
+        },
+        {
+          "line": 37,
+          "path": "Docs/Persian/QA/report/phase-01-docker-compose-config-final.txt",
+          "snippet": "- /qdrant/qdrant"
+        },
+        {
+          "line": 43,
+          "path": "Docs/Persian/QA/report/phase-01-docker-compose-config-final.txt",
+          "snippet": "image: qdrant/qdrant:v1.16.2"
+        }
+      ],
+      "search_pattern": "\\bqdrant\\b",
+      "status": "FOUND"
+    },
+    {
+      "engine": "spark",
+      "references": [
+        {
+          "line": 318,
+          "path": "scripts/generate_aria_master_pipeline_report.py",
+          "snippet": "'spark': r'\\bspark\\b|pyspark',"
+        },
+        {
+          "line": 39,
+          "path": "src/aria/core/user_context/profile_builder.py",
+          "snippet": "\"kafka\", \"rabbitmq\", \"celery\", \"airflow\", \"spark\","
+        }
+      ],
+      "search_pattern": "\\bspark\\b|pyspark",
+      "status": "FOUND"
+    }
+  ],
+  "generated_at": "2026-02-21T01:32:16+00:00"
+}

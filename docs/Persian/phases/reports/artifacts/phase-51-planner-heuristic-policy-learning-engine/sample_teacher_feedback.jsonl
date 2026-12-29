@@ -1,0 +1,2 @@
+{"decision": "promote", "score": 0.9, "confidence": 0.8, "tags": ["planner", "web"]}
+{"decision": "reject", "score": 0.2, "confidence": 0.6, "tags": ["drift"]}

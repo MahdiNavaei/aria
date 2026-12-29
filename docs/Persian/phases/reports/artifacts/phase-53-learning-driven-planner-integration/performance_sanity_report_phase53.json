@@ -1,0 +1,9 @@
+{
+  "fusion_avg_ms": 0.170506,
+  "fusion_total_ms": 17.051,
+  "iterations": 100,
+  "note": "Synthetic local deterministic benchmark (no network I/O)",
+  "phase": "53",
+  "planner_context_avg_ms": 1.134269,
+  "planner_context_total_ms": 113.427
+}

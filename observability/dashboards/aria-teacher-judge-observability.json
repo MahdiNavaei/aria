@@ -1,0 +1,18 @@
+{
+  "id": null,
+  "uid": "aria-teacher-judge-observability",
+  "title": "ARIA Teacher/Judge Observability",
+  "tags": ["phase8", "teacher-judge", "genai"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": {"from": "now-24h", "to": "now"},
+  "panels": [
+    {"type": "timeseries", "title": "Teacher/Judge Call Rate", "targets": [{"expr": "sum by (role,outcome,mode) (rate(aria_teacher_judge_calls_total[5m]))"}]},
+    {"type": "timeseries", "title": "Judge Accept Rate", "targets": [{"expr": "sum(rate(aria_teacher_judge_calls_total{role=\"judge\",outcome=\"accepted\"}[10m])) / clamp_min(sum(rate(aria_teacher_judge_calls_total{role=\"judge\"}[10m])),1)"}]},
+    {"type": "timeseries", "title": "GenAI Operation Duration p95", "targets": [{"expr": "histogram_quantile(0.95, sum by (le,provider,model,operation) (rate(aria_gen_ai_client_operation_duration_seconds_bucket[10m])))"}]},
+    {"type": "timeseries", "title": "GenAI Token Usage", "targets": [{"expr": "sum by (provider,model,token_type,component) (rate(aria_gen_ai_client_token_usage_total[10m]))"}]},
+    {"type": "timeseries", "title": "Teacher/Judge Cost Rate", "targets": [{"expr": "sum by (role,provider,model) (rate(aria_teacher_judge_cost_usd_total[10m]))"}]}
+  ]
+}

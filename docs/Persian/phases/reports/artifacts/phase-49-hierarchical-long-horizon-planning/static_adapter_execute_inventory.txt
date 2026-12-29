@@ -1,0 +1,8 @@
+src/aria/adapters\desktop\adapter.py:46:class DesktopAdapter(CapabilityAdapter):
+src/aria/adapters\desktop\adapter.py:92:    async def execute(
+src/aria/adapters\ml\adapter.py:26:class MLAdapter(CapabilityAdapter):
+src/aria/adapters\ml\adapter.py:47:    async def execute(
+src/aria/adapters\cursor\adapter.py:20:class CursorAdapter(CapabilityAdapter):
+src/aria/adapters\cursor\adapter.py:48:    async def execute(
+src/aria/adapters\browser\adapter.py:99:class BrowserAdapter(CapabilityAdapter):
+src/aria/adapters\browser\adapter.py:655:    async def execute(

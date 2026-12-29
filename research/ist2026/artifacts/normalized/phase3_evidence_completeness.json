@@ -1,0 +1,71 @@
+{
+  "scenario_set_hash": "a48824549afceac1e9b2526fdbb556cba08039c97ed5a395022e6a701ccdbe9a",
+  "summaries": {
+    "B0_git": {
+      "runs": 45,
+      "research_harness_field_rate": 0.8,
+      "runtime_field_rate": 0.3333333333333333,
+      "runtime_complete_runs": 0
+    },
+    "B1_git": {
+      "runs": 45,
+      "research_harness_field_rate": 0.8,
+      "runtime_field_rate": 0.3333333333333333,
+      "runtime_complete_runs": 0
+    },
+    "B2_git": {
+      "runs": 45,
+      "research_harness_field_rate": 0.8,
+      "runtime_field_rate": 0.4166666666666667,
+      "runtime_complete_runs": 0
+    },
+    "B3_git": {
+      "runs": 45,
+      "research_harness_field_rate": 0.8,
+      "runtime_field_rate": 0.6111111111111112,
+      "runtime_complete_runs": 0
+    },
+    "A2_git": {
+      "runs": 45,
+      "research_harness_field_rate": 0.8,
+      "runtime_field_rate": 0.5555555555555556,
+      "runtime_complete_runs": 0
+    },
+    "A3_git": {
+      "runs": 45,
+      "research_harness_field_rate": 0.8,
+      "runtime_field_rate": 0.5833333333333334,
+      "runtime_complete_runs": 0
+    },
+    "A4_git": {
+      "runs": 45,
+      "research_harness_field_rate": 0.8,
+      "runtime_field_rate": 0.5611111111111111,
+      "runtime_complete_runs": 0
+    },
+    "B0_browser": {
+      "runs": 36,
+      "research_harness_field_rate": 1.0,
+      "runtime_field_rate": 0.3333333333333333,
+      "runtime_complete_runs": 0
+    },
+    "B1_browser": {
+      "runs": 36,
+      "research_harness_field_rate": 1.0,
+      "runtime_field_rate": 0.3333333333333333,
+      "runtime_complete_runs": 0
+    },
+    "B2_browser": {
+      "runs": 36,
+      "research_harness_field_rate": 1.0,
+      "runtime_field_rate": 0.4166666666666667,
+      "runtime_complete_runs": 0
+    },
+    "B3_browser": {
+      "runs": 36,
+      "research_harness_field_rate": 1.0,
+      "runtime_field_rate": 0.4375,
+      "runtime_complete_runs": 0
+    }
+  }
+}

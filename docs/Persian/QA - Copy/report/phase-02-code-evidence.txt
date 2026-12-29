@@ -1,0 +1,76 @@
+=== graph.py key lifecycle lines ===
+85:def _enforce_completion_postconditions(state: AgentState) -> AgentState:
+104:def should_continue(state: AgentState) -> str:  # noqa: PLR0911
+131:def after_reasoner(state: AgentState) -> str:  # noqa: PLR0911
+381:                        EventType.SESSION_STARTED,
+388:                # Store result and continue to SESSION_ENDED emit (no early return).
+465:                final_state = _enforce_completion_postconditions(final_candidate)
+469:                        EventType.SESSION_ENDED,
+493:                await manager.clear_run_memory()
+
+=== hitl.py key lifecycle lines ===
+17:class HITLNode:
+42:        timeout_seconds = hitl_request.timeout_seconds
+43:        expires_at = created_at.timestamp() + timeout_seconds
+53:        if hasattr(store, "hitl_pending_add"):
+54:            await store.hitl_pending_add(state["session_id"])
+59:            hitl_request.timeout_seconds,
+66:                current["status"] = "expired"
+67:                current["expired_at"] = datetime.now(UTC).timestamp()
+68:                current["response"] = {"status": "timeout"}
+70:                if hasattr(store, "hitl_pending_remove"):
+71:                    await store.hitl_pending_remove(state["session_id"])
+74:                    "Failed to persist HITL timeout state",
+80:                EventType.HITL_EXPIRED,
+84:                    "reason": "timeout",
+85:                    "error": "Human response timeout",
+90:                "hitl_response": {"status": "timeout"},
+92:                "error": "Human response timeout",
+128:        timeout_seconds: int,
+130:        """Wait for human response with timeout using polling."""
+135:        while elapsed < timeout_seconds:
+153:async def submit_hitl_response(session_id: str, response: dict) -> None:
+161:                "Ignoring non-pending HITL response",
+170:        if hasattr(store, "hitl_pending_remove"):
+171:            await store.hitl_pending_remove(session_id)
+
+=== timeout_worker.py key lines ===
+19:async def _enforce_expired_hitl(session_id: str) -> None:
+24:    if not current or current.get("status") != "pending":
+30:    if hasattr(store, "hitl_pending_remove"):
+31:        await store.hitl_pending_remove(session_id)
+36:                EventType.HITL_EXPIRED,
+44:                EventType.SESSION_ENDED,
+65:            if not hasattr(store, "hitl_pending_smembers"):
+67:            members = await store.hitl_pending_smembers()
+71:                    if not hitl_state or hitl_state.get("status") != "pending":
+92:                        await _enforce_expired_hitl(session_id)
+108:def start_hitl_timeout_worker() -> asyncio.Task[Any]:
+
+=== websocket lifecycle lines ===
+244:def _reduce_lifecycle_snapshot(
+276:            snapshot["error_code"] = "terminal_without_start_ack"
+299:        snapshot["error_code"] = "ended_idle_without_failure"
+318:async def _session_status_message(session_id: str) -> dict[str, Any] | None:
+335:async def _transition_session_lifecycle(
+343:        snapshot = _reduce_lifecycle_snapshot(
+438:                    EventType.SESSION_STARTED,
+439:                    EventType.SESSION_ENDED,
+443:                    lifecycle = await _transition_session_lifecycle(
+445:                        incoming_status=("running" if event.event_type == EventType.SESSION_STARTED else payload_status),
+446:                        start_ack=(event.event_type == EventType.SESSION_STARTED),
+451:                        "start_ack": bool(event.event_type == EventType.SESSION_STARTED),
+627:            _run_brain_session(goal=goal, domain=domain, session_id=session_id),
+707:async def _run_brain_session(goal: str, domain: str, session_id: str) -> None:
+710:    submitted = await _transition_session_lifecycle(session_id, incoming_status="submitted")
+730:            failed = await _transition_session_lifecycle(session_id, incoming_status="failed")
+755:        running = await _transition_session_lifecycle(
+794:        lifecycle = await _transition_session_lifecycle(session_id, incoming_status=final_status)
+815:        failed = await _transition_session_lifecycle(session_id, incoming_status="failed")
+985:    snapshot = await _session_status_message(session_id)
+
+=== tests added/updated in phase-02 ===
+tests/integration/test_brain_graph.py:70:async def test_brain_graph_runs(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/unit/hitl/test_timeout_worker.py:85:async def test_enforce_expired_hitl_skips_non_pending_state(monkeypatch: pytest.MonkeyPatch) -> None:
+tests/unit/test_hitl_node.py:82:async def test_hitl_node_timeout(hitl_state, monkeypatch):
+tests/unit/test_hitl_node.py:138:async def test_submit_hitl_response_ignores_non_pending(monkeypatch):

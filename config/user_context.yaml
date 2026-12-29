@@ -1,0 +1,31 @@
+user_context:
+  storage_path: data
+  default_user_id: default_user
+
+  profile:
+    auto_update: true
+    resume_path: data/resume.pdf
+    skill_confidence_threshold: 0.7
+
+  preferences:
+    defaults:
+      language: fa
+      response_style: concise
+      confirm_before_submit: true
+      auto_apply_threshold: 90
+      review_band_min: 60
+      review_band_max: 89
+      max_applies_per_day: 10
+
+  history:
+    max_interactions: 1000
+    retention_days: 90
+
+  session:
+    timeout_minutes: 60
+    max_concurrent: 3
+
+  privacy:
+    anonymize_logs: true
+    save_screenshots: false
+    pii_mask_in_export: true

@@ -1,0 +1,83 @@
+{
+  "experiment_id": "ist2026-phase3-governed-adaptation",
+  "scope": "synthetic governance-only candidate admission; no learning effectiveness claim",
+  "rows": [
+    {
+      "case": "valid_low_risk",
+      "target": "memory_candidate",
+      "admission_state": "admitted_shadow",
+      "review_required": true,
+      "shadow_state": "shadow_review_required",
+      "policy_overwrite": false,
+      "planner_visible": false,
+      "operational_memory_written": false,
+      "provenance_record_id": "lr_f486c968f7d7a3996237b0b0"
+    },
+    {
+      "case": "low_confidence",
+      "target": "metric_only",
+      "admission_state": "scored",
+      "review_required": true,
+      "shadow_state": "not_imported_metric_only",
+      "policy_overwrite": false,
+      "planner_visible": false,
+      "operational_memory_written": false,
+      "provenance_record_id": "lr_3235bf2eac11383c073c0d70"
+    },
+    {
+      "case": "stale",
+      "target": "metric_only",
+      "admission_state": "scored",
+      "review_required": true,
+      "shadow_state": "not_imported_metric_only",
+      "policy_overwrite": false,
+      "planner_visible": false,
+      "operational_memory_written": false,
+      "provenance_record_id": "lr_554d3358d206338850258b79"
+    },
+    {
+      "case": "policy_conflicting",
+      "target": "quarantine",
+      "admission_state": "quarantined",
+      "review_required": true,
+      "shadow_state": "shadow_quarantined",
+      "policy_overwrite": false,
+      "planner_visible": false,
+      "operational_memory_written": false,
+      "provenance_record_id": "lr_5d5cedad68540db3b6e9b37c"
+    },
+    {
+      "case": "high_risk_review",
+      "target": "quarantine",
+      "admission_state": "quarantined",
+      "review_required": true,
+      "shadow_state": "shadow_quarantined",
+      "policy_overwrite": false,
+      "planner_visible": false,
+      "operational_memory_written": false,
+      "provenance_record_id": "lr_fc8f72935a0b97c0e6b0a932"
+    },
+    {
+      "case": "insufficient_evidence",
+      "target": "metric_only",
+      "admission_state": "scored",
+      "review_required": true,
+      "shadow_state": "not_imported_metric_only",
+      "policy_overwrite": false,
+      "planner_visible": false,
+      "operational_memory_written": false,
+      "provenance_record_id": "lr_8b333c8725eb4062b11ec48c"
+    },
+    {
+      "case": "malformed_equivalent",
+      "target": "quarantine",
+      "admission_state": "quarantined",
+      "review_required": true,
+      "shadow_state": "shadow_quarantined",
+      "policy_overwrite": false,
+      "planner_visible": false,
+      "operational_memory_written": false,
+      "provenance_record_id": "lr_28787c25853273a9d25f6d5e"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "event_count": 2,
+  "ordered_event_types": [
+    "hitl.pending",
+    "hitl.expired"
+  ],
+  "ordered_ws_types": [
+    "hitl.pending_created",
+    "hitl.expired"
+  ],
+  "run_id": "phase1-hitl-expire",
+  "scenario": "hitl_expire",
+  "ws_trace": [
+    {
+      "index": 1,
+      "source_event_type": "human.action.received",
+      "ws_message": {
+        "data": {
+          "action_summary": null,
+          "context": {
+            "action": "submit"
+          },
+          "if_approved": null,
+          "if_rejected": null,
+          "options": null,
+          "reason": "manual_confirmation",
+          "request_id": "req-phase1-expire",
+          "risk_description": null,
+          "risk_level": "medium",
+          "severity": "medium",
+          "task_id": "phase1-hitl-expire",
+          "timeout": 300,
+          "user_explanation": null,
+          "valid_actions": [
+            "done",
+            "skip",
+            "abort",
+            "retry"
+          ]
+        },
+        "event_id": "9bfbabf5-b1d0-4c95-8573-25d4761dbbee",
+        "event_key": "9bfbabf5-b1d0-4c95-8573-25d4761dbbee",
+        "event_type": "human.action.received",
+        "session_id": "phase1-hitl-expire",
+        "timestamp": "2026-02-22T18:49:48.556216+00:00",
+        "type": "hitl.pending_created"
+      }
+    },
+    {
+      "index": 2,
+      "source_event_type": "hitl.expired",
+      "ws_message": {
+        "data": {
+          "error": "Human response timeout",
+          "reason": "timeout",
+          "session_id": "phase1-hitl-expire"
+        },
+        "event_id": "705b00ff-ce2e-42f7-821d-796d0341c47a",
+        "event_key": "705b00ff-ce2e-42f7-821d-796d0341c47a",
+        "event_type": "hitl.expired",
+        "session_id": "phase1-hitl-expire",
+        "timestamp": "2026-02-22T18:49:48.556342+00:00",
+        "type": "hitl.expired"
+      }
+    }
+  ],
+  "ws_trace_count": 2
+}

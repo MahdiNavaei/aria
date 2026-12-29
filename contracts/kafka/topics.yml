@@ -1,0 +1,218 @@
+topics:
+  - topic_name: agent.command.v1
+    purpose: Agent command intake and command-level orchestration events.
+    producers:
+      - src/aria/utils/events.py
+      - src/aria/adapters/kafka/event_bus.py
+    consumers:
+      - src/aria/adapters/kafka/consumer.py
+    schema_subject: agent.command.v1-value
+    retention_expectation: 7d
+    sla: P1
+  - topic_name: agent.plan.v1
+    purpose: Planner and graph planning lifecycle updates.
+    producers:
+      - src/aria/core/brain/nodes/planner.py
+      - src/aria/utils/events.py
+    consumers:
+      - src/aria/adapters/kafka/consumer.py
+    schema_subject: agent.plan.v1-value
+    retention_expectation: 7d
+    sla: P1
+  - topic_name: hand.execution.v1
+    purpose: Capability execution start/success/failure records.
+    producers:
+      - src/aria/core/hand/executor.py
+      - src/aria/utils/events.py
+    consumers:
+      - src/aria/adapters/kafka/consumer.py
+    schema_subject: hand.execution.v1-value
+    retention_expectation: 7d
+    sla: P0
+  - topic_name: hand.observation.v1
+    purpose: Runtime observation artifacts and trusted/untrusted flags.
+    producers:
+      - src/aria/core/hand/executor.py
+      - src/aria/utils/events.py
+    consumers:
+      - src/aria/adapters/kafka/consumer.py
+    schema_subject: hand.observation.v1-value
+    retention_expectation: 30d
+    sla: P1
+  - topic_name: eye.perception.v1
+    purpose: Eye subsystem perception and sanitizer outputs.
+    producers:
+      - src/aria/core/eye/eye.py
+      - src/aria/utils/events.py
+    consumers:
+      - src/aria/adapters/kafka/consumer.py
+    schema_subject: eye.perception.v1-value
+    retention_expectation: 7d
+    sla: P1
+  - topic_name: human.action.v1
+    purpose: HITL decisions, expired states, and user actions.
+    producers:
+      - src/aria/core/brain/nodes/hitl.py
+      - src/aria/hitl/timeout_worker.py
+      - src/aria/utils/events.py
+    consumers:
+      - src/aria/adapters/kafka/consumer.py
+    schema_subject: human.action.v1-value
+    retention_expectation: 30d
+    sla: P0
+  - topic_name: learning.artifact.v1
+    purpose: Learning artifacts and memory notes from evaluation pipeline.
+    producers:
+      - src/aria/core/memory
+      - src/aria/utils/events.py
+    consumers:
+      - src/aria/adapters/kafka/consumer.py
+    schema_subject: learning.artifact.v1-value
+    retention_expectation: infinite
+    sla: P1
+  - topic_name: agent.error.v1
+    purpose: Error signaling and operational troubleshooting events.
+    producers:
+      - src/aria/utils/events.py
+      - src/aria/adapters/kafka/event_bus.py
+    consumers:
+      - src/aria/adapters/kafka/consumer.py
+    schema_subject: agent.error.v1-value
+    retention_expectation: 30d
+    sla: P0
+  - topic_name: session.lifecycle.v1
+    purpose: Session started/ended lifecycle events.
+    producers:
+      - src/aria/core/brain/graph.py
+      - src/aria/utils/events.py
+    consumers:
+      - src/aria/adapters/kafka/consumer.py
+    schema_subject: session.lifecycle.v1-value
+    retention_expectation: 7d
+    sla: P0
+  - topic_name: dlq.v1
+    purpose: Dead-letter fallback for rejected/invalid envelope messages.
+    producers:
+      - src/aria/adapters/kafka/consumer.py
+    consumers:
+      - src/aria/adapters/kafka/consumer.py
+    schema_subject: dlq.v1-value
+    retention_expectation: 30d
+    sla: P0
+  - topic_name: aria.runs.events
+    purpose: Teacher/Judge run-level events.
+    producers:
+      - src/aria/core/teacher_judge/kafka_contracts.py
+    consumers:
+      - src/aria/core/teacher_judge
+    schema_subject: aria.runs.events-value
+    retention_expectation: 7d
+    sla: P1
+  - topic_name: aria.teacher.requests
+    purpose: Teacher request queue for critique generation.
+    producers:
+      - src/aria/core/teacher_judge/kafka_contracts.py
+    consumers:
+      - src/aria/core/teacher_judge
+    schema_subject: aria.teacher.requests-value
+    retention_expectation: 7d
+    sla: P0
+  - topic_name: aria.teacher.critiques
+    purpose: Teacher critique outputs for judge handoff.
+    producers:
+      - src/aria/core/teacher_judge/kafka_contracts.py
+    consumers:
+      - src/aria/core/teacher_judge
+    schema_subject: aria.teacher.critiques-value
+    retention_expectation: 7d
+    sla: P1
+  - topic_name: aria.judge.requests
+    purpose: Judge requests requiring policy safety decision.
+    producers:
+      - src/aria/core/teacher_judge/kafka_contracts.py
+    consumers:
+      - src/aria/core/teacher_judge
+    schema_subject: aria.judge.requests-value
+    retention_expectation: 7d
+    sla: P0
+  - topic_name: aria.judge.verdicts
+    purpose: Judge verdicts for rollout and gating.
+    producers:
+      - src/aria/core/teacher_judge/kafka_contracts.py
+    consumers:
+      - src/aria/core/teacher_judge
+    schema_subject: aria.judge.verdicts-value
+    retention_expectation: 30d
+    sla: P0
+  - topic_name: aria.learning.policy_candidates
+    purpose: Candidate policy patches from learning pipeline.
+    producers:
+      - src/aria/core/teacher_judge/kafka_contracts.py
+    consumers:
+      - src/aria/core/teacher_judge
+    schema_subject: aria.learning.policy_candidates-value
+    retention_expectation: 30d
+    sla: P0
+  - topic_name: aria.learning.policy_patches
+    purpose: Approved policy patches after judge approval.
+    producers:
+      - src/aria/core/teacher_judge/kafka_contracts.py
+    consumers:
+      - src/aria/core/teacher_judge
+    schema_subject: aria.learning.policy_patches-value
+    retention_expectation: 30d
+    sla: P0
+  - topic_name: aria.learning.memory_notes
+    purpose: Learning notes persisted for memory updates.
+    producers:
+      - src/aria/core/teacher_judge/kafka_contracts.py
+    consumers:
+      - src/aria/core/memory
+    schema_subject: aria.learning.memory_notes-value
+    retention_expectation: 30d
+    sla: P1
+  - topic_name: aria.learning.eval_cases
+    purpose: Evaluation cases for policy regression checks.
+    producers:
+      - src/aria/core/teacher_judge/kafka_contracts.py
+    consumers:
+      - src/aria/core/teacher_judge
+    schema_subject: aria.learning.eval_cases-value
+    retention_expectation: 30d
+    sla: P1
+  - topic_name: aria.learning.rollout_events
+    purpose: Rollout telemetry for policy deployments.
+    producers:
+      - src/aria/core/teacher_judge/kafka_contracts.py
+    consumers:
+      - src/aria/core/teacher_judge
+    schema_subject: aria.learning.rollout_events-value
+    retention_expectation: 30d
+    sla: P1
+  - topic_name: aria.retry.t1
+    purpose: First retry tier for transient failures with short delay.
+    producers:
+      - src/aria/adapters/kafka/consumer.py
+    consumers:
+      - src/aria/adapters/kafka/consumer.py
+    schema_subject: aria.retry.t1-value
+    retention_expectation: 7d
+    sla: P0
+  - topic_name: aria.retry.t2
+    purpose: Second retry tier for transient failures with medium delay.
+    producers:
+      - src/aria/adapters/kafka/consumer.py
+    consumers:
+      - src/aria/adapters/kafka/consumer.py
+    schema_subject: aria.retry.t2-value
+    retention_expectation: 7d
+    sla: P0
+  - topic_name: aria.retry.t3
+    purpose: Final retry tier for transient failures before DLQ routing.
+    producers:
+      - src/aria/adapters/kafka/consumer.py
+    consumers:
+      - src/aria/adapters/kafka/consumer.py
+    schema_subject: aria.retry.t3-value
+    retention_expectation: 7d
+    sla: P0

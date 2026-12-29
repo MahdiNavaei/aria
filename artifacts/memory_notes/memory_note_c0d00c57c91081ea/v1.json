@@ -1,0 +1,39 @@
+{
+  "artifact_id": "memory_note_c0d00c57c91081ea",
+  "artifact_type": "memory_note",
+  "version": 1,
+  "semver": "1.0.0",
+  "created_at": "2026-02-27T01:39:39.604692Z",
+  "created_by": "brain_executor",
+  "source_run_id": "6a7922c6-89c9-481b-a244-8a066ddeef55",
+  "source_step_ids": [
+    "step_2"
+  ],
+  "teacher_critique_ref": "",
+  "judge_verdict_ref": "",
+  "judge_accept": null,
+  "judge_score": null,
+  "risk_level": "low",
+  "scope": "global",
+  "expiry": null,
+  "payload": {
+    "when_to_use": "similar trigger detected",
+    "what_happened": "Side-effect action is not in allowlisted safe automation context",
+    "what_to_do_instead": "Follow teacher critique and apply safer deterministic action.",
+    "tags": [
+      "teacher",
+      "judge"
+    ],
+    "ttl": 86400
+  },
+  "digest": "2cf4e6a0564e44a21d04d6eb03632a83d25f84f4ba4407cb684d80bb25ab36f4",
+  "provenance": {
+    "created_at": "2026-02-27T01:39:39.604674Z",
+    "commit_sha": "unknown",
+    "ci_run_id": "local",
+    "environment": "development",
+    "builder_id": "aria.phase6.local"
+  },
+  "signature": null,
+  "metadata": {}
+}

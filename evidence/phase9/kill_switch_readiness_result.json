@@ -1,0 +1,21 @@
+{
+  "pass": true,
+  "errors": [],
+  "checks": [
+    {
+      "name": "required_files",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "name": "switch_names_present:src/aria/core/config/feature_flags.py",
+      "pass": true,
+      "missing_flags": []
+    },
+    {
+      "name": "switch_names_present:feature_flags/phase9_flags.yml",
+      "pass": true,
+      "missing_flags": []
+    }
+  ]
+}

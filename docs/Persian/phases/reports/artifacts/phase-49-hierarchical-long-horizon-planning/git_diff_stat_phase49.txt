@@ -1,0 +1,5 @@
+ src/aria/core/brain/nodes/executor.py | 1697 ++++++++++++++++++++++++++++++++-
+ src/aria/core/brain/nodes/planner.py  |  245 ++++-
+ src/aria/core/brain/state.py          |   17 +-
+ src/aria/core/schemas/execution.py    |  262 +++++
+ 4 files changed, 2214 insertions(+), 7 deletions(-)

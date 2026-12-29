@@ -1,0 +1,100 @@
+{
+  "budget_eval": {
+    "cpu_under_80_sustained": false,
+    "hitl_resume_under_3s": true,
+    "memory_slope_flat": false,
+    "respond_only_under_5s": true,
+    "tail_p99_lte_2x_p95": true,
+    "ws_under_200ms": true
+  },
+  "concurrency": 2,
+  "failure_count": 0,
+  "failures": [],
+  "generated_at": "2026-02-23T05:40:25.561400+00:00",
+  "label": "debug-small",
+  "llm_summary": {
+    "call_count": 8,
+    "error_count": 0,
+    "error_rate": 0.0,
+    "latency_ms": {
+      "max": 366.1510000238195,
+      "p50": 199.7043999726884,
+      "p95": 345.22838502307417,
+      "p99": 361.96647702367045
+    }
+  },
+  "mode": "load",
+  "request_count": 10,
+  "request_summary": {
+    "hitl_resume": {
+      "count": 3,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "latency_ms": {
+        "max": 122.58840003050864,
+        "p50": 47.92809998616576,
+        "p95": 115.12237002607434,
+        "p99": 121.09519402962178,
+        "p99_to_p95_ratio": 1.0518823926418006
+      }
+    },
+    "overall": {
+      "count": 10,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "latency_ms": {
+        "max": 420.847799978219,
+        "p50": 219.47745000943542,
+        "p95": 383.6905349860898,
+        "p99": 413.41634697979316,
+        "p99_to_p95_ratio": 1.0774734044319885
+      }
+    },
+    "respond_only": {
+      "count": 7,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "latency_ms": {
+        "max": 420.847799978219,
+        "p50": 263.6378000024706,
+        "p95": 396.0762899834662,
+        "p99": 415.8934979792684,
+        "p99_to_p95_ratio": 1.0500338154465885
+      }
+    }
+  },
+  "resource_summary": {
+    "duration_seconds": 1.4911689000437036,
+    "num_fds_max": 0,
+    "num_handles_max": 431,
+    "open_files_max": 3,
+    "process_cpu_max": 62.2,
+    "process_cpu_p50": 53.3,
+    "process_cpu_p95": 61.96,
+    "process_cpu_p99": 62.15200000000001,
+    "rss_delta_bytes": 2105344,
+    "rss_end_bytes": 351584256,
+    "rss_slope_bytes_per_sec": 1453322.1121161757,
+    "rss_start_bytes": 349478912,
+    "sample_count": 5,
+    "sustained_cpu_over_80_ratio": 0.4,
+    "system_cpu_max": 88.0,
+    "system_cpu_p50": 79.5,
+    "system_cpu_p95": 87.47999999999999,
+    "system_cpu_p99": 87.89599999999999,
+    "threads_max": 16
+  },
+  "run_duration_seconds": 1.1759125998942181,
+  "seed": 5050,
+  "suite_hash": "c635cbcdc7c595d3402df33631a457ec379e722a7d2c75ff37bf2adb768d758d",
+  "warmup_count": 1,
+  "ws_summary": {
+    "count": 30,
+    "latency_ms": {
+      "max": 142.5025,
+      "p50": 0.27225,
+      "p95": 137.27027499999997,
+      "p99": 142.474486
+    }
+  }
+}

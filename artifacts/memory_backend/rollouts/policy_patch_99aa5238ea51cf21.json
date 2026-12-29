@@ -1,0 +1,11 @@
+{
+  "artifact_id": "policy_patch_99aa5238ea51cf21",
+  "version": 1,
+  "state": "proposed",
+  "transitions": [],
+  "rollout_percent": 0,
+  "segments": [],
+  "rollback_reasons": [],
+  "latest_eval_report": null,
+  "updated_at": "2026-02-22T00:00:27.785377Z"
+}

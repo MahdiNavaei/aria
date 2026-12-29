@@ -1,0 +1,20 @@
+{
+  "version": "phase5-v1",
+  "generated_at": "2026-02-23T09:52:00+03:30",
+  "notes": "Controlled workload set used by Phase-05 harness. Current load_generator uses the first prompt deterministically.",
+  "respond_only_prompts": [
+    "سلام. لطفا کوتاه پاسخ بده.",
+    "یک خلاصه یک‌خطی از وضعیت سیستم بده.",
+    "فقط در یک جمله پاسخ بده."
+  ],
+  "hitl_actions": [
+    {
+      "action": "approve",
+      "reason": "phase5-auto-approve"
+    }
+  ],
+  "mix": {
+    "respond_only_ratio": 0.8,
+    "hitl_resume_ratio": 0.2
+  }
+}

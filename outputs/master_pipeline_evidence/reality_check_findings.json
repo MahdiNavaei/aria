@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "claim": "Missing Redis atomic/lock methods: acquire_lock_with_owner, hitl_expire_if_pending, hitl_respond_if_waiting, renew_lock",
+      "code_location": "src/aria/adapters/redis/state_store.py",
+      "evidence": "[EVID-REDIS-002]",
+      "id": "FND-003",
+      "operational_impact": "HITL timeout and concurrency correctness can degrade under load.",
+      "recommendation": "Implement missing methods with CAS semantics and add regression tests.",
+      "risk": "Duplicate transitions or lock loss race.",
+      "severity": "P0"
+    },
+    {
+      "claim": "Vendor tools with no direct inbound references: agentql, browser-use-web-ui, notte, open-operator-evals, promptfoo, python-sdk, rpaframework, UI-TARS, UI-TARS-desktop, WinAppDriver",
+      "code_location": "vendor/",
+      "evidence": "[EVID-VENDOR-001]",
+      "id": "FND-005",
+      "operational_impact": "Dependency bloat and patching overhead without runtime value.",
+      "recommendation": "Mark as inactive or remove from shipped artifact.",
+      "risk": "Unmaintained packages can create hidden supply-chain risk.",
+      "severity": "P2"
+    }
+  ],
+  "generated_at": "2026-02-21T01:32:18+00:00"
+}

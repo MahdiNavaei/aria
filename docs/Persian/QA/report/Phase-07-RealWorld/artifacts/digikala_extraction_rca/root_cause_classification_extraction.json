@@ -1,0 +1,23 @@
+{
+  "primary_classification": "early-capture / hydration race",
+  "primary_code": "A",
+  "confidence": "medium",
+  "secondary_contributors": [
+    {
+      "code": "H",
+      "label": "wrong page state captured",
+      "evidence": "search URL is correct but snapshot title remains generic; no readiness metrics persisted"
+    },
+    {
+      "code": "F",
+      "label": "promoted/noise contamination",
+      "evidence": "candidate pool source is generic document.querySelectorAll('a[href]')"
+    },
+    {
+      "code": "G",
+      "label": "bridge normalization/truncation loss (possible, unproven)",
+      "evidence": "links cap=1200 and raw links/count not persisted"
+    }
+  ],
+  "broken_assumption": "fixed wait after search is enough for stable complete Digikala result anchors"
+}

@@ -1,0 +1,118 @@
+default_compatibility: BACKWARD
+sensitive_default_compatibility: BACKWARD_TRANSITIVE
+topics:
+  - topic: agent.command.v1
+    subject: agent.command.v1-value
+    compatibility_mode: BACKWARD
+    sensitive: false
+    owner_domain: core
+  - topic: agent.plan.v1
+    subject: agent.plan.v1-value
+    compatibility_mode: BACKWARD
+    sensitive: false
+    owner_domain: core
+  - topic: hand.execution.v1
+    subject: hand.execution.v1-value
+    compatibility_mode: BACKWARD_TRANSITIVE
+    sensitive: true
+    owner_domain: hand
+  - topic: hand.observation.v1
+    subject: hand.observation.v1-value
+    compatibility_mode: BACKWARD
+    sensitive: false
+    owner_domain: hand
+  - topic: eye.perception.v1
+    subject: eye.perception.v1-value
+    compatibility_mode: BACKWARD
+    sensitive: false
+    owner_domain: eye
+  - topic: human.action.v1
+    subject: human.action.v1-value
+    compatibility_mode: BACKWARD_TRANSITIVE
+    sensitive: true
+    owner_domain: hitl
+  - topic: learning.artifact.v1
+    subject: learning.artifact.v1-value
+    compatibility_mode: BACKWARD
+    sensitive: false
+    owner_domain: learning
+  - topic: agent.error.v1
+    subject: agent.error.v1-value
+    compatibility_mode: BACKWARD
+    sensitive: false
+    owner_domain: core
+  - topic: session.lifecycle.v1
+    subject: session.lifecycle.v1-value
+    compatibility_mode: BACKWARD
+    sensitive: false
+    owner_domain: core
+  - topic: dlq.v1
+    subject: dlq.v1-value
+    compatibility_mode: BACKWARD
+    sensitive: false
+    owner_domain: data-plane
+  - topic: aria.runs.events
+    subject: aria.runs.events-value
+    compatibility_mode: BACKWARD
+    sensitive: false
+    owner_domain: teacher-judge
+  - topic: aria.teacher.requests
+    subject: aria.teacher.requests-value
+    compatibility_mode: BACKWARD_TRANSITIVE
+    sensitive: true
+    owner_domain: teacher-judge
+  - topic: aria.teacher.critiques
+    subject: aria.teacher.critiques-value
+    compatibility_mode: BACKWARD
+    sensitive: false
+    owner_domain: teacher-judge
+  - topic: aria.judge.requests
+    subject: aria.judge.requests-value
+    compatibility_mode: BACKWARD_TRANSITIVE
+    sensitive: true
+    owner_domain: teacher-judge
+  - topic: aria.judge.verdicts
+    subject: aria.judge.verdicts-value
+    compatibility_mode: BACKWARD_TRANSITIVE
+    sensitive: true
+    owner_domain: teacher-judge
+  - topic: aria.learning.policy_candidates
+    subject: aria.learning.policy_candidates-value
+    compatibility_mode: BACKWARD_TRANSITIVE
+    sensitive: true
+    owner_domain: learning
+  - topic: aria.learning.policy_patches
+    subject: aria.learning.policy_patches-value
+    compatibility_mode: BACKWARD_TRANSITIVE
+    sensitive: true
+    owner_domain: learning
+  - topic: aria.learning.memory_notes
+    subject: aria.learning.memory_notes-value
+    compatibility_mode: BACKWARD
+    sensitive: false
+    owner_domain: learning
+  - topic: aria.learning.eval_cases
+    subject: aria.learning.eval_cases-value
+    compatibility_mode: BACKWARD
+    sensitive: false
+    owner_domain: learning
+  - topic: aria.learning.rollout_events
+    subject: aria.learning.rollout_events-value
+    compatibility_mode: BACKWARD
+    sensitive: false
+    owner_domain: learning
+  - topic: aria.retry.t1
+    subject: aria.retry.t1-value
+    compatibility_mode: BACKWARD
+    sensitive: false
+    owner_domain: data-plane
+  - topic: aria.retry.t2
+    subject: aria.retry.t2-value
+    compatibility_mode: BACKWARD
+    sensitive: false
+    owner_domain: data-plane
+  - topic: aria.retry.t3
+    subject: aria.retry.t3-value
+    compatibility_mode: BACKWARD
+    sensitive: false
+    owner_domain: data-plane

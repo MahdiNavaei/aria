@@ -1,0 +1,81 @@
+{
+  "artifact_id": "policy_patch_b880103a3ea36d92",
+  "version": 1,
+  "state": "shadow",
+  "transitions": [
+    {
+      "transition_id": "judged_a4dfa29e77b90a43",
+      "from_state": "proposed",
+      "to_state": "judged",
+      "at": "2026-02-26T06:56:34.747955Z",
+      "actor": "judge",
+      "reason_code": "judge_accepted",
+      "notes": "Judge verdict attached",
+      "metrics_snapshot": {
+        "judge_score": 87,
+        "reason_codes": [
+          "runtime_teacher_judge_auto_accept"
+        ]
+      },
+      "attribution": {
+        "slice": {
+          "tool": "learning",
+          "domain": "global",
+          "tenant": "default",
+          "segment": "default"
+        },
+        "trigger_metric": "judge_score",
+        "comparison_window": {
+          "label": "current",
+          "start": "",
+          "end": ""
+        },
+        "contributing_run_ids": [
+          "sess-annot-check"
+        ]
+      }
+    },
+    {
+      "transition_id": "shadow_a4dfa29e77b90a43",
+      "from_state": "judged",
+      "to_state": "shadow",
+      "at": "2026-02-26T06:56:34.767790Z",
+      "actor": "learning-shadow",
+      "reason_code": "shadow_evaluation_completed",
+      "notes": "",
+      "metrics_snapshot": {
+        "artifact_id": "policy_patch_b880103a3ea36d92",
+        "version": 1,
+        "would_have_fired": true,
+        "false_positive_risk": 0.5,
+        "estimated_benefit": 0.4,
+        "matched_signals": [
+          "policy"
+        ],
+        "context_digest": "sha256:3b590272d652a2766e8f40edfaa6ff5f7a6820ba7bb53aa0bfd4209738f2edc3"
+      },
+      "attribution": {
+        "slice": {
+          "tool": "learning",
+          "domain": "global",
+          "tenant": "default",
+          "segment": "default"
+        },
+        "trigger_metric": "shadow_would_have_fired",
+        "comparison_window": {
+          "label": "current",
+          "start": "",
+          "end": ""
+        },
+        "contributing_run_ids": [
+          "sess-annot-check"
+        ]
+      }
+    }
+  ],
+  "rollout_percent": 0,
+  "segments": [],
+  "rollback_reasons": [],
+  "latest_eval_report": null,
+  "updated_at": "2026-02-26T06:56:34.767803Z"
+}

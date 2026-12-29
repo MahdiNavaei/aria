@@ -1,0 +1,6 @@
+{
+  "mode": "smoke",
+  "cpu_percent_p95": 62.0,
+  "memory_mb_p95": 1290,
+  "network_mbps_p95": 142
+}

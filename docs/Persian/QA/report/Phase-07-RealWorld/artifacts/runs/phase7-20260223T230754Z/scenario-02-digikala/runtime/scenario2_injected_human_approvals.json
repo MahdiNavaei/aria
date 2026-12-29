@@ -1,0 +1,79 @@
+[
+  {
+    "ts": "2026-02-25T23:11:36.314978+00:00",
+    "call_id": "call_9bf5714a36e5",
+    "capability": "web.navigate",
+    "step_id": "step_1",
+    "session_id": "scenario-2-3902ce1751",
+    "injected_flags": {
+      "judge_approved": true,
+      "phase2_approved": true
+    }
+  },
+  {
+    "ts": "2026-02-25T23:11:50.666580+00:00",
+    "call_id": "call_ecb90480114a",
+    "capability": "web.agent",
+    "step_id": "step_2",
+    "session_id": "scenario-2-3902ce1751",
+    "injected_flags": {
+      "judge_approved": true,
+      "phase2_approved": true
+    }
+  },
+  {
+    "ts": "2026-02-25T23:20:19.067618+00:00",
+    "call_id": "call_6ff5b6ac8c60",
+    "capability": "web.navigate",
+    "step_id": "step_1",
+    "session_id": "scenario-2-3902ce1751",
+    "injected_flags": {
+      "judge_approved": true,
+      "phase2_approved": true
+    }
+  },
+  {
+    "ts": "2026-02-25T23:21:47.104406+00:00",
+    "call_id": "call_9bd462ee5874",
+    "capability": "web.navigate",
+    "step_id": "step_1",
+    "session_id": "scenario-2-3902ce1751",
+    "injected_flags": {
+      "judge_approved": true,
+      "phase2_approved": true
+    }
+  },
+  {
+    "ts": "2026-02-25T23:26:18.437076+00:00",
+    "call_id": "call_e1f6b85b70ca",
+    "capability": "web.navigate",
+    "step_id": "step_1",
+    "session_id": "scenario-2-3902ce1751",
+    "injected_flags": {
+      "judge_approved": true,
+      "phase2_approved": true
+    }
+  },
+  {
+    "ts": "2026-02-25T23:28:13.226560+00:00",
+    "call_id": "call_00983aabc0c0",
+    "capability": "web.navigate",
+    "step_id": "step_1",
+    "session_id": "scenario-2-3902ce1751",
+    "injected_flags": {
+      "judge_approved": true,
+      "phase2_approved": true
+    }
+  },
+  {
+    "ts": "2026-02-25T23:28:16.392186+00:00",
+    "call_id": "call_4f75779b8669",
+    "capability": "web.agent",
+    "step_id": "step_2",
+    "session_id": "scenario-2-3902ce1751",
+    "injected_flags": {
+      "judge_approved": true,
+      "phase2_approved": true
+    }
+  }
+]

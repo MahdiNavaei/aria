@@ -1,0 +1,17 @@
+src/aria/core/brain/nodes/planner.py:251:            policy_learning_pre = self._prepare_policy_learning_preplan_context(
+src/aria/core/brain/nodes/planner.py:255:            adaptive_diag = self._build_adaptive_decision_diagnostics(
+src/aria/core/brain/nodes/planner.py:270:            planner_policy_learning = self._finalize_policy_learning_planner_context(
+src/aria/core/brain/nodes/planner.py:413:        policy_learning_pre = self._prepare_policy_learning_preplan_context(
+src/aria/core/brain/nodes/planner.py:417:        adaptive_diag = self._build_adaptive_decision_diagnostics(
+src/aria/core/brain/nodes/planner.py:432:        planner_policy_learning = self._finalize_policy_learning_planner_context(
+src/aria/core/brain/nodes/planner.py:807:    def _prepare_policy_learning_preplan_context(
+src/aria/core/brain/nodes/planner.py:831:    def _finalize_policy_learning_planner_context(
+src/aria/core/brain/nodes/planner.py:863:    def _build_adaptive_decision_diagnostics(
+src/aria/core/brain/nodes/executor.py:948:            execution_result = self._annotate_execution_result_planner_policy_learning_phase51(
+src/aria/core/brain/nodes/executor.py:968:            result.data = self._merge_semantic_fields_into_payload(
+src/aria/core/brain/nodes/executor.py:1478:            semantic_result = self._annotate_execution_result_planner_policy_learning_phase51(
+src/aria/core/brain/nodes/executor.py:1485:                result_data = self._merge_semantic_fields_into_payload(
+src/aria/core/brain/nodes/executor.py:1579:            failed_brain_result = self._annotate_execution_result_planner_policy_learning_phase51(
+src/aria/core/brain/nodes/executor.py:2790:    def _annotate_execution_result_planner_policy_learning_phase51(
+src/aria/core/brain/nodes/executor.py:3741:    def _merge_semantic_fields_into_payload(
+src/aria/core/brain/nodes/executor.py:3857:                    "type": "capability_outcome",

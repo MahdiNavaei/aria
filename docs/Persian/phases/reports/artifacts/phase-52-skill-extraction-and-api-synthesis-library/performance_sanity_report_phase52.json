@@ -1,0 +1,13 @@
+{
+  "deterministic_single_fingerprint": true,
+  "deterministic_summary_fingerprints": [
+    "64459f3b54b2928a20a7a472"
+  ],
+  "iterations": 25,
+  "mean_ms_per_iteration": 19.746836,
+  "notes": [
+    "local deterministic micro-benchmark",
+    "no external network calls"
+  ],
+  "total_ms": 493.671
+}

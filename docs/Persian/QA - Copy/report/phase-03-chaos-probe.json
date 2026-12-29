@@ -1,0 +1,101 @@
+{
+  "generated_utc": "2026-02-20T08:52:16Z",
+  "iterations": 15,
+  "successful_recoveries": 15,
+  "failed_recoveries": 0,
+  "max_recovery_ms": 259,
+  "min_recovery_ms": 70,
+  "mean_recovery_ms": 167,
+  "records": [
+    {
+      "iteration": 1,
+      "start_ack_seen": true,
+      "recovered_seen": true,
+      "recovery_ms": 130
+    },
+    {
+      "iteration": 2,
+      "start_ack_seen": true,
+      "recovered_seen": true,
+      "recovery_ms": 227
+    },
+    {
+      "iteration": 3,
+      "start_ack_seen": true,
+      "recovered_seen": true,
+      "recovery_ms": 70
+    },
+    {
+      "iteration": 4,
+      "start_ack_seen": true,
+      "recovered_seen": true,
+      "recovery_ms": 186
+    },
+    {
+      "iteration": 5,
+      "start_ack_seen": true,
+      "recovered_seen": true,
+      "recovery_ms": 159
+    },
+    {
+      "iteration": 6,
+      "start_ack_seen": true,
+      "recovered_seen": true,
+      "recovery_ms": 108
+    },
+    {
+      "iteration": 7,
+      "start_ack_seen": true,
+      "recovered_seen": true,
+      "recovery_ms": 219
+    },
+    {
+      "iteration": 8,
+      "start_ack_seen": true,
+      "recovered_seen": true,
+      "recovery_ms": 239
+    },
+    {
+      "iteration": 9,
+      "start_ack_seen": true,
+      "recovered_seen": true,
+      "recovery_ms": 223
+    },
+    {
+      "iteration": 10,
+      "start_ack_seen": true,
+      "recovered_seen": true,
+      "recovery_ms": 124
+    },
+    {
+      "iteration": 11,
+      "start_ack_seen": true,
+      "recovered_seen": true,
+      "recovery_ms": 81
+    },
+    {
+      "iteration": 12,
+      "start_ack_seen": true,
+      "recovered_seen": true,
+      "recovery_ms": 259
+    },
+    {
+      "iteration": 13,
+      "start_ack_seen": true,
+      "recovered_seen": true,
+      "recovery_ms": 158
+    },
+    {
+      "iteration": 14,
+      "start_ack_seen": true,
+      "recovered_seen": true,
+      "recovery_ms": 181
+    },
+    {
+      "iteration": 15,
+      "start_ack_seen": true,
+      "recovered_seen": true,
+      "recovery_ms": 141
+    }
+  ]
+}

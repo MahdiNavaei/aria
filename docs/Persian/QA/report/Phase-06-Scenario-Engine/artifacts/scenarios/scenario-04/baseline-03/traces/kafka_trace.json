@@ -1,0 +1,67 @@
+[
+  {
+    "correlation_id": "50bb914e0d090dafd4d3",
+    "event_id": "7929053b12cd8a5d",
+    "event_type": "session.started",
+    "idempotency_key": "scenario-04-baseline-03:session.started:1",
+    "payload": {
+      "domain": "job_apply",
+      "status": "running"
+    },
+    "run_id": "scenario-04-baseline-03",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.848251+00:00"
+  },
+  {
+    "correlation_id": "50bb914e0d090dafd4d3",
+    "event_id": "b0f7df2e978660f0",
+    "event_type": "hitl.pending",
+    "idempotency_key": "scenario-04-baseline-03:hitl.pending:2",
+    "payload": {
+      "action": "send_application",
+      "request_id": "scenario-04-baseline-03:hitl-request"
+    },
+    "run_id": "scenario-04-baseline-03",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.848268+00:00"
+  },
+  {
+    "correlation_id": "50bb914e0d090dafd4d3",
+    "event_id": "09a99e6b72e82887",
+    "event_type": "human.feedback.received",
+    "idempotency_key": "scenario-04-baseline-03:human.feedback.received:3",
+    "payload": {
+      "decision": "approve",
+      "request_id": "scenario-04-baseline-03:hitl-request"
+    },
+    "run_id": "scenario-04-baseline-03",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.848279+00:00"
+  },
+  {
+    "correlation_id": "50bb914e0d090dafd4d3",
+    "event_id": "1eeca13ef2169466",
+    "event_type": "automation.resumed",
+    "idempotency_key": "scenario-04-baseline-03:automation.resumed:4",
+    "payload": {
+      "status": "completed",
+      "step": "submit_application"
+    },
+    "run_id": "scenario-04-baseline-03",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.848288+00:00"
+  },
+  {
+    "correlation_id": "50bb914e0d090dafd4d3",
+    "event_id": "32ec3b951f7365ad",
+    "event_type": "session.ended",
+    "idempotency_key": "scenario-04-baseline-03:session.ended:5",
+    "payload": {
+      "status": "completed",
+      "terminal_reason": "approved"
+    },
+    "run_id": "scenario-04-baseline-03",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.848297+00:00"
+  }
+]

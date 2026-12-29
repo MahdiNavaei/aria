@@ -1,0 +1,30 @@
+[
+  {
+    "data": {
+      "status": "running"
+    },
+    "event_id": "eba7cb1ee72d605d",
+    "run_id": "scenario-03-baseline-01",
+    "timestamp": "2026-02-23T19:32:15.677877+00:00",
+    "type": "session.started"
+  },
+  {
+    "data": {
+      "message": "Resume parsed and structured output generated."
+    },
+    "event_id": "26e8b3d09c730bab",
+    "run_id": "scenario-03-baseline-01",
+    "timestamp": "2026-02-23T19:32:15.677885+00:00",
+    "type": "assistant.message"
+  },
+  {
+    "data": {
+      "status": "completed",
+      "terminal_reason": "completed"
+    },
+    "event_id": "59284402df8fba4a",
+    "run_id": "scenario-03-baseline-01",
+    "timestamp": "2026-02-23T19:32:15.677894+00:00",
+    "type": "session.ended"
+  }
+]

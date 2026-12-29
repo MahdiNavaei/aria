@@ -1,0 +1,55 @@
+{
+  "pass": true,
+  "errors": [],
+  "checks": [
+    {
+      "name": "required_files",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "name": "js_total_kb",
+      "pass": true,
+      "current": 320.0,
+      "limit": 350.0
+    },
+    {
+      "name": "critical_path_kb",
+      "pass": true,
+      "current": 210.0,
+      "limit": 220.0
+    },
+    {
+      "name": "images_total_kb",
+      "pass": true,
+      "current": 250.0,
+      "limit": 300.0
+    },
+    {
+      "name": "cwv_lcp_seconds",
+      "pass": true,
+      "current": 2.3,
+      "limit": 2.5
+    },
+    {
+      "name": "cwv_inp_ms",
+      "pass": true,
+      "current": 170.0,
+      "limit": 200.0
+    },
+    {
+      "name": "cwv_cls",
+      "pass": true,
+      "current": 0.07,
+      "limit": 0.1
+    },
+    {
+      "name": "lighthouse_performance_score",
+      "pass": true,
+      "current": 83.0,
+      "min": 80.0
+    }
+  ],
+  "budgets_path": "D:\\Projects\\WorkFinder\\observability\\perf\\perf_budgets.json",
+  "current_snapshot": "D:\\Projects\\WorkFinder\\observability\\perf\\baseline_perf_snapshot.json"
+}

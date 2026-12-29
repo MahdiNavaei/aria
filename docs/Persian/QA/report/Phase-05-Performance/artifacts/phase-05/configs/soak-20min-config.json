@@ -1,0 +1,13 @@
+{
+  "script": "scripts/load_generator.py",
+  "mode": "soak",
+  "label": "soak-20min",
+  "concurrency": 10,
+  "duration_seconds": 1200,
+  "respond_ratio": 0.8,
+  "warmup": 5,
+  "seed": 5050,
+  "metrics_interval": 1.0,
+  "llm_timeout_rate": 0.0,
+  "llm_spike_rate": 0.02
+}

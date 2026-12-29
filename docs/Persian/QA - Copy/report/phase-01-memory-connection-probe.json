@@ -1,0 +1,15 @@
+{
+  "iterations_serial": 50,
+  "iterations_concurrency_batches": 10,
+  "concurrency_size": 5,
+  "memory_bytes": {
+    "start_current": 0,
+    "mid_current": 439930,
+    "end_current": 489419,
+    "start_peak": 0,
+    "mid_peak": 871492,
+    "end_peak": 871492,
+    "serial_growth": 439930,
+    "total_growth": 489419
+  }
+}

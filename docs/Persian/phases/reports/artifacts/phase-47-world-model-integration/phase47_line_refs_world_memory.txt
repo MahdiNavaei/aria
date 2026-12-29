@@ -1,0 +1,3 @@
+14:def append_transition(
+70:def query_similar_histories(
+132:def build_memory_index(memory_store: dict[str, Any] | None) -> dict[str, Any]:

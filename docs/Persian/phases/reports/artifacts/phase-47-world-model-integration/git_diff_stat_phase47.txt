@@ -1,0 +1,6 @@
+ Docs/AGENTS_LEDGER.md                            | 561 +++++++++++++
+ src/aria/core/brain/nodes/executor.py            | 991 ++++++++++++++++++++++-
+ src/aria/core/brain/nodes/planner.py             |  91 ++-
+ src/aria/core/brain/state.py                     |  14 +-
+ tests/unit/core/brain/test_executor_hardening.py | 379 +++++++++
+ 5 files changed, 2029 insertions(+), 7 deletions(-)

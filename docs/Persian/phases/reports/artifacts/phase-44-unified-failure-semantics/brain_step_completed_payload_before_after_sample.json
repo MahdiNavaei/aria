@@ -1,0 +1,39 @@
+{
+  "before": {
+    "step_id": "s-1",
+    "success": true,
+    "result": {
+      "offers": []
+    },
+    "error": null
+  },
+  "after": {
+    "step_id": "s-1",
+    "success": true,
+    "unified_failure_type": "semantic_empty_success",
+    "result": {
+      "offers": [],
+      "semantic_success": false,
+      "semantic_score": 0.0,
+      "semantic_reason": "structured_output_empty",
+      "structured_outcome_summary": {
+        "capability": "web.extract",
+        "execution_success": true,
+        "payload_type": "dict",
+        "payload_keys": [
+          "offers"
+        ],
+        "collection_lengths": {
+          "offers": 0
+        },
+        "text_lengths": {},
+        "stdout_length": null,
+        "expected_output_keys": [],
+        "file_size_before": null,
+        "file_size_after": null
+      },
+      "unified_failure_type": "semantic_empty_success"
+    },
+    "error": null
+  }
+}

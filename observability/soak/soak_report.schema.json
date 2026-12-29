@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ARIA Phase8 Soak Report",
+  "type": "object",
+  "required": [
+    "run_id",
+    "window_hours",
+    "started_at",
+    "completed_at",
+    "status",
+    "metrics",
+    "alerts",
+    "notes"
+  ],
+  "properties": {
+    "run_id": {"type": "string"},
+    "window_hours": {"type": "integer", "enum": [24, 48]},
+    "started_at": {"type": "string", "format": "date-time"},
+    "completed_at": {"type": "string", "format": "date-time"},
+    "status": {"type": "string", "enum": ["pass", "fail", "partial"]},
+    "metrics": {
+      "type": "object",
+      "required": ["slo_burn", "kafka_lag_max", "redis_latency_ms_p95", "hitl_pending_max", "dlq_rate_max", "replay_mismatch_count"],
+      "properties": {
+        "slo_burn": {"type": "number"},
+        "kafka_lag_max": {"type": "number"},
+        "redis_latency_ms_p95": {"type": "number"},
+        "hitl_pending_max": {"type": "number"},
+        "dlq_rate_max": {"type": "number"},
+        "teacher_calls_rate_max": {"type": "number"},
+        "judge_accept_rate_min": {"type": "number"},
+        "genai_cost_drift_ratio": {"type": "number"},
+        "replay_mismatch_count": {"type": "integer"}
+      }
+    },
+    "alerts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "severity", "fired"],
+        "properties": {
+          "name": {"type": "string"},
+          "severity": {"type": "string"},
+          "fired": {"type": "boolean"},
+          "duration_minutes": {"type": "number"}
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  }
+}

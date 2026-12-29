@@ -1,0 +1,233 @@
+src/aria/core/brain/state_sufficiency_config.py:11:from aria.core.brain.state_sufficiency_profiles import (
+src/aria/core/brain/state_sufficiency_config.py:12:    StateSufficiencyProfile,
+src/aria/core/brain/state_sufficiency_config.py:19:class StateSufficiencyProfilePolicy(BaseModel):
+src/aria/core/brain/state_sufficiency_config.py:31:class StateSufficiencyConfig(BaseModel):
+src/aria/core/brain/state_sufficiency_config.py:43:    profile_policies: dict[str, StateSufficiencyProfilePolicy] = Field(default_factory=dict)
+src/aria/core/brain/state_sufficiency_config.py:44:    schema_version: str = "phase54.state_sufficiency.v1"
+src/aria/core/brain/state_sufficiency_config.py:45:    engine_version: str = "phase54.state_sufficiency_engine.v1"
+src/aria/core/brain/state_sufficiency_config.py:51:    def policy_for(self, profile: StateSufficiencyProfile | str) -> StateSufficiencyProfilePolicy:
+src/aria/core/brain/state_sufficiency_config.py:54:        if isinstance(stored, StateSufficiencyProfilePolicy):
+src/aria/core/brain/state_sufficiency_config.py:58:                return StateSufficiencyProfilePolicy.model_validate(stored)
+src/aria/core/brain/state_sufficiency_config.py:62:        return StateSufficiencyProfilePolicy(
+src/aria/core/brain/state_sufficiency_config.py:130:        candidate = user_prefs.get("state_sufficiency_phase54") or user_prefs.get("state_sufficiency")
+src/aria/core/brain/state_sufficiency_config.py:135:        candidate = memory_context.get("state_sufficiency_phase54_config")
+src/aria/core/brain/state_sufficiency_config.py:141:def load_state_sufficiency_config(
+src/aria/core/brain/state_sufficiency_config.py:145:) -> StateSufficiencyConfig:
+src/aria/core/brain/state_sufficiency_config.py:168:    for profile in StateSufficiencyProfile:
+src/aria/core/brain/state_sufficiency_config.py:187:        return StateSufficiencyConfig.model_validate(sanitized)
+src/aria/core/brain/state_sufficiency_config.py:189:        return StateSufficiencyConfig(enabled=False, rollout_mode="disabled")
+src/aria/core/brain/state_sufficiency_engine.py:11:from aria.core.brain.state_sufficiency_config import StateSufficiencyConfig
+src/aria/core/brain/state_sufficiency_engine.py:12:from aria.core.brain.state_sufficiency_observation_adapters import adapt_observation_bundle
+src/aria/core/brain/state_sufficiency_engine.py:13:from aria.core.brain.state_sufficiency_profiles import (
+src/aria/core/brain/state_sufficiency_engine.py:14:    StateSufficiencyProfile,
+src/aria/core/brain/state_sufficiency_engine.py:18:from aria.core.brain.state_sufficiency_signals import StateSufficiencySignal, clamp01, deterministic_signal_sort
+src/aria/core/brain/state_sufficiency_engine.py:21:class StateSufficiencyVerdict(str):
+src/aria/core/brain/state_sufficiency_engine.py:27:class StateSufficiencyAssessment(BaseModel):
+src/aria/core/brain/state_sufficiency_engine.py:32:    verdict: str = StateSufficiencyVerdict.UNKNOWN
+src/aria/core/brain/state_sufficiency_engine.py:34:    supporting_signals: list[StateSufficiencySignal] = Field(default_factory=list)
+src/aria/core/brain/state_sufficiency_engine.py:38:    evaluator_version: str = "phase54.state_sufficiency_engine.v1"
+src/aria/core/brain/state_sufficiency_engine.py:39:    schema_version: str = "phase54.state_sufficiency.v1"
+src/aria/core/brain/state_sufficiency_engine.py:55:def _coerce_profile(value: StateSufficiencyProfile | str) -> StateSufficiencyProfile | None:
+src/aria/core/brain/state_sufficiency_engine.py:57:        return value if isinstance(value, StateSufficiencyProfile) else StateSufficiencyProfile(str(value))
+src/aria/core/brain/state_sufficiency_engine.py:72:class StateSufficiencyEngine:
+src/aria/core/brain/state_sufficiency_engine.py:75:    VERSION = "phase54.state_sufficiency_engine.v1"
+src/aria/core/brain/state_sufficiency_engine.py:76:    SUMMARY_SCHEMA_VERSION = "phase54.state_sufficiency.summary.v1"
+src/aria/core/brain/state_sufficiency_engine.py:78:    def __init__(self, config: StateSufficiencyConfig) -> None:
+src/aria/core/brain/state_sufficiency_engine.py:163:        profile: StateSufficiencyProfile | None,
+src/aria/core/brain/state_sufficiency_engine.py:165:    ) -> tuple[list[StateSufficiencySignal], float]:
+src/aria/core/brain/state_sufficiency_engine.py:166:        policy = self.config.policy_for(profile.value if isinstance(profile, StateSufficiencyProfile) else str(profile or ""))
+src/aria/core/brain/state_sufficiency_engine.py:167:        typed: list[StateSufficiencySignal] = []
+src/aria/core/brain/state_sufficiency_engine.py:171:            sig = StateSufficiencySignal.from_raw(name=name, value=raw_value, source="adapter")
+src/aria/core/brain/state_sufficiency_engine.py:191:        profile: StateSufficiencyProfile | None,
+src/aria/core/brain/state_sufficiency_engine.py:192:        signals: list[StateSufficiencySignal],
+src/aria/core/brain/state_sufficiency_engine.py:212:        if profile in {StateSufficiencyProfile.SEARCH_RESULTS_READY, StateSufficiencyProfile.LIST_EXTRACT_READY}:
+src/aria/core/brain/state_sufficiency_engine.py:228:        if profile == StateSufficiencyProfile.FILE_WRITE_COMPLETE:
+src/aria/core/brain/state_sufficiency_engine.py:232:        if profile in {StateSufficiencyProfile.CLI_COMMAND_SETTLED, StateSufficiencyProfile.TOOL_RESPONSE_STABLE, StateSufficiencyProfile.IDE_TASK_COMPLETE}:
+src/aria/core/brain/state_sufficiency_engine.py:251:    def _confidence(self, signals: list[StateSufficiencySignal], *, adapted: dict[str, Any], profile: StateSufficiencyProfile | None) -> float:
+src/aria/core/brain/state_sufficiency_engine.py:271:        profile: StateSufficiencyProfile | str,
+src/aria/core/brain/state_sufficiency_engine.py:275:    ) -> StateSufficiencyAssessment:
+src/aria/core/brain/state_sufficiency_engine.py:285:            verdict = StateSufficiencyVerdict.UNKNOWN
+src/aria/core/brain/state_sufficiency_engine.py:289:                verdict = StateSufficiencyVerdict.SUFFICIENT
+src/aria/core/brain/state_sufficiency_engine.py:291:                verdict = StateSufficiencyVerdict.INSUFFICIENT
+src/aria/core/brain/state_sufficiency_engine.py:330:        assessment = StateSufficiencyAssessment(
+src/aria/core/brain/state_sufficiency_engine.py:362:        if verdict == StateSufficiencyVerdict.SUFFICIENT:
+src/aria/core/brain/state_sufficiency_engine.py:395:            "capture_attempt_index": int((memory_context or {}).get("state_sufficiency_phase54_attempt", 0)),
+src/aria/core/brain/state_sufficiency_engine.py:410:            "state_sufficiency_summary_verbose": verbose,
+src/aria/core/brain/state_sufficiency_engine.py:411:            "state_sufficiency_summary_compact": compact,
+src/aria/core/brain/state_sufficiency_engine.py:412:            "state_sufficiency_assessment": assessment.model_dump(mode="json"),
+src/aria/core/brain/state_sufficiency_engine.py:413:            "state_sufficiency_runtime": {
+src/aria/core/brain/state_sufficiency_engine.py:454:        capture_attempt_index = int(((memory_context or {}).get("state_sufficiency_phase54_runtime") or {}).get("capture_attempt_index", 0))
+src/aria/core/brain/state_sufficiency_engine.py:464:            "state_sufficiency_summary_verbose": verbose,
+src/aria/core/brain/state_sufficiency_engine.py:465:            "state_sufficiency_summary_compact": compact,
+src/aria/core/brain/state_sufficiency_engine.py:466:            "state_sufficiency_assessment": assessment.model_dump(mode="json"),
+src/aria/core/brain/state_sufficiency_engine.py:467:            "state_sufficiency_runtime": {
+src/aria/core/brain/state_sufficiency_observation_adapters.py:9:from aria.core.brain.state_sufficiency_profiles import StateSufficiencyProfile, profile_environment_hint
+src/aria/core/brain/state_sufficiency_observation_adapters.py:25:    profile: StateSufficiencyProfile | str,
+src/aria/core/brain/state_sufficiency_observation_adapters.py:49:    profile: StateSufficiencyProfile | str,
+tests/unit/core/brain/test_state_sufficiency_config_phase54.py:3:from aria.core.brain.state_sufficiency_config import load_state_sufficiency_config
+tests/unit/core/brain/test_state_sufficiency_config_phase54.py:7:    cfg = load_state_sufficiency_config({})
+tests/unit/core/brain/test_state_sufficiency_config_phase54.py:15:    cfg = load_state_sufficiency_config({
+tests/unit/core/brain/test_state_sufficiency_config_phase54.py:44:    cfg = load_state_sufficiency_config({
+tests/unit/core/brain/test_state_sufficiency_config_phase54.py:56:    c1 = load_state_sufficiency_config({'enabled': True, 'rollout_mode': 'advisory'})
+tests/unit/core/brain/test_state_sufficiency_config_phase54.py:57:    c2 = load_state_sufficiency_config({'rollout_mode': 'advisory', 'enabled': True})
+src/aria/core/brain/state_sufficiency_signals.py:37:class StateSufficiencySignal(BaseModel):
+src/aria/core/brain/state_sufficiency_signals.py:58:    ) -> "StateSufficiencySignal":
+src/aria/core/brain/state_sufficiency_signals.py:127:def deterministic_signal_sort(signals: list[StateSufficiencySignal]) -> list[StateSufficiencySignal]:
+tests/unit/core/brain/test_state_sufficiency_profiles_phase54.py:3:from aria.core.brain.state_sufficiency_profiles import (
+tests/unit/core/brain/test_state_sufficiency_profiles_phase54.py:4:    StateSufficiencyProfile,
+tests/unit/core/brain/test_state_sufficiency_profiles_phase54.py:14:    for profile in StateSufficiencyProfile:
+src/aria/core/brain/state.py:124:    state_sufficiency_summary: dict[str, Any] | None = None
+src/aria/core/brain/nodes/planner.py:20:from aria.core.brain.state_sufficiency_config import load_state_sufficiency_config
+src/aria/core/brain/nodes/planner.py:21:from aria.core.brain.state_sufficiency_engine import StateSufficiencyEngine
+src/aria/core/brain/nodes/planner.py:301:            phase54_state_sufficiency_ctx = self._build_state_sufficiency_phase54_planner_context(
+src/aria/core/brain/nodes/planner.py:305:            phase54_selected_plan = phase54_state_sufficiency_ctx.pop("selected_plan", plan)
+src/aria/core/brain/nodes/planner.py:430:                    "state_sufficiency_phase54": (
+src/aria/core/brain/nodes/planner.py:431:                        phase54_state_sufficiency_ctx.get("state_sufficiency_summary_verbose")
+src/aria/core/brain/nodes/planner.py:432:                        if isinstance(phase54_state_sufficiency_ctx.get("state_sufficiency_summary_verbose"), dict)
+src/aria/core/brain/nodes/planner.py:435:                    "state_sufficiency_phase54_compact": (
+src/aria/core/brain/nodes/planner.py:436:                        phase54_state_sufficiency_ctx.get("state_sufficiency_summary_compact")
+src/aria/core/brain/nodes/planner.py:437:                        if isinstance(phase54_state_sufficiency_ctx.get("state_sufficiency_summary_compact"), dict)
+src/aria/core/brain/nodes/planner.py:440:                    "state_sufficiency_phase54_runtime": (
+src/aria/core/brain/nodes/planner.py:441:                        phase54_state_sufficiency_ctx.get("state_sufficiency_runtime")
+src/aria/core/brain/nodes/planner.py:442:                        if isinstance(phase54_state_sufficiency_ctx.get("state_sufficiency_runtime"), dict)
+src/aria/core/brain/nodes/planner.py:573:        phase54_state_sufficiency_ctx = self._build_state_sufficiency_phase54_planner_context(
+src/aria/core/brain/nodes/planner.py:577:        phase54_selected_plan = phase54_state_sufficiency_ctx.pop("selected_plan", plan)
+src/aria/core/brain/nodes/planner.py:697:        enriched_context["state_sufficiency_phase54"] = (
+src/aria/core/brain/nodes/planner.py:698:            phase54_state_sufficiency_ctx.get("state_sufficiency_summary_verbose")
+src/aria/core/brain/nodes/planner.py:699:            if isinstance(phase54_state_sufficiency_ctx.get("state_sufficiency_summary_verbose"), dict)
+src/aria/core/brain/nodes/planner.py:702:        enriched_context["state_sufficiency_phase54_compact"] = (
+src/aria/core/brain/nodes/planner.py:703:            phase54_state_sufficiency_ctx.get("state_sufficiency_summary_compact")
+src/aria/core/brain/nodes/planner.py:704:            if isinstance(phase54_state_sufficiency_ctx.get("state_sufficiency_summary_compact"), dict)
+src/aria/core/brain/nodes/planner.py:707:        enriched_context["state_sufficiency_phase54_runtime"] = (
+src/aria/core/brain/nodes/planner.py:708:            phase54_state_sufficiency_ctx.get("state_sufficiency_runtime")
+src/aria/core/brain/nodes/planner.py:709:            if isinstance(phase54_state_sufficiency_ctx.get("state_sufficiency_runtime"), dict)
+src/aria/core/brain/nodes/planner.py:1221:    def _build_state_sufficiency_phase54_planner_context(
+src/aria/core/brain/nodes/planner.py:1229:        cfg = load_state_sufficiency_config(state)
+src/aria/core/brain/nodes/planner.py:1231:            engine = StateSufficiencyEngine(cfg)
+src/aria/core/brain/nodes/planner.py:1240:                "state_sufficiency_summary_verbose": {
+src/aria/core/brain/nodes/planner.py:1241:                    "summary_schema_version": "phase54.state_sufficiency.summary.v1",
+src/aria/core/brain/nodes/planner.py:1242:                    "engine_version": "phase54.state_sufficiency_engine.v1",
+src/aria/core/brain/nodes/planner.py:1253:                    "diagnostics": {"reason": "phase54_state_sufficiency_planner_error"},
+src/aria/core/brain/nodes/planner.py:1255:                "state_sufficiency_summary_compact": {"enabled": False, "diagnostics": {"reason": "phase54_state_sufficiency_planner_error"}},
+src/aria/core/brain/nodes/planner.py:1256:                "state_sufficiency_assessment": {
+src/aria/core/brain/nodes/planner.py:1265:                    "evaluator_version": "phase54.state_sufficiency_engine.v1",
+src/aria/core/brain/nodes/planner.py:1266:                    "schema_version": "phase54.state_sufficiency.v1",
+src/aria/core/brain/nodes/planner.py:1270:                "state_sufficiency_runtime": {"enabled": False, "reason": "phase54_state_sufficiency_planner_error"},
+tests/unit/core/hand/test_contracts_state_sufficiency_phase54.py:9:    assert result.state_sufficiency_summary is None
+tests/unit/core/hand/test_contracts_state_sufficiency_phase54.py:16:    assert hasattr(rec, 'state_sufficiency_summary')
+src/aria/core/schemas/execution.py:414:    state_sufficiency_summary: dict[str, Any] | None = None
+tests/unit/core/brain/test_planner_state_sufficiency_phase54.py:42:    assert update['memory_context']['state_sufficiency_phase54']['enabled'] is False
+tests/unit/core/brain/test_planner_state_sufficiency_phase54.py:53:    state['user_preferences']['state_sufficiency_phase54'] = {'enabled': True, 'rollout_mode': 'advisory'}
+tests/unit/core/brain/test_planner_state_sufficiency_phase54.py:55:    summary = update['memory_context']['state_sufficiency_phase54']
+tests/unit/core/brain/test_planner_state_sufficiency_phase54.py:77:    state['user_preferences']['state_sufficiency_phase54'] = {'enabled': True, 'rollout_mode': 'active_guarded', 'reassess_budget': 2}
+tests/unit/core/brain/test_planner_state_sufficiency_phase54.py:79:    summary = update['memory_context']['state_sufficiency_phase54_compact']
+tests/unit/core/brain/test_state_sufficiency_engine_phase54.py:3:from aria.core.brain.state_sufficiency_config import load_state_sufficiency_config
+tests/unit/core/brain/test_state_sufficiency_engine_phase54.py:4:from aria.core.brain.state_sufficiency_engine import StateSufficiencyEngine
+tests/unit/core/brain/test_state_sufficiency_engine_phase54.py:7:def _engine(enabled: bool = True, mode: str = 'advisory') -> StateSufficiencyEngine:
+tests/unit/core/brain/test_state_sufficiency_engine_phase54.py:8:    cfg = load_state_sufficiency_config({'enabled': enabled, 'rollout_mode': mode, 'diagnostics_mode': 'compact'})
+tests/unit/core/brain/test_state_sufficiency_engine_phase54.py:9:    return StateSufficiencyEngine(cfg)
+tests/unit/core/brain/test_state_sufficiency_cross_env_phase54.py:3:from aria.core.brain.state_sufficiency_config import load_state_sufficiency_config
+tests/unit/core/brain/test_state_sufficiency_cross_env_phase54.py:4:from aria.core.brain.state_sufficiency_engine import StateSufficiencyEngine
+tests/unit/core/brain/test_state_sufficiency_cross_env_phase54.py:7:def _engine() -> StateSufficiencyEngine:
+tests/unit/core/brain/test_state_sufficiency_cross_env_phase54.py:8:    return StateSufficiencyEngine(load_state_sufficiency_config({'enabled': True, 'rollout_mode': 'advisory'}))
+tests/unit/core/brain/test_state_sufficiency_serialization_phase54.py:3:from aria.core.brain.state_sufficiency_config import load_state_sufficiency_config
+tests/unit/core/brain/test_state_sufficiency_serialization_phase54.py:4:from aria.core.brain.state_sufficiency_engine import StateSufficiencyEngine
+tests/unit/core/brain/test_state_sufficiency_serialization_phase54.py:8:    cfg = load_state_sufficiency_config({'enabled': True, 'rollout_mode': 'advisory', 'diagnostics_mode': 'verbose'})
+tests/unit/core/brain/test_state_sufficiency_serialization_phase54.py:9:    engine = StateSufficiencyEngine(cfg)
+tests/unit/core/brain/test_state_sufficiency_serialization_phase54.py:19:    sanitized = StateSufficiencyEngine.sanitize_summary({
+tests/unit/core/brain/test_state_sufficiency_serialization_phase54.py:29:    cfg = load_state_sufficiency_config({
+tests/unit/core/brain/test_state_sufficiency_serialization_phase54.py:36:    engine = StateSufficiencyEngine(cfg)
+tests/unit/core/brain/test_state_sufficiency_serialization_phase54.py:38:        'summary_schema_version': 'phase54.state_sufficiency.summary.v1',
+tests/unit/core/brain/test_state_sufficiency_serialization_phase54.py:39:        'engine_version': 'phase54.state_sufficiency_engine.v1',
+src/aria/core/brain/state_sufficiency_profiles.py:9:class StateSufficiencyProfile(str, Enum):
+src/aria/core/brain/state_sufficiency_profiles.py:27:PROFILE_ENVIRONMENT_HINTS: dict[StateSufficiencyProfile, str] = {
+src/aria/core/brain/state_sufficiency_profiles.py:28:    StateSufficiencyProfile.SEARCH_RESULTS_READY: "web",
+src/aria/core/brain/state_sufficiency_profiles.py:29:    StateSufficiencyProfile.LIST_EXTRACT_READY: "web",
+src/aria/core/brain/state_sufficiency_profiles.py:30:    StateSufficiencyProfile.DETAIL_VIEW_READY: "web",
+src/aria/core/brain/state_sufficiency_profiles.py:31:    StateSufficiencyProfile.FORM_INTERACTION_READY: "web",
+src/aria/core/brain/state_sufficiency_profiles.py:32:    StateSufficiencyProfile.FORM_SUBMIT_READY: "web",
+src/aria/core/brain/state_sufficiency_profiles.py:33:    StateSufficiencyProfile.FILE_WRITE_COMPLETE: "filesystem",
+src/aria/core/brain/state_sufficiency_profiles.py:34:    StateSufficiencyProfile.FILE_READ_PARSEABLE: "filesystem",
+src/aria/core/brain/state_sufficiency_profiles.py:35:    StateSufficiencyProfile.SPREADSHEET_SCHEMA_READY: "filesystem",
+src/aria/core/brain/state_sufficiency_profiles.py:36:    StateSufficiencyProfile.CLI_COMMAND_SETTLED: "tool",
+src/aria/core/brain/state_sufficiency_profiles.py:37:    StateSufficiencyProfile.IDE_TASK_COMPLETE: "tool",
+src/aria/core/brain/state_sufficiency_profiles.py:38:    StateSufficiencyProfile.ARTIFACT_AVAILABLE: "tool",
+src/aria/core/brain/state_sufficiency_profiles.py:39:    StateSufficiencyProfile.TOOL_RESPONSE_STABLE: "tool",
+src/aria/core/brain/state_sufficiency_profiles.py:40:    StateSufficiencyProfile.GENERIC_OBSERVATION_SUFFICIENT: "generic",
+src/aria/core/brain/state_sufficiency_profiles.py:44:def profile_environment_hint(profile: StateSufficiencyProfile | str) -> str:
+src/aria/core/brain/state_sufficiency_profiles.py:48:        prof = profile if isinstance(profile, StateSufficiencyProfile) else StateSufficiencyProfile(str(profile))
+src/aria/core/brain/state_sufficiency_profiles.py:54:def default_profile_thresholds(profile: StateSufficiencyProfile | str) -> dict[str, float]:
+src/aria/core/brain/state_sufficiency_profiles.py:58:        prof = profile if isinstance(profile, StateSufficiencyProfile) else StateSufficiencyProfile(str(profile))
+src/aria/core/brain/state_sufficiency_profiles.py:61:    if prof in {StateSufficiencyProfile.SEARCH_RESULTS_READY, StateSufficiencyProfile.LIST_EXTRACT_READY}:
+src/aria/core/brain/state_sufficiency_profiles.py:63:    if prof in {StateSufficiencyProfile.DETAIL_VIEW_READY, StateSufficiencyProfile.FORM_INTERACTION_READY, StateSufficiencyProfile.FORM_SUBMIT_READY}:
+src/aria/core/brain/state_sufficiency_profiles.py:65:    if prof in {StateSufficiencyProfile.FILE_WRITE_COMPLETE, StateSufficiencyProfile.FILE_READ_PARSEABLE, StateSufficiencyProfile.SPREADSHEET_SCHEMA_READY}:
+src/aria/core/brain/state_sufficiency_profiles.py:67:    if prof in {StateSufficiencyProfile.CLI_COMMAND_SETTLED, StateSufficiencyProfile.IDE_TASK_COMPLETE, StateSufficiencyProfile.TOOL_RESPONSE_STABLE}:
+src/aria/core/brain/state_sufficiency_profiles.py:69:    if prof == StateSufficiencyProfile.ARTIFACT_AVAILABLE:
+src/aria/core/brain/state_sufficiency_profiles.py:74:def default_profile_required_signals(profile: StateSufficiencyProfile | str) -> list[str]:
+src/aria/core/brain/state_sufficiency_profiles.py:78:        prof = profile if isinstance(profile, StateSufficiencyProfile) else StateSufficiencyProfile(str(profile))
+src/aria/core/brain/state_sufficiency_profiles.py:81:    if prof == StateSufficiencyProfile.SEARCH_RESULTS_READY:
+src/aria/core/brain/state_sufficiency_profiles.py:83:    if prof == StateSufficiencyProfile.LIST_EXTRACT_READY:
+src/aria/core/brain/state_sufficiency_profiles.py:85:    if prof in {StateSufficiencyProfile.DETAIL_VIEW_READY, StateSufficiencyProfile.FORM_INTERACTION_READY}:
+src/aria/core/brain/state_sufficiency_profiles.py:87:    if prof == StateSufficiencyProfile.FORM_SUBMIT_READY:
+src/aria/core/brain/state_sufficiency_profiles.py:89:    if prof == StateSufficiencyProfile.FILE_WRITE_COMPLETE:
+src/aria/core/brain/state_sufficiency_profiles.py:91:    if prof == StateSufficiencyProfile.FILE_READ_PARSEABLE:
+src/aria/core/brain/state_sufficiency_profiles.py:93:    if prof == StateSufficiencyProfile.SPREADSHEET_SCHEMA_READY:
+src/aria/core/brain/state_sufficiency_profiles.py:95:    if prof == StateSufficiencyProfile.CLI_COMMAND_SETTLED:
+src/aria/core/brain/state_sufficiency_profiles.py:97:    if prof in {StateSufficiencyProfile.IDE_TASK_COMPLETE, StateSufficiencyProfile.TOOL_RESPONSE_STABLE}:
+src/aria/core/brain/state_sufficiency_profiles.py:99:    if prof == StateSufficiencyProfile.ARTIFACT_AVAILABLE:
+src/aria/core/brain/state_sufficiency_profiles.py:104:def default_profile_weights(profile: StateSufficiencyProfile | str) -> dict[str, float]:
+src/aria/core/brain/state_sufficiency_profiles.py:108:        prof = profile if isinstance(profile, StateSufficiencyProfile) else StateSufficiencyProfile(str(profile))
+src/aria/core/brain/state_sufficiency_profiles.py:111:    if prof == StateSufficiencyProfile.SEARCH_RESULTS_READY:
+src/aria/core/brain/state_sufficiency_profiles.py:121:    if prof == StateSufficiencyProfile.LIST_EXTRACT_READY:
+src/aria/core/brain/state_sufficiency_profiles.py:130:    if prof in {StateSufficiencyProfile.FILE_WRITE_COMPLETE, StateSufficiencyProfile.FILE_READ_PARSEABLE, StateSufficiencyProfile.SPREADSHEET_SCHEMA_READY}:
+src/aria/core/brain/state_sufficiency_profiles.py:139:    if prof in {StateSufficiencyProfile.CLI_COMMAND_SETTLED, StateSufficiencyProfile.TOOL_RESPONSE_STABLE, StateSufficiencyProfile.IDE_TASK_COMPLETE}:
+src/aria/core/brain/state_sufficiency_profiles.py:154:def infer_profile_from_capability(capability: str, parameters: dict[str, Any] | None = None) -> StateSufficiencyProfile:
+src/aria/core/brain/state_sufficiency_profiles.py:161:            return StateSufficiencyProfile.LIST_EXTRACT_READY
+src/aria/core/brain/state_sufficiency_profiles.py:163:            return StateSufficiencyProfile.FORM_INTERACTION_READY
+src/aria/core/brain/state_sufficiency_profiles.py:165:            return StateSufficiencyProfile.DETAIL_VIEW_READY
+src/aria/core/brain/state_sufficiency_profiles.py:166:        return StateSufficiencyProfile.GENERIC_OBSERVATION_SUFFICIENT
+src/aria/core/brain/state_sufficiency_profiles.py:168:        return StateSufficiencyProfile.SPREADSHEET_SCHEMA_READY
+src/aria/core/brain/state_sufficiency_profiles.py:170:        return StateSufficiencyProfile.FILE_READ_PARSEABLE
+src/aria/core/brain/state_sufficiency_profiles.py:172:        return StateSufficiencyProfile.CLI_COMMAND_SETTLED
+src/aria/core/brain/state_sufficiency_profiles.py:174:        return StateSufficiencyProfile.ARTIFACT_AVAILABLE
+src/aria/core/brain/state_sufficiency_profiles.py:175:    return StateSufficiencyProfile.GENERIC_OBSERVATION_SUFFICIENT
+tests/unit/core/brain/test_executor_state_sufficiency_phase54.py:23:    state['user_preferences']['state_sufficiency_phase54'] = {
+tests/unit/core/brain/test_executor_state_sufficiency_phase54.py:67:    assert isinstance(last.get('state_sufficiency_summary'), dict)
+tests/unit/core/brain/test_executor_state_sufficiency_phase54.py:68:    assert (last.get('state_sufficiency_summary') or {}).get('profile') in {'LIST_EXTRACT_READY', 'SEARCH_RESULTS_READY', 'GENERIC_OBSERVATION_SUFFICIENT'}
+tests/unit/core/brain/test_executor_state_sufficiency_phase54.py:69:    runtime = ((state.get('memory_context') or {}).get('state_sufficiency_phase54_runtime')) or {}
+tests/unit/core/brain/test_executor_state_sufficiency_phase54.py:75:    result.state_sufficiency_summary = {
+tests/unit/core/brain/test_executor_state_sufficiency_phase54.py:76:        'summary_schema_version': 'phase54.state_sufficiency.summary.v1',
+tests/unit/core/brain/test_executor_state_sufficiency_phase54.py:82:    assert merged['state_sufficiency_summary']['assessment']['verdict'] == 'INSUFFICIENT'
+tests/unit/core/brain/test_executor_state_sufficiency_phase54.py:98:    assert hasattr(rec, 'state_sufficiency_summary')
+src/aria/core/brain/nodes/executor.py:28:from aria.core.brain.state_sufficiency_config import load_state_sufficiency_config
+src/aria/core/brain/nodes/executor.py:29:from aria.core.brain.state_sufficiency_engine import StateSufficiencyEngine
+src/aria/core/brain/nodes/executor.py:974:            execution_result = self._annotate_execution_result_state_sufficiency_phase54(
+src/aria/core/brain/nodes/executor.py:1525:            semantic_result = self._annotate_execution_result_state_sufficiency_phase54(
+src/aria/core/brain/nodes/executor.py:1647:            failed_brain_result = self._annotate_execution_result_state_sufficiency_phase54(
+src/aria/core/brain/nodes/executor.py:2995:        return StateSufficiencyEngine.sanitize_summary(value)
+src/aria/core/brain/nodes/executor.py:3002:        state_sufficiency_summary: dict[str, Any] | None = None,
+src/aria/core/brain/nodes/executor.py:3006:        if isinstance(state_sufficiency_summary, dict):
+src/aria/core/brain/nodes/executor.py:3007:            execution_result.state_sufficiency_summary = copy.deepcopy(state_sufficiency_summary)
+src/aria/core/brain/nodes/executor.py:3008:            if execution_record is not None and hasattr(execution_record, "state_sufficiency_summary"):
+src/aria/core/brain/nodes/executor.py:3009:                execution_record.state_sufficiency_summary = copy.deepcopy(state_sufficiency_summary)
+src/aria/core/brain/nodes/executor.py:3013:    def _annotate_execution_result_state_sufficiency_phase54(
+src/aria/core/brain/nodes/executor.py:3025:            cfg = load_state_sufficiency_config(state)
+src/aria/core/brain/nodes/executor.py:3026:            engine = StateSufficiencyEngine(cfg)
+src/aria/core/brain/nodes/executor.py:3038:            if isinstance(phase54.get("state_sufficiency_summary_verbose"), dict):
+src/aria/core/brain/nodes/executor.py:3039:                memory_context["state_sufficiency_phase54"] = phase54.get("state_sufficiency_summary_verbose")
+src/aria/core/brain/nodes/executor.py:3040:            if isinstance(phase54.get("state_sufficiency_summary_compact"), dict):
+src/aria/core/brain/nodes/executor.py:3041:                memory_context["state_sufficiency_phase54_compact"] = phase54.get("state_sufficiency_summary_compact")
+src/aria/core/brain/nodes/executor.py:3042:            if isinstance(phase54.get("state_sufficiency_runtime"), dict):
+src/aria/core/brain/nodes/executor.py:3043:                memory_context["state_sufficiency_phase54_runtime"] = phase54.get("state_sufficiency_runtime")
+src/aria/core/brain/nodes/executor.py:3047:                state_sufficiency_summary=cls._sanitize_phase54_summary(phase54.get("state_sufficiency_summary_compact")),
+src/aria/core/brain/nodes/executor.py:4114:        state_sufficiency_summary = payload.get("state_sufficiency_summary")
+src/aria/core/brain/nodes/executor.py:4115:        sanitized_state_sufficiency = ExecutorNode._sanitize_phase54_summary(state_sufficiency_summary)
+src/aria/core/brain/nodes/executor.py:4116:        if isinstance(sanitized_state_sufficiency, dict):
+src/aria/core/brain/nodes/executor.py:4117:            synthetic.state_sufficiency_summary = sanitized_state_sufficiency
+src/aria/core/brain/nodes/executor.py:4277:        data["state_sufficiency_summary"] = ExecutorNode._sanitize_phase54_summary(
+src/aria/core/brain/nodes/executor.py:4278:            getattr(execution_result, "state_sufficiency_summary", None),
+src/aria/core/brain/nodes/executor.py:4446:                    "phase54_sufficiency_profile": ((result_payload or {}).get("state_sufficiency_summary") or {}).get("profile"),
+src/aria/core/brain/nodes/executor.py:4447:                    "phase54_sufficiency_verdict": ((((result_payload or {}).get("state_sufficiency_summary") or {}).get("assessment") or {}).get("verdict")),
+src/aria/core/brain/nodes/executor.py:4448:                    "phase54_sufficiency_score": ((((result_payload or {}).get("state_sufficiency_summary") or {}).get("assessment") or {}).get("sufficiency_score")),
+src/aria/core/brain/nodes/executor.py:4449:                    "phase54_sufficiency_blockers": ((((result_payload or {}).get("state_sufficiency_summary") or {}).get("assessment") or {}).get("blocking_reasons")),
+src/aria/core/brain/nodes/executor.py:4450:                    "phase54_guard_action": ((((result_payload or {}).get("state_sufficiency_summary") or {}).get("decision") or {}).get("selected_action")),

@@ -1,0 +1,56 @@
+{
+  "policy_fingerprint": null,
+  "policy_state_guardrails": {
+    "cumulative_abs_delta": 0.0,
+    "cumulative_delta_budget_triggered": false,
+    "divergence_risk": 0.2,
+    "freeze_reason": "strict_mode_signal_integrity_guard",
+    "freeze_update": true,
+    "guardrail_decision": "freeze",
+    "high_confidence_conflict": true,
+    "max_cumulative_delta_budget_per_cycle": 0.9,
+    "max_weight_delta_per_update": 0.25,
+    "safe_bias_active": false,
+    "signal_conflict_detected": true,
+    "strict_mode": true
+  },
+  "td_diag": {
+    "alpha_effective": 0.1125,
+    "cumulative_abs_delta": 0.0,
+    "cumulative_delta_budget_triggered": false,
+    "divergence_risk": 0.2,
+    "feedback_confidence": 0.75,
+    "freeze_reason": "strict_mode_signal_integrity_guard",
+    "future_estimate": 0.35,
+    "guardrail_decision": "freeze",
+    "high_confidence_conflict": true,
+    "max_cumulative_delta_budget_per_cycle": 0.9,
+    "max_weight_delta_per_update": 0.25,
+    "predicted_value": 0.5,
+    "raw_weight_deltas": {
+      "memory_similarity": 0.0,
+      "observable_effect_confidence": 0.0,
+      "observable_state_diff_significance": 0.0,
+      "predicted_effect_value": 0.0,
+      "semantic_success": 0.0,
+      "structural_drift_stability": 0.0,
+      "unified_failure_risk": 0.0
+    },
+    "reward_score": 0.35,
+    "safe_bias_active": false,
+    "signal_conflict_detected": true,
+    "strict_mode": true,
+    "td_error": 0.165,
+    "update_applied": false,
+    "update_stage": "preplan",
+    "weight_deltas": {
+      "memory_similarity": 0.0,
+      "observable_effect_confidence": 0.0,
+      "observable_state_diff_significance": 0.0,
+      "predicted_effect_value": 0.0,
+      "semantic_success": 0.0,
+      "structural_drift_stability": 0.0,
+      "unified_failure_risk": 0.0
+    }
+  }
+}

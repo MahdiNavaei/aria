@@ -1,0 +1,294 @@
+{
+  "generated_at": "2026-02-21T01:32:18+00:00",
+  "tools": [
+    {
+      "callsites": [],
+      "path": "vendor/agentql",
+      "reachable_from": {
+        "brain": false,
+        "eye": false,
+        "hand": false
+      },
+      "risk_notes": "External dependency path: verify trust boundary and sandboxing.",
+      "tool": "agentql"
+    },
+    {
+      "callsites": [
+        "config/vendor.yaml",
+        "scripts/vendor-clone.sh",
+        "scripts/windows/vendor-clone.ps1",
+        "src/aria/ARIA_CODEBASE_SCHEMATIC_REPORT.md",
+        "src/aria/config/settings.py",
+        "src/aria/config/vendor.py",
+        "src/aria/plugins/job_apply/service.py",
+        "tests/integration/test_vendor_integrations.py"
+      ],
+      "path": "vendor/aihawk",
+      "reachable_from": {
+        "brain": false,
+        "eye": false,
+        "hand": false
+      },
+      "risk_notes": "External dependency path: verify trust boundary and sandboxing.",
+      "tool": "aihawk"
+    },
+    {
+      "callsites": [
+        "scripts/vendor-clone.sh",
+        "scripts/windows/vendor-clone.ps1",
+        "src/aria/adapters/browser/adapter.py",
+        "src/aria/config/vendor.py",
+        "tests/integration/test_vendor_integrations.py"
+      ],
+      "path": "vendor/browser-use",
+      "reachable_from": {
+        "brain": false,
+        "eye": false,
+        "hand": false
+      },
+      "risk_notes": "External dependency path: verify trust boundary and sandboxing.",
+      "tool": "browser-use"
+    },
+    {
+      "callsites": [],
+      "path": "vendor/browser-use-web-ui",
+      "reachable_from": {
+        "brain": false,
+        "eye": false,
+        "hand": false
+      },
+      "risk_notes": "External dependency path: verify trust boundary and sandboxing.",
+      "tool": "browser-use-web-ui"
+    },
+    {
+      "callsites": [
+        "src/aria/ARIA_CODEBASE_SCHEMATIC_REPORT.md",
+        "src/aria/plugins/job_apply/extractor.py",
+        "tests/unit/plugins/job_apply/test_extractor.py"
+      ],
+      "path": "vendor/crawl4ai",
+      "reachable_from": {
+        "brain": false,
+        "eye": false,
+        "hand": false
+      },
+      "risk_notes": "External dependency path: verify trust boundary and sandboxing.",
+      "tool": "crawl4ai"
+    },
+    {
+      "callsites": [
+        "src/aria/core/mcp/endpoint.py",
+        "tests/integration/test_mcp_wrapper_probe.py",
+        "tests/unit/mcp/test_endpoint_resolution.py"
+      ],
+      "path": "vendor/mcp-playwright",
+      "reachable_from": {
+        "brain": false,
+        "eye": false,
+        "hand": false
+      },
+      "risk_notes": "External dependency path: verify trust boundary and sandboxing.",
+      "tool": "mcp-playwright"
+    },
+    {
+      "callsites": [],
+      "path": "vendor/notte",
+      "reachable_from": {
+        "brain": false,
+        "eye": false,
+        "hand": false
+      },
+      "risk_notes": "External dependency path: verify trust boundary and sandboxing.",
+      "tool": "notte"
+    },
+    {
+      "callsites": [],
+      "path": "vendor/open-operator-evals",
+      "reachable_from": {
+        "brain": false,
+        "eye": false,
+        "hand": false
+      },
+      "risk_notes": "External dependency path: verify trust boundary and sandboxing.",
+      "tool": "open-operator-evals"
+    },
+    {
+      "callsites": [
+        "config/vendor.yaml",
+        "scripts/vendor-clone.sh",
+        "scripts/windows/vendor-clone.ps1",
+        "src/aria/config/settings.py",
+        "src/aria/config/vendor.py",
+        "src/aria/core/learning/skill_extractor.py",
+        "tests/integration/test_vendor_integrations.py"
+      ],
+      "path": "vendor/openadapt",
+      "reachable_from": {
+        "brain": false,
+        "eye": false,
+        "hand": false
+      },
+      "risk_notes": "External dependency path: verify trust boundary and sandboxing.",
+      "tool": "openadapt"
+    },
+    {
+      "callsites": [
+        "tests/integration/test_mcp_wrapper_probe.py"
+      ],
+      "path": "vendor/playwright-mcp",
+      "reachable_from": {
+        "brain": false,
+        "eye": false,
+        "hand": false
+      },
+      "risk_notes": "External dependency path: verify trust boundary and sandboxing.",
+      "tool": "playwright-mcp"
+    },
+    {
+      "callsites": [],
+      "path": "vendor/promptfoo",
+      "reachable_from": {
+        "brain": false,
+        "eye": false,
+        "hand": false
+      },
+      "risk_notes": "External dependency path: verify trust boundary and sandboxing.",
+      "tool": "promptfoo"
+    },
+    {
+      "callsites": [],
+      "path": "vendor/python-sdk",
+      "reachable_from": {
+        "brain": false,
+        "eye": false,
+        "hand": false
+      },
+      "risk_notes": "External dependency path: verify trust boundary and sandboxing.",
+      "tool": "python-sdk"
+    },
+    {
+      "callsites": [
+        "src/aria/ARIA_CODEBASE_SCHEMATIC_REPORT.md",
+        "src/aria/adapters/desktop/adapter.py",
+        "src/aria/core/hand/windows/uiref_resolver.py",
+        "src/aria/plugins/desktop/plugin.py",
+        "tests/unit/plugins/test_desktop.py"
+      ],
+      "path": "vendor/pywinauto",
+      "reachable_from": {
+        "brain": false,
+        "eye": false,
+        "hand": true
+      },
+      "risk_notes": "External dependency path: verify trust boundary and sandboxing.",
+      "tool": "pywinauto"
+    },
+    {
+      "callsites": [],
+      "path": "vendor/rpaframework",
+      "reachable_from": {
+        "brain": false,
+        "eye": false,
+        "hand": false
+      },
+      "risk_notes": "External dependency path: verify trust boundary and sandboxing.",
+      "tool": "rpaframework"
+    },
+    {
+      "callsites": [
+        "config/default.yaml",
+        "src/aria/ARIA_CODEBASE_SCHEMATIC_REPORT.md",
+        "src/aria/adapters/kafka/consumer.py",
+        "src/aria/adapters/kafka/event_bus.py",
+        "src/aria/adapters/kafka/init_topics.py",
+        "src/aria/adapters/kafka/topics.py",
+        "src/aria/api/routes/mcp.py",
+        "src/aria/config/kafka.py",
+        "src/aria/config/settings.py",
+        "src/aria/core/learning/lessons.py",
+        "src/aria/core/mcp/client.py",
+        "src/aria/core/memory/semantic.py",
+        "src/aria/core/resilience/checks.py",
+        "tests/integration/conftest.py",
+        "tests/integration/test_api.py",
+        "tests/integration/test_event_emitter.py",
+        "tests/unit/core/test_health_checks.py"
+      ],
+      "path": "vendor/servers",
+      "reachable_from": {
+        "brain": false,
+        "eye": false,
+        "hand": false
+      },
+      "risk_notes": "External dependency path: verify trust boundary and sandboxing.",
+      "tool": "servers"
+    },
+    {
+      "callsites": [
+        "config/job_apply.yaml",
+        "config/vendor.yaml",
+        "scripts/vendor-clone.sh",
+        "scripts/windows/vendor-clone.ps1",
+        "src/aria/ARIA_CODEBASE_SCHEMATIC_REPORT.md",
+        "src/aria/adapters/browser/form_filler.py",
+        "src/aria/config/job_apply.py",
+        "src/aria/config/settings.py",
+        "src/aria/config/vendor.py",
+        "tests/integration/test_vendor_integrations.py"
+      ],
+      "path": "vendor/skyvern",
+      "reachable_from": {
+        "brain": false,
+        "eye": false,
+        "hand": false
+      },
+      "risk_notes": "External dependency path: verify trust boundary and sandboxing.",
+      "tool": "skyvern"
+    },
+    {
+      "callsites": [],
+      "path": "vendor/UI-TARS",
+      "reachable_from": {
+        "brain": false,
+        "eye": false,
+        "hand": false
+      },
+      "risk_notes": "External dependency path: verify trust boundary and sandboxing.",
+      "tool": "UI-TARS"
+    },
+    {
+      "callsites": [],
+      "path": "vendor/UI-TARS-desktop",
+      "reachable_from": {
+        "brain": false,
+        "eye": false,
+        "hand": false
+      },
+      "risk_notes": "External dependency path: verify trust boundary and sandboxing.",
+      "tool": "UI-TARS-desktop"
+    },
+    {
+      "callsites": [],
+      "path": "vendor/WinAppDriver",
+      "reachable_from": {
+        "brain": false,
+        "eye": false,
+        "hand": false
+      },
+      "risk_notes": "External dependency path: verify trust boundary and sandboxing.",
+      "tool": "WinAppDriver"
+    },
+    {
+      "callsites": [],
+      "path": "vendor/Windows-MCP",
+      "reachable_from": {
+        "brain": false,
+        "eye": false,
+        "hand": false
+      },
+      "risk_notes": "External dependency path: verify trust boundary and sandboxing.",
+      "tool": "Windows-MCP"
+    }
+  ],
+  "vendor_root": "vendor"
+}

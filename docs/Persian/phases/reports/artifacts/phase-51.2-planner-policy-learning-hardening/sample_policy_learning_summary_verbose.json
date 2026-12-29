@@ -1,0 +1,88 @@
+{
+  "adaptive_weight_overrides": {
+    "memory_similarity": 0.3,
+    "observable_effect_confidence": 0.3,
+    "observable_state_diff_significance": 0.2,
+    "predicted_effect_value": 0.4,
+    "semantic_success": 1.0,
+    "structural_drift_stability": 0.4,
+    "unified_failure_risk": 1.0
+  },
+  "confidence_propagation": null,
+  "config_fingerprint": "33206deb94d9487ece562f70",
+  "diagnostics_mode": "verbose",
+  "enabled": true,
+  "engine_version": "phase51.policy_learning_engine.v1",
+  "executor_td_update": null,
+  "mode": "active",
+  "policy_fingerprint": "sample-policy-fp",
+  "policy_recommendation": null,
+  "policy_state": {
+    "adaptive_weight_overrides": {
+      "memory_similarity": 0.3,
+      "observable_effect_confidence": 0.3,
+      "observable_state_diff_significance": 0.2,
+      "predicted_effect_value": 0.4,
+      "semantic_success": 1.0,
+      "structural_drift_stability": 0.4,
+      "unified_failure_risk": 1.0
+    },
+    "guardrails": {
+      "divergence_risk": 0.0,
+      "freeze_reason": null,
+      "freeze_update": false,
+      "safe_bias_active": false
+    },
+    "update_count": 0,
+    "version": "phase51.policy_learning_engine.v1"
+  },
+  "qlora_feedback_summary": null,
+  "reward_signal": null,
+  "rollout_mode": "planner_and_executor_feedback_loop",
+  "runtime_feedback_summary": null,
+  "signal_conflict_diagnostics": null,
+  "signal_quality_summary": {
+    "teacher_feedback": {
+      "records_rejected": 8,
+      "records_seen": 20,
+      "rejection_reasons": [
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a"
+      ]
+    }
+  },
+  "simulation_feedback_summary": null,
+  "strict_mode": false,
+  "summary_compaction": {
+    "fingerprint": "4b38f47cb86074437b36ae8b",
+    "max_bytes": 4800,
+    "max_list_items": 12,
+    "max_str_chars": 320,
+    "mode": "verbose",
+    "serialized_bytes": 1899,
+    "truncated": true,
+    "truncated_fields": [
+      "root.policy_ranked_paths",
+      "root.policy_score_logs",
+      "root.policy_score_logs[].blob",
+      "root.signal_quality_summary.teacher_feedback.rejection_reasons",
+      "root.teacher_feedback_summary.items",
+      "root.teacher_feedback_summary.items[]",
+      "size_budget"
+    ]
+  },
+  "summary_schema_version": "phase51.2.summary.v1",
+  "td_update": null,
+  "update_applied": null,
+  "world_model_feedback_loop": null
+}

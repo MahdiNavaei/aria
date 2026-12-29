@@ -1,0 +1,290 @@
+[
+  {
+    "emit_ns": 602921483830000,
+    "event_type": "session.started",
+    "latency_ms": 145.6427,
+    "recv_ns": 602921629472700,
+    "run_id": "smoke-after-fix-warmup-000",
+    "ts": "2026-02-23T06:56:30.612672+00:00"
+  },
+  {
+    "emit_ns": 602921674960500,
+    "event_type": "assistant.message",
+    "latency_ms": 0.2977,
+    "recv_ns": 602921675258200,
+    "run_id": "smoke-after-fix-warmup-000",
+    "ts": "2026-02-23T06:56:30.658455+00:00"
+  },
+  {
+    "emit_ns": 602921675032500,
+    "event_type": "session.ended",
+    "latency_ms": 0.25,
+    "recv_ns": 602921675282500,
+    "run_id": "smoke-after-fix-warmup-000",
+    "ts": "2026-02-23T06:56:30.658477+00:00"
+  },
+  {
+    "emit_ns": 602922058440800,
+    "event_type": "session.started",
+    "latency_ms": 364.6004,
+    "recv_ns": 602922423041200,
+    "run_id": "smoke-after-fix-respond_only-00001",
+    "ts": "2026-02-23T06:56:31.406239+00:00"
+  },
+  {
+    "emit_ns": 602922422523500,
+    "event_type": "session.started",
+    "latency_ms": 0.5827,
+    "recv_ns": 602922423106200,
+    "run_id": "smoke-after-fix-respond_only-00002",
+    "ts": "2026-02-23T06:56:31.406301+00:00"
+  },
+  {
+    "emit_ns": 602922553100200,
+    "event_type": "assistant.message",
+    "latency_ms": 0.1636,
+    "recv_ns": 602922553263800,
+    "run_id": "smoke-after-fix-respond_only-00001",
+    "ts": "2026-02-23T06:56:31.536459+00:00"
+  },
+  {
+    "emit_ns": 602922553137000,
+    "event_type": "session.ended",
+    "latency_ms": 0.1463,
+    "recv_ns": 602922553283300,
+    "run_id": "smoke-after-fix-respond_only-00001",
+    "ts": "2026-02-23T06:56:31.536477+00:00"
+  },
+  {
+    "emit_ns": 602922553719900,
+    "event_type": "human.action.received",
+    "latency_ms": 0.4546,
+    "recv_ns": 602922554174500,
+    "run_id": "",
+    "ts": "2026-02-23T06:56:31.537370+00:00"
+  },
+  {
+    "emit_ns": 602922593420700,
+    "event_type": "human.feedback.received",
+    "latency_ms": 0.0822,
+    "recv_ns": 602922593502900,
+    "run_id": "",
+    "ts": "2026-02-23T06:56:31.576699+00:00"
+  },
+  {
+    "emit_ns": 602923023707800,
+    "event_type": "session.started",
+    "latency_ms": 0.1707,
+    "recv_ns": 602923023878500,
+    "run_id": "smoke-after-fix-respond_only-00004",
+    "ts": "2026-02-23T06:56:32.007074+00:00"
+  },
+  {
+    "emit_ns": 602923024136100,
+    "event_type": "assistant.message",
+    "latency_ms": 284.7398,
+    "recv_ns": 602923308875900,
+    "run_id": "smoke-after-fix-respond_only-00002",
+    "ts": "2026-02-23T06:56:32.292075+00:00"
+  },
+  {
+    "emit_ns": 602923024168200,
+    "event_type": "session.ended",
+    "latency_ms": 284.7434,
+    "recv_ns": 602923308911600,
+    "run_id": "smoke-after-fix-respond_only-00002",
+    "ts": "2026-02-23T06:56:32.292106+00:00"
+  },
+  {
+    "emit_ns": 602923767121300,
+    "event_type": "session.started",
+    "latency_ms": 0.1328,
+    "recv_ns": 602923767254100,
+    "run_id": "smoke-after-fix-respond_only-00005",
+    "ts": "2026-02-23T06:56:32.750449+00:00"
+  },
+  {
+    "emit_ns": 602923767462200,
+    "event_type": "assistant.message",
+    "latency_ms": 0.2813,
+    "recv_ns": 602923767743500,
+    "run_id": "smoke-after-fix-respond_only-00004",
+    "ts": "2026-02-23T06:56:32.750939+00:00"
+  },
+  {
+    "emit_ns": 602923767521800,
+    "event_type": "session.ended",
+    "latency_ms": 0.3077,
+    "recv_ns": 602923767829500,
+    "run_id": "smoke-after-fix-respond_only-00004",
+    "ts": "2026-02-23T06:56:32.751025+00:00"
+  },
+  {
+    "emit_ns": 602924175172100,
+    "event_type": "session.started",
+    "latency_ms": 192.5157,
+    "recv_ns": 602924367687800,
+    "run_id": "smoke-after-fix-respond_only-00006",
+    "ts": "2026-02-23T06:56:33.350886+00:00"
+  },
+  {
+    "emit_ns": 602924367963000,
+    "event_type": "assistant.message",
+    "latency_ms": 0.376,
+    "recv_ns": 602924368339000,
+    "run_id": "smoke-after-fix-respond_only-00005",
+    "ts": "2026-02-23T06:56:33.351535+00:00"
+  },
+  {
+    "emit_ns": 602924367999800,
+    "event_type": "session.ended",
+    "latency_ms": 0.3596,
+    "recv_ns": 602924368359400,
+    "run_id": "smoke-after-fix-respond_only-00005",
+    "ts": "2026-02-23T06:56:33.351554+00:00"
+  },
+  {
+    "emit_ns": 602924368226300,
+    "event_type": "assistant.message",
+    "latency_ms": 0.1428,
+    "recv_ns": 602924368369100,
+    "run_id": "smoke-after-fix-respond_only-00006",
+    "ts": "2026-02-23T06:56:33.351563+00:00"
+  },
+  {
+    "emit_ns": 602924368247100,
+    "event_type": "session.ended",
+    "latency_ms": 0.1297,
+    "recv_ns": 602924368376800,
+    "run_id": "smoke-after-fix-respond_only-00006",
+    "ts": "2026-02-23T06:56:33.351571+00:00"
+  },
+  {
+    "emit_ns": 602924758805300,
+    "event_type": "session.started",
+    "latency_ms": 417.5785,
+    "recv_ns": 602925176383800,
+    "run_id": "smoke-after-fix-respond_only-00007",
+    "ts": "2026-02-23T06:56:34.159580+00:00"
+  },
+  {
+    "emit_ns": 602925176245900,
+    "event_type": "session.started",
+    "latency_ms": 0.1609,
+    "recv_ns": 602925176406800,
+    "run_id": "smoke-after-fix-respond_only-00008",
+    "ts": "2026-02-23T06:56:34.159601+00:00"
+  },
+  {
+    "emit_ns": 602925314268900,
+    "event_type": "assistant.message",
+    "latency_ms": 0.152,
+    "recv_ns": 602925314420900,
+    "run_id": "smoke-after-fix-respond_only-00007",
+    "ts": "2026-02-23T06:56:34.297617+00:00"
+  },
+  {
+    "emit_ns": 602925314305900,
+    "event_type": "session.ended",
+    "latency_ms": 0.1363,
+    "recv_ns": 602925314442200,
+    "run_id": "smoke-after-fix-respond_only-00007",
+    "ts": "2026-02-23T06:56:34.297636+00:00"
+  },
+  {
+    "emit_ns": 602925314695000,
+    "event_type": "human.action.received",
+    "latency_ms": 0.3826,
+    "recv_ns": 602925315077600,
+    "run_id": "",
+    "ts": "2026-02-23T06:56:34.298274+00:00"
+  },
+  {
+    "emit_ns": 602925315319800,
+    "event_type": "assistant.message",
+    "latency_ms": 0.1991,
+    "recv_ns": 602925315518900,
+    "run_id": "smoke-after-fix-respond_only-00008",
+    "ts": "2026-02-23T06:56:34.298714+00:00"
+  },
+  {
+    "emit_ns": 602925315349300,
+    "event_type": "session.ended",
+    "latency_ms": 0.188,
+    "recv_ns": 602925315537300,
+    "run_id": "smoke-after-fix-respond_only-00008",
+    "ts": "2026-02-23T06:56:34.298732+00:00"
+  },
+  {
+    "emit_ns": 602925315847200,
+    "event_type": "human.action.received",
+    "latency_ms": 0.1752,
+    "recv_ns": 602925316022400,
+    "run_id": "",
+    "ts": "2026-02-23T06:56:34.299218+00:00"
+  },
+  {
+    "emit_ns": 602925355411000,
+    "event_type": "human.feedback.received",
+    "latency_ms": 0.4176,
+    "recv_ns": 602925355828600,
+    "run_id": "",
+    "ts": "2026-02-23T06:56:34.339025+00:00"
+  },
+  {
+    "emit_ns": 602925355695200,
+    "event_type": "human.feedback.received",
+    "latency_ms": 0.1602,
+    "recv_ns": 602925355855400,
+    "run_id": "",
+    "ts": "2026-02-23T06:56:34.339050+00:00"
+  },
+  {
+    "emit_ns": 602925759608500,
+    "event_type": "session.started",
+    "latency_ms": 397.2479,
+    "recv_ns": 602926156856400,
+    "run_id": "smoke-after-fix-respond_only-00011",
+    "ts": "2026-02-23T06:56:35.140052+00:00"
+  },
+  {
+    "emit_ns": 602926156731900,
+    "event_type": "session.started",
+    "latency_ms": 0.1711,
+    "recv_ns": 602926156903000,
+    "run_id": "smoke-after-fix-respond_only-00012",
+    "ts": "2026-02-23T06:56:35.140099+00:00"
+  },
+  {
+    "emit_ns": 602926339150600,
+    "event_type": "assistant.message",
+    "latency_ms": 0.2365,
+    "recv_ns": 602926339387100,
+    "run_id": "smoke-after-fix-respond_only-00011",
+    "ts": "2026-02-23T06:56:35.322582+00:00"
+  },
+  {
+    "emit_ns": 602926339220100,
+    "event_type": "session.ended",
+    "latency_ms": 0.1898,
+    "recv_ns": 602926339409900,
+    "run_id": "smoke-after-fix-respond_only-00011",
+    "ts": "2026-02-23T06:56:35.322604+00:00"
+  },
+  {
+    "emit_ns": 602926341978600,
+    "event_type": "assistant.message",
+    "latency_ms": 0.2419,
+    "recv_ns": 602926342220500,
+    "run_id": "smoke-after-fix-respond_only-00012",
+    "ts": "2026-02-23T06:56:35.325417+00:00"
+  },
+  {
+    "emit_ns": 602926342019300,
+    "event_type": "session.ended",
+    "latency_ms": 0.2543,
+    "recv_ns": 602926342273600,
+    "run_id": "smoke-after-fix-respond_only-00012",
+    "ts": "2026-02-23T06:56:35.325468+00:00"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "runs": [
+    {
+      "run_id": "r1",
+      "status": "completed",
+      "metrics": {
+        "eval_score": 0.78,
+        "success_rate": 0.7
+      }
+    },
+    {
+      "run_id": "r2",
+      "status": "failed",
+      "metrics": {
+        "eval_score": 0.2
+      }
+    }
+  ]
+}

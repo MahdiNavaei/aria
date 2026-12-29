@@ -1,0 +1,148 @@
+{
+  "web_empty_offers": {
+    "execution_id": "exec_7a2f2b86159e",
+    "call_id": "call43",
+    "success": true,
+    "status": "completed",
+    "result": {
+      "offers": [],
+      "jsonl_path": "tmp/offers.jsonl"
+    },
+    "error": null,
+    "observation": null,
+    "started_at": "2026-02-24T16:08:37.596709Z",
+    "completed_at": "2026-02-24T16:08:37.596737Z",
+    "duration_ms": 0,
+    "learning_eligible": true,
+    "semantic_success": false,
+    "semantic_score": 0.0,
+    "semantic_reason": "structured_output_empty",
+    "structured_outcome_summary": {
+      "capability": "brain.extract_and_persist_offers",
+      "execution_success": true,
+      "payload_type": "dict",
+      "payload_keys": [
+        "jsonl_path",
+        "offers"
+      ],
+      "collection_lengths": {
+        "offers": 0
+      },
+      "text_lengths": {},
+      "stdout_length": null,
+      "expected_output_keys": [],
+      "file_size_before": null,
+      "file_size_after": null
+    }
+  },
+  "web_nonempty_offers": {
+    "execution_id": "exec_05385394b7e3",
+    "call_id": "call43",
+    "success": true,
+    "status": "completed",
+    "result": {
+      "offers": [
+        {
+          "seller_name": "x"
+        }
+      ]
+    },
+    "error": null,
+    "observation": null,
+    "started_at": "2026-02-24T16:08:37.596922Z",
+    "completed_at": "2026-02-24T16:08:37.596928Z",
+    "duration_ms": 0,
+    "learning_eligible": true,
+    "semantic_success": true,
+    "semantic_score": 1.0,
+    "semantic_reason": null,
+    "structured_outcome_summary": {
+      "capability": "web.extract",
+      "execution_success": true,
+      "payload_type": "dict",
+      "payload_keys": [
+        "offers"
+      ],
+      "collection_lengths": {
+        "offers": 1
+      },
+      "text_lengths": {},
+      "stdout_length": null,
+      "expected_output_keys": [],
+      "file_size_before": null,
+      "file_size_after": null
+    }
+  },
+  "document_empty_content": {
+    "execution_id": "exec_3d25e2524dda",
+    "call_id": "call43",
+    "success": true,
+    "status": "completed",
+    "result": {
+      "content": "   ",
+      "output_path": "C:/tmp/x.docx"
+    },
+    "error": null,
+    "observation": null,
+    "started_at": "2026-02-24T16:08:37.596990Z",
+    "completed_at": "2026-02-24T16:08:37.596994Z",
+    "duration_ms": 0,
+    "learning_eligible": true,
+    "semantic_success": false,
+    "semantic_score": 0.0,
+    "semantic_reason": "generated_content_empty",
+    "structured_outcome_summary": {
+      "capability": "document.word.generate",
+      "execution_success": true,
+      "payload_type": "dict",
+      "payload_keys": [
+        "content",
+        "output_path"
+      ],
+      "collection_lengths": {},
+      "text_lengths": {
+        "content": 0
+      },
+      "stdout_length": null,
+      "expected_output_keys": [],
+      "file_size_before": null,
+      "file_size_after": null
+    }
+  },
+  "cli_empty_structured_expected": {
+    "execution_id": "exec_a73c1c9ea68e",
+    "call_id": "call43",
+    "success": true,
+    "status": "completed",
+    "result": {
+      "stdout": "",
+      "structured": {}
+    },
+    "error": null,
+    "observation": null,
+    "started_at": "2026-02-24T16:08:37.597047Z",
+    "completed_at": "2026-02-24T16:08:37.597051Z",
+    "duration_ms": 0,
+    "learning_eligible": true,
+    "semantic_success": false,
+    "semantic_score": 0.0,
+    "semantic_reason": "cli_empty_output_with_structured_expectation",
+    "structured_outcome_summary": {
+      "capability": "cli.run",
+      "execution_success": true,
+      "payload_type": "dict",
+      "payload_keys": [
+        "stdout",
+        "structured"
+      ],
+      "collection_lengths": {},
+      "text_lengths": {},
+      "stdout_length": 0,
+      "expected_output_keys": [
+        "records"
+      ],
+      "file_size_before": null,
+      "file_size_after": null
+    }
+  }
+}

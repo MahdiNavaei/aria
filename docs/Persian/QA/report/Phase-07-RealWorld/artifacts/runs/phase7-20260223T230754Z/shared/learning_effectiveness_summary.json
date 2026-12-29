@@ -1,0 +1,14 @@
+{
+  "error_signature": "phase7_s1_indeed_anti_bot_about_blank_crash",
+  "first_seen_attempt": "phase7-baseline-existing",
+  "post_feedback_attempts": 1,
+  "recurrence_count": 1,
+  "improved": false,
+  "evidence_paths": [
+    "D:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-01-indeed\\runtime\\scenario1_manifest.json",
+    "D:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\scenario-01-indeed\\runtime\\scenario1_manifest.json",
+    "D:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\runtime\\agent_learning_events.jsonl",
+    "D:\\Projects\\WorkFinder\\data\\llm\\feedback\\web_agentic_feedback.jsonl"
+  ],
+  "verdict": "Inconclusive (external block + no controlled repeat for scenario2)"
+}

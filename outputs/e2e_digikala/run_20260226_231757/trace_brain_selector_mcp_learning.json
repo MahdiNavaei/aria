@@ -1,0 +1,122 @@
+[
+  {
+    "stage": "learning",
+    "token": "Warmup semantic Mem0 completed",
+    "line": "2026-02-27 02:49:52 [info     ] Warmup semantic Mem0 completed duration_seconds=85.428"
+  },
+  {
+    "stage": "mcp",
+    "token": "Connected to MCP server",
+    "line": "2026-02-27 02:49:55 [info     ] Connected to MCP server        server=time tools=2"
+  },
+  {
+    "stage": "brain",
+    "token": "Planning started",
+    "line": "2026-02-27 02:49:58 [info     ] Planning started               domain=job_apply goal='برو داخل سایت digikala.com و قیمت گوشی گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام رو بگیر و داخل یک فایل اکسل ذخیره کن و با اسم price.xlsx در دسکتاپ ذخیره کن'"
+  },
+  {
+    "stage": "learning",
+    "token": "Retrieved 6 lessons from past attempts",
+    "line": "2026-02-27 02:49:59 [info     ] Retrieved 6 lessons from past attempts"
+  },
+  {
+    "stage": "brain",
+    "token": "Executing step",
+    "line": "2026-02-27 02:50:26 [info     ] Executing step                 capability=web.navigate step_id=step_1"
+  },
+  {
+    "stage": "selector",
+    "token": "ETAC routing",
+    "line": "2026-02-27 02:50:33 [info     ] ETAC routing                   goal='Navigate to the user-requested website' intent_id=232768a5-2444-4118-981f-4b6f073b76ae type=navigate"
+  },
+  {
+    "stage": "selector",
+    "token": "ETAC decision",
+    "line": "2026-02-27 02:50:33 [info     ] ETAC decision                  alts=0 decision_id=e90ac86b-7aa3-45cd-a76d-ab5fcf49636c rejections=2 tool=hand"
+  },
+  {
+    "stage": "selector",
+    "token": "ETAC decision",
+    "line": "2026-02-27 02:50:33 [debug    ] ETAC decision                  decision_id=e90ac86b-7aa3-45cd-a76d-ab5fcf49636c original=web.navigate selected_tool=hand"
+  },
+  {
+    "stage": "selector",
+    "token": "FinalDecider selected action",
+    "line": "2026-02-27 02:50:33 [info     ] FinalDecider selected action   conflicts=0 rationale='Selected by deterministic policy (Safety > User Intent > Cost > Speed)' selected_capability=web.navigate selected_source=planner step_id=step_1"
+  },
+  {
+    "stage": "brain",
+    "token": "Reasoner triggered replan",
+    "line": "2026-02-27 02:50:54 [info     ] Reasoner triggered replan      reason='Failed to navigate to URL | Need to verify if the provided URL is correct'"
+  },
+  {
+    "stage": "brain",
+    "token": "Planning started",
+    "line": "2026-02-27 02:50:54 [info     ] Planning started               domain=job_apply goal='برو داخل سایت digikala.com و قیمت گوشی گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام رو بگیر و داخل یک فایل اکسل ذخیره کن و با اسم price.xlsx در دسکتاپ ذخیره کن'"
+  },
+  {
+    "stage": "learning",
+    "token": "Retrieved 6 lessons from past attempts",
+    "line": "2026-02-27 02:50:54 [info     ] Retrieved 6 lessons from past attempts"
+  },
+  {
+    "stage": "brain",
+    "token": "Reasoner triggered replan",
+    "line": "2026-02-27 02:51:26 [info     ] Reasoner triggered replan      reason='Failed to navigate to the correct product page | Need to verify search query'"
+  },
+  {
+    "stage": "brain",
+    "token": "Planning started",
+    "line": "2026-02-27 02:51:26 [info     ] Planning started               domain=job_apply goal='برو داخل سایت digikala.com و قیمت گوشی گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام رو بگیر و داخل یک فایل اکسل ذخیره کن و با اسم price.xlsx در دسکتاپ ذخیره کن'"
+  },
+  {
+    "stage": "learning",
+    "token": "Retrieved 6 lessons from past attempts",
+    "line": "2026-02-27 02:51:26 [info     ] Retrieved 6 lessons from past attempts"
+  },
+  {
+    "stage": "brain",
+    "token": "Reasoner triggered replan",
+    "line": "2026-02-27 02:51:44 [info     ] Reasoner triggered replan      reason='Failed to navigate to URL | Need to verify network connection'"
+  },
+  {
+    "stage": "brain",
+    "token": "Planning started",
+    "line": "2026-02-27 02:51:44 [info     ] Planning started               domain=job_apply goal='برو داخل سایت digikala.com و قیمت گوشی گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام رو بگیر و داخل یک فایل اکسل ذخیره کن و با اسم price.xlsx در دسکتاپ ذخیره کن'"
+  },
+  {
+    "stage": "learning",
+    "token": "Retrieved 6 lessons from past attempts",
+    "line": "2026-02-27 02:51:44 [info     ] Retrieved 6 lessons from past attempts"
+  },
+  {
+    "stage": "brain",
+    "token": "Reasoner triggered replan",
+    "line": "2026-02-27 02:51:56 [info     ] Reasoner triggered replan      reason='Failed to navigate to URL | Need to verify network connection'"
+  },
+  {
+    "stage": "brain",
+    "token": "Planning started",
+    "line": "2026-02-27 02:51:56 [info     ] Planning started               domain=job_apply goal='برو داخل سایت digikala.com و قیمت گوشی گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام رو بگیر و داخل یک فایل اکسل ذخیره کن و با اسم price.xlsx در دسکتاپ ذخیره کن'"
+  },
+  {
+    "stage": "learning",
+    "token": "Retrieved 6 lessons from past attempts",
+    "line": "2026-02-27 02:51:56 [info     ] Retrieved 6 lessons from past attempts"
+  },
+  {
+    "stage": "brain",
+    "token": "Reasoner triggered replan",
+    "line": "2026-02-27 02:52:03 [info     ] Reasoner triggered replan      reason='Failed to navigate to URL | Need to verify network connection'"
+  },
+  {
+    "stage": "brain",
+    "token": "Planning started",
+    "line": "2026-02-27 02:52:03 [info     ] Planning started               domain=job_apply goal='برو داخل سایت digikala.com و قیمت گوشی گوشی موبایل سامسونگ مدل Galaxy A17 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام رو بگیر و داخل یک فایل اکسل ذخیره کن و با اسم price.xlsx در دسکتاپ ذخیره کن'"
+  },
+  {
+    "stage": "brain",
+    "token": "Brain completed",
+    "line": "2026-02-27 02:52:04 [info     ] Brain completed                session_id=12c10940-e818-4d5e-9df3-81952a979d61 status=failed"
+  }
+]

@@ -1,0 +1,121 @@
+src/aria/core/brain/skill_library_config.py:47:    registry_memory_context_key: str = "skill_library_registry_phase52"
+src/aria/core/brain/skill_library_config.py:123:def load_skill_library_phase52_config(
+src/aria/core/brain/skill_library_config.py:140:            candidate = user_prefs.get("skill_library_phase52") or user_prefs.get("skill_library")
+src/aria/core/brain/skill_library_config.py:146:                candidate = memory_context.get("skill_library_phase52_config")
+src/aria/core/brain/nodes/planner.py:18:from aria.core.brain.skill_library_config import load_skill_library_phase52_config
+src/aria/core/brain/nodes/planner.py:19:from aria.core.brain.skill_library_engine_phase52 import SkillLibraryPhase52Engine
+src/aria/core/brain/nodes/planner.py:280:            phase52_skill_ctx = self._build_skill_library_phase52_planner_context(
+src/aria/core/brain/nodes/planner.py:325:                    "skill_library_phase52": (
+src/aria/core/brain/nodes/planner.py:330:                    "skill_retrieval_summary_phase52": (
+src/aria/core/brain/nodes/planner.py:331:                        phase52_skill_ctx.get("skill_retrieval_summary_verbose")
+src/aria/core/brain/nodes/planner.py:332:                        if isinstance(phase52_skill_ctx.get("skill_retrieval_summary_verbose"), dict)
+src/aria/core/brain/nodes/planner.py:335:                    "skill_composition_summary_phase52": (
+src/aria/core/brain/nodes/planner.py:336:                        phase52_skill_ctx.get("skill_composition_summary_verbose")
+src/aria/core/brain/nodes/planner.py:337:                        if isinstance(phase52_skill_ctx.get("skill_composition_summary_verbose"), dict)
+src/aria/core/brain/nodes/planner.py:340:                    "skill_library_registry_phase52": (
+src/aria/core/brain/nodes/planner.py:471:        phase52_skill_ctx = self._build_skill_library_phase52_planner_context(
+src/aria/core/brain/nodes/planner.py:511:        enriched_context["skill_library_phase52"] = (
+src/aria/core/brain/nodes/planner.py:516:        enriched_context["skill_retrieval_summary_phase52"] = (
+src/aria/core/brain/nodes/planner.py:517:            phase52_skill_ctx.get("skill_retrieval_summary_verbose")
+src/aria/core/brain/nodes/planner.py:518:            if isinstance(phase52_skill_ctx.get("skill_retrieval_summary_verbose"), dict)
+src/aria/core/brain/nodes/planner.py:521:        enriched_context["skill_composition_summary_phase52"] = (
+src/aria/core/brain/nodes/planner.py:522:            phase52_skill_ctx.get("skill_composition_summary_verbose")
+src/aria/core/brain/nodes/planner.py:523:            if isinstance(phase52_skill_ctx.get("skill_composition_summary_verbose"), dict)
+src/aria/core/brain/nodes/planner.py:526:        enriched_context["skill_library_registry_phase52"] = (
+src/aria/core/brain/nodes/planner.py:923:    def _build_skill_library_phase52_planner_context(
+src/aria/core/brain/nodes/planner.py:930:        cfg = load_skill_library_phase52_config(state)
+src/aria/core/brain/nodes/planner.py:940:                    "engine_version": "phase52.skill_library_engine.v1",
+src/aria/core/brain/nodes/planner.py:943:                    "diagnostics": {"reason": "phase52_skill_library_disabled"},
+src/aria/core/brain/nodes/planner.py:947:                "skill_retrieval_summary_verbose": {
+src/aria/core/brain/nodes/planner.py:949:                    "engine_version": "phase52.skill_library_engine.v1",
+src/aria/core/brain/nodes/planner.py:956:                "skill_composition_summary_verbose": {
+src/aria/core/brain/nodes/planner.py:958:                    "engine_version": "phase52.skill_library_engine.v1",
+src/aria/core/brain/nodes/planner.py:963:                    "reason": "phase52_skill_library_disabled",
+src/aria/core/brain/nodes/planner.py:979:                    "engine_version": "phase52.skill_library_engine.v1",
+src/aria/core/brain/nodes/planner.py:984:                "skill_retrieval_summary_verbose": {"enabled": False, "diagnostics": {"reason": "phase52_planner_skill_advisory_error"}},
+src/aria/core/brain/nodes/planner.py:985:                "skill_composition_summary_verbose": {"enabled": False, "diagnostics": {"reason": "phase52_planner_skill_advisory_error"}},
+src/aria/core/schemas/execution.py:402:    skill_extraction_summary: dict[str, Any] | None = None
+src/aria/core/schemas/execution.py:403:    skill_admission_summary: dict[str, Any] | None = None
+src/aria/core/schemas/execution.py:404:    skill_retrieval_summary: dict[str, Any] | None = None
+src/aria/core/schemas/execution.py:405:    skill_reuse_summary: dict[str, Any] | None = None
+src/aria/core/schemas/execution.py:406:    skill_composition_summary: dict[str, Any] | None = None
+src/aria/core/schemas/execution.py:407:    api_synthesis_summary: dict[str, Any] | None = None
+src/aria/core/brain/state.py:112:    skill_extraction_summary: dict[str, Any] | None = None
+src/aria/core/brain/state.py:113:    skill_admission_summary: dict[str, Any] | None = None
+src/aria/core/brain/state.py:114:    skill_retrieval_summary: dict[str, Any] | None = None
+src/aria/core/brain/state.py:115:    skill_reuse_summary: dict[str, Any] | None = None
+src/aria/core/brain/state.py:116:    skill_composition_summary: dict[str, Any] | None = None
+src/aria/core/brain/state.py:117:    api_synthesis_summary: dict[str, Any] | None = None
+src/aria/core/brain/nodes/executor.py:26:from aria.core.brain.skill_library_config import load_skill_library_phase52_config
+src/aria/core/brain/nodes/executor.py:27:from aria.core.brain.skill_library_engine_phase52 import SkillLibraryPhase52Engine
+src/aria/core/brain/nodes/executor.py:956:            execution_result = self._annotate_execution_result_skill_library_phase52(
+src/aria/core/brain/nodes/executor.py:1493:            semantic_result = self._annotate_execution_result_skill_library_phase52(
+src/aria/core/brain/nodes/executor.py:1601:            failed_brain_result = self._annotate_execution_result_skill_library_phase52(
+src/aria/core/brain/nodes/executor.py:2856:        skill_extraction_summary: dict[str, Any] | None = None,
+src/aria/core/brain/nodes/executor.py:2857:        skill_admission_summary: dict[str, Any] | None = None,
+src/aria/core/brain/nodes/executor.py:2858:        skill_retrieval_summary: dict[str, Any] | None = None,
+src/aria/core/brain/nodes/executor.py:2859:        skill_reuse_summary: dict[str, Any] | None = None,
+src/aria/core/brain/nodes/executor.py:2860:        skill_composition_summary: dict[str, Any] | None = None,
+src/aria/core/brain/nodes/executor.py:2861:        api_synthesis_summary: dict[str, Any] | None = None,
+src/aria/core/brain/nodes/executor.py:2866:            ("skill_extraction_summary", skill_extraction_summary),
+src/aria/core/brain/nodes/executor.py:2867:            ("skill_admission_summary", skill_admission_summary),
+src/aria/core/brain/nodes/executor.py:2868:            ("skill_retrieval_summary", skill_retrieval_summary),
+src/aria/core/brain/nodes/executor.py:2869:            ("skill_reuse_summary", skill_reuse_summary),
+src/aria/core/brain/nodes/executor.py:2870:            ("skill_composition_summary", skill_composition_summary),
+src/aria/core/brain/nodes/executor.py:2871:            ("api_synthesis_summary", api_synthesis_summary),
+src/aria/core/brain/nodes/executor.py:2881:    def _annotate_execution_result_skill_library_phase52(
+src/aria/core/brain/nodes/executor.py:2893:            cfg = load_skill_library_phase52_config(state)
+src/aria/core/brain/nodes/executor.py:2910:            memory_context["skill_library_phase52"] = phase52.get("planner_phase52_summary_verbose") or {
+src/aria/core/brain/nodes/executor.py:2916:                "skill_extraction_summary_verbose",
+src/aria/core/brain/nodes/executor.py:2917:                "skill_admission_summary_verbose",
+src/aria/core/brain/nodes/executor.py:2918:                "skill_retrieval_summary_verbose",
+src/aria/core/brain/nodes/executor.py:2919:                "skill_reuse_summary_verbose",
+src/aria/core/brain/nodes/executor.py:2920:                "skill_composition_summary_verbose",
+src/aria/core/brain/nodes/executor.py:2921:                "api_synthesis_summary_verbose",
+src/aria/core/brain/nodes/executor.py:2928:                skill_extraction_summary=cls._sanitize_phase52_summary(phase52.get("skill_extraction_summary_compact")),
+src/aria/core/brain/nodes/executor.py:2929:                skill_admission_summary=cls._sanitize_phase52_summary(phase52.get("skill_admission_summary_compact")),
+src/aria/core/brain/nodes/executor.py:2930:                skill_retrieval_summary=cls._sanitize_phase52_summary(phase52.get("skill_retrieval_summary_compact")),
+src/aria/core/brain/nodes/executor.py:2931:                skill_reuse_summary=cls._sanitize_phase52_summary(phase52.get("skill_reuse_summary_compact")),
+src/aria/core/brain/nodes/executor.py:2932:                skill_composition_summary=cls._sanitize_phase52_summary(phase52.get("skill_composition_summary_compact")),
+src/aria/core/brain/nodes/executor.py:2933:                api_synthesis_summary=cls._sanitize_phase52_summary(phase52.get("api_synthesis_summary_compact")),
+src/aria/core/brain/nodes/executor.py:2935:            memory_context["skill_library_phase52_runtime"] = {
+src/aria/core/brain/nodes/executor.py:3866:            "skill_extraction_summary",
+src/aria/core/brain/nodes/executor.py:3867:            "skill_admission_summary",
+src/aria/core/brain/nodes/executor.py:3868:            "skill_retrieval_summary",
+src/aria/core/brain/nodes/executor.py:3869:            "skill_reuse_summary",
+src/aria/core/brain/nodes/executor.py:3870:            "skill_composition_summary",
+src/aria/core/brain/nodes/executor.py:3871:            "api_synthesis_summary",
+src/aria/core/brain/nodes/executor.py:4018:            "skill_extraction_summary",
+src/aria/core/brain/nodes/executor.py:4019:            "skill_admission_summary",
+src/aria/core/brain/nodes/executor.py:4020:            "skill_retrieval_summary",
+src/aria/core/brain/nodes/executor.py:4021:            "skill_reuse_summary",
+src/aria/core/brain/nodes/executor.py:4022:            "skill_composition_summary",
+src/aria/core/brain/nodes/executor.py:4023:            "api_synthesis_summary",
+src/aria/core/brain/nodes/executor.py:4145:                        ((result_payload or {}).get("skill_extraction_summary") or {}).get("totals") or {}
+src/aria/core/brain/nodes/executor.py:4148:                        ((result_payload or {}).get("skill_extraction_summary") or {}).get("totals") or {}
+src/aria/core/brain/nodes/executor.py:4151:                        ((result_payload or {}).get("skill_admission_summary") or {}).get("totals") or {}
+src/aria/core/brain/nodes/executor.py:4154:                        ((result_payload or {}).get("skill_admission_summary") or {}).get("totals") or {}
+src/aria/core/brain/nodes/executor.py:4157:                        ((result_payload or {}).get("skill_retrieval_summary") or {}).get("decision") or {}
+src/aria/core/brain/nodes/executor.py:4159:                    "phase52_skill_reuse_binding_success": ((result_payload or {}).get("skill_reuse_summary") or {}).get(
+src/aria/core/brain/nodes/executor.py:4162:                    "phase52_skill_composition_valid": ((result_payload or {}).get("skill_composition_summary") or {}).get(
+src/aria/core/brain/nodes/executor.py:4165:                    "phase52_api_synthesis_applied": ((result_payload or {}).get("api_synthesis_summary") or {}).get(
+src/aria/core/brain/nodes/executor.py:4169:                        ((result_payload or {}).get("api_synthesis_summary") or {}).get("contract_verification_status")
+src/aria/core/brain/skill_library_engine_phase52.py:11:from aria.core.brain.skill_library_config import SkillLibraryConfig
+src/aria/core/brain/skill_library_engine_phase52.py:12:from aria.core.brain.skill_library_phase52 import SkillRecord, SkillRegistryPhase52
+src/aria/core/brain/skill_library_engine_phase52.py:147:    VERSION = "phase52.skill_library_engine.v1"
+src/aria/core/brain/skill_library_engine_phase52.py:966:            "skill_retrieval_summary_verbose": retrieval_verbose,
+src/aria/core/brain/skill_library_engine_phase52.py:967:            "skill_retrieval_summary_compact": self.compact_summary_for_payload(retrieval_verbose),
+src/aria/core/brain/skill_library_engine_phase52.py:968:            "skill_composition_summary_verbose": composition_verbose,
+src/aria/core/brain/skill_library_engine_phase52.py:969:            "skill_composition_summary_compact": self.compact_summary_for_payload(composition_verbose),
+src/aria/core/brain/skill_library_engine_phase52.py:1026:            "skill_extraction_summary_verbose": extraction_verbose,
+src/aria/core/brain/skill_library_engine_phase52.py:1027:            "skill_extraction_summary_compact": self.compact_summary_for_payload(extraction_verbose),
+src/aria/core/brain/skill_library_engine_phase52.py:1028:            "skill_admission_summary_verbose": admission_verbose,
+src/aria/core/brain/skill_library_engine_phase52.py:1029:            "skill_admission_summary_compact": self.compact_summary_for_payload(admission_verbose),
+src/aria/core/brain/skill_library_engine_phase52.py:1030:            "skill_retrieval_summary_verbose": retrieval_verbose,
+src/aria/core/brain/skill_library_engine_phase52.py:1031:            "skill_retrieval_summary_compact": self.compact_summary_for_payload(retrieval_verbose),
+src/aria/core/brain/skill_library_engine_phase52.py:1032:            "skill_reuse_summary_verbose": reuse_verbose,
+src/aria/core/brain/skill_library_engine_phase52.py:1033:            "skill_reuse_summary_compact": self.compact_summary_for_payload(reuse_verbose),
+src/aria/core/brain/skill_library_engine_phase52.py:1034:            "skill_composition_summary_verbose": composition_verbose,
+src/aria/core/brain/skill_library_engine_phase52.py:1035:            "skill_composition_summary_compact": self.compact_summary_for_payload(composition_verbose),
+src/aria/core/brain/skill_library_engine_phase52.py:1036:            "api_synthesis_summary_verbose": api_verbose,
+src/aria/core/brain/skill_library_engine_phase52.py:1037:            "api_synthesis_summary_compact": self.compact_summary_for_payload(api_verbose),

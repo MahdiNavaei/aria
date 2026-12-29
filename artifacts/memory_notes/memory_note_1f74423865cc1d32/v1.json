@@ -1,0 +1,39 @@
+{
+  "artifact_id": "memory_note_1f74423865cc1d32",
+  "artifact_type": "memory_note",
+  "version": 1,
+  "semver": "1.0.0",
+  "created_at": "2026-02-27T10:19:47.604789Z",
+  "created_by": "brain_executor",
+  "source_run_id": "da94ed03-390e-402a-ba6f-160902ddbebc",
+  "source_step_ids": [
+    "step_1"
+  ],
+  "teacher_critique_ref": "",
+  "judge_verdict_ref": "",
+  "judge_accept": null,
+  "judge_score": null,
+  "risk_level": "low",
+  "scope": "global",
+  "expiry": null,
+  "payload": {
+    "when_to_use": "similar trigger detected",
+    "what_happened": "Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://digikala.com/\nCall log:\n  - navigating to \"https://digikala.com/\", waiting until \"domcontentloaded\"\n",
+    "what_to_do_instead": "Follow teacher critique and apply safer deterministic action.",
+    "tags": [
+      "teacher",
+      "judge"
+    ],
+    "ttl": 86400
+  },
+  "digest": "bcc758bf247d9da9d919b0c776ff6b4b9db02da14af20f25ecdcdf7bdeba5acc",
+  "provenance": {
+    "created_at": "2026-02-27T10:19:47.604772Z",
+    "commit_sha": "unknown",
+    "ci_run_id": "local",
+    "environment": "development",
+    "builder_id": "aria.phase6.local"
+  },
+  "signature": null,
+  "metadata": {}
+}

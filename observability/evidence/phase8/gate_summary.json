@@ -1,0 +1,169 @@
+{
+  "pass": true,
+  "errors": [],
+  "checks": [
+    {
+      "name": "required_files",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "name": "telemetry_contract",
+      "command": "D:\\Projects\\WorkFinder\\.venv\\Scripts\\python.exe scripts/ci/check_telemetry_contract.py --repo-root .",
+      "returncode": 0,
+      "stdout": "{\n  \"pass\": true,\n  \"repo_root\": \"D:\\\\Projects\\\\WorkFinder\",\n  \"checks\": {\n    \"telemetry_contract_doc\": \"D:\\\\Projects\\\\WorkFinder\\\\Docs\\\\observability\\\\telemetry-contract.md\",\n    \"source_digests\": {\n      \"src\\\\aria\\\\core\\\\events\\\\envelope_contract.py\": \"c74dd5303794983725b690011bb7d11cedb56c34c99c26f2cbe6aaa341c3eaf2\",\n      \"src\\\\aria\\\\adapters\\\\kafka\\\\event_bus.py\": \"8d608db5b0a609a36ba4325badb3df357122ac8420348d32350058aa5e70a9ea\",\n      \"src\\\\aria\\\\adapters\\\\kafka\\\\consumer.py\": \"f602cfdcc34d25e6375a52e39fefb1c96ea153531ef7606cb676992ed184aee9\",\n      \"src\\\\aria\\\\core\\\\reliability\\\\metrics.py\": \"2faad7c3f97d67f80d97372f51bb9a8a60253b087f98a98ee3b2c3fbe25a4594\",\n      \"src\\\\aria\\\\core\\\\teacher_judge\\\\pipeline.py\": \"c5eb34e1b91407829d453ae3b33272a30c231bfeae44944ed03c26f4ed3df805\"\n    }\n  },\n  \"errors\": []\n}\n",
+      "stderr": "",
+      "payload": {
+        "pass": true,
+        "repo_root": "D:\\Projects\\WorkFinder",
+        "checks": {
+          "telemetry_contract_doc": "D:\\Projects\\WorkFinder\\Docs\\observability\\telemetry-contract.md",
+          "source_digests": {
+            "src\\aria\\core\\events\\envelope_contract.py": "c74dd5303794983725b690011bb7d11cedb56c34c99c26f2cbe6aaa341c3eaf2",
+            "src\\aria\\adapters\\kafka\\event_bus.py": "8d608db5b0a609a36ba4325badb3df357122ac8420348d32350058aa5e70a9ea",
+            "src\\aria\\adapters\\kafka\\consumer.py": "f602cfdcc34d25e6375a52e39fefb1c96ea153531ef7606cb676992ed184aee9",
+            "src\\aria\\core\\reliability\\metrics.py": "2faad7c3f97d67f80d97372f51bb9a8a60253b087f98a98ee3b2c3fbe25a4594",
+            "src\\aria\\core\\teacher_judge\\pipeline.py": "c5eb34e1b91407829d453ae3b33272a30c231bfeae44944ed03c26f4ed3df805"
+          }
+        },
+        "errors": []
+      },
+      "pass": true
+    },
+    {
+      "name": "dashboards",
+      "pass": true,
+      "errors": [],
+      "checksums": {
+        "observability/dashboards/aria-overview-golden-signals.json": "248e2f97023691126cdd20d7708edd66dc1af5befb3fea43a8bded0d10b97e34",
+        "observability/dashboards/aria-kafka-health.json": "d827307538fe5f8bbac2c9e8aaa14dbbba105132edfde3c5287229044b4d6026",
+        "observability/dashboards/aria-redis-hitl-health.json": "d6bf95c0ecea8e1f1996f272dc733b01783d2a69b614597670fca16222be5f30",
+        "observability/dashboards/aria-reliability-replay-quarantine.json": "aa55c20e1dd9d9abce9d8cd90b1a125fef6a603c1796100cdfcc3be3843d0ce4",
+        "observability/dashboards/aria-teacher-judge-observability.json": "23eb9de193c2785992cf72314178a24d22de718d23440d93148c8eb202e6cabf",
+        "observability/dashboards/aria-tool-adapter-sandbox.json": "321203958d1bde5d8eaf453082ab0953339c5788851e42c30ac813bac44dd062"
+      },
+      "dashboards": [
+        {
+          "path": "observability/dashboards/aria-overview-golden-signals.json",
+          "title": "ARIA Overview (Golden Signals)",
+          "panel_count": 5
+        },
+        {
+          "path": "observability/dashboards/aria-kafka-health.json",
+          "title": "ARIA Kafka Health",
+          "panel_count": 5
+        },
+        {
+          "path": "observability/dashboards/aria-redis-hitl-health.json",
+          "title": "ARIA Redis & HITL Health",
+          "panel_count": 5
+        },
+        {
+          "path": "observability/dashboards/aria-reliability-replay-quarantine.json",
+          "title": "ARIA Reliability / Replay / Quarantine",
+          "panel_count": 4
+        },
+        {
+          "path": "observability/dashboards/aria-teacher-judge-observability.json",
+          "title": "ARIA Teacher/Judge Observability",
+          "panel_count": 5
+        },
+        {
+          "path": "observability/dashboards/aria-tool-adapter-sandbox.json",
+          "title": "ARIA Tool/Adapter Execution & Sandbox",
+          "panel_count": 5
+        }
+      ]
+    },
+    {
+      "name": "alerts",
+      "pass": true,
+      "errors": [],
+      "alerts": [
+        {
+          "alert": "AriaRunCompletionSLOBurn",
+          "severity": "page",
+          "dashboard": "aria-overview-golden-signals",
+          "runbook": "Docs/ops/runbooks/run-completion-slo-burn.md"
+        },
+        {
+          "alert": "AriaUserLatencyP95High",
+          "severity": "ticket",
+          "dashboard": "aria-overview-golden-signals",
+          "runbook": "Docs/ops/runbooks/high-latency.md"
+        },
+        {
+          "alert": "AriaKafkaConsumerLagHigh",
+          "severity": "ticket",
+          "dashboard": "aria-kafka-health",
+          "runbook": "Docs/ops/runbooks/kafka-lag.md"
+        },
+        {
+          "alert": "AriaDLQSpikeSustained",
+          "severity": "page",
+          "dashboard": "aria-kafka-health",
+          "runbook": "Docs/ops/runbooks/dlq-spike.md"
+        },
+        {
+          "alert": "AriaRetryBarrierPressure",
+          "severity": "ticket",
+          "dashboard": "aria-kafka-health",
+          "runbook": "Docs/ops/runbooks/ordered-retry-pressure.md"
+        },
+        {
+          "alert": "AriaBreakerStuckOpen",
+          "severity": "page",
+          "dashboard": "aria-tool-adapter-sandbox",
+          "runbook": "Docs/ops/runbooks/breaker-stuck-open.md"
+        },
+        {
+          "alert": "AriaRedisLatencySpike",
+          "severity": "ticket",
+          "dashboard": "aria-redis-hitl-health",
+          "runbook": "Docs/ops/runbooks/redis-latency.md"
+        },
+        {
+          "alert": "AriaHITLPendingTooLong",
+          "severity": "page",
+          "dashboard": "aria-redis-hitl-health",
+          "runbook": "Docs/ops/runbooks/hitl-pending-backlog.md"
+        },
+        {
+          "alert": "AriaTeacherJudgeLatencyDrift",
+          "severity": "ticket",
+          "dashboard": "aria-teacher-judge-observability",
+          "runbook": "Docs/ops/runbooks/teacher-judge-latency.md"
+        },
+        {
+          "alert": "AriaJudgeAcceptRateCollapse",
+          "severity": "page",
+          "dashboard": "aria-teacher-judge-observability",
+          "runbook": "Docs/ops/runbooks/judge-accept-rate-collapse.md"
+        },
+        {
+          "alert": "AriaTeacherCallExplosion",
+          "severity": "ticket",
+          "dashboard": "aria-teacher-judge-observability",
+          "runbook": "Docs/ops/runbooks/teacher-call-explosion.md"
+        },
+        {
+          "alert": "AriaPotentialSecretLeakPattern",
+          "severity": "page",
+          "dashboard": "aria-overview-golden-signals",
+          "runbook": "Docs/ops/runbooks/secret-leak-response.md"
+        }
+      ],
+      "checks": 12
+    },
+    {
+      "name": "slo",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "name": "soak",
+      "pass": true,
+      "errors": []
+    }
+  ]
+}

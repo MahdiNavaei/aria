@@ -1,0 +1,54 @@
+[
+  {
+    "correlation_id": "6d38592a3c3ab4df5629",
+    "event_id": "ff5a2e8bc48c2fcd",
+    "event_type": "session.started",
+    "idempotency_key": "scenario-01-baseline-03:session.started:1",
+    "payload": {
+      "domain": "desktop",
+      "status": "running"
+    },
+    "run_id": "scenario-01-baseline-03",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.571571+00:00"
+  },
+  {
+    "correlation_id": "6d38592a3c3ab4df5629",
+    "event_id": "1582009e0b581f7e",
+    "event_type": "hand.execution.started",
+    "idempotency_key": "scenario-01-baseline-03:hand.execution.started:2",
+    "payload": {
+      "operation": "docx.write",
+      "tool": "hand.desktop"
+    },
+    "run_id": "scenario-01-baseline-03",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.571589+00:00"
+  },
+  {
+    "correlation_id": "6d38592a3c3ab4df5629",
+    "event_id": "51355ccd3e0f55b7",
+    "event_type": "artifact.created",
+    "idempotency_key": "scenario-01-baseline-03:artifact.created:3",
+    "payload": {
+      "kind": "docx",
+      "path": "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-01/baseline-03/runtime_output/word_bilingual_story.docx"
+    },
+    "run_id": "scenario-01-baseline-03",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.571602+00:00"
+  },
+  {
+    "correlation_id": "6d38592a3c3ab4df5629",
+    "event_id": "c12c45242daf2821",
+    "event_type": "session.ended",
+    "idempotency_key": "scenario-01-baseline-03:session.ended:4",
+    "payload": {
+      "status": "completed",
+      "terminal_reason": "completed"
+    },
+    "run_id": "scenario-01-baseline-03",
+    "tenant_id": "tenant-default",
+    "timestamp": "2026-02-23T19:32:15.571613+00:00"
+  }
+]

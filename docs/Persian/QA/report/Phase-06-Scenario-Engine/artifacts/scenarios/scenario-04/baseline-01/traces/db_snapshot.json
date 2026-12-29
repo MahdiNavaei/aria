@@ -1,0 +1,13 @@
+{
+  "artifacts": [
+    "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-04/baseline-01/runtime_output/hitl_decision.json",
+    "D:/Projects/WorkFinder/docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/scenarios/scenario-04/baseline-01/runtime_output/automation_resume_result.json"
+  ],
+  "hitl_decision": "approve",
+  "hitl_request_id": "scenario-04-baseline-01:hitl-request",
+  "run_id": "scenario-04-baseline-01",
+  "status": "completed",
+  "tenant_id": "tenant-default",
+  "terminal_reason": "approved",
+  "updated_at": "2026-02-23T19:32:15.791921+00:00"
+}

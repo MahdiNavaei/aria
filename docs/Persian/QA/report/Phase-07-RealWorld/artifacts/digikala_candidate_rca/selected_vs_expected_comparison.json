@@ -1,0 +1,31 @@
+{
+  "selected_current_run": {
+    "url": "https://www.digikala.com/product/dkp-17580036/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B4%DB%8C%D8%A7%D8%A6%D9%88%D9%85%DB%8C-%D9%85%D8%AF%D9%84-redmi-note-14-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA",
+    "decoded_path": "/product/dkp-17580036/گوشی-موبایل-شیائومی-مدل-redmi-note-14-4g-دو-سیم-کارت-ظرفیت-256-گیگابایت-و-رم-8-گیگابایت",
+    "looks_like_samsung_target": false,
+    "brand_inference": "xiaomi/redmi",
+    "evidence_paths": [
+      "d:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\runtime\\scenario2_web_agent_bridge_overrides.json",
+      "d:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\runtime\\scenario2_final_state_snapshot.json"
+    ]
+  },
+  "expected_historical_proxy": {
+    "url": "https://www.digikala.com/product/dkp-20519609/%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF-%D9%85%D8%AF%D9%84-galaxy-a17-4g-%D8%AF%D9%88-%D8%B3%DB%8C%D9%85-%DA%A9%D8%A7%D8%B1%D8%AA-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-256-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88-%D8%B1%D9%85-8-%DA%AF%DB%8C%DA%AF%D8%A7%D8%A8%D8%A7%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D9%86%D8%A7%D9%85-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%D8%A7%D8%B1%DA%98%D8%B1-25-%D9%88%D8%A7%D8%AA-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF/",
+    "decoded_path": "/product/dkp-20519609/گوشی-موبایل-سامسونگ-مدل-galaxy-a17-4g-دو-سیم-کارت-ظرفیت-256-گیگابایت-و-رم-8-گیگابایت-ویتنام-به-همراه-شارژر-25-وات-سامسونگ/",
+    "looks_like_samsung_target": true,
+    "brand_inference": "samsung",
+    "evidence_paths": [
+      "d:\\Projects\\WorkFinder\\Docs\\Persian\\QA\\report\\Phase-07-RealWorld\\artifacts\\runs\\phase7-20260223T230754Z\\scenario-02-digikala\\runtime\\agent_learning_events.jsonl"
+    ],
+    "present_in_current_run_candidate_set_proven": false,
+    "presence_unknown_due_missing_snapshot_links": true
+  },
+  "classification_signals": {
+    "query_normalization_bug_primary": false,
+    "candidate_extraction_incompleteness_likely_primary": true,
+    "ranking_weight_flaw_primary": false,
+    "fallback_threshold_weakness_secondary": true,
+    "metadata_loss_before_scoring": false,
+    "metadata_loss_for_posthoc_forensics": true
+  }
+}

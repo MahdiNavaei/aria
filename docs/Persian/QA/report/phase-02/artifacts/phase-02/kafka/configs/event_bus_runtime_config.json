@@ -1,0 +1,7 @@
+{
+  "backend": "kafka",
+  "dlq_stream": "aria.events.dlq",
+  "redis_consumer": "aria",
+  "redis_group": "aria-consumer",
+  "redis_stream": "aria.events"
+}

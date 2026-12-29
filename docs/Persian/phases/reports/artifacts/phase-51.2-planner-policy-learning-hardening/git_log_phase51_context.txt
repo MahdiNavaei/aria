@@ -1,0 +1,40 @@
+695e9b0 (HEAD -> audit/phase51_2-diff-reconcile, wip/local-full-state-14041204-203700) WIP: full local snapshot before push
+58c7269 (qa/phase-5-execution-0112041250-125056) qa: phase 5 continuation blocked after digikala fix-loop
+598dff5 qa: phase 5 execution blocked after 3 digikala fix attempts
+8b46d2b (qa/phase-4-execution-14041201-122630) qa: complete phase 4 hitl safety timeout ux audit
+c6e214a (qa/phase-3-execution-14041201-120801) qa(phase-03): websocket contract integrity, replay resilience, and idempotency hardening
+bfc51e9 (qa/phase-2-execution-14041201-113007) qa(phase-02): formal lifecycle verification and deterministic HITL hardening
+67df341 (qa/phase-1-execution-14041201-070659) qa(phase-01): infrastructure and determinism audit with validated fixes
+c394519 (fix/hitl-timeout-enforcement) feat(hitl): add user-facing explanation fields
+4f09f5f fix(hitl): enforce backend timeout
+ea54095 (fix/session-ended-include-last-response) fix(ws): include last_response in direct send path (_run_brain_and_notify)
+f721f45 fix(ws): include assistant output in SESSION_ENDED payload
+cc8002a (fix/respond-only-session-ended) chore: snapshot before session-ended payload fix
+7adff28 test(graph): ensure respond-only emits session ended
+4ff06aa fix(graph): remove early return in respond-only path
+d4c11bf (fix/hitl-warmup-router-stability_20260218_2000) test: hitl banner test, fix_pack_report
+9f7d868 fix(stability): checkpoint serialization, memory payload normalize, skill index guard, ws send guard, TargetClosedError
+e718984 feat(hitl-ui): hitl.pending_created, pending_count/latest_pending API, banner, badge
+ab19d9a fix(router): capability registry, respond_only detector, generic stays generic
+72fd49d feat(warmup): add WarmUpManager, /api/warmup/status and /run, metrics
+af39726 (backup/before_fix_20260218_2000) chore: snapshot before fixes
+808d440 (fix/ollama-chatresponse-compat) fix(ollama): support ChatResponse objects from newer ollama client
+9f4a689 (fix/pre_e2e_light_14041129_0634) fix(mcp): map common http connect failures to MCP_PORT_CLOSED
+722e5cb fix(spec): add MCP bootstrap and override documentation
+1abcdde test(mcp): cover endpoint fallback resolution and diagnostics
+43d7b85 fix(mcp): add configurable endpoint resolution and bootstrap wrapper
+8dec854 fix(spec): document ws and mcp stability fixes
+94ef6ee test(mcp): add diagnostic mapping and MCP gating coverage
+3f647c6 test(ws): cover websocket url resolver and hello readiness
+5483b9f fix(ui-mcp): show actionable MCP diagnostics and gate unsupported starts
+ad76878 fix(mcp): add typed health diagnostics and backend MCP gating
+ddc5e51 fix(ws-url): make websocket url resolution deterministic and debuggable
+4965e26 fix(ui): sanitize cursor extension attrs before hydration
+70c3670 fix(spec): add cursor e2e blockers repair summary
+1947a41 fix(ui): add runs/inbox route aliases to existing pages
+465c7d1 test(upload): cover upload capability and manual fallback behavior
+33b010c fix(upload): deterministic fallback for unsupported file upload automation
+7ecbc11 test(ws): add websocket integration and serializer coverage
+2ed5660 fix(ws): stabilize websocket lifecycle, heartbeat, reconnect, and event robustness
+3bde45d test(integration): update pre-e2e summary commit list
+14732c7 test(integration): add mini teacher->judge->learning pipeline test

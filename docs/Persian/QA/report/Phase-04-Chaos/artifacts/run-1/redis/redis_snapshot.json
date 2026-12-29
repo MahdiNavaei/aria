@@ -1,0 +1,31 @@
+{
+  "counts": {
+    "hitl": 11,
+    "idempotency": 65
+  },
+  "meta": {
+    "D_kafka_restart_mid_run": {
+      "duration_ms": 0.000800006091594696,
+      "event": "kafka_restart_simulated",
+      "mode": "simulated",
+      "pytest_returncode": 0,
+      "service": "kafka"
+    },
+    "E_redis_restart_mid_hitl": {
+      "duration_ms": 0.00100000761449337,
+      "event": "redis_restart_simulated",
+      "mode": "simulated",
+      "pytest_returncode": 0,
+      "service": "redis"
+    },
+    "F_ws_disconnect_storm": {
+      "pytest_returncode": 0
+    },
+    "G_mcp_freeze": {
+      "pytest_returncode": 0
+    },
+    "H_llm_latency_spike": {
+      "pytest_returncode": 0
+    }
+  }
+}

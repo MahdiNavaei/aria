@@ -1,0 +1,100 @@
+{
+  "generated_utc": "2026-02-20T08:32:11Z",
+  "total_runs": 15,
+  "failed_runs": 0,
+  "max_duration_ms": 8674.0,
+  "min_duration_ms": 8022.0,
+  "mean_duration_ms": 8255,
+  "records": [
+    {
+      "test": "tests/integration/test_websocket.py::test_websocket_lifecycle_transitions_are_deterministic",
+      "iteration": 1,
+      "exit_code": 0,
+      "duration_ms": 8410
+    },
+    {
+      "test": "tests/integration/test_websocket.py::test_websocket_lifecycle_transitions_are_deterministic",
+      "iteration": 2,
+      "exit_code": 0,
+      "duration_ms": 8056
+    },
+    {
+      "test": "tests/integration/test_websocket.py::test_websocket_lifecycle_transitions_are_deterministic",
+      "iteration": 3,
+      "exit_code": 0,
+      "duration_ms": 8100
+    },
+    {
+      "test": "tests/integration/test_websocket.py::test_websocket_lifecycle_transitions_are_deterministic",
+      "iteration": 4,
+      "exit_code": 0,
+      "duration_ms": 8022
+    },
+    {
+      "test": "tests/integration/test_websocket.py::test_websocket_lifecycle_transitions_are_deterministic",
+      "iteration": 5,
+      "exit_code": 0,
+      "duration_ms": 8229
+    },
+    {
+      "test": "tests/integration/test_websocket.py::test_websocket_reconnect_receives_status_snapshot",
+      "iteration": 1,
+      "exit_code": 0,
+      "duration_ms": 8091
+    },
+    {
+      "test": "tests/integration/test_websocket.py::test_websocket_reconnect_receives_status_snapshot",
+      "iteration": 2,
+      "exit_code": 0,
+      "duration_ms": 8119
+    },
+    {
+      "test": "tests/integration/test_websocket.py::test_websocket_reconnect_receives_status_snapshot",
+      "iteration": 3,
+      "exit_code": 0,
+      "duration_ms": 8062
+    },
+    {
+      "test": "tests/integration/test_websocket.py::test_websocket_reconnect_receives_status_snapshot",
+      "iteration": 4,
+      "exit_code": 0,
+      "duration_ms": 8138
+    },
+    {
+      "test": "tests/integration/test_websocket.py::test_websocket_reconnect_receives_status_snapshot",
+      "iteration": 5,
+      "exit_code": 0,
+      "duration_ms": 8099
+    },
+    {
+      "test": "tests/unit/core/brain/test_graph_resilience.py::test_state_store_requirement_failure_emits_session_ended",
+      "iteration": 1,
+      "exit_code": 0,
+      "duration_ms": 8674
+    },
+    {
+      "test": "tests/unit/core/brain/test_graph_resilience.py::test_state_store_requirement_failure_emits_session_ended",
+      "iteration": 2,
+      "exit_code": 0,
+      "duration_ms": 8594
+    },
+    {
+      "test": "tests/unit/core/brain/test_graph_resilience.py::test_state_store_requirement_failure_emits_session_ended",
+      "iteration": 3,
+      "exit_code": 0,
+      "duration_ms": 8497
+    },
+    {
+      "test": "tests/unit/core/brain/test_graph_resilience.py::test_state_store_requirement_failure_emits_session_ended",
+      "iteration": 4,
+      "exit_code": 0,
+      "duration_ms": 8366
+    },
+    {
+      "test": "tests/unit/core/brain/test_graph_resilience.py::test_state_store_requirement_failure_emits_session_ended",
+      "iteration": 5,
+      "exit_code": 0,
+      "duration_ms": 8371
+    }
+  ]
+}

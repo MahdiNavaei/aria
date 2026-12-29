@@ -1,0 +1,329 @@
+{
+  "rows": [
+    {
+      "run_id": "a-seq-001",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-002",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-003",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-004",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-005",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-006",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-007",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-008",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-009",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-010",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-011",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-012",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-013",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-014",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-015",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-016",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-017",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-018",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-019",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-020",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-021",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-022",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-023",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-024",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-025",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-026",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-027",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-028",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-029",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "a-seq-030",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "b-respond-001",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "b-respond-002",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "b-respond-003",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "b-respond-004",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "b-respond-005",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "b-respond-006",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "b-respond-007",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "b-respond-008",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "b-respond-009",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "b-respond-010",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "b-web-001",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "b-web-002",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "b-web-003",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "b-web-004",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "b-web-005",
+      "terminal_reason": "completed",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "b-hitl-001",
+      "terminal_reason": "rejected",
+      "terminal_state": "cancelled"
+    },
+    {
+      "run_id": "b-hitl-002",
+      "terminal_reason": "approved",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "b-hitl-003",
+      "terminal_reason": "approved",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "b-hitl-004",
+      "terminal_reason": "approved",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "b-hitl-005",
+      "terminal_reason": "approved",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "c-hitl-001",
+      "terminal_reason": "approved",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "c-hitl-002",
+      "terminal_reason": "approved",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "c-hitl-003",
+      "terminal_reason": "approved",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "c-hitl-004",
+      "terminal_reason": "approved",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "c-hitl-005",
+      "terminal_reason": "rejected",
+      "terminal_state": "cancelled"
+    },
+    {
+      "run_id": "c-hitl-006",
+      "terminal_reason": "rejected",
+      "terminal_state": "cancelled"
+    },
+    {
+      "run_id": "c-hitl-007",
+      "terminal_reason": "rejected",
+      "terminal_state": "cancelled"
+    },
+    {
+      "run_id": "c-hitl-008",
+      "terminal_reason": "timeout",
+      "terminal_state": "expired"
+    },
+    {
+      "run_id": "c-hitl-009",
+      "terminal_reason": "timeout",
+      "terminal_state": "expired"
+    },
+    {
+      "run_id": "c-hitl-010",
+      "terminal_reason": "timeout",
+      "terminal_state": "expired"
+    },
+    {
+      "run_id": "d-kafka-restart-001",
+      "terminal_reason": "kafka_recovered",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "e-redis-restart-001",
+      "terminal_reason": "timeout",
+      "terminal_state": "expired"
+    },
+    {
+      "run_id": "f-ws-storm-001",
+      "terminal_reason": "ws_recovered",
+      "terminal_state": "completed"
+    },
+    {
+      "run_id": "g-mcp-freeze-001",
+      "terminal_reason": "mcp_timeout_handled",
+      "terminal_state": "failed_safe"
+    },
+    {
+      "run_id": "h-llm-latency-001",
+      "terminal_reason": "llm_timeout_transient_handled",
+      "terminal_state": "failed_safe"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+/* =================================================================
+   ARIA Design Tokens - Separate from Tailwind/shadcn base tokens
+   These are ARIA-specific semantic tokens.
+   ================================================================= */
+
+:root {
+  /* Trust Level Colors */
+  --trust-high: #10B981;      /* DELEGATE - emerald */
+  --trust-medium: #F59E0B;    /* ACT - amber */
+  --trust-low: #EF4444;       /* OBSERVE - red */
+  --trust-assist: #3B82F6;    /* ASSIST - blue */
+
+  /* Event Source Colors */
+  --source-brain: #8B5CF6;    /* violet */
+  --source-eye: #06B6D4;      /* cyan */
+  --source-hand: #F59E0B;     /* amber */
+  --source-user: #10B981;     /* emerald */
+  --source-system: #6B7280;   /* gray */
+
+  /* Confidence Gradient */
+  --confidence-high: #10B981;       /* 0.7-1.0 Reliable */
+  --confidence-medium: #F59E0B;     /* 0.4-0.7 Caution */
+  --confidence-low: #6B7280;        /* 0.2-0.4 Uncertain */
+  --confidence-quarantined: #EF4444; /* <0.2 Disabled */
+
+  /* Risk Level Colors */
+  --risk-low: #10B981;
+  --risk-medium: #F59E0B;
+  --risk-high: #EF4444;
+
+  /* Layout */
+  --sidebar-width: 280px;
+  --sidebar-collapsed-width: 60px;
+  --topbar-height: 48px;
+  --connection-bar-height: 28px;
+  --content-max-width: 1280px;
+
+  /* Z-Index Scale */
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-popover: 500;
+  --z-toast: 600;
+  --z-tooltip: 700;
+  --z-command: 800;
+
+  /* Animation Durations */
+  --duration-fast: 100ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+
+  /* Easings */
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}

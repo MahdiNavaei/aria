@@ -1,0 +1,7 @@
+src/aria/core/brain/state.py:104:    predicted_trajectory_scores: list[ActionSequenceScore] = Field(default_factory=list)
+src/aria/core/brain/state.py:105:    world_model_delta_summary: WorldModelSummary | None = None
+src/aria/core/schemas/execution.py:327:class PredictedTrajectory(BaseModel):
+src/aria/core/schemas/execution.py:340:class ActionSequenceScore(BaseModel):
+src/aria/core/schemas/execution.py:354:class WorldModelSummary(BaseModel):
+src/aria/core/schemas/execution.py:394:    predicted_trajectory_scores: list[ActionSequenceScore] = Field(default_factory=list)
+src/aria/core/schemas/execution.py:395:    world_model_delta_summary: WorldModelSummary | None = None

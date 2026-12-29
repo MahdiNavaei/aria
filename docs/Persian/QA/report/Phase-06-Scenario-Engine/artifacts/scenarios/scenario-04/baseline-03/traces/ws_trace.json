@@ -1,0 +1,49 @@
+[
+  {
+    "data": {
+      "status": "running"
+    },
+    "event_id": "864d9c2b7a3e82f0",
+    "run_id": "scenario-04-baseline-03",
+    "timestamp": "2026-02-23T19:32:15.848306+00:00",
+    "type": "session.started"
+  },
+  {
+    "data": {
+      "request_id": "scenario-04-baseline-03:hitl-request"
+    },
+    "event_id": "9f3e612ba3fc6bda",
+    "run_id": "scenario-04-baseline-03",
+    "timestamp": "2026-02-23T19:32:15.848315+00:00",
+    "type": "hitl.pending"
+  },
+  {
+    "data": {
+      "decision": "approve",
+      "request_id": "scenario-04-baseline-03:hitl-request"
+    },
+    "event_id": "2118a0ea7e8b3876",
+    "run_id": "scenario-04-baseline-03",
+    "timestamp": "2026-02-23T19:32:15.848323+00:00",
+    "type": "human.feedback.received"
+  },
+  {
+    "data": {
+      "message": "HITL approved. Automation resumed and completed."
+    },
+    "event_id": "f37ce18b0db9aca3",
+    "run_id": "scenario-04-baseline-03",
+    "timestamp": "2026-02-23T19:32:15.848331+00:00",
+    "type": "assistant.message"
+  },
+  {
+    "data": {
+      "status": "completed",
+      "terminal_reason": "approved"
+    },
+    "event_id": "13b45dd6eaf537ec",
+    "run_id": "scenario-04-baseline-03",
+    "timestamp": "2026-02-23T19:32:15.848338+00:00",
+    "type": "session.ended"
+  }
+]

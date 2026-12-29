@@ -1,0 +1,50 @@
+{
+  "action_id_count": 0,
+  "assertions": {
+    "I1_exactly_once_start": true,
+    "I2_exactly_once_end": true,
+    "I3_no_event_after_end": true,
+    "I4_failure_path_explicit_error": true,
+    "I5_terminal_implies_end": true,
+    "I6_no_early_return_bypass": true
+  },
+  "canonical_scope": "full_lifecycle",
+  "correlation_id": "phase1-execution-error",
+  "events": [
+    {
+      "event_type": "session.started",
+      "metadata": {},
+      "payload": {
+        "domain": "job_apply",
+        "goal": "trigger failing graph",
+        "start_ack": true,
+        "status": "running"
+      }
+    },
+    {
+      "event_type": "session.ended",
+      "metadata": {},
+      "payload": {
+        "domain": "job_apply",
+        "error_code": "brain_run_failed",
+        "last_response": null,
+        "run_id": "phase1-execution-error",
+        "status": "failed"
+      }
+    }
+  ],
+  "fingerprint_hash": "e20ee89c1a9e4cd66a7f6b16fab0c8f7c74c540fd25c3548de0b59e70163efee",
+  "generated_at": "2026-02-22T14:03:20+00:00",
+  "lifecycle_validation": "full lifecycle canonicalized in this fingerprint",
+  "ordered_event_types": [
+    "session.started",
+    "session.ended"
+  ],
+  "ordered_state_transitions": [
+    "pending",
+    "failed"
+  ],
+  "run_id": "phase1-execution-error",
+  "scenario": "execution_error",
+  "terminal_reason": "brain_run_failed"
+}

@@ -1,0 +1,25 @@
+{
+  "legacy_fixture_payload": {
+    "step_id": "step_1",
+    "success": true,
+    "result": {
+      "offers": []
+    }
+  },
+  "after_phase43_payload_sample": {
+    "step_id": "step_1",
+    "success": true,
+    "result": {
+      "offers": [],
+      "semantic_success": false,
+      "semantic_score": 0.0,
+      "semantic_reason": "structured_output_empty",
+      "structured_outcome_summary": {
+        "capability": "brain.extract_and_persist_offers",
+        "collection_lengths": {
+          "offers": 0
+        }
+      }
+    }
+  }
+}

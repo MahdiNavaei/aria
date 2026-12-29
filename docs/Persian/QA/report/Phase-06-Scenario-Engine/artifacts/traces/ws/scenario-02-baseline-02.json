@@ -1,0 +1,30 @@
+[
+  {
+    "data": {
+      "status": "running"
+    },
+    "event_id": "a7b028d091f0ccee",
+    "run_id": "scenario-02-baseline-02",
+    "timestamp": "2026-02-23T19:32:15.613094+00:00",
+    "type": "session.started"
+  },
+  {
+    "data": {
+      "message": "Extracted product 'گوشی موبایل نمونه مدل QA-Phone 128GB' from local Digikala fixture."
+    },
+    "event_id": "d3526961cbbd0eea",
+    "run_id": "scenario-02-baseline-02",
+    "timestamp": "2026-02-23T19:32:15.613102+00:00",
+    "type": "assistant.message"
+  },
+  {
+    "data": {
+      "status": "completed",
+      "terminal_reason": "completed"
+    },
+    "event_id": "9b35d4b16a64e6fa",
+    "run_id": "scenario-02-baseline-02",
+    "timestamp": "2026-02-23T19:32:15.613111+00:00",
+    "type": "session.ended"
+  }
+]

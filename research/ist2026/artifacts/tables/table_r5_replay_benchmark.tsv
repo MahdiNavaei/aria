@@ -1,0 +1,8 @@
+Fault class	N	Replay fidelity	First divergence exact	State reconstruction exact	Side effects suppressed	Replay failures
+F1_timeout	1	0.500	1	1	1	0
+F2_error	1	0.500	1	1	1	0
+F3_wrong_capability	1	0.500	1	1	1	0
+F4_wrong_parameters	1	0.500	1	1	1	0
+F5_missing_observation	1	0.500	1	1	1	0
+F6_partial_result	1	0.500	1	1	1	0
+F7_state_mismatch	1	0.500	1	0	1	0

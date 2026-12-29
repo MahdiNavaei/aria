@@ -1,0 +1,13 @@
+{
+  "details": {
+    "count": 3,
+    "event_types": [
+      "session.started",
+      "assistant.message",
+      "session.ended"
+    ]
+  },
+  "failures": [],
+  "name": "ws",
+  "passed": true
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "data": {
+      "status": "running"
+    },
+    "event_id": "168c3ca78ffcfeaf",
+    "run_id": "scenario-05-baseline-03",
+    "timestamp": "2026-02-23T19:32:15.925517+00:00",
+    "type": "session.started"
+  },
+  {
+    "data": {
+      "message": "Replay validated: pre-fix failure reproduced and post-fix path corrected."
+    },
+    "event_id": "2e10278c3c42c9a3",
+    "run_id": "scenario-05-baseline-03",
+    "timestamp": "2026-02-23T19:32:15.925527+00:00",
+    "type": "assistant.message"
+  },
+  {
+    "data": {
+      "status": "completed",
+      "terminal_reason": "replay_validated"
+    },
+    "event_id": "866ce343c4b17bfa",
+    "run_id": "scenario-05-baseline-03",
+    "timestamp": "2026-02-23T19:32:15.925535+00:00",
+    "type": "session.ended"
+  }
+]

@@ -1,0 +1,48 @@
+src/aria/core/brain/model_based_planner.py:7:from aria.core.brain.adaptive_decision_policy import RankReport, evaluate_plan_candidates
+src/aria/core/brain/model_based_planner.py:36:def generate_and_rank_plans(
+src/aria/core/brain/model_based_planner.py:101:    rank_report = evaluate_plan_candidates(
+src/aria/core/brain/nodes/executor.py:22:from aria.core.brain.adaptive_decision_policy import evaluate_plan_candidates
+src/aria/core/brain/nodes/executor.py:705:            adaptive_decision_summary: dict[str, Any] | None = None
+src/aria/core/brain/nodes/executor.py:706:            adaptive_gate = self._build_adaptive_pre_execution_decision(
+src/aria/core/brain/nodes/executor.py:712:            adaptive_decision_summary = (
+src/aria/core/brain/nodes/executor.py:719:                selected_action = str((adaptive_decision_summary or {}).get("selected_action") or "commit_current_step")
+src/aria/core/brain/nodes/executor.py:725:                    early = await self._adaptive_policy_gate_update(
+src/aria/core/brain/nodes/executor.py:731:                        decision_summary=adaptive_decision_summary or {},
+src/aria/core/brain/nodes/executor.py:758:                        if adaptive_decision_summary is not None:
+src/aria/core/brain/nodes/executor.py:759:                            adaptive_decision_summary["branch_applied"] = True
+src/aria/core/brain/nodes/executor.py:760:                    elif adaptive_decision_summary is not None:
+src/aria/core/brain/nodes/executor.py:761:                        adaptive_decision_summary["branch_applied"] = False
+src/aria/core/brain/nodes/executor.py:762:                        adaptive_decision_summary["branch_validation_error"] = {
+src/aria/core/brain/nodes/executor.py:903:            execution_result = self._attach_adaptive_decision_summary(
+src/aria/core/brain/nodes/executor.py:906:                adaptive_decision_summary=adaptive_decision_summary,
+src/aria/core/brain/nodes/executor.py:1412:            semantic_result = self._attach_adaptive_decision_summary(
+src/aria/core/brain/nodes/executor.py:1415:                adaptive_decision_summary=(state.get("memory_context") or {}).get("adaptive_decision")
+src/aria/core/brain/nodes/executor.py:1494:            failed_brain_result = self._attach_adaptive_decision_summary(
+src/aria/core/brain/nodes/executor.py:1497:                adaptive_decision_summary=(state.get("memory_context") or {}).get("adaptive_decision")
+src/aria/core/brain/nodes/executor.py:2643:    def _attach_adaptive_decision_summary(
+src/aria/core/brain/nodes/executor.py:2647:        adaptive_decision_summary: dict[str, Any] | None,
+src/aria/core/brain/nodes/executor.py:2651:        if isinstance(adaptive_decision_summary, dict):
+src/aria/core/brain/nodes/executor.py:2652:            execution_result.adaptive_decision_summary = copy.deepcopy(adaptive_decision_summary)
+src/aria/core/brain/nodes/executor.py:2653:            if execution_record is not None and hasattr(execution_record, "adaptive_decision_summary"):
+src/aria/core/brain/nodes/executor.py:2654:                execution_record.adaptive_decision_summary = copy.deepcopy(adaptive_decision_summary)
+src/aria/core/brain/nodes/executor.py:2756:    def _build_adaptive_pre_execution_decision(
+src/aria/core/brain/nodes/executor.py:2830:        rank_report = evaluate_plan_candidates(
+src/aria/core/brain/nodes/executor.py:2884:    async def _adaptive_policy_gate_update(
+src/aria/core/brain/nodes/executor.py:2910:                "error_details": {"adaptive_decision_summary": decision_summary},
+src/aria/core/brain/nodes/executor.py:2930:                "error_details": {"adaptive_decision_summary": decision_summary},
+src/aria/core/brain/nodes/executor.py:2951:                    context={"adaptive_decision_summary": decision_summary},
+src/aria/core/brain/nodes/executor.py:2959:                "error_details": {"adaptive_decision_summary": decision_summary},
+src/aria/core/brain/nodes/executor.py:3080:        adaptive_decision_summary = payload.get("adaptive_decision_summary")
+src/aria/core/brain/nodes/executor.py:3081:        if isinstance(adaptive_decision_summary, dict):
+src/aria/core/brain/nodes/executor.py:3082:            synthetic.adaptive_decision_summary = dict(adaptive_decision_summary)
+src/aria/core/brain/nodes/executor.py:3200:        adaptive_decision_summary = getattr(execution_result, "adaptive_decision_summary", None)
+src/aria/core/brain/nodes/executor.py:3201:        data["adaptive_decision_summary"] = (
+src/aria/core/brain/nodes/executor.py:3202:            dict(adaptive_decision_summary) if isinstance(adaptive_decision_summary, dict) else None
+src/aria/core/brain/nodes/executor.py:3257:                    "adaptive_decision_action": ((result_payload or {}).get("adaptive_decision_summary") or {}).get("selected_action"),
+src/aria/core/brain/nodes/executor.py:3258:                    "adaptive_decision_chosen_rank": ((result_payload or {}).get("adaptive_decision_summary") or {}).get("selected_rank"),
+src/aria/core/brain/nodes/executor.py:3259:                    "adaptive_decision_top_score": ((result_payload or {}).get("adaptive_decision_summary") or {}).get("top_score"),
+src/aria/core/brain/nodes/executor.py:3260:                    "adaptive_decision_score_delta": ((result_payload or {}).get("adaptive_decision_summary") or {}).get(
+src/aria/core/brain/adaptive_decision_policy.py:61:def evaluate_plan_candidates(
+src/aria/core/brain/nodes/planner.py:13:from aria.core.brain.model_based_planner import generate_and_rank_plans
+src/aria/core/brain/nodes/planner.py:734:    def _build_adaptive_decision_diagnostics(self, *, state: AgentState, plan: Plan) -> dict[str, Any]:
+src/aria/core/brain/nodes/planner.py:765:        ranked = generate_and_rank_plans(

@@ -1,0 +1,62 @@
+{
+  "trace_id": "trace-fixture-happy-v1",
+  "schema_version": "2.0",
+  "task_id": "task-happy-001",
+  "goal": "Complete trusted web flow",
+  "domain": "job_apply",
+  "session_id": "session-happy-001",
+  "user_id": "eval-harness",
+  "started_at": "2026-02-22T00:00:00Z",
+  "completed_at": "2026-02-22T00:00:03Z",
+  "steps": [
+    {
+      "step_id": "step-happy-0",
+      "step_index": 0,
+      "input": {
+        "capability": "web.navigate",
+        "parameters": {
+          "url": "https://example.com/jobs"
+        }
+      },
+      "output": {
+        "outcome": "success",
+        "result_data": {
+          "status": "ok"
+        },
+        "started_at": "2026-02-22T00:00:00Z",
+        "completed_at": "2026-02-22T00:00:01Z",
+        "duration_ms": 1000
+      }
+    },
+    {
+      "step_id": "step-happy-1",
+      "step_index": 1,
+      "input": {
+        "capability": "web.submit",
+        "parameters": {
+          "form_id": "apply_form"
+        }
+      },
+      "output": {
+        "outcome": "success",
+        "result_data": {
+          "status": "submitted"
+        },
+        "started_at": "2026-02-22T00:00:01Z",
+        "completed_at": "2026-02-22T00:00:03Z",
+        "duration_ms": 2000
+      }
+    }
+  ],
+  "final_outcome": "success",
+  "total_duration_ms": 3000,
+  "step_count": 2,
+  "success_count": 2,
+  "failure_count": 0,
+  "human_intervention_count": 0,
+  "skills_used": [],
+  "policies_applied": [
+    "policy_wall"
+  ],
+  "content_hash": "fixture-happy-placeholder"
+}

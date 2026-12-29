@@ -1,0 +1,19 @@
+src/aria/core/brain/skill_library_config.py:16:    min_active_quality_score: float = Field(default=0.68, ge=0.0, le=1.0)
+src/aria/core/brain/skill_library_config.py:17:    min_shadow_quality_score: float = Field(default=0.35, ge=0.0, le=1.0)
+src/aria/core/brain/skill_library_config.py:82:        ("min_active_quality_score", 0.0, 1.0, 0.68),
+src/aria/core/brain/skill_library_config.py:83:        ("min_shadow_quality_score", 0.0, 1.0, 0.35),
+tests/unit/core/brain/test_skill_library_engine_phase52.py:124:def test_phase52_admission_scoring_deterministic_active_shadow_reject() -> None:
+tests/unit/core/brain/test_skill_library_engine_phase52.py:126:    engine = _engine(thresholds={"min_active_success_count": 2, "min_active_quality_score": 0.6, "min_shadow_quality_score": 0.2})
+tests/unit/core/brain/test_skill_library_engine_phase52.py:148:    assert any(d["admission_decision"] in {"accept_active", "accept_shadow", "reject"} for d in decisions)
+src/aria/core/brain/skill_library_engine_phase52.py:430:    def _score_and_admit_candidates(self, *, candidates: list[dict[str, Any]], state: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+src/aria/core/brain/skill_library_engine_phase52.py:465:                quality_score >= float(self.config.thresholds.min_active_quality_score)
+src/aria/core/brain/skill_library_engine_phase52.py:471:                admission_decision = "accept_active"
+src/aria/core/brain/skill_library_engine_phase52.py:472:            elif quality_score >= float(self.config.thresholds.min_shadow_quality_score):
+src/aria/core/brain/skill_library_engine_phase52.py:473:                admission_decision = "accept_shadow"
+src/aria/core/brain/skill_library_engine_phase52.py:477:                admission_decision = "reject"
+src/aria/core/brain/skill_library_engine_phase52.py:524:                    "safe_for_active_reuse": admission_decision == "accept_active",
+src/aria/core/brain/skill_library_engine_phase52.py:537:                admission_status=("active" if admission_decision == "accept_active" else "shadow"),
+src/aria/core/brain/skill_library_engine_phase52.py:544:                    "admission_decision": admission_decision,
+src/aria/core/brain/skill_library_engine_phase52.py:553:            if admission_decision in {"accept_active", "accept_shadow"}:
+src/aria/core/brain/skill_library_engine_phase52.py:556:        decisions.sort(key=lambda x: (str(x.get("admission_decision") or ""), str(x.get("skill_id") or "")))
+src/aria/core/brain/skill_library_engine_phase52.py:564:                "rejected_count": sum(1 for x in decisions if x.get("admission_decision") == "reject"),

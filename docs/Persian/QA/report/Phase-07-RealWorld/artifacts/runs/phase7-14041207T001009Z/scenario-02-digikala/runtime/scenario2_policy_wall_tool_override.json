@@ -1,0 +1,22 @@
+{
+  "enabled": true,
+  "reason": "phase7_scenario2_test_unblock_web_agent_unknown_tool",
+  "env_var": "POLICY_WALL_ALLOWLIST_TOOLS",
+  "original_env_present": false,
+  "original_env_value": null,
+  "effective_tools": [
+    "web.navigate",
+    "web.click",
+    "web.fill",
+    "web.extract",
+    "web.screenshot",
+    "desktop.click",
+    "desktop.type",
+    "cursor.run_command",
+    "web.agent"
+  ],
+  "added_tools": [
+    "web.agent"
+  ],
+  "applied_at": "2026-02-26T00:10:39.983149+00:00"
+}

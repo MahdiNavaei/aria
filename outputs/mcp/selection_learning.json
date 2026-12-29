@@ -1,0 +1,155 @@
+{
+  "cursor.edit::cursor": {
+    "avg_latency_ms": null,
+    "capability": "cursor.edit",
+    "failure_count": 12,
+    "last_error_code": "MCP_TOOL_PROTOCOL_ERROR",
+    "server_name": "cursor",
+    "success_count": 0,
+    "total_calls": 12
+  },
+  "cursor.edit::filesystem": {
+    "avg_latency_ms": null,
+    "capability": "cursor.edit",
+    "failure_count": 0,
+    "last_error_code": null,
+    "server_name": "filesystem",
+    "success_count": 12,
+    "total_calls": 12
+  },
+  "cursor.edit::mycursor": {
+    "avg_latency_ms": null,
+    "capability": "cursor.edit",
+    "failure_count": 0,
+    "last_error_code": null,
+    "server_name": "mycursor",
+    "success_count": 12,
+    "total_calls": 12
+  },
+  "cursor.edit::time": {
+    "avg_latency_ms": null,
+    "capability": "cursor.edit",
+    "failure_count": 1,
+    "last_error_code": "ACTION_UNKNOWN_TOOL",
+    "server_name": "time",
+    "success_count": 0,
+    "total_calls": 1
+  },
+  "cursor.open_file::cursor": {
+    "avg_latency_ms": null,
+    "capability": "cursor.open_file",
+    "failure_count": 0,
+    "last_error_code": null,
+    "server_name": "cursor",
+    "success_count": 12,
+    "total_calls": 12
+  },
+  "cursor.open_file::time": {
+    "avg_latency_ms": null,
+    "capability": "cursor.open_file",
+    "failure_count": 1,
+    "last_error_code": "ACTION_UNKNOWN_TOOL",
+    "server_name": "time",
+    "success_count": 0,
+    "total_calls": 1
+  },
+  "web.agent::cursor": {
+    "avg_latency_ms": 53252.21,
+    "capability": "web.agent",
+    "failure_count": 4,
+    "last_error_code": "EXECUTION_FAILED",
+    "server_name": "cursor",
+    "success_count": 0,
+    "total_calls": 4
+  },
+  "web.agent::filesystem": {
+    "avg_latency_ms": 43743.66,
+    "capability": "web.agent",
+    "failure_count": 14,
+    "last_error_code": null,
+    "server_name": "filesystem",
+    "success_count": 21,
+    "total_calls": 35
+  },
+  "web.agent::sequentialthinking": {
+    "avg_latency_ms": 31945.44,
+    "capability": "web.agent",
+    "failure_count": 0,
+    "last_error_code": null,
+    "server_name": "sequentialthinking",
+    "success_count": 19,
+    "total_calls": 19
+  },
+  "web.agent::time": {
+    "avg_latency_ms": 53762.28,
+    "capability": "web.agent",
+    "failure_count": 4,
+    "last_error_code": "TRUST_REQUIRES_JUDGE",
+    "server_name": "time",
+    "success_count": 2,
+    "total_calls": 6
+  },
+  "web.click::time": {
+    "avg_latency_ms": null,
+    "capability": "web.click",
+    "failure_count": 0,
+    "last_error_code": null,
+    "server_name": "time",
+    "success_count": 129,
+    "total_calls": 129
+  },
+  "web.extract::filesystem": {
+    "avg_latency_ms": 73.0,
+    "capability": "web.extract",
+    "failure_count": 0,
+    "last_error_code": null,
+    "server_name": "filesystem",
+    "success_count": 1,
+    "total_calls": 1
+  },
+  "web.extract::time": {
+    "avg_latency_ms": 137.9,
+    "capability": "web.extract",
+    "failure_count": 64,
+    "last_error_code": null,
+    "server_name": "time",
+    "success_count": 277,
+    "total_calls": 341
+  },
+  "web.navigate::cursor": {
+    "avg_latency_ms": null,
+    "capability": "web.navigate",
+    "failure_count": 1,
+    "last_error_code": "TRUST_REQUIRES_JUDGE",
+    "server_name": "cursor",
+    "success_count": 0,
+    "total_calls": 1
+  },
+  "web.navigate::filesystem": {
+    "avg_latency_ms": 9027.83,
+    "capability": "web.navigate",
+    "failure_count": 5,
+    "last_error_code": "EXECUTION_FAILED",
+    "server_name": "filesystem",
+    "success_count": 37,
+    "total_calls": 42
+  },
+  "web.navigate::sequentialthinking": {
+    "avg_latency_ms": null,
+    "capability": "web.navigate",
+    "failure_count": 1,
+    "last_error_code": "TRUST_REQUIRES_JUDGE",
+    "server_name": "sequentialthinking",
+    "success_count": 0,
+    "total_calls": 1
+  },
+  "web.navigate::time": {
+    "avg_latency_ms": 6282.74,
+    "capability": "web.navigate",
+    "failure_count": 102,
+    "last_error_code": null,
+    "server_name": "time",
+    "success_count": 329,
+    "total_calls": 431
+  }
+}

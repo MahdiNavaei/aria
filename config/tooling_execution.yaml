@@ -1,0 +1,61 @@
+tooling_execution:
+  evidence:
+    required_for_external_actions: true
+    immutable_event_log_topic: aria.execution.evidence.v1
+  sandbox:
+    enabled: true
+    mode: container
+    fail_closed: true
+    require_for_capabilities:
+      - cursor.run_command
+      - desktop.hotkey
+      - desktop.type
+      - web.upload
+    workspace_root: ""
+    network_egress_enforced: true
+    network_allowlist_domains:
+      - =example.com
+      - linkedin.com
+      - indeed.com
+      - glassdoor.com
+      - digikala.com
+    mcp_authorized_endpoints:
+      - cursor
+      - playwright
+      - mcp-playwright
+      - filesystem
+      - git
+      - fetch
+      - time
+      - memory
+      - sequentialthinking
+    container_image: python:3.11-slim
+    seccomp_profile: default
+    apparmor_profile: default
+    read_only_rootfs: true
+    no_new_privileges: true
+  trust:
+    enabled: true
+    registry_path: outputs/security/tool_trust_registry.json
+    unknown_default_score: 0.25
+    low_threshold: 0.40
+    medium_threshold: 0.70
+    history_limit: 50
+    medium_requires_confirmation_on_high_risk: true
+    low_requires_judge_on_high_risk: true
+  remote_runner:
+    enabled: false
+    endpoint: local://inproc
+    require_mtls: true
+    enforce_allowlist_in_production: true
+    disable_when_allowlist_missing: false
+    expected_runner_identity: local.inproc
+    mtls_client_cert_path: ""
+    mtls_client_key_path: ""
+    mtls_ca_cert_path: ""
+    allowed_runner_identities: []
+    delegate_capabilities:
+      - cursor.run_command
+      - desktop.type
+      - desktop.click
+      - web.upload

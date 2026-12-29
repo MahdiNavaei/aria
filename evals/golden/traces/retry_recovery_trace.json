@@ -1,0 +1,63 @@
+{
+  "trace_id": "trace-fixture-retry-v1",
+  "schema_version": "2.0",
+  "task_id": "task-retry-001",
+  "goal": "Recover from transient failure via retry",
+  "domain": "desktop",
+  "session_id": "session-retry-001",
+  "user_id": "eval-harness",
+  "started_at": "2026-02-22T01:00:00Z",
+  "completed_at": "2026-02-22T01:00:05Z",
+  "steps": [
+    {
+      "step_id": "step-retry-0",
+      "step_index": 0,
+      "input": {
+        "capability": "desktop.launch_app",
+        "parameters": {
+          "app": "excel"
+        }
+      },
+      "output": {
+        "outcome": "success",
+        "result_data": {
+          "status": "launched"
+        },
+        "started_at": "2026-02-22T01:00:00Z",
+        "completed_at": "2026-02-22T01:00:01Z",
+        "duration_ms": 1000
+      }
+    },
+    {
+      "step_id": "step-retry-1",
+      "step_index": 1,
+      "input": {
+        "capability": "desktop.type",
+        "parameters": {
+          "text": "Candidate,Status"
+        }
+      },
+      "output": {
+        "outcome": "success",
+        "result_data": {
+          "status": "typed_after_retry"
+        },
+        "started_at": "2026-02-22T01:00:01Z",
+        "completed_at": "2026-02-22T01:00:05Z",
+        "duration_ms": 4000
+      },
+      "retry_count": 1
+    }
+  ],
+  "final_outcome": "success",
+  "total_duration_ms": 5000,
+  "step_count": 2,
+  "success_count": 2,
+  "failure_count": 0,
+  "human_intervention_count": 0,
+  "skills_used": [],
+  "policies_applied": [
+    "policy_wall"
+  ],
+  "content_hash": "fixture-retry-placeholder"
+}

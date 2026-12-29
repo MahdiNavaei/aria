@@ -1,0 +1,6 @@
+{
+  "source": "observability\\alerts\\phase8_alerts.yml",
+  "groups": 5,
+  "rule_count": 12,
+  "pass": true
+}

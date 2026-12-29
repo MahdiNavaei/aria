@@ -1,0 +1,18 @@
+version: 1
+domains:
+  - linkedin.com
+  - indeed.com
+  - glassdoor.com
+tools:
+  - web.navigate
+  - web.click
+  - web.fill
+  - web.extract
+  - web.screenshot
+  - desktop.click
+  - desktop.type
+  - desktop.hotkey
+  - cursor.run_command
+mcp_servers:
+  - cursor
+  - playwright

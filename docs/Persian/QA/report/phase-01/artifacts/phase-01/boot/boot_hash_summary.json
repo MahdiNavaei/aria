@@ -1,0 +1,101 @@
+{
+  "boot_readiness_variance_watch": {
+    "max_ms": 3087.545,
+    "min_ms": 11.249,
+    "note": "Watch metric is advisory for ops; determinism gate is hash order stability.",
+    "p50_ms": 34.355,
+    "p95_ms": 2702.413,
+    "p95_to_p50_ratio": 78.661,
+    "ratio_threshold": 10.0,
+    "spread_ms": 3076.296,
+    "spread_threshold_ms": 500.0,
+    "status": "watch",
+    "triggered_rules": [
+      "p95_to_p50_ratio",
+      "spread_ms"
+    ]
+  },
+  "boot_ready_ms": [
+    11.249,
+    12.402,
+    34.355,
+    1161.885,
+    3087.545
+  ],
+  "boot_ready_p50_ms": 34.355,
+  "boot_ready_p95_ms": 2702.413,
+  "canonical_dependency_order": [
+    "redis.connected",
+    "redis.ready_write",
+    "kafka.connected",
+    "kafka.consumer.ready",
+    "kafka.producer.ready",
+    "mcp.registry.loaded",
+    "mcp.sandbox.ready"
+  ],
+  "canonical_hook_order": [
+    "testclient.start",
+    "startup.hardening.checks.completed",
+    "hitl.timeout.worker.start.requested",
+    "lifespan.entered",
+    "health.checked",
+    "api.ready",
+    "hitl.timeout.worker.stop.requested",
+    "lifespan.exited"
+  ],
+  "dependency_hash_consistent": true,
+  "dependency_order_hashes": [
+    "86ecf7275cfb79acad5b0ed7caa8de8eadba56214e7e8939dcb1403ed7718522",
+    "86ecf7275cfb79acad5b0ed7caa8de8eadba56214e7e8939dcb1403ed7718522",
+    "86ecf7275cfb79acad5b0ed7caa8de8eadba56214e7e8939dcb1403ed7718522",
+    "86ecf7275cfb79acad5b0ed7caa8de8eadba56214e7e8939dcb1403ed7718522",
+    "86ecf7275cfb79acad5b0ed7caa8de8eadba56214e7e8939dcb1403ed7718522"
+  ],
+  "dependency_readiness_definitions": [
+    {
+      "milestone": "redis.connected",
+      "proof_operation": "get_state_store() succeeded",
+      "readiness_definition": "state store instance acquired and backend resolved"
+    },
+    {
+      "milestone": "redis.ready_write",
+      "proof_operation": "cache_set -> cache_get -> cache_delete roundtrip with run_id match",
+      "readiness_definition": "backend can persist and restore a probe payload"
+    },
+    {
+      "milestone": "kafka.connected",
+      "proof_operation": "get_event_bus() succeeded and backend metadata captured",
+      "readiness_definition": "event bus adapter resolved and subscription API available"
+    },
+    {
+      "milestone": "kafka.consumer.ready",
+      "proof_operation": "subscribe handler observed probe_run_id within bounded wait",
+      "readiness_definition": "consumer path receives a probe event after subscription"
+    },
+    {
+      "milestone": "kafka.producer.ready",
+      "proof_operation": "publish() returned and paired probe consumption completed",
+      "readiness_definition": "producer path accepted publish and roundtrip completed"
+    },
+    {
+      "milestone": "mcp.registry.loaded",
+      "proof_operation": "get_mcp_client().get_health_snapshot() returned typed payload",
+      "readiness_definition": "MCP client health snapshot available"
+    },
+    {
+      "milestone": "mcp.sandbox.ready",
+      "proof_operation": "run_sandbox_enforcement_probe() pass + noop tool call probe not failed",
+      "readiness_definition": "sandbox enforcement probe passed; optional noop MCP tool probe when session exists"
+    }
+  ],
+  "hook_hash_consistent": true,
+  "hook_order_hashes": [
+    "cfe19306ac0c3656a8de71fa9029462b21c70b3d1e90ed7502fa1ec375647b25",
+    "cfe19306ac0c3656a8de71fa9029462b21c70b3d1e90ed7502fa1ec375647b25",
+    "cfe19306ac0c3656a8de71fa9029462b21c70b3d1e90ed7502fa1ec375647b25",
+    "cfe19306ac0c3656a8de71fa9029462b21c70b3d1e90ed7502fa1ec375647b25",
+    "cfe19306ac0c3656a8de71fa9029462b21c70b3d1e90ed7502fa1ec375647b25"
+  ],
+  "overall_pass": true,
+  "runs": 5
+}

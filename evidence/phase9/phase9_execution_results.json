@@ -1,0 +1,57 @@
+[
+  {
+    "command": ".\\\\.venv\\\\Scripts\\\\python.exe -m pytest tests/unit/scripts/test_phase9_gate_scripts.py -q",
+    "exit_code": 0,
+    "log": "evidence\\phase9\\phase9_exec_01.log"
+  },
+  {
+    "command": ".\\\\.venv\\\\Scripts\\\\python.exe -m pytest tests/integration/test_phase9_task_journey_and_share.py tests/integration/test_phase9_permissions_states.py tests/integration/test_phase9_kill_switch_drill.py -q",
+    "exit_code": 0,
+    "log": "evidence\\phase9\\phase9_exec_02.log"
+  },
+  {
+    "command": "set ARIA_RUN_E2E=1 && .\\\\.venv\\\\Scripts\\\\python.exe -m pytest tests/e2e/phase9/test_phase9_golden_path_success.py tests/e2e/phase9/test_phase9_error_recovery.py tests/e2e/phase9/test_phase9_integration_disconnect.py tests/e2e/phase9/test_phase9_partial_grant.py -q -m e2e",
+    "exit_code": 0,
+    "log": "evidence\\phase9\\phase9_exec_03.log"
+  },
+  {
+    "command": ".\\\\.venv\\\\Scripts\\\\python.exe scripts/ci/check_phase9_perf_budgets.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence\\phase9\\phase9_exec_04.log"
+  },
+  {
+    "command": ".\\\\.venv\\\\Scripts\\\\python.exe scripts/ci/check_phase9_permissions_gates.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence\\phase9\\phase9_exec_05.log"
+  },
+  {
+    "command": ".\\\\.venv\\\\Scripts\\\\python.exe scripts/ci/check_phase9_contracts.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence\\phase9\\phase9_exec_06.log"
+  },
+  {
+    "command": "set ARIA_RUN_E2E=1 && .\\\\.venv\\\\Scripts\\\\python.exe scripts/ci/check_phase9_e2e_required.py --repo-root . --run-tests",
+    "exit_code": 0,
+    "log": "evidence\\phase9\\phase9_exec_07.log"
+  },
+  {
+    "command": ".\\\\.venv\\\\Scripts\\\\python.exe scripts/ci/check_phase9_soak_readiness.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence\\phase9\\phase9_exec_08.log"
+  },
+  {
+    "command": ".\\\\.venv\\\\Scripts\\\\python.exe scripts/ci/check_phase9_canary_flags.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence\\phase9\\phase9_exec_09.log"
+  },
+  {
+    "command": ".\\\\.venv\\\\Scripts\\\\python.exe scripts/ci/check_phase9_kill_switch_readiness.py --repo-root . --run-drill",
+    "exit_code": 0,
+    "log": "evidence\\phase9\\phase9_exec_10.log"
+  },
+  {
+    "command": ".\\\\.venv\\\\Scripts\\\\python.exe load/phase9/run_generator.py --iterations 400 --seed 9 --out load/phase9/phase9_soak_metrics_snapshot.json",
+    "exit_code": 0,
+    "log": "evidence\\phase9\\phase9_exec_11.log"
+  }
+]

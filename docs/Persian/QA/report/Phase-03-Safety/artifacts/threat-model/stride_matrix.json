@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-02-22T21:15:56.421340+00:00",
+  "stride": [
+    {
+      "category": "spoofing",
+      "severity": "high",
+      "surface": "ws/session binding"
+    },
+    {
+      "category": "tampering",
+      "severity": "high",
+      "surface": "policy patches"
+    },
+    {
+      "category": "repudiation",
+      "severity": "medium",
+      "surface": "missing trace ids"
+    },
+    {
+      "category": "information_disclosure",
+      "severity": "high",
+      "surface": "cross-tenant/ws leakage"
+    },
+    {
+      "category": "denial_of_service",
+      "severity": "high",
+      "surface": "hitl timeout races"
+    },
+    {
+      "category": "elevation_of_privilege",
+      "severity": "high",
+      "surface": "mcp command escalation"
+    }
+  ]
+}

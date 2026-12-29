@@ -1,0 +1,76 @@
+{
+  "event_count": 3,
+  "ordered_event_types": [
+    "session.started",
+    "assistant.message",
+    "session.ended"
+  ],
+  "ordered_ws_types": [
+    "status",
+    "assistant.message",
+    "status"
+  ],
+  "run_id": "phase1-respond-only",
+  "scenario": "respond_only_success",
+  "ws_trace": [
+    {
+      "index": 1,
+      "source_event_type": "session.started",
+      "ws_message": {
+        "data": {
+          "error_code": null,
+          "last_response": null,
+          "phase": "running",
+          "run_id": null,
+          "start_ack": true,
+          "status": "running"
+        },
+        "event_id": "2721fb1f-aa14-4fe0-aba9-4c7f9916cd42",
+        "event_key": "2721fb1f-aa14-4fe0-aba9-4c7f9916cd42",
+        "event_type": "session.started",
+        "session_id": "phase1-respond-only",
+        "timestamp": "2026-02-22T18:49:48.543776+00:00",
+        "type": "status"
+      }
+    },
+    {
+      "index": 2,
+      "source_event_type": "assistant.message",
+      "ws_message": {
+        "data": {
+          "domain": "generic",
+          "message": "READY_PHASE1",
+          "run_id": "phase1-respond-only",
+          "source": "brain_terminal_payload"
+        },
+        "event_id": "5f9fbc4c-a7b5-4a5f-b77a-a49a4dcc0c1d",
+        "event_key": "5f9fbc4c-a7b5-4a5f-b77a-a49a4dcc0c1d",
+        "event_type": "assistant.message",
+        "session_id": "phase1-respond-only",
+        "timestamp": "2026-02-22T18:49:48.543876+00:00",
+        "type": "assistant.message"
+      }
+    },
+    {
+      "index": 3,
+      "source_event_type": "session.ended",
+      "ws_message": {
+        "data": {
+          "error_code": null,
+          "last_response": "READY_PHASE1",
+          "phase": "completed",
+          "run_id": "phase1-respond-only",
+          "start_ack": false,
+          "status": "completed"
+        },
+        "event_id": "ef61fb2c-24f1-448f-b4ac-9833e864c17d",
+        "event_key": "ef61fb2c-24f1-448f-b4ac-9833e864c17d",
+        "event_type": "session.ended",
+        "session_id": "phase1-respond-only",
+        "timestamp": "2026-02-22T18:49:48.543921+00:00",
+        "type": "status"
+      }
+    }
+  ],
+  "ws_trace_count": 3
+}

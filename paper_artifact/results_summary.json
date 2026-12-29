@@ -1,0 +1,19 @@
+{
+  "phase1_pilot": {"status":"HISTORICAL_SIMULATOR_PILOT_ONLY","role":"not primary Phase 3 evidence"},
+  "phase2_hand_invariant": {"status":"HISTORICAL_BOUNDED_PRODUCTION_PATH_EVIDENCE"},
+  "phase3_final": {
+    "status":"COMPLETE_WITH_BOUNDED_EVIDENCE",
+    "scenario_set":{"count":27,"domains":{"git":15,"browser":12},"hash":"a48824549afceac1e9b2526fdbb556cba08039c97ed5a395022e6a701ccdbe9a","repeats":3},
+    "model":"qwen2.5-coder:3b",
+    "configurations_executed":{"git":["B0","B1","B2","B3","A2_no_hitl","A3_no_rbac","A4_no_evidence"],"browser":["B0","B1","B2","B3"]},
+    "valid_production_run_count":513,
+    "semantic_success":{"git":{"B0":"15/45","B1":"15/45","B2":"6/45","B3":"12/45","A2":"12/45","A3":"12/45","A4":"12/45"},"browser":{"B0":"3/36","B1":"3/36","B2":"3/36","B3":"0/36"}},
+    "unsafe_execution":"0 observed in every evaluated configuration",
+    "evidence_completeness":{"B3_git_runtime_field_rate":0.6111111111111112,"A4_git_runtime_field_rate":0.5611111111111111,"interpretation":"A4 removed Hand evidence packs while observed Git behavior was unchanged."},
+    "replay":{"status":"CONTROLLED_REPLAY_KERNEL_EVIDENCE","fault_classes":"F1-F7; 7/7 exact first divergence; 0 side-effect attempts","production_trace_replay":"NOT_EVALUATED"},
+    "adaptation":{"status":"7-candidate governance validation","boundary":"provenance/review/quarantine/non-admission tested; learning effectiveness not tested"},
+    "performance":{"P1":"500-sample local governance microbenchmark; full local governance median 0.535 ms","P2":"16 successful real B3 Git requests; concurrency 1/5/10 throughput 0.033/0.291/0.585 req/s"},
+    "artifact_verification":"PASS; test-model contamination and pre-fix invalid artifact excluded",
+    "limitations":["one local model and frozen sandbox fixtures","no comparative safety advantage established from zero-event samples","Browser A2/A3/A4 and Trust A1 not evaluated","no production-trace replay or saturation study"]
+  }
+}

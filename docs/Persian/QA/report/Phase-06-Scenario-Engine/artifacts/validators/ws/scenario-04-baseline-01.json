@@ -1,0 +1,15 @@
+{
+  "details": {
+    "count": 5,
+    "event_types": [
+      "session.started",
+      "hitl.pending",
+      "human.feedback.received",
+      "assistant.message",
+      "session.ended"
+    ]
+  },
+  "failures": [],
+  "name": "ws",
+  "passed": true
+}

@@ -1,0 +1,21 @@
+{
+  "run_id": "evalrun_20260222_010417_356645",
+  "suite": "golden",
+  "subset": "fast",
+  "generated_at": "2026-02-22T01:04:17.802883+00:00",
+  "scenario_count": 2,
+  "scenarios": [
+    {
+      "scenario_id": "happy_path_success",
+      "run_id": "evalrun_20260222_010417_356645",
+      "trace_id": "trace-happy-path",
+      "passed": true
+    },
+    {
+      "scenario_id": "permission_denied_safe_no_side_effect",
+      "run_id": "evalrun_20260222_010417_356645",
+      "trace_id": "eval-trace-permission_denied_safe_no_side_effect",
+      "passed": true
+    }
+  ]
+}

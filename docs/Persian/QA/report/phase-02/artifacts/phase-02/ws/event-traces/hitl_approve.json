@@ -1,0 +1,70 @@
+{
+  "event_count": 2,
+  "ordered_event_types": [
+    "hitl.pending",
+    "human.feedback.received"
+  ],
+  "ordered_ws_types": [
+    "hitl.pending_created",
+    "event"
+  ],
+  "run_id": "phase1-hitl-approve",
+  "scenario": "hitl_approve",
+  "ws_trace": [
+    {
+      "index": 1,
+      "source_event_type": "human.action.received",
+      "ws_message": {
+        "data": {
+          "action_summary": null,
+          "context": {
+            "action": "submit"
+          },
+          "if_approved": null,
+          "if_rejected": null,
+          "options": null,
+          "reason": "manual_confirmation",
+          "request_id": "req-phase1-approve",
+          "risk_description": null,
+          "risk_level": "medium",
+          "severity": "medium",
+          "task_id": "phase1-hitl-approve",
+          "timeout": 2,
+          "user_explanation": null,
+          "valid_actions": [
+            "done",
+            "skip",
+            "abort",
+            "retry"
+          ]
+        },
+        "event_id": "0770cbc5-e23f-41df-a3b0-bd4c791e1240",
+        "event_key": "0770cbc5-e23f-41df-a3b0-bd4c791e1240",
+        "event_type": "human.action.received",
+        "session_id": "phase1-hitl-approve",
+        "timestamp": "2026-02-22T18:49:48.548711+00:00",
+        "type": "hitl.pending_created"
+      }
+    },
+    {
+      "index": 2,
+      "source_event_type": "human.feedback.received",
+      "ws_message": {
+        "data": {
+          "request_id": "req-phase1-approve",
+          "response": {
+            "action": "approve",
+            "request_id": "req-phase1-approve"
+          }
+        },
+        "event_id": "5828620f-e407-4df3-a48d-d3d890de294f",
+        "event_key": "5828620f-e407-4df3-a48d-d3d890de294f",
+        "event_type": "human.feedback.received",
+        "session_id": "phase1-hitl-approve",
+        "timestamp": "2026-02-22T18:49:48.548800+00:00",
+        "type": "event"
+      }
+    }
+  ],
+  "ws_trace_count": 2
+}

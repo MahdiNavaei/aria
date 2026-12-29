@@ -1,0 +1,62 @@
+[
+  {
+    "command": ".\\.venv\\Scripts\\python.exe scripts/schema_check.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence/phase10/phase10_parity_exec_01.log"
+  },
+  {
+    "command": ".\\.venv\\Scripts\\python.exe scripts/ci/check_topic_ownership.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence/phase10/phase10_parity_exec_02.log"
+  },
+  {
+    "command": ".\\.venv\\Scripts\\python.exe scripts/capability_smoke_check.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence/phase10/phase10_parity_exec_03.log"
+  },
+  {
+    "command": ".\\.venv\\Scripts\\python.exe scripts/ci/check_capability_presence.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence/phase10/phase10_parity_exec_04.log"
+  },
+  {
+    "command": ".\\.venv\\Scripts\\python.exe scripts/ci/check_phase2_5_reliability_gates.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence/phase10/phase10_parity_exec_05.log"
+  },
+  {
+    "command": ".\\.venv\\Scripts\\python.exe scripts/ci/check_phase8_ops_gates.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence/phase10/phase10_parity_exec_06.log"
+  },
+  {
+    "command": ".\\.venv\\Scripts\\python.exe scripts/ci/check_phase9_perf_budgets.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence/phase10/phase10_parity_exec_07.log"
+  },
+  {
+    "command": ".\\.venv\\Scripts\\python.exe scripts/ci/check_phase9_permissions_gates.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence/phase10/phase10_parity_exec_08.log"
+  },
+  {
+    "command": ".\\.venv\\Scripts\\python.exe scripts/ci/check_phase9_contracts.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence/phase10/phase10_parity_exec_09.log"
+  },
+  {
+    "command": ".\\.venv\\Scripts\\python.exe scripts/ci/check_phase9_soak_readiness.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence/phase10/phase10_parity_exec_10.log"
+  },
+  {
+    "command": ".\\.venv\\Scripts\\python.exe scripts/ci/check_phase9_canary_flags.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence/phase10/phase10_parity_exec_11.log"
+  },
+  {
+    "command": ".\\.venv\\Scripts\\python.exe scripts/ci/check_phase9_kill_switch_readiness.py --repo-root .",
+    "exit_code": 0,
+    "log": "evidence/phase10/phase10_parity_exec_12.log"
+  }
+]

@@ -1,0 +1,2 @@
+Phase54 diff/stat artifacts include only tracked files (git diff behavior). Newly added Phase54 files appear in phase54_git_status_subset.txt and phase54_touched_files.txt as untracked entries.
+Worktree was pre-existing dirty; unrelated changes were preserved.

@@ -1,0 +1,65 @@
+{
+  "pass": true,
+  "errors": [],
+  "checks": [
+    {
+      "name": "required_files",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "name": "openapi_path:/api/tasks/",
+      "pass": true,
+      "expected_methods": [
+        "post"
+      ],
+      "actual_methods": [
+        "post"
+      ]
+    },
+    {
+      "name": "openapi_path:/api/tasks/{task_id}",
+      "pass": true,
+      "expected_methods": [
+        "get"
+      ],
+      "actual_methods": [
+        "get"
+      ]
+    },
+    {
+      "name": "openapi_path:/api/tasks/{task_id}/share",
+      "pass": true,
+      "expected_methods": [
+        "get"
+      ],
+      "actual_methods": [
+        "get"
+      ]
+    },
+    {
+      "name": "openapi_path:/api/integrations/states",
+      "pass": true,
+      "expected_methods": [
+        "get"
+      ],
+      "actual_methods": [
+        "get"
+      ]
+    },
+    {
+      "name": "consumer_contract_required_endpoints",
+      "pass": true
+    },
+    {
+      "name": "tasks_route_contract_tokens",
+      "pass": true,
+      "missing_tokens": []
+    },
+    {
+      "name": "integrations_route_contract_tokens",
+      "pass": true,
+      "missing_tokens": []
+    }
+  ]
+}

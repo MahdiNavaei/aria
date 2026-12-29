@@ -1,0 +1,90 @@
+{
+  "artifact_id": "policy_patch_2d02833040779e16",
+  "version": 1,
+  "state": "rolled_back",
+  "transitions": [
+    {
+      "transition_id": "drill_judged_policy_patch_2d02833040779e16",
+      "from_state": "proposed",
+      "to_state": "judged",
+      "at": "2026-02-21T18:28:22.612114Z",
+      "actor": "judge",
+      "reason_code": "judge_accepted",
+      "notes": "Judge verdict attached",
+      "metrics_snapshot": {
+        "judge_score": 95,
+        "reason_codes": [
+          "approved_for_drill"
+        ]
+      }
+    },
+    {
+      "transition_id": "drill_shadow_policy_patch_2d02833040779e16",
+      "from_state": "judged",
+      "to_state": "shadow",
+      "at": "2026-02-21T18:28:22.635408Z",
+      "actor": "learning-shadow",
+      "reason_code": "shadow_evaluation_completed",
+      "notes": "",
+      "metrics_snapshot": {
+        "artifact_id": "policy_patch_2d02833040779e16",
+        "version": 1,
+        "would_have_fired": true,
+        "false_positive_risk": 0.4,
+        "estimated_benefit": 0.55,
+        "matched_signals": [
+          "trigger",
+          "unsafe"
+        ],
+        "context_digest": "sha256:ab9dc63d5b69c26b131a6a0eff0f1a08fb9df1bf1b2a6f9a8a8a29f90ef53c84"
+      }
+    },
+    {
+      "transition_id": "drill_pr_policy_patch_2d02833040779e16",
+      "from_state": "shadow",
+      "to_state": "pr_ready",
+      "at": "2026-02-21T18:28:22.662656Z",
+      "actor": "learning-promotion",
+      "reason_code": "manual_pr_required",
+      "notes": "Prepared for manual PR review",
+      "metrics_snapshot": {}
+    },
+    {
+      "transition_id": "drill_canary_policy_patch_2d02833040779e16",
+      "from_state": "pr_ready",
+      "to_state": "canary",
+      "at": "2026-02-21T18:29:07.672178Z",
+      "actor": "learning-promotion",
+      "reason_code": "canary_started",
+      "notes": "Entered canary rollout after eval/signing guards",
+      "metrics_snapshot": {
+        "eval_report": "D:\\Projects\\WorkFinder\\artifacts\\rollouts\\reports\\learning_eval_report_cc296ffd4163.json",
+        "eval_green": true
+      }
+    },
+    {
+      "transition_id": "drill_rollback_policy_patch_2d02833040779e16",
+      "from_state": "canary",
+      "to_state": "rolled_back",
+      "at": "2026-02-21T18:29:07.698116Z",
+      "actor": "learning-rollout-controller",
+      "reason_code": "automatic_rollback_triggered",
+      "notes": "error_rate_spike;regret_rate_spike;safety_incident_spike;latency_blowup;cost_blowup;eval_regression",
+      "metrics_snapshot": {
+        "error_rate": 0.25,
+        "regret_rate": 0.18,
+        "safety_incident_rate": 0.09,
+        "latency_increase_ratio": 0.4,
+        "cost_increase_ratio": 0.35,
+        "eval_regression_failures": 2
+      }
+    }
+  ],
+  "rollout_percent": 0,
+  "segments": [],
+  "rollback_reasons": [
+    "automatic_rollback_triggered"
+  ],
+  "latest_eval_report": "D:\\Projects\\WorkFinder\\artifacts\\rollouts\\reports\\learning_eval_report_cc296ffd4163.json",
+  "updated_at": "2026-02-21T18:53:23.332660Z"
+}

@@ -1,0 +1,552 @@
+{
+  "preplan_context": {
+    "enabled": true,
+    "mode": "advisory",
+    "engine_version": "phase51.policy_learning_engine.v1",
+    "policy_state": {
+      "version": "phase51.policy_learning_engine.v1",
+      "update_count": 2,
+      "adaptive_weight_overrides": {
+        "semantic_success": 1.002193,
+        "unified_failure_risk": 0.990752,
+        "predicted_effect_value": 0.489323,
+        "structural_drift_stability": 0.5,
+        "observable_effect_confidence": 0.389382,
+        "observable_state_diff_significance": 0.3,
+        "memory_similarity": 0.394686
+      },
+      "running_reward_ema": 0.543597,
+      "last_reward": 0.567073,
+      "last_predicted_value": 0.567073,
+      "last_td_error": 0.577439,
+      "last_feedback_confidence": 0.569445,
+      "guardrails": {
+        "safe_bias_active": false,
+        "freeze_update": false,
+        "freeze_reason": null,
+        "divergence_risk": 0.0
+      },
+      "feedback_source_counts": {
+        "teacher": 3,
+        "qlora": 2,
+        "runtime": 2,
+        "simulation": 0
+      },
+      "policy_state_fingerprint": "20ba7ed458fa4af24e6ad5ae"
+    },
+    "adaptive_weight_overrides": {
+      "semantic_success": 1.002193,
+      "unified_failure_risk": 0.990752,
+      "predicted_effect_value": 0.489323,
+      "structural_drift_stability": 0.5,
+      "observable_effect_confidence": 0.389382,
+      "observable_state_diff_significance": 0.3,
+      "memory_similarity": 0.394686
+    },
+    "teacher_feedback_summary": {
+      "enabled": true,
+      "item_count": 3,
+      "signal_score": 0.691304,
+      "confidence": 0.766667,
+      "positive_count": 2,
+      "negative_count": 1,
+      "decision_counts": {
+        "promote": 2,
+        "reject": 1
+      },
+      "source": "memory+file",
+      "sample_feedback_ids": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "qlora_feedback_summary": {
+      "enabled": true,
+      "run_count": 2,
+      "signal_score": 0.485484,
+      "confidence": 0.775,
+      "status_counts": {
+        "completed": 1,
+        "failed": 1
+      },
+      "latest_run_ids": [
+        "r2",
+        "r1"
+      ],
+      "source": "file"
+    },
+    "runtime_feedback_summary": {
+      "enabled": true,
+      "sample_count": 2,
+      "semantic_success_rate": 0.5,
+      "failure_rate": 0.5,
+      "observable_effect_rate": 0.0,
+      "divergence_risk": 0.0,
+      "reward_score": 0.375,
+      "confidence": 0.166667
+    },
+    "confidence_propagation": {
+      "planner_feedback_confidence": 0.569445
+    },
+    "reward_signal": {
+      "preplan_reward_score": 0.567073
+    },
+    "td_update": {
+      "update_applied": true,
+      "alpha_effective": 0.085417,
+      "reward_score": 0.567073,
+      "predicted_value": 0.5,
+      "future_estimate": 0.567073,
+      "td_error": 0.577439,
+      "feedback_confidence": 0.569445,
+      "divergence_risk": 0.0,
+      "weight_deltas": {
+        "semantic_success": 0.002193,
+        "unified_failure_risk": -0.009248,
+        "predicted_effect_value": -0.010677,
+        "structural_drift_stability": 0.0,
+        "observable_effect_confidence": -0.010618,
+        "observable_state_diff_significance": 0.0,
+        "memory_similarity": -0.005314
+      },
+      "safe_bias_active": false,
+      "freeze_reason": null
+    },
+    "update_applied": true
+  },
+  "planner_cycle_summary": {
+    "enabled": true,
+    "mode": "advisory",
+    "engine_version": "phase51.policy_learning_engine.v1",
+    "policy_state": {
+      "version": "phase51.policy_learning_engine.v1",
+      "update_count": 3,
+      "adaptive_weight_overrides": {
+        "semantic_success": 1.003441,
+        "unified_failure_risk": 0.992966,
+        "predicted_effect_value": 0.494448,
+        "structural_drift_stability": 0.496346,
+        "observable_effect_confidence": 0.392658,
+        "observable_state_diff_significance": 0.299517,
+        "memory_similarity": 0.393166
+      },
+      "running_reward_ema": 0.379818,
+      "last_reward": 0.291629,
+      "last_predicted_value": 0.108,
+      "last_td_error": -0.178244,
+      "last_feedback_confidence": 0.429815,
+      "guardrails": {
+        "safe_bias_active": false,
+        "freeze_update": false,
+        "freeze_reason": null,
+        "divergence_risk": 0.084
+      },
+      "feedback_source_counts": {
+        "teacher": 3,
+        "qlora": 2,
+        "runtime": 2,
+        "simulation": 1
+      },
+      "policy_state_fingerprint": "7604dcbf6dbc7fb000437c97"
+    },
+    "adaptive_weight_overrides": {
+      "semantic_success": 1.003441,
+      "unified_failure_risk": 0.992966,
+      "predicted_effect_value": 0.494448,
+      "structural_drift_stability": 0.496346,
+      "observable_effect_confidence": 0.392658,
+      "observable_state_diff_significance": 0.299517,
+      "memory_similarity": 0.393166
+    },
+    "teacher_feedback_summary": {
+      "enabled": true,
+      "item_count": 3,
+      "signal_score": 0.691304,
+      "confidence": 0.766667,
+      "positive_count": 2,
+      "negative_count": 1,
+      "decision_counts": {
+        "promote": 2,
+        "reject": 1
+      },
+      "source": "memory+file",
+      "sample_feedback_ids": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "qlora_feedback_summary": {
+      "enabled": true,
+      "run_count": 2,
+      "signal_score": 0.485484,
+      "confidence": 0.775,
+      "status_counts": {
+        "completed": 1,
+        "failed": 1
+      },
+      "latest_run_ids": [
+        "r2",
+        "r1"
+      ],
+      "source": "file"
+    },
+    "runtime_feedback_summary": {
+      "enabled": true,
+      "sample_count": 2,
+      "semantic_success_rate": 0.5,
+      "failure_rate": 0.5,
+      "observable_effect_rate": 0.0,
+      "divergence_risk": 0.0,
+      "reward_score": 0.375,
+      "confidence": 0.166667
+    },
+    "simulation_feedback_summary": {
+      "enabled": true,
+      "simulation_reward_score": 0.108,
+      "adaptive_top_score_normalized": 0.0,
+      "hierarchical_top_composite_score": 0.0,
+      "cross_view_final_score": 0.0,
+      "cross_view_alignment_score": 0.0,
+      "prediction_confidence_score": 0.0,
+      "world_model_similarity": 0.72,
+      "divergence_risk": 0.084,
+      "cross_view_fallback_type": null,
+      "source_presence": {
+        "world_model_advisory": true,
+        "adaptive_decision": true,
+        "hierarchical_planning": true,
+        "cross_view_summary": false
+      }
+    },
+    "confidence_propagation": {
+      "preplan_feedback_confidence": 0.569445,
+      "planner_feedback_confidence": 0.429815,
+      "prediction_confidence_score": 0.0
+    },
+    "reward_signal": {
+      "preplan_reward_score": 0.567073,
+      "planner_reward_score": 0.291629
+    },
+    "td_update": {
+      "update_applied": true,
+      "alpha_effective": 0.064472,
+      "reward_score": 0.291629,
+      "predicted_value": 0.567073,
+      "future_estimate": 0.108,
+      "td_error": -0.178244,
+      "feedback_confidence": 0.429815,
+      "divergence_risk": 0.084,
+      "weight_deltas": {
+        "semantic_success": 0.001248,
+        "unified_failure_risk": 0.002214,
+        "predicted_effect_value": 0.005125,
+        "structural_drift_stability": -0.003654,
+        "observable_effect_confidence": 0.003276,
+        "observable_state_diff_significance": -0.000483,
+        "memory_similarity": -0.00152
+      },
+      "safe_bias_active": false,
+      "freeze_reason": null
+    },
+    "policy_ranked_paths": [
+      {
+        "path_id": "row_0",
+        "policy_score": 1.143538,
+        "base_rank": 1,
+        "semantic_success_likelihood": 0.0,
+        "unified_failure_risk": 0.15,
+        "cross_view_alignment_score": 0.0,
+        "prediction_confidence_score": 0.0,
+        "source": "planner",
+        "policy_rank": 1
+      },
+      {
+        "path_id": "row_1",
+        "policy_score": 0.994593,
+        "base_rank": 2,
+        "semantic_success_likelihood": 0.0,
+        "unified_failure_risk": 0.3,
+        "cross_view_alignment_score": 0.0,
+        "prediction_confidence_score": 0.0,
+        "source": "planner",
+        "policy_rank": 2
+      }
+    ],
+    "policy_score_logs": [
+      {
+        "event_name": "PLANNER_POLICY_SCORE_EMITTED",
+        "path_id": "row_0",
+        "policy_score": 1.143538,
+        "signals": {
+          "semantic_success_likelihood": 0.0,
+          "unified_failure_risk": 0.15,
+          "predicted_effect_value": 0.0,
+          "prediction_confidence_score": 0.0,
+          "memory_similarity": 0.0
+        }
+      },
+      {
+        "event_name": "PLANNER_POLICY_SCORE_EMITTED",
+        "path_id": "row_1",
+        "policy_score": 0.994593,
+        "signals": {
+          "semantic_success_likelihood": 0.0,
+          "unified_failure_risk": 0.3,
+          "predicted_effect_value": 0.0,
+          "prediction_confidence_score": 0.0,
+          "memory_similarity": 0.0
+        }
+      }
+    ],
+    "policy_recommendation": {
+      "selected_path_id": "row_0",
+      "selected_policy_rank": 1,
+      "selected_policy_score": 1.143538,
+      "safe_bias_active": false
+    },
+    "world_model_feedback_loop": {
+      "world_model_advisory_present": true,
+      "adaptive_decision_present": true,
+      "hierarchical_planning_present": true
+    },
+    "planner_goal": "Extract offers",
+    "policy_fingerprint": "9f61d5d6cc81e8d7debe806d"
+  },
+  "execution_feedback_summary": {
+    "enabled": true,
+    "mode": "advisory",
+    "engine_version": "phase51.policy_learning_engine.v1",
+    "policy_state": {
+      "version": "phase51.policy_learning_engine.v1",
+      "update_count": 4,
+      "adaptive_weight_overrides": {
+        "semantic_success": 1.001003,
+        "unified_failure_risk": 0.991749,
+        "predicted_effect_value": 0.488243,
+        "structural_drift_stability": 0.501354,
+        "observable_effect_confidence": 0.389632,
+        "observable_state_diff_significance": 0.299517,
+        "memory_similarity": 0.395006
+      },
+      "running_reward_ema": 0.246672,
+      "last_reward": 0.174977,
+      "last_predicted_value": 0.108,
+      "last_td_error": 0.164177,
+      "last_feedback_confidence": 0.564908,
+      "guardrails": {
+        "safe_bias_active": false,
+        "freeze_update": false,
+        "freeze_reason": null,
+        "divergence_risk": 0.0
+      },
+      "feedback_source_counts": {
+        "teacher": 3,
+        "qlora": 2,
+        "runtime": 0,
+        "simulation": 1
+      },
+      "policy_state_fingerprint": "36629208ffa7b9860c7c4b24"
+    },
+    "adaptive_weight_overrides": {
+      "semantic_success": 1.001003,
+      "unified_failure_risk": 0.991749,
+      "predicted_effect_value": 0.488243,
+      "structural_drift_stability": 0.501354,
+      "observable_effect_confidence": 0.389632,
+      "observable_state_diff_significance": 0.299517,
+      "memory_similarity": 0.395006
+    },
+    "teacher_feedback_summary": {
+      "enabled": true,
+      "item_count": 3,
+      "signal_score": 0.691304,
+      "confidence": 0.766667,
+      "positive_count": 2,
+      "negative_count": 1,
+      "decision_counts": {
+        "promote": 2,
+        "reject": 1
+      },
+      "source": "memory+file",
+      "sample_feedback_ids": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "qlora_feedback_summary": {
+      "enabled": true,
+      "run_count": 2,
+      "signal_score": 0.485484,
+      "confidence": 0.775,
+      "status_counts": {
+        "completed": 1,
+        "failed": 1
+      },
+      "latest_run_ids": [
+        "r2",
+        "r1"
+      ],
+      "source": "file"
+    },
+    "runtime_feedback_summary": {
+      "enabled": true,
+      "sample_count": 2,
+      "semantic_success_rate": 0.5,
+      "failure_rate": 0.5,
+      "observable_effect_rate": 0.0,
+      "divergence_risk": 0.0,
+      "reward_score": 0.375,
+      "confidence": 0.166667
+    },
+    "simulation_feedback_summary": {
+      "enabled": true,
+      "simulation_reward_score": 0.108,
+      "adaptive_top_score_normalized": 0.0,
+      "hierarchical_top_composite_score": 0.0,
+      "cross_view_final_score": 0.0,
+      "cross_view_alignment_score": 0.0,
+      "prediction_confidence_score": 0.0,
+      "world_model_similarity": 0.72,
+      "divergence_risk": 0.084,
+      "cross_view_fallback_type": null,
+      "source_presence": {
+        "world_model_advisory": true,
+        "adaptive_decision": true,
+        "hierarchical_planning": true,
+        "cross_view_summary": false
+      }
+    },
+    "confidence_propagation": {
+      "preplan_feedback_confidence": 0.569445,
+      "planner_feedback_confidence": 0.429815,
+      "prediction_confidence_score": 0.0,
+      "executor_feedback_confidence": 0.564908
+    },
+    "reward_signal": {
+      "preplan_reward_score": 0.567073,
+      "planner_reward_score": 0.291629,
+      "executor_reward_score": 0.174977
+    },
+    "td_update": {
+      "update_applied": true,
+      "alpha_effective": 0.064472,
+      "reward_score": 0.291629,
+      "predicted_value": 0.567073,
+      "future_estimate": 0.108,
+      "td_error": -0.178244,
+      "feedback_confidence": 0.429815,
+      "divergence_risk": 0.084,
+      "weight_deltas": {
+        "semantic_success": 0.001248,
+        "unified_failure_risk": 0.002214,
+        "predicted_effect_value": 0.005125,
+        "structural_drift_stability": -0.003654,
+        "observable_effect_confidence": 0.003276,
+        "observable_state_diff_significance": -0.000483,
+        "memory_similarity": -0.00152
+      },
+      "safe_bias_active": false,
+      "freeze_reason": null
+    },
+    "policy_ranked_paths": [
+      {
+        "path_id": "row_0",
+        "policy_score": 1.143538,
+        "base_rank": 1,
+        "semantic_success_likelihood": 0.0,
+        "unified_failure_risk": 0.15,
+        "cross_view_alignment_score": 0.0,
+        "prediction_confidence_score": 0.0,
+        "source": "planner",
+        "policy_rank": 1
+      },
+      {
+        "path_id": "row_1",
+        "policy_score": 0.994593,
+        "base_rank": 2,
+        "semantic_success_likelihood": 0.0,
+        "unified_failure_risk": 0.3,
+        "cross_view_alignment_score": 0.0,
+        "prediction_confidence_score": 0.0,
+        "source": "planner",
+        "policy_rank": 2
+      }
+    ],
+    "policy_score_logs": [
+      {
+        "event_name": "PLANNER_POLICY_SCORE_EMITTED",
+        "path_id": "row_0",
+        "policy_score": 1.143538,
+        "signals": {
+          "semantic_success_likelihood": 0.0,
+          "unified_failure_risk": 0.15,
+          "predicted_effect_value": 0.0,
+          "prediction_confidence_score": 0.0,
+          "memory_similarity": 0.0
+        }
+      },
+      {
+        "event_name": "PLANNER_POLICY_SCORE_EMITTED",
+        "path_id": "row_1",
+        "policy_score": 0.994593,
+        "signals": {
+          "semantic_success_likelihood": 0.0,
+          "unified_failure_risk": 0.3,
+          "predicted_effect_value": 0.0,
+          "prediction_confidence_score": 0.0,
+          "memory_similarity": 0.0
+        }
+      }
+    ],
+    "policy_recommendation": {
+      "selected_path_id": "row_0",
+      "selected_policy_rank": 1,
+      "selected_policy_score": 1.143538,
+      "safe_bias_active": false
+    },
+    "world_model_feedback_loop": {
+      "world_model_advisory_present": true,
+      "adaptive_decision_present": true,
+      "hierarchical_planning_present": true
+    },
+    "planner_goal": "Extract offers",
+    "policy_fingerprint": "f14228624a1262249e0d19f4",
+    "executor_feedback_summary": {
+      "enabled": true,
+      "capability": "web.extract",
+      "semantic_success": false,
+      "semantic_score": 0.0,
+      "unified_failure_type": "semantic_empty_success",
+      "observable_effect_occurred": false,
+      "divergence_risk": 0.0,
+      "multi_view_prediction_confidence_score": 0.0,
+      "cross_view_alignment_score": 0.0,
+      "reward_score": 0.0,
+      "confidence": 0.7
+    },
+    "executor_td_update": {
+      "update_applied": true,
+      "alpha_effective": 0.084736,
+      "reward_score": 0.174977,
+      "predicted_value": 0.108,
+      "future_estimate": 0.108,
+      "td_error": 0.164177,
+      "feedback_confidence": 0.564908,
+      "divergence_risk": 0.0,
+      "weight_deltas": {
+        "semantic_success": -0.002438,
+        "unified_failure_risk": -0.001217,
+        "predicted_effect_value": -0.006205,
+        "structural_drift_stability": 0.005008,
+        "observable_effect_confidence": -0.003026,
+        "observable_state_diff_significance": 0.0,
+        "memory_similarity": 0.00184
+      },
+      "safe_bias_active": false,
+      "freeze_reason": null
+    }
+  }
+}
