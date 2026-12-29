@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  phase6.1_learning_prod_hardening_gates:
+  phase6_1_learning_prod_hardening_gates:
     name: phase6.1/learning_prod_hardening_gates
     runs-on: ubuntu-latest
     steps:
@@ -35,7 +35,7 @@ jobs:
         run: |
           python scripts/ci/check_phase6_1_learning_prod_hardening.py --repo-root .
 
-  phase6.1_learning_prod_tests:
+  phase6_1_learning_prod_tests:
     name: phase6.1/learning_prod_tests
     runs-on: ubuntu-latest
     steps:
