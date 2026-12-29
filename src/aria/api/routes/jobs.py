@@ -3,15 +3,14 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
-import hashlib
 from pathlib import Path
-import re
 from typing import Any
 from uuid import uuid4
 
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 
+from aria.api.job_storage import principal_job_path, principal_jobs_dir
 from aria.config import get_settings
 from aria.core.matching import JDExtraction, generate_cover_letter as generate_phase28_cover_letter, match_job
 from aria.core.user_context.manager import get_loaded_context
@@ -182,7 +181,8 @@ async def apply_to_job(request: JobApplyRequest, http_request: Request) -> dict[
     service = JobApplyService(user_id=user_id)
     await service.initialize()
 
-    session_id = request.session_id or f"job_{job.job_id}"
+    owner_tag = principal_jobs_dir(get_settings().job_apply.jobs_dir, user_id).name[:16]
+    session_id = f"job_{owner_tag}_{job.job_id}"
     result = await service.apply_to_job(job, session_id)
 
     if isinstance(result, ApplicationResult):
@@ -221,19 +221,12 @@ async def list_jobs(request: Request, status: str | None = None, limit: int = 50
 
 def _jobs_dir(user_id: str) -> Path:
     """Return an opaque, principal-specific job directory."""
-    owner_key = hashlib.sha256(str(user_id).encode("utf-8")).hexdigest()
-    return Path(get_settings().job_apply.jobs_dir) / "by-user" / owner_key
+    return principal_jobs_dir(get_settings().job_apply.jobs_dir, user_id)
 
 
 def _job_path(job_id: str, user_id: str) -> Path | None:
     """Resolve a job ID inside one principal's directory, rejecting traversal."""
-    if not re.fullmatch(r"[A-Za-z0-9._-]{1,128}", str(job_id or "")):
-        return None
-    root = _jobs_dir(user_id).resolve()
-    path = (root / f"{job_id}.json").resolve()
-    if path.parent != root:
-        return None
-    return path
+    return principal_job_path(get_settings().job_apply.jobs_dir, user_id, job_id)
 
 
 def _save_job(job: Job, user_id: str) -> None:
