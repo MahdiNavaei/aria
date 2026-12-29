@@ -108,3 +108,22 @@ def test_cli_reports_source_and_runtime_status(tmp_path: Path) -> None:
     assert completed.returncode == 0
     assert payload["source_contract_pass"] is True
     assert payload["runtime_ready"] is False
+
+def test_required_materialization_policy_fails_when_checkout_is_absent(tmp_path: Path) -> None:
+    vendor = _vendor()
+    vendor["materialization"] = "required"
+    contract = _write_contract(tmp_path, [vendor])
+    result = check_contract(tmp_path, contract)
+    assert result["source_contract_pass"] is True
+    assert result["runtime_ready"] is False
+    assert result["pass"] is False
+    assert "sample:runtime_snapshot_missing" in result["issues"]
+
+
+def test_unknown_materialization_mode_is_rejected(tmp_path: Path) -> None:
+    vendor = _vendor()
+    vendor["materialization"] = "sometimes"
+    contract = _write_contract(tmp_path, [vendor])
+    result = check_contract(tmp_path, contract)
+    assert result["source_contract_pass"] is False
+    assert any("materialization_must_be_on_demand_or_required" in issue for issue in result["issues"])
