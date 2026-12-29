@@ -30,7 +30,11 @@ def _write_contract(root: Path, vendors: list[dict[str, str]]) -> Path:
     return contract
 
 
-def _vendor(name: str = "sample", path: str = "vendor/sample", pin: str = "a" * 40) -> dict[str, str]:
+def _vendor(
+    name: str = "sample",
+    path: str = "vendor/sample",
+    pin: str = "a" * 40,
+) -> dict[str, str]:
     return {
         "name": name,
         "path": path,
@@ -108,6 +112,7 @@ def test_cli_reports_source_and_runtime_status(tmp_path: Path) -> None:
     assert completed.returncode == 0
     assert payload["source_contract_pass"] is True
     assert payload["runtime_ready"] is False
+
 
 def test_required_materialization_policy_fails_when_checkout_is_absent(tmp_path: Path) -> None:
     vendor = _vendor()
