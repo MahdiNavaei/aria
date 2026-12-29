@@ -1220,6 +1220,7 @@ class ExecutorNode:
                         "user_preferences": user_preferences,
                         "automation_mode": automation_mode,
                         "approved_domains": approved_domains,
+                        "domain_scope_source": "user_goal",
                         "retrieved_lessons": retrieved_lessons,
                         "retrieved_lessons_counts": retrieved_lessons_counts,
                         "past_lessons_consulted": past_lessons,
