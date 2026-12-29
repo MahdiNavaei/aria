@@ -305,7 +305,10 @@ class DesktopAdapter(CapabilityAdapter):
                 self._active_window.wait("exists enabled visible ready", timeout=timeout)
             except Exception as exc:  # noqa: BLE001
                 logger.debug(
-                    "Window readiness wait failed", title=title, class_name=class_name, error=str(exc),
+                    "Window readiness wait failed",
+                    title=title,
+                    class_name=class_name,
+                    error=str(exc),
                 )
             return CapabilityResult.ok(
                 {
@@ -334,7 +337,9 @@ class DesktopAdapter(CapabilityAdapter):
                 self._active_window.wait("exists enabled visible ready", timeout=timeout)
             except Exception as exc:  # noqa: BLE001
                 logger.debug(
-                    "Focus readiness wait failed", title=params.get("title"), error=str(exc),
+                    "Focus readiness wait failed",
+                    title=params.get("title"),
+                    error=str(exc),
                 )
             self._active_window.set_focus()
             return CapabilityResult.ok({"focused": self._active_window.window_text()})
