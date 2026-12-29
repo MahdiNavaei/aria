@@ -16,6 +16,7 @@ from aria.api.auth import (
     require_admin_principal,
     principal_owns_resource,
     require_principal,
+    websocket_response_subprotocol,
 )
 from aria.api.task_history import read_task_history_state, record_task_history_state
 from aria.api.routes.hitl import _pending_sessions_for_owner
@@ -180,3 +181,9 @@ async def test_global_admin_permission_is_explicit_and_fail_closed(
     with pytest.raises(HTTPException) as missing:
         await require_admin_principal(unauthenticated)
     assert missing.value.status_code == 401
+
+
+def test_websocket_server_selects_only_neutral_offered_protocol() -> None:
+    assert websocket_response_subprotocol(["aria-v1", "aria-auth.secret"]) == "aria-v1"
+    assert websocket_response_subprotocol(["aria-auth.secret"]) is None
+    assert websocket_response_subprotocol([]) is None
