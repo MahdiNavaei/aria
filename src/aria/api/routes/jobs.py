@@ -57,7 +57,6 @@ class JobApplyRequest(BaseModel):
     """Job apply request payload."""
 
     job_id: str
-    user_id: str = "default"
     auto_fill: bool = True
     session_id: str | None = None
 
@@ -66,14 +65,12 @@ class JobMatchRequest(BaseModel):
     """Request payload for phase-28 matching."""
 
     job_id: str
-    user_id: str = "default"
     use_llm: bool = True
 
 
 class JobCoverLetterRequest(BaseModel):
     """Cover letter generation request payload."""
 
-    user_id: str = "default"
     job_id: str | None = None
     job: dict[str, Any] | None = None
     template: str | None = None
