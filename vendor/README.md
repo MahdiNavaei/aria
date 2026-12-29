@@ -1,6 +1,6 @@
 # Vendored Projects
 
-The ARIA-owned `aria_extensions/` adapters in these directories are tracked. Upstream project checkouts are local-only, ignored by Git, and are fetched by `scripts/vendor-clone.sh` at immutable commit IDs. The bootstrap preserves the adapter directories and refuses to replace a different existing snapshot.
+The ARIA-owned `aria_extensions/` adapters in these directories are tracked. Upstream project checkouts are local-only, ignored by Git, and are fetched by `scripts/vendor-clone.sh` at immutable commit IDs. The bootstrap preserves the adapter directories and refuses to replace a different existing snapshot. The supply-chain contract lists only those four bootstrap-managed sources; optional MCP servers are separate integrations and are not claimed as materialized vendor snapshots here.
 
 ## Pinned upstream sources
 
