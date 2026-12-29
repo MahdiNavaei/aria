@@ -10,8 +10,8 @@ from typing import Any
 
 
 REQUIRED_FILES = [
-    "Docs/ops/phase9_soak_plan.md",
-    "Docs/ops/phase9_capacity_assumptions.md",
+    "docs/ops/phase9_soak_plan.md",
+    "docs/ops/phase9_capacity_assumptions.md",
     "load/phase9/README.md",
     "load/phase9/phase9_soak_metrics_snapshot.json",
     "load/phase9/phase9_soak_summary.md",
