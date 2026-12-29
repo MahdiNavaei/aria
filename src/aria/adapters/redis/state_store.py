@@ -1092,6 +1092,7 @@ return cjson.encode({
             max(1, int(ttl)),
             transition,
             fencing_value,
+            time.time(),
         )
         payload = _parse_hitl_transition_payload(raw, fallback_session_id=sid)
         payload.setdefault("session_id", sid)
@@ -1129,6 +1130,7 @@ local responded_at = ARGV[4]
 local ttl = tonumber(ARGV[5])
 local transition_id = ARGV[6]
 local fencing_token = tonumber(ARGV[7])
+local now_ts = tonumber(ARGV[8])
 
 local current = redis.call('GET', session_key)
 if not current then
@@ -1166,6 +1168,26 @@ if previous ~= 'pending' then
     previous_state = previous,
     new_state = previous,
     version = version
+  })
+end
+
+local expires_at = tonumber(state['expires_at'] or 0)
+if expires_at > 0 and now_ts >= expires_at then
+  state['status'] = 'expired'
+  state['decision_state'] = 'expired'
+  state['expired_at'] = now_ts
+  state['version'] = version + 1
+  state['last_transition_id'] = transition_id
+  redis.call('SETEX', session_key, ttl, cjson.encode(state))
+  redis.call('SREM', pending_set, session_id)
+  redis.call('ZREM', pending_zset, session_id)
+  return cjson.encode({
+    changed = false,
+    session_id = session_id,
+    reason = 'expired',
+    previous_state = previous,
+    new_state = 'expired',
+    version = version + 1
   })
 end
 
@@ -2145,6 +2167,29 @@ class InMemoryStateStore:
                     "new_state": previous,
                     "version": version,
                 }
+            raw_expiry = current.get("expires_at")
+            if raw_expiry is not None:
+                try:
+                    expired = float(raw_expiry) <= time.time()
+                except (TypeError, ValueError):
+                    expired = True
+                if expired:
+                    current["status"] = "expired"
+                    current["decision_state"] = "expired"
+                    current["expired_at"] = time.time()
+                    current["version"] = version + 1
+                    current["last_transition_id"] = transition
+                    self._sessions[key] = _deep_copy(current)
+                    self._hitl_pending.discard(sid)
+                    self._hitl_pending_by_expiry.pop(sid, None)
+                    return {
+                        "changed": False,
+                        "session_id": sid,
+                        "reason": "expired",
+                        "previous_state": previous,
+                        "new_state": "expired",
+                        "version": version + 1,
+                    }
             if transition and last_transition_id and transition == last_transition_id:
                 return {
                     "changed": False,

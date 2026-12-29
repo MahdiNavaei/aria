@@ -280,12 +280,26 @@ async def submit_hitl(task_id: str, response: HITLResponse) -> dict[str, Any]:
         if response.reason:
             hitl_payload["reason"] = response.reason
 
-        # Bind approvals to the exact still-pending HITL request before applying.
+        # Bind decisions to the exact pending request and enforce its persisted expiry.
         store = await _safe_state_store()
         hitl_state = await store.get_session_state(f"hitl:{task_id}") if store else {}
         request_payload = hitl_state.get("request") if isinstance(hitl_state, dict) else {}
         pending_request_id = str((request_payload or {}).get("request_id") or "").strip()
         pending_status = str((hitl_state or {}).get("status") or "").strip().lower()
+        raw_expiry = (hitl_state or {}).get("expires_at")
+        if pending_status == "pending" and raw_expiry is not None:
+            try:
+                expired = float(raw_expiry) <= datetime.now(UTC).timestamp()
+            except (TypeError, ValueError):
+                expired = True
+            if expired:
+                if store and hasattr(store, "hitl_expire_if_pending"):
+                    await store.hitl_expire_if_pending(
+                        task_id,
+                        datetime.now(UTC).timestamp(),
+                        transition_id=f"api-hitl-expire:{task_id}:{pending_request_id}",
+                    )
+                raise HTTPException(status_code=409, detail="hitl_response_expired")
         if response.action.strip().lower() == "approve" and not hitl_approval_binding_valid(
             response.action,
             response.request_id,
@@ -314,6 +328,8 @@ async def submit_hitl(task_id: str, response: HITLResponse) -> dict[str, Any]:
                 expected_candidate = str((request_payload or {}).get("request_id") or "").strip()
                 expected_request_id = expected_candidate or None
                 incoming_request_id = str(response.request_id or "").strip()
+                if pending_status == "expired":
+                    raise HTTPException(status_code=409, detail="hitl_response_expired")
                 if expected_candidate and incoming_request_id and expected_candidate != incoming_request_id:
                     ignored_reason = "request_id_mismatch"
                 elif pending_status and pending_status != "pending":
@@ -349,12 +365,14 @@ async def submit_hitl(task_id: str, response: HITLResponse) -> dict[str, Any]:
             "expected_request_id": expected_request_id,
         }
 
-    except Exception as exc:
+    except HTTPException:
+        raise
+    except Exception:
         logger.exception("Failed to submit HITL response", task_id=task_id)
         raise HTTPException(
             status_code=500,
-            detail=f"Failed to submit HITL response: {exc}",
-        ) from exc
+            detail="hitl_response_failed",
+        ) from None
 
 
 async def _safe_state_store() -> Any | None:  # noqa: ANN401

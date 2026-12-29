@@ -104,3 +104,35 @@ async def test_terminal_transition_is_once_with_transition_dedupe_reason() -> No
     assert first["changed"] is True
     assert second["changed"] is False
     assert second["reason"] == "transition_duplicate"
+
+
+@pytest.mark.asyncio
+async def test_respond_if_waiting_expires_before_accepting_late_approval() -> None:
+    store = InMemoryStateStore()
+    session_id = "sess-respond-expired"
+    now_ts = datetime.now(UTC).timestamp()
+    await store.set_session_state(
+        f"hitl:{session_id}",
+        {
+            "status": "pending",
+            "decision_state": "waiting",
+            "request": {"request_id": "req-expired"},
+            "version": 0,
+            "expires_at": now_ts - 1,
+        },
+    )
+    await store.hitl_pending_add(session_id, expires_at=now_ts - 1)
+
+    result = await store.hitl_respond_if_waiting(
+        session_id=session_id,
+        request_id="req-expired",
+        response={"action": "approve", "request_id": "req-expired"},
+        responded_at=datetime.now(UTC).isoformat(),
+        transition_id="resp:expired",
+    )
+
+    persisted = await store.get_session_state(f"hitl:{session_id}")
+    assert result["changed"] is False
+    assert result["reason"] == "expired"
+    assert persisted["status"] == "expired"
+    assert persisted["decision_state"] == "expired"
