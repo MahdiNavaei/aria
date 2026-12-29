@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import hmac
+import re
 from dataclasses import dataclass
 
 from fastapi import HTTPException, Request, status
+
+
+_PRINCIPAL_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.@-]{0,63}$")
 
 
 @dataclass(frozen=True, slots=True)
@@ -22,7 +26,11 @@ def authenticate_api_token(token: str | None, token_subjects: dict[str, str]) ->
         return None
     for user_id, expected in token_subjects.items():
         configured = str(expected or "")
-        if len(configured) >= 32 and hmac.compare_digest(candidate, configured):
+        if (
+            _PRINCIPAL_ID.fullmatch(str(user_id))
+            and len(configured) >= 32
+            and hmac.compare_digest(candidate, configured)
+        ):
             return Principal(user_id=str(user_id))
     return None
 
