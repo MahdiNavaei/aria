@@ -101,7 +101,9 @@ dev = [
 
 voice = [
     # Fast Whisper for STT (alternative to transformers Whisper)
-    "faster-whisper>=1.0.0",
+    "faster-whisper==1.2.1",
+    # PyAV 19 removes metadata_errors used by faster-whisper 1.2.1.
+    "av==16.0.1",
 ]
 
 safety = [
