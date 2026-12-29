@@ -193,7 +193,7 @@ async def connect_mcp_server(payload: MCPConnectRequest) -> dict[str, Any]:
         "integration.mcp.connected",
         actor="api.mcp.connect",
         resource=payload.server_name,
-        details={"command": resolved_command, "endpoint": resolved_endpoint},
+        details={"connection_target_configured": bool(resolved_command or resolved_endpoint)},
     )
     return {
         "schema_version": MCP_API_SCHEMA_VERSION,
