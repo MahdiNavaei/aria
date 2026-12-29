@@ -27,6 +27,8 @@ const TABS = [
 export default function SettingsPage() {
   const [tab, setTab] = useState("general");
   const { theme, setTheme } = useTheme();
+  const [themeMounted, setThemeMounted] = useState(false);
+  React.useEffect(() => setThemeMounted(true), []);
   const { locale, setLocale, t } = useI18n();
   const updatePreferences = useUpdatePreferences();
   const { data: health, isLoading: healthLoading, error: healthError } = useHealth();
@@ -64,16 +66,16 @@ export default function SettingsPage() {
               <p className="text-sm text-muted-foreground">{t("settings.subtitle", "Configure ARIA preferences")}</p>
             </div>
 
-            <div className="flex gap-6">
+            <div className="flex flex-col gap-4 lg:flex-row lg:gap-6">
               {/* Settings Nav */}
-              <div className="w-48 shrink-0 space-y-1">
+              <div className="grid grid-cols-2 gap-1 sm:grid-cols-3 lg:block lg:w-48 lg:shrink-0 lg:space-y-1">
                 {TABS.map((t) => {
                   const Icon = t.icon;
                   return (
                     <button
                       key={t.id}
                       onClick={() => setTab(t.id)}
-                      className={`w-full flex items-center gap-2 px-3 py-2 rounded-md text-sm transition-colors ${
+                      className={`min-w-0 w-full flex items-center gap-2 px-2 sm:px-3 py-2 rounded-md text-sm transition-colors ${
                         tab === t.id
                           ? "bg-primary/10 text-primary"
                           : "text-muted-foreground hover:bg-accent hover:text-foreground"
@@ -87,7 +89,7 @@ export default function SettingsPage() {
               </div>
 
               {/* Settings Content */}
-              <div className="flex-1 rounded-lg border border-border bg-card p-6">
+              <div className="min-w-0 flex-1 rounded-lg border border-border bg-card p-4 sm:p-6">
                 {tab === "profile" && <ProfileTab />}
 
                 {tab === "general" && (
@@ -103,7 +105,7 @@ export default function SettingsPage() {
                           updatePreferences.mutate({ language: next });
                         }}
                       >
-                        <SelectTrigger className="w-48">
+                        <SelectTrigger className="w-full max-w-48">
                           <SelectValue placeholder={locale === "fa" ? "انتخاب زبان" : "Select language"} />
                         </SelectTrigger>
                         <SelectContent>
@@ -116,8 +118,8 @@ export default function SettingsPage() {
                     <div className="border-t border-border pt-6">
                       <h3 className="font-semibold mb-1">{locale === "fa" ? "تم" : "Theme"}</h3>
                       <p className="text-sm text-muted-foreground mb-3">{locale === "fa" ? "ظاهر و رنگ‌بندی" : "Appearance and color scheme"}</p>
-                      <Select value={theme} onValueChange={(v) => setTheme(v)}>
-                        <SelectTrigger className="w-48">
+                      <Select value={themeMounted ? theme : undefined} disabled={!themeMounted} onValueChange={(v) => setTheme(v)}>
+                        <SelectTrigger className="w-full max-w-48">
                           <SelectValue placeholder={locale === "fa" ? "انتخاب تم" : "Select theme"} />
                         </SelectTrigger>
                         <SelectContent>

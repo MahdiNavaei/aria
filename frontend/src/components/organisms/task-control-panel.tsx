@@ -189,11 +189,11 @@ export function TaskControlPanel({
               <span className="whitespace-pre-wrap text-foreground">{taskLastResponse}</span>
             </div>
           )}
-          <div className="flex gap-2">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] gap-2 lg:flex lg:items-stretch">
             <select
               value={selectedDomain}
               onChange={(e) => setSelectedDomain(e.target.value as "auto" | "job_apply" | "cursor" | "desktop" | "generic")}
-              className="w-32 bg-secondary rounded-md px-2 py-2 text-xs border border-border focus:border-primary focus:outline-none"
+              className="min-w-0 w-full lg:w-32 bg-secondary rounded-md px-2 py-2 text-xs border border-border focus:border-primary focus:outline-none"
               aria-label={t("task.execution_domain", "Execution domain")}
             >
               <option value="auto">{t("task.domain.auto", "Auto")}</option>
@@ -211,7 +211,8 @@ export function TaskControlPanel({
                 "task.goal_placeholder",
                 "Enter your goal (e.g., apply to jobs, open Excel, refactor a repo)",
               )}
-              className="flex-1 bg-secondary rounded-md px-3 py-2 text-sm placeholder:text-muted-foreground/50 border border-border focus:border-primary focus:outline-none"
+              aria-label={t("task.goal", "Task goal")}
+              className="col-span-3 row-start-1 min-w-0 w-full lg:flex-1 bg-secondary rounded-md px-3 py-2 text-sm placeholder:text-muted-foreground/50 border border-border focus:border-primary focus:outline-none"
             />
             <button
               onClick={handleStart}
