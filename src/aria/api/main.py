@@ -16,6 +16,7 @@ from aria.api.middleware import CorrelationMiddleware
 from aria.api.middleware.metrics import MetricsMiddleware
 from aria.api.routes import (
     alerts,
+    auth,
     analytics,
     artifacts,
     audit,
@@ -258,6 +259,7 @@ app.include_router(integration_routes.router, prefix="/api", tags=["Integrations
 app.include_router(dev_tools_routes.router, prefix="/api", tags=["Dev Tools"], dependencies=[Depends(require_principal)])
 app.include_router(warmup.router, prefix="/api/warmup", tags=["Warmup"], dependencies=[Depends(require_principal)])
 app.include_router(hitl.router, prefix="/api/hitl", tags=["HITL"], dependencies=[Depends(require_principal)])
+app.include_router(auth.router, prefix="/api/auth", tags=["Auth"], dependencies=[Depends(require_principal)])
 
 app.mount("/ws", ws_app)
 
