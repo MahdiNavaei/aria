@@ -9,7 +9,6 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
 
-import pyautogui
 from PIL import Image
 
 from aria.config import get_settings
@@ -133,6 +132,8 @@ class ScreenshotService:
 
     async def capture_desktop(self, region: tuple[int, int, int, int] | None = None) -> Screenshot:
         """Capture a screenshot from the desktop."""
+        import pyautogui  # noqa: PLC0415
+
         if region:
             pil_image = await asyncio.to_thread(pyautogui.screenshot, region=region)
         else:
