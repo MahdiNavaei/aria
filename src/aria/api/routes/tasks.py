@@ -102,24 +102,14 @@ async def create_task(task: TaskCreate, request: Request) -> TaskResponse:
     phase9_enabled = is_feature_enabled("PHASE9_GOLDEN_PATH_ENABLED", subject_id=user_id)
     rollout_cohort = "phase9-enabled" if phase9_enabled else "phase9-control"
     quarantine_new_runs = is_feature_enabled("PHASE9_KILL_SWITCH_QUARANTINE_NEW_RUNS", subject_id=user_id)
-    status = "quarantined" if quarantine_new_runs else "created"
-
-    if task.auto_execute and not quarantine_new_runs:
-        _spawn_background_task(
-            _run_brain_task(
-                goal=task.goal,
-                domain=domain,
-                session_id=session_id,
-                user_id=user_id,
-                user_preferences=task.user_preferences,
-                golden_path_journey_id=journey_id,
-                rollout_cohort=rollout_cohort,
-                flag_set_version=_PHASE9_FLAG_SET_VERSION,
-            ),
-            name=f"brain_run:{session_id}",
-        )
-        status = "running"
-    elif task.auto_execute and quarantine_new_runs:
+    status = (
+        "quarantined"
+        if quarantine_new_runs
+        else "running"
+        if task.auto_execute
+        else "created"
+    )
+    if task.auto_execute and quarantine_new_runs:
         logger.warning(
             "New run quarantined by kill-switch",
             session_id=session_id,
@@ -145,6 +135,22 @@ async def create_task(task: TaskCreate, request: Request) -> TaskResponse:
         domain=domain,
         status=status,
     )
+
+    # Persist owner identity before the background task can emit events.
+    if task.auto_execute and not quarantine_new_runs:
+        _spawn_background_task(
+            _run_brain_task(
+                goal=task.goal,
+                domain=domain,
+                session_id=session_id,
+                user_id=user_id,
+                user_preferences=task.user_preferences,
+                golden_path_journey_id=journey_id,
+                rollout_cohort=rollout_cohort,
+                flag_set_version=_PHASE9_FLAG_SET_VERSION,
+            ),
+            name=f"brain_run:{session_id}",
+        )
 
     return TaskResponse(
         task_id=session_id,
