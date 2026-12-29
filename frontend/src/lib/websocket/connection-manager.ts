@@ -2,6 +2,7 @@ import { useAgentStore } from "@/stores/agent-store";
 import { useChatStore } from "@/stores/chat-store";
 import { buildSessionWebSocketUrl, resolveWebSocketBaseUrl } from "@/lib/websocket/url-resolver";
 import { shouldProcessMessageForSession } from "@/lib/websocket/session-filter";
+import { getApiToken } from "@/lib/api/client";
 
 const HEARTBEAT_INTERVAL = 30000;
 const MAX_RECONNECT = 10;
@@ -101,6 +102,13 @@ export function connectWebSocket() {
   const store = useAgentStore.getState();
   if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return;
 
+  const apiToken = getApiToken();
+  if (!apiToken) {
+    store.setConnectionState("disconnected");
+    store.setWsLastError("Sign in to connect to ARIA");
+    return;
+  }
+
   manualDisconnect = false;
   store.setConnectionState("connecting");
   store.setWsLastError(null);
@@ -117,7 +125,7 @@ export function connectWebSocket() {
   }
 
   try {
-    ws = new WebSocket(url);
+    ws = new WebSocket(url, [`aria-auth.${apiToken}`]);
   } catch (error) {
     store.setConnectionState("failed");
     store.setWsLastError(error instanceof Error ? error.message : "Failed to construct websocket");
