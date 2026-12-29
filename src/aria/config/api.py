@@ -63,6 +63,7 @@ class APIConfig(BaseModel):
     host: str = "0.0.0.0"  # noqa: S104
     port: int = 8000
     reload: bool = True
-    auth: APIAuthConfig = Field(default_factory=APIAuthConfig)\n    cors: CORSConfig = Field(default_factory=CORSConfig)
+    auth: APIAuthConfig = Field(default_factory=APIAuthConfig)
+    cors: CORSConfig = Field(default_factory=CORSConfig)
     websocket: WebSocketConfig = Field(default_factory=WebSocketConfig)
     hitl_timeout_worker: HITLTimeoutWorkerConfig = Field(default_factory=HITLTimeoutWorkerConfig)
