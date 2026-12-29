@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, ReactNode, useState } from "react";
+import { useState } from "react";
+import type { FormEvent, ReactNode } from "react";
 import { apiGet, ApiError, setApiToken } from "@/lib/api/client";
 
 type PrincipalResponse = { user_id: string };
