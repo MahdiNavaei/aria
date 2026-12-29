@@ -17,6 +17,15 @@ from aria.utils.logging import get_logger
 logger = get_logger(__name__)
 
 
+def _get_pyautogui() -> Any:
+    """Load the desktop screenshot backend only when needed."""
+    try:
+        import pyautogui  # noqa: PLC0415
+    except Exception as exc:  # noqa: BLE001
+        raise RuntimeError("Desktop screenshot capture is unavailable on this host") from exc
+    return pyautogui
+
+
 class Screenshot:
     """Screenshot data container."""
 
@@ -132,8 +141,7 @@ class ScreenshotService:
 
     async def capture_desktop(self, region: tuple[int, int, int, int] | None = None) -> Screenshot:
         """Capture a screenshot from the desktop."""
-        import pyautogui  # noqa: PLC0415
-
+        pyautogui = _get_pyautogui()
         if region:
             pil_image = await asyncio.to_thread(pyautogui.screenshot, region=region)
         else:
