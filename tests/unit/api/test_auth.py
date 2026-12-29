@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from types import SimpleNamespace
-from typing import Any
 
 import pytest
 from fastapi import HTTPException
@@ -15,6 +14,7 @@ from aria.api.auth import (
     principal_owns_resource,
     require_principal,
 )
+from aria.api.task_history import read_task_history_state, record_task_history_state
 
 _ALICE_KEY = "alice-test-key-" + ("a" * 40)
 _BOB_KEY = "bob-test-key-" + ("b" * 40)
@@ -95,3 +95,32 @@ def test_high_risk_approval_requires_matching_pending_request_id() -> None:
     assert not hitl_approval_binding_valid("approve", "request-2", "request-1", "pending")
     assert not hitl_approval_binding_valid("approve", "request-1", "request-1", "resolved")
     assert hitl_approval_binding_valid("reject", None, "request-1", "pending")
+
+@pytest.mark.asyncio
+async def test_task_history_is_partitioned_between_principals() -> None:
+    class FakeStore:
+        def __init__(self) -> None:
+            self.values: dict[str, dict[str, object]] = {}
+
+        async def get_session_state(self, key: str) -> dict[str, object] | None:
+            return self.values.get(key)
+
+        async def set_session_state(self, key: str, value: dict[str, object]) -> None:
+            self.values[key] = value
+
+    store = FakeStore()
+    await record_task_history_state(
+        store,
+        "task-a",
+        {"goal": "private A", "owner_id": "alice"},
+    )
+    await record_task_history_state(
+        store,
+        "task-b",
+        {"goal": "private B", "owner_id": "bob"},
+    )
+
+    alice_history = await read_task_history_state(store, owner_id="alice")
+    bob_history = await read_task_history_state(store, owner_id="bob")
+    assert [item["task_id"] for item in alice_history] == ["task-a"]
+    assert [item["task_id"] for item in bob_history] == ["task-b"]
