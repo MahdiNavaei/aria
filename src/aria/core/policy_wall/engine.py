@@ -151,9 +151,36 @@ class PolicyWallEngine:
                     for key in ("target_url", "url", "href", "redirect_url", "final_url")
                     if isinstance(params.get(key), str) and params.get(key).strip()
                 ]
-                # Validate every explicit redirect/final target too. Caller metadata
-                # and runtime_url can provide context, but cannot override a requested URL.
+                observed_redirects = [
+                    metadata.get(key)
+                    for key in ("redirect_url", "final_url")
+                    if isinstance(metadata.get(key), str) and metadata.get(key).strip()
+                ]
                 destinations = explicit_destinations or ([runtime_destination] if runtime_destination else [])
+                destinations.extend(observed_redirects)
+                scope_present = "approved_domains" in metadata
+                session_domains: list[str] = []
+                if scope_present:
+                    raw_scope = metadata.get("approved_domains")
+                    scope_source = str(metadata.get("domain_scope_source") or "").strip()
+                    if scope_source != "user_goal" or not isinstance(raw_scope, list) or not raw_scope:
+                        return PolicyEvaluation(
+                            decision=PolicyDecision.ASK_USER,
+                            reason_code=PolicyReasonCode.ACTION_DOMAIN_NOT_ALLOWLISTED,
+                            remediation_hint="Session domain scope is missing trusted provenance or is invalid. Require user review.",
+                            evidence_refs=["destination:invalid_session_scope"],
+                            details={"capability": capability, "hitl_decision_kind": "domain_allowlist_review"},
+                        )
+                    for item in raw_scope:
+                        if not isinstance(item, str) or not rules.canonical_domain(item):
+                            return PolicyEvaluation(
+                                decision=PolicyDecision.ASK_USER,
+                                reason_code=PolicyReasonCode.ACTION_DOMAIN_NOT_ALLOWLISTED,
+                                remediation_hint="Session domain scope contains an invalid domain. Require user review.",
+                                evidence_refs=["destination:invalid_session_scope"],
+                                details={"capability": capability, "hitl_decision_kind": "domain_allowlist_review"},
+                            )
+                        session_domains.append(item)
                 if not destinations or not effective_domains:
                     return PolicyEvaluation(
                         decision=PolicyDecision.ASK_USER,
@@ -185,7 +212,9 @@ class PolicyWallEngine:
                                 "source": "runtime_domain_override",
                             },
                         )
-                    if not rules.is_domain_allowlisted(destination, effective_domains):
+                    if not rules.is_domain_allowlisted(destination, effective_domains) or (
+                        scope_present and not rules.is_domain_allowlisted(destination, session_domains)
+                    ):
                         return PolicyEvaluation(
                             decision=PolicyDecision.ASK_USER,
                             reason_code=PolicyReasonCode.ACTION_DOMAIN_NOT_ALLOWLISTED,
