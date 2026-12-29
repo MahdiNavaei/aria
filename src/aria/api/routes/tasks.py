@@ -11,10 +11,11 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel
+from fastapi import APIRouter, HTTPException, Request
+from pydantic import BaseModel, ConfigDict
 
 from aria.adapters.redis import get_state_store
+from aria.api.auth import hitl_approval_binding_valid
 from aria.api.task_history import read_task_history_state, record_task_history_state
 from aria.api.task_runtime import (
     finalize_brain_run_outcome,
@@ -58,12 +59,13 @@ def _spawn_background_task(coro: Any, *, name: str) -> asyncio.Task[None]:  # no
 
 
 class TaskCreate(BaseModel):
-    """Task creation payload."""
+    """Task creation payload; identity comes from the authenticated API key."""
+
+    model_config = ConfigDict(extra="forbid")
 
     goal: str
     domain: str = "auto"
     auto_execute: bool = False
-    user_id: str = "default"
     user_preferences: dict[str, Any] | None = None
     golden_path_journey_id: str | None = None
 
@@ -91,12 +93,13 @@ class HITLResponse(BaseModel):
 
 
 @router.post("/", response_model=TaskResponse)
-async def create_task(task: TaskCreate) -> TaskResponse:
-    """Create and optionally start a new task."""
+async def create_task(task: TaskCreate, request: Request) -> TaskResponse:
+    """Create and optionally start a task owned by the authenticated principal."""
+    user_id = request.state.principal.user_id
     session_id = str(uuid4())
     domain = await _resolve_domain(task.goal, task.domain)
     journey_id = _normalize_journey_id(task.golden_path_journey_id, session_id=session_id)
-    phase9_enabled = is_feature_enabled("PHASE9_GOLDEN_PATH_ENABLED", subject_id=task.user_id)
+    phase9_enabled = is_feature_enabled("PHASE9_GOLDEN_PATH_ENABLED", subject_id=user_id)
     rollout_cohort = "phase9-enabled" if phase9_enabled else "phase9-control"
     quarantine_new_runs = is_feature_enabled("PHASE9_KILL_SWITCH_QUARANTINE_NEW_RUNS", subject_id=task.user_id)
     status = "quarantined" if quarantine_new_runs else "created"
@@ -107,7 +110,7 @@ async def create_task(task: TaskCreate) -> TaskResponse:
                 goal=task.goal,
                 domain=domain,
                 session_id=session_id,
-                user_id=task.user_id,
+                user_id=user_id,
                 user_preferences=task.user_preferences,
                 golden_path_journey_id=journey_id,
                 rollout_cohort=rollout_cohort,
@@ -127,7 +130,8 @@ async def create_task(task: TaskCreate) -> TaskResponse:
         "status": status,
         "goal": task.goal,
         "domain": domain,
-        "user_id": task.user_id,
+        "user_id": user_id,
+        "owner_id": user_id,
         "golden_path_journey_id": journey_id,
         "rollout_cohort": rollout_cohort,
         "flag_set_version": _PHASE9_FLAG_SET_VERSION,
@@ -155,15 +159,16 @@ async def create_task(task: TaskCreate) -> TaskResponse:
 
 
 @router.get("/")
-async def list_tasks() -> dict[str, Any]:
-    """List bounded persisted task history for dashboard/task-view reloads."""
+async def list_tasks(request: Request) -> dict[str, Any]:
+    """List only the authenticated principal's persisted task history."""
+    owner_id = request.state.principal.user_id
     store = await _safe_state_store()
     try:
-        tasks = await read_task_history_state(store)
+        tasks = await read_task_history_state(store, owner_id=owner_id)
     except Exception as exc:  # noqa: BLE001
         logger.debug("Failed to read task history", error=str(exc))
         if store is not None:
-            tasks = await read_task_history_state(None)
+            tasks = await read_task_history_state(None, owner_id=owner_id)
         else:
             raise HTTPException(status_code=503, detail="Task history unavailable") from exc
     return {"tasks": tasks}
@@ -269,13 +274,26 @@ async def submit_hitl(task_id: str, response: HITLResponse) -> dict[str, Any]:
         if response.data:
             hitl_payload.update(response.data)
 
-        # Submit to HITL handler
+        # Bind approvals to the exact still-pending HITL request before applying.
+        store = await _safe_state_store()
+        hitl_state = await store.get_session_state(f"hitl:{task_id}") if store else {}
+        request_payload = hitl_state.get("request") if isinstance(hitl_state, dict) else {}
+        pending_request_id = str((request_payload or {}).get("request_id") or "").strip()
+        pending_status = str((hitl_state or {}).get("status") or "").strip().lower()
+        if response.action.strip().lower() == "approve" and not hitl_approval_binding_valid(
+            response.action,
+            response.request_id,
+            pending_request_id,
+            pending_status,
+        ):
+            raise HTTPException(status_code=409, detail="approval_request_binding_required")
+
+        # Submit to HITL handler only after principal and request binding checks pass.
         applied = await submit_hitl_response(task_id, hitl_payload)
         ignored_reason: str | None = None
-        expected_request_id: str | None = None
+        expected_request_id: str | None = pending_request_id or None
 
         # Update task state
-        store = await _safe_state_store()
         if store and applied:
             current = await store.get_session_state(task_id) or {}
             current["hitl_pending"] = False
