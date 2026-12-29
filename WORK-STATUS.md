@@ -29,15 +29,15 @@
 - The selected workspace is read-only, so no local tests/builds ran in this thread. Parent independently tested prior exact checkpoints in a writable environment.
 - On exact backend checkpoint `4a03bc9`, parent reported 40/40 focused backend tests and 10/10 real FastAPI + Redis 7.2.4 route checks. Coverage included idempotent retry, mismatched fingerprint, cross-owner denial, generic HITL bypass, superseded review, concurrent decisions (`200` and `409`), and recovery in a new process. A separate Redis AOF daemon restart recovered `approved_preview` with `submitted=false`. This does not validate later commits.
 - On the UI batch based on `c5f40d4`, parent reported 30 Node tests, 7 Vitest tests, and a production Next.js build passing. Chromium with real Redis and synthetic profile/job fixtures verified desktop/mobile preview review and same-tab Alice/Bob isolation; Persian RTL/mobile approval also passed. No third-party application was submitted. These results do not validate later MCP/profile-source edits.
-- The current source includes catalog-bound MCP connect targets and a profile conversion fix that preserves unknown country/sponsorship values and maps education to the actual core schema. These latest edits are unverified by tests here.
-- Current exact head `8aefef32a65b47f5b8f05d5a5e63e80ad6a83d2b` has 14 GitHub Actions runs, all queued with no completed results at inspection. Do not report green CI.
+- The current source includes catalog-bound MCP connect targets and a profile conversion fix that preserves unknown country/sponsorship values and maps education to the actual core schema. MCP audit events now omit configured command/endpoint values, with a focused regression added; these latest edits are unverified by tests here.
+- Current exact head `8c56b21d0d10516e29737b398072d30a61d9375f` has 14 GitHub Actions runs, all queued with no completed results at inspection. Do not report green CI.
 - The parent’s official OpenSSF Scorecard lookup returned 404 for all four pinned upstream repos; this is missing evidence, not a score of zero and not a pass. The Phase 5 gate still fails its Scorecard evidence requirement.
 - Commit objects are unsigned. No signing or dependency-review control was waived.
 - Parent’s five-file current-tree privacy cleanup preserved reported counts/outcomes and removed personal resume paths and raw identity examples from those files; Git history was not rewritten.
 
 ## Release blockers
 
-1. Run focused Python/API, Redis approval/restart/concurrency, and current frontend tests/build on the exact final branch head.
+1. Run focused Python/API including MCP audit-redaction tests, Redis approval/restart/concurrency, and current frontend tests/build on the exact final branch head.
 2. Re-run current-head real-browser draft approval, replay/expiry, reconnect, and Alice/Bob isolation.
 3. Obtain completed CI results. Triage SAST findings and satisfy signing and dependency review without disabling gates.
 4. Resolve missing OpenSSF Scorecard evidence through a trusted scan at pinned revisions or an explicitly approved evidence policy; do not invent scores.
