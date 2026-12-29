@@ -182,14 +182,16 @@ async def apply_to_job(request: JobApplyRequest, http_request: Request) -> dict[
     if job is None:
         raise HTTPException(status_code=404, detail="Job not found")
 
+    # No task-scoped HITL approval is currently wired to this endpoint. Do not
+    # initialize the shared browser or submit externally; preserve the prepared job.
     service = JobApplyService(user_id=user_id)
-    await service.initialize()
-
     owner_tag = principal_jobs_dir(get_settings().job_apply.jobs_dir, user_id).name[:16]
     session_id = f"job_{owner_tag}_{job.job_id}"
     result = await service.apply_to_job(job, session_id)
 
     if isinstance(result, ApplicationResult):
+        if result.method == "approval_required":
+            return result.model_dump(mode="json")
         if result.success:
             job.mark_applied(result.method)
         else:
