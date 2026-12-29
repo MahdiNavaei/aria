@@ -40,7 +40,6 @@ export function MCPPanel() {
   const [serverName, setServerName] = useState("cursor");
   const [commandText, setCommandText] = useState("node tools/cursor-mcp-server.js");
   const [endpointText, setEndpointText] = useState("");
-  const [allowUnknownServer, setAllowUnknownServer] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
   const catalog = useMCPCatalog();
@@ -58,16 +57,7 @@ export function MCPPanel() {
     return catalogServers[0]?.server_name ?? selectedServer;
   }, [catalogServers, selectedServer]);
 
-  const commandPreview = useMemo(
-    () =>
-      commandText
-        .split(" ")
-        .map((part) => part.trim())
-        .filter(Boolean),
-    [commandText],
-  );
   const normalizedServerName = serverName.trim();
-  const normalizedEndpoint = endpointText.trim();
   const requiresExplicitApproval = useMemo(() => {
     if (!normalizedServerName) {
       return false;
@@ -103,40 +93,31 @@ export function MCPPanel() {
   };
 
   const handleCustomMode = () => {
-    setMode("custom");
-    setServerName("");
-    setCommandText("");
-    setEndpointText("");
-    setAllowUnknownServer(false);
-    setMessage(null);
+    setMessage(locale === "fa" ? "سرور سفارشی را ابتدا در config/mcp_registry.yaml ثبت کنید." : "Register custom servers in config/mcp_registry.yaml before connecting.");
   };
 
   const handleConnect = async () => {
-    if (!normalizedServerName) {
-      setMessage(locale === "fa" ? "نام سرور الزامی است." : "Server name is required.");
+    const entry = catalogServers.find((item) => item.server_name === normalizedServerName);
+    if (!entry || !entry.enabled || !entry.available) {
+      setMessage(locale === "fa" ? "این MCP در رجیستری پیکربندی نشده یا آماده نیست." : "This MCP server is not registered or not ready.");
       return;
     }
-    if (commandPreview.length === 0 && !normalizedEndpoint) {
-      setMessage(locale === "fa" ? "حداقل یکی از command یا endpoint را وارد کنید." : "Provide at least command or endpoint.");
+    if (!entry.allowlisted) {
+      setMessage(locale === "fa" ? "این سرور باید توسط مدیر در allowlist تنظیم شود." : "An administrator must add this server to the allowlist.");
       return;
     }
-    if (requiresExplicitApproval && !allowUnknownServer) {
-      setMessage(
-        locale === "fa"
-          ? "این MCP در allowlist نیست. برای اتصال، تایید صریح را فعال کنید."
-          : "This MCP server is outside allowlist. Enable explicit approval to connect.",
-      );
+    if (!entry.default_command && !entry.default_endpoint) {
+      setMessage(locale === "fa" ? "این سرور در رجیستری مقصد معتبری ندارد." : "This registry entry has no configured connection target.");
       return;
     }
     try {
       await connect.mutateAsync({
-        server_name: normalizedServerName,
-        command: commandPreview.length > 0 ? commandPreview : undefined,
-        endpoint: normalizedEndpoint || undefined,
-        allow_unknown_server: allowUnknownServer,
+        server_name: entry.server_name,
+        command: entry.default_command ?? undefined,
+        endpoint: entry.default_endpoint ?? undefined,
       });
-      setMessage(locale === "fa" ? `متصل شد: ${normalizedServerName}` : `Connected to ${normalizedServerName}`);
-      persistPreferredServer(normalizedServerName);
+      setMessage(locale === "fa" ? `متصل شد: ${entry.server_name}` : `Connected to ${entry.server_name}`);
+      persistPreferredServer(entry.server_name);
     } catch (exc) {
       setMessage(parseMCPError(exc, locale));
     }
@@ -216,13 +197,14 @@ export function MCPPanel() {
             <button
               type="button"
               onClick={handleCustomMode}
-              className={`text-left rounded border p-2 transition-colors ${
+              disabled={catalog.data?.custom_server_supported === false}
+              className={`text-left rounded border p-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                 mode === "custom" ? "border-primary bg-primary/10" : "border-border hover:bg-accent"
               }`}
             >
               <div className="text-sm font-medium">{locale === "fa" ? "MCP سفارشی" : "Custom MCP"}</div>
               <div className="text-[11px] text-muted-foreground">
-                {locale === "fa" ? "افزودن سرور جدید با command/endpoint دلخواه" : "Add a new server using custom command/endpoint"}
+                {locale === "fa" ? "سرور را ابتدا در config/mcp_registry.yaml ثبت کنید" : "Register the server first in config/mcp_registry.yaml"}
               </div>
             </button>
           </div>
@@ -233,12 +215,14 @@ export function MCPPanel() {
         <input
           value={serverName}
           onChange={(e) => setServerName(e.target.value)}
+          readOnly
           placeholder={locale === "fa" ? "نام سرور" : "server name"}
           className="md:col-span-1 bg-secondary rounded-md px-3 py-2 text-sm border border-border focus:border-primary focus:outline-none"
         />
         <input
           value={commandText}
           onChange={(e) => setCommandText(e.target.value)}
+          readOnly
           placeholder={locale === "fa" ? "دستور اجرا (اختیاری اگر endpoint وارد شود)" : "command (optional when endpoint is set)"}
           className="md:col-span-2 bg-secondary rounded-md px-3 py-2 text-sm border border-border focus:border-primary focus:outline-none"
         />
@@ -254,28 +238,16 @@ export function MCPPanel() {
       <input
         value={endpointText}
         onChange={(e) => setEndpointText(e.target.value)}
+        readOnly
         placeholder={locale === "fa" ? "endpoint اختیاری (مثال: stdio://node tools/cursor-mcp-server.js)" : "optional endpoint (e.g. stdio://node tools/cursor-mcp-server.js)"}
         className="w-full bg-secondary rounded-md px-3 py-2 text-sm border border-border focus:border-primary focus:outline-none"
       />
 
-      <label className="flex items-center gap-2 text-xs text-muted-foreground">
-        <input
-          type="checkbox"
-          checked={allowUnknownServer}
-          onChange={(e) => setAllowUnknownServer(e.target.checked)}
-          className="w-4 h-4 rounded border-border"
-        />
-        <span>
-          {locale === "fa"
-            ? "اتصال MCP خارج از allowlist را با مسئولیت کاربر مجاز کن"
-            : "Allow connecting MCP servers outside allowlist (explicit user override)"}
-        </span>
-      </label>
-      {requiresExplicitApproval && !allowUnknownServer && (
+      {requiresExplicitApproval && (
         <div className="text-[11px] text-amber-300">
           {locale === "fa"
-            ? "این سرور در allowlist نیست و بدون تایید صریح متصل نمی‌شود."
-            : "This server is not in allowlist and will be blocked without explicit override."}
+            ? "این سرور باید در پیکربندی allowlist شود؛ تایید مستقیم کاربر مجوز اتصال نیست."
+            : "This server must be allowlisted in configuration; a caller approval flag cannot authorize it."}
         </div>
       )}
 
