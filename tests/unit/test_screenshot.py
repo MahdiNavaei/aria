@@ -1,7 +1,7 @@
 import io
+from types import SimpleNamespace
 
 import pytest
-from types import SimpleNamespace
 from PIL import Image
 
 from aria.core.eye.screenshot import ScreenshotService
