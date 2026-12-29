@@ -1,0 +1,79 @@
+from pathlib import Path
+
+from aria.config.policy_wall import PolicyWallAllowlistConfig, PolicyWallConfig
+from aria.core.policy_wall.domain_override_store import PolicyWallDomainOverrideStore
+from aria.core.policy_wall.engine import PolicyWallEngine
+from aria.core.policy_wall.models import ActionPolicyRequest, PolicyDecision
+
+
+def _engine(domains: list[str]) -> PolicyWallEngine:
+    return PolicyWallEngine(
+        config=PolicyWallConfig(
+            enabled=True,
+            mode="strict",
+            allowlist=PolicyWallAllowlistConfig(
+                domains=domains,
+                tools=["web.navigate", "web.click"],
+            ),
+        ),
+    )
+
+
+def _evaluate(engine: PolicyWallEngine, url: str, *, runtime_url: str | None = None, **metadata: object):
+    return engine.evaluate_action(
+        ActionPolicyRequest(
+            capability="web.navigate",
+            parameters={"url": url},
+            runtime_url=runtime_url,
+            metadata={"automation_mode": True, **metadata},
+        ),
+    )
+
+
+def test_requested_url_takes_precedence_over_runtime_url(monkeypatch, tmp_path: Path) -> None:
+    store = PolicyWallDomainOverrideStore(tmp_path / "domains.json")
+    monkeypatch.setattr(
+        "aria.core.policy_wall.engine.get_policy_wall_domain_override_store",
+        lambda: store,
+    )
+    decision = _evaluate(_engine(["linkedin.com"]), "https://evil.example.com", runtime_url="https://linkedin.com")
+    assert decision.decision == PolicyDecision.ASK_USER
+
+
+def test_exact_and_subdomain_allowlist_matching(monkeypatch, tmp_path: Path) -> None:
+    store = PolicyWallDomainOverrideStore(tmp_path / "domains.json")
+    monkeypatch.setattr("aria.core.policy_wall.engine.get_policy_wall_domain_override_store", lambda: store)
+    engine = _engine(["linkedin.com"])
+    assert _evaluate(engine, "https://linkedin.com/jobs").decision == PolicyDecision.ALLOW
+    assert _evaluate(engine, "https://jobs.linkedin.com/").decision == PolicyDecision.ALLOW
+    assert _evaluate(engine, "https://linkedin.com.evil.example/").decision == PolicyDecision.ASK_USER
+
+
+def test_malformed_and_unsupported_destination_fail_closed(monkeypatch, tmp_path: Path) -> None:
+    store = PolicyWallDomainOverrideStore(tmp_path / "domains.json")
+    monkeypatch.setattr("aria.core.policy_wall.engine.get_policy_wall_domain_override_store", lambda: store)
+    engine = _engine(["linkedin.com"])
+    assert _evaluate(engine, "https://linkedin.com:bad/jobs").decision == PolicyDecision.ASK_USER
+    assert _evaluate(engine, "javascript:alert(1)").decision == PolicyDecision.ASK_USER
+
+
+def test_redirect_destination_is_checked_independently(monkeypatch, tmp_path: Path) -> None:
+    store = PolicyWallDomainOverrideStore(tmp_path / "domains.json")
+    monkeypatch.setattr("aria.core.policy_wall.engine.get_policy_wall_domain_override_store", lambda: store)
+    decision = _evaluate(
+        _engine(["linkedin.com"]),
+        "https://linkedin.com/jobs",
+        redirect_url="https://evil.example.com/collect",
+    )
+    assert decision.decision == PolicyDecision.ASK_USER
+
+
+def test_automation_requires_configured_allowlist_and_ignores_caller_approval(monkeypatch, tmp_path: Path) -> None:
+    store = PolicyWallDomainOverrideStore(tmp_path / "domains.json")
+    monkeypatch.setattr("aria.core.policy_wall.engine.get_policy_wall_domain_override_store", lambda: store)
+    decision = _evaluate(
+        _engine([]),
+        "https://evil.example.com",
+        approved_domains=["evil.example.com"],
+    )
+    assert decision.decision == PolicyDecision.ASK_USER
