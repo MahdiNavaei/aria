@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from datetime import UTC, datetime
 from typing import Any
 
@@ -34,7 +35,7 @@ def _owner_id(state: dict[str, Any], owner_id: str | None = None) -> str:
 
 
 def _history_key(owner_id: str) -> str:
-    return f"task_history:{owner_id}:index:v1"
+    owner_hash = hashlib.sha256(owner_id.encode("utf-8")).hexdigest()\n    return f"task_history:{owner_hash}:index:v1"
 
 
 def _history_entry(
