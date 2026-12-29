@@ -2,7 +2,17 @@ const API_BASE = (
   process.env.NEXT_PUBLIC_API_BASE_URL ||
   process.env.NEXT_PUBLIC_API_URL ||
   "http://localhost:8000"
-).replace(/\/+$/, "");
+).replace(/\\/+$/, "");
+
+let apiToken = "";
+
+export function setApiToken(token: string) {
+  apiToken = token.trim();
+}
+
+export function getApiToken() {
+  return apiToken;
+}
 
 export class ApiError extends Error {
   constructor(
@@ -18,12 +28,12 @@ export async function apiClient<T>(
   options?: RequestInit
 ): Promise<T> {
   const url = `${API_BASE}${endpoint}`;
+  const headers = new Headers(options?.headers);
+  if (!headers.has("Content-Type")) headers.set("Content-Type", "application/json");
+  if (apiToken) headers.set("X-API-Key", apiToken);
   const res = await fetch(url, {
-    headers: {
-      "Content-Type": "application/json",
-      ...(options?.headers || {}),
-    },
     ...options,
+    headers,
   });
 
   if (!res.ok) {
