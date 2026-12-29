@@ -10,6 +10,7 @@ from starlette.requests import Request
 
 from aria.api.auth import (
     authenticate_api_token,
+    extract_api_token,
     hitl_approval_binding_valid,
     principal_owns_resource,
     require_principal,
@@ -139,3 +140,10 @@ async def test_pending_hitl_sessions_are_filtered_by_owner() -> None:
 
     owned = await _pending_sessions_for_owner(FakeStore(), "alice")
     assert owned == ["task-a"]
+
+def test_websocket_token_delivery_uses_header_or_auth_subprotocol_only() -> None:
+    token = "local-owner-key-" + ("k" * 32)
+    assert extract_api_token(api_key_header=token, subprotocols=["aria-auth.other"]) == token
+    assert extract_api_token(authorization_header=f"Bearer {token}") == token
+    assert extract_api_token(subprotocols=[f"aria-auth.{token}"]) == token
+    assert extract_api_token(subprotocols=["unknown-protocol"]) == ""
