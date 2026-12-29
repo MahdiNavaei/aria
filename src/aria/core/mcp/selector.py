@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import json
+import sqlite3
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from threading import Lock
 from typing import Any
 
 from aria.config import get_settings
@@ -17,8 +19,24 @@ from aria.utils.logging import get_logger
 
 logger = get_logger(__name__)
 
-_LEARNING_STORE_PATH = Path("outputs/mcp/selection_learning.json")
-_PIN_STORE_PATH = Path("outputs/mcp/session_pins.json")
+# Runtime state is not a tracked historical report. Never import the repository's
+# old outputs implicitly, and serialize updates across workers using SQLite.
+_LEARNING_STORE_PATH = Path("data/mcp/selection_learning.sqlite3")
+_PIN_STORE_PATH = Path("data/mcp/session_pins.sqlite3")
+
+
+@contextmanager
+def _store_connection(path: Path) -> Iterator[sqlite3.Connection]:
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    connection = sqlite3.connect(path, timeout=10)
+    try:
+        yield connection
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+    finally:
+        connection.close()
 
 
 @dataclass(frozen=True, slots=True)
@@ -73,42 +91,25 @@ class MCPSelectionResult:
 class _MCPSelectionLearningStore:
     def __init__(self, path: Path) -> None:
         self._path = path
-        self._lock = Lock()
 
-    def _read(self) -> dict[str, Any]:
-        with self._lock:
-            if not self._path.exists():
-                return {}
-            try:
-                payload = json.loads(self._path.read_text(encoding="utf-8"))
-            except Exception:  # noqa: BLE001
-                return {}
-            return payload if isinstance(payload, dict) else {}
-
-    def _write(self, payload: dict[str, Any]) -> None:
-        with self._lock:
-            self._path.parent.mkdir(parents=True, exist_ok=True)
-            self._path.write_text(
-                json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True),
-                encoding="utf-8",
-            )
+    @staticmethod
+    def _ensure_table(connection: sqlite3.Connection) -> None:
+        connection.execute(
+            "CREATE TABLE IF NOT EXISTS selection_stats (key TEXT PRIMARY KEY, payload TEXT NOT NULL)"
+        )
 
     @staticmethod
     def _key(*, capability: str, server_name: str) -> str:
         return f"{capability.strip().lower()}::{server_name.strip().lower()}"
 
     def get_stats(self, *, capability: str, server_name: str) -> dict[str, Any]:
-        payload = self._read()
         key = self._key(capability=capability, server_name=server_name)
-        raw = payload.get(key)
-        if not isinstance(raw, dict):
-            return {
-                "success_count": 0,
-                "failure_count": 0,
-                "total_calls": 0,
-                "avg_latency_ms": None,
-                "last_error_code": None,
-            }
+        with _store_connection(self._path) as connection:
+            self._ensure_table(connection)
+            row = connection.execute(
+                "SELECT payload FROM selection_stats WHERE key = ?", (key,)
+            ).fetchone()
+        raw = json.loads(row[0]) if row else {}
         return {
             "success_count": int(raw.get("success_count", 0)),
             "failure_count": int(raw.get("failure_count", 0)),
@@ -126,61 +127,52 @@ class _MCPSelectionLearningStore:
         latency_ms: int | None,
         error_code: str | None,
     ) -> None:
-        payload = self._read()
         key = self._key(capability=capability, server_name=server_name)
-        current = payload.get(key) if isinstance(payload.get(key), dict) else {}
+        with _store_connection(self._path) as connection:
+            # One transaction protects both the read and update, across processes.
+            connection.execute("BEGIN IMMEDIATE")
+            self._ensure_table(connection)
+            row = connection.execute(
+                "SELECT payload FROM selection_stats WHERE key = ?", (key,)
+            ).fetchone()
+            current = json.loads(row[0]) if row else {}
+            success_count = int(current.get("success_count", 0)) + int(success)
+            failure_count = int(current.get("failure_count", 0)) + int(not success)
+            total_calls = int(current.get("total_calls", 0)) + 1
+            avg_latency = current.get("avg_latency_ms")
 
-        success_count = int(current.get("success_count", 0))
-        failure_count = int(current.get("failure_count", 0))
-        total_calls = int(current.get("total_calls", 0))
-        avg_latency = current.get("avg_latency_ms")
+            if isinstance(latency_ms, int) and latency_ms > 0:
+                if isinstance(avg_latency, (int, float)) and avg_latency > 0:
+                    avg_latency = round((float(avg_latency) * 0.8) + (float(latency_ms) * 0.2), 2)
+                else:
+                    avg_latency = float(latency_ms)
 
-        if success:
-            success_count += 1
-        else:
-            failure_count += 1
-        total_calls += 1
-
-        if isinstance(latency_ms, int) and latency_ms > 0:
-            if isinstance(avg_latency, (int, float)) and avg_latency > 0:
-                avg_latency = round((float(avg_latency) * 0.8) + (float(latency_ms) * 0.2), 2)
-            else:
-                avg_latency = float(latency_ms)
-
-        payload[key] = {
-            "capability": capability,
-            "server_name": server_name,
-            "success_count": success_count,
-            "failure_count": failure_count,
-            "total_calls": total_calls,
-            "avg_latency_ms": avg_latency,
-            "last_error_code": str(error_code) if error_code else None,
-        }
-        self._write(payload)
+            payload = {
+                "capability": capability,
+                "server_name": server_name,
+                "success_count": success_count,
+                "failure_count": failure_count,
+                "total_calls": total_calls,
+                "avg_latency_ms": avg_latency,
+                "last_error_code": str(error_code) if error_code else None,
+            }
+            connection.execute(
+                "INSERT INTO selection_stats(key, payload) VALUES(?, ?) "
+                "ON CONFLICT(key) DO UPDATE SET payload=excluded.payload",
+                (key, json.dumps(payload, ensure_ascii=False)),
+            )
 
 
 class _MCPSessionPinStore:
     def __init__(self, path: Path) -> None:
         self._path = path
-        self._lock = Lock()
 
-    def _read(self) -> dict[str, Any]:
-        with self._lock:
-            if not self._path.exists():
-                return {}
-            try:
-                payload = json.loads(self._path.read_text(encoding="utf-8"))
-            except Exception:  # noqa: BLE001
-                return {}
-            return payload if isinstance(payload, dict) else {}
-
-    def _write(self, payload: dict[str, Any]) -> None:
-        with self._lock:
-            self._path.parent.mkdir(parents=True, exist_ok=True)
-            self._path.write_text(
-                json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True),
-                encoding="utf-8",
-            )
+    @staticmethod
+    def _ensure_table(connection: sqlite3.Connection) -> None:
+        connection.execute(
+            "CREATE TABLE IF NOT EXISTS session_pins (session_id TEXT NOT NULL, "
+            "scope TEXT NOT NULL, server_name TEXT NOT NULL, PRIMARY KEY(session_id, scope))"
+        )
 
     @staticmethod
     def _scope_from_capability(capability: str) -> str:
@@ -190,47 +182,43 @@ class _MCPSessionPinStore:
         return normalized or "generic"
 
     def get_pinned_server(self, *, session_id: str, capability: str) -> str | None:
-        payload = self._read()
-        session_map = payload.get(session_id)
-        if not isinstance(session_map, dict):
-            return None
         scope = self._scope_from_capability(capability)
-        value = session_map.get(scope)
-        if not isinstance(value, str):
-            return None
-        normalized = value.strip()
-        return normalized or None
+        with _store_connection(self._path) as connection:
+            self._ensure_table(connection)
+            row = connection.execute(
+                "SELECT server_name FROM session_pins WHERE session_id = ? AND scope = ?",
+                (session_id, scope),
+            ).fetchone()
+            return (str(row[0]).strip() or None) if row else None
 
     def pin_server(self, *, session_id: str, capability: str, server_name: str) -> None:
-        payload = self._read()
         session_key = str(session_id or "").strip()
         if not session_key:
             return
         scope = self._scope_from_capability(capability)
-        entry = payload.get(session_key)
-        if not isinstance(entry, dict):
-            entry = {}
-        entry[scope] = str(server_name).strip()
-        payload[session_key] = entry
-        self._write(payload)
+        with _store_connection(self._path) as connection:
+            self._ensure_table(connection)
+            connection.execute(
+                "INSERT INTO session_pins(session_id, scope, server_name) VALUES(?, ?, ?) "
+                "ON CONFLICT(session_id, scope) DO UPDATE SET server_name=excluded.server_name",
+                (session_key, scope, str(server_name).strip()),
+            )
 
     def clear_pin(self, *, session_id: str, capability: str, server_name: str | None = None) -> None:
-        payload = self._read()
         session_key = str(session_id or "").strip()
-        entry = payload.get(session_key)
-        if not isinstance(entry, dict):
-            return
         scope = self._scope_from_capability(capability)
-        if scope not in entry:
-            return
-        if server_name is not None and str(entry.get(scope)).strip() != str(server_name).strip():
-            return
-        entry.pop(scope, None)
-        if entry:
-            payload[session_key] = entry
-        else:
-            payload.pop(session_key, None)
-        self._write(payload)
+        with _store_connection(self._path) as connection:
+            self._ensure_table(connection)
+            if server_name is None:
+                connection.execute(
+                    "DELETE FROM session_pins WHERE session_id = ? AND scope = ?",
+                    (session_key, scope),
+                )
+            else:
+                connection.execute(
+                    "DELETE FROM session_pins WHERE session_id = ? AND scope = ? AND server_name = ?",
+                    (session_key, scope, str(server_name).strip()),
+                )
 
 
 _LEARNING_STORE = _MCPSelectionLearningStore(_LEARNING_STORE_PATH)
