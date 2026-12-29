@@ -17,11 +17,12 @@ def _ctx() -> ExecutionContext:
 @pytest.fixture
 def mock_pyautogui():
     """Mock pyautogui to prevent real mouse/keyboard actions."""
-    with patch("aria.adapters.desktop.adapter.pyautogui") as mock:
-        mock.FAILSAFE = True
-        mock.PAUSE = 0.1
-        mock.size.return_value = (1920, 1080)
-        mock.position.return_value = (500, 500)
+    mock = MagicMock()
+    mock.FAILSAFE = True
+    mock.PAUSE = 0.1
+    mock.size.return_value = (1920, 1080)
+    mock.position.return_value = (500, 500)
+    with patch("aria.adapters.desktop.adapter._get_pyautogui", return_value=mock):
         yield mock
 
 
