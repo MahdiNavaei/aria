@@ -57,7 +57,6 @@ class JobApplyRequest(BaseModel):
 
     job_id: str
     auto_fill: bool = True
-    session_id: str | None = None
 
 
 class JobMatchRequest(BaseModel):
