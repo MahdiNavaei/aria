@@ -99,7 +99,10 @@ def check_contract(
         pinned_ref = str(item.get("pinned_ref") or "").strip().lower()
         pin_type = str(item.get("pin_type") or "").strip()
         raw_path = str(item.get("path") or "").strip()
+        materialization = str(item.get("materialization") or "").strip()
         item_issues: list[str] = []
+        if materialization not in {"on_demand", "required"}:
+            item_issues.append("materialization_must_be_on_demand_or_required")
 
         if not name:
             item_issues.append("name_missing")
@@ -134,9 +137,10 @@ def check_contract(
             paths.add(normalized_path)
             snapshot, materialized = _snapshot_status(vendor_path, pinned_ref)
 
+        item_requires_snapshot = require_snapshot or materialization == "required"
         if not materialized:
             runtime_ready = False
-            if require_snapshot:
+            if item_requires_snapshot:
                 item_issues.append(f"runtime_snapshot_{snapshot}")
 
         for issue in item_issues:
@@ -148,6 +152,7 @@ def check_contract(
                 "source_url": source_url,
                 "pinned_ref": pinned_ref,
                 "pin_type": pin_type,
+                "materialization": materialization,
                 "source_pin_valid": not any(
                     issue in item_issues
                     for issue in (
@@ -161,6 +166,7 @@ def check_contract(
                         "path_must_be_repo_relative",
                         "path_escapes_repo",
                         "duplicate_path",
+                        "materialization_must_be_on_demand_or_required",
                     )
                 ),
                 "runtime_snapshot": snapshot,
