@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import UTC, datetime
 import hashlib
 import json
 from pathlib import Path
@@ -82,6 +83,28 @@ def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _source_metadata(repo_root: Path) -> dict[str, Any]:
+    """Record the checkout revision and whether it was clean before evidence generation."""
+    revision = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=repo_root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    status = subprocess.run(
+        ["git", "status", "--porcelain"],
+        cwd=repo_root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return {
+        "source_revision": revision.stdout.strip() if revision.returncode == 0 else None,
+        "working_tree_clean": not status.stdout.strip() if status.returncode == 0 else None,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check Phase10 load/soak/canary launch readiness gates")
     parser.add_argument("--repo-root", default=".")
@@ -92,6 +115,7 @@ def main() -> int:
     args = parser.parse_args()
 
     repo_root = Path(args.repo_root).resolve()
+    source_metadata = _source_metadata(repo_root)
     evidence_dir = repo_root / "evidence" / "phase10"
     evidence_dir.mkdir(parents=True, exist_ok=True)
 
@@ -178,7 +202,8 @@ def main() -> int:
         errors.append("evidence_secret_scan_failed")
 
     manifest = {
-        "generated_at": "2026-02-22T00:00:00Z",
+        "generated_at": datetime.now(UTC).isoformat(),
+        **source_metadata,
         "files": [
             {"path": str(path.relative_to(repo_root)), "sha256": _sha(path)}
             for path in sorted(evidence_dir.glob("D*"))

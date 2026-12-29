@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import datetime
 import json
 from pathlib import Path
 import subprocess
@@ -37,3 +38,8 @@ def test_phase10_gate_script_smoke_passes() -> None:
     assert d9["pass"] is True
     assert all(item["pass"] and item["status"] == 200 for item in d9["checks"])
     assert (evidence_dir / "D9_permission_simulator_e2e.log").is_file()
+
+    manifest = json.loads((evidence_dir / "evidence_manifest.json").read_text(encoding="utf-8"))
+    assert datetime.fromisoformat(manifest["generated_at"]).tzinfo is not None
+    assert manifest["source_revision"] is None or len(manifest["source_revision"]) == 40
+    assert manifest["working_tree_clean"] is None or isinstance(manifest["working_tree_clean"], bool)
