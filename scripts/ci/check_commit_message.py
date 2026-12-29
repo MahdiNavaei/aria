@@ -24,7 +24,11 @@ def _configured_values(config: dict[str, Any], rule_name: str) -> set[str]:
 def validate_message(message: str, config: dict[str, Any]) -> list[str]:
     """Return Conventional Commit violations for a single commit message."""
     header = next(
-        (line.strip() for line in message.splitlines() if line.strip() and not line.lstrip().startswith("#")),
+        (
+            line.strip()
+            for line in message.splitlines()
+            if line.strip() and not line.lstrip().startswith("#")
+        ),
         "",
     )
     match = HEADER.fullmatch(header)
@@ -49,7 +53,11 @@ def validate_message(message: str, config: dict[str, Any]) -> list[str]:
 
     lines = message.splitlines()
     header_index = next(
-        (index for index, line in enumerate(lines) if line.strip() and not line.lstrip().startswith("#")),
+        (
+            index
+            for index, line in enumerate(lines)
+            if line.strip() and not line.lstrip().startswith("#")
+        ),
         0,
     )
     body_lines = lines[header_index + 1 :]
