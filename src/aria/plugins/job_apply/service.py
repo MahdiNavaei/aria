@@ -163,6 +163,8 @@ class JobApplyService:
             result = await self.apply_to_job(job, session_id)
             if result.success:
                 job.mark_applied(result.method)
+            elif result.method == "approval_required":
+                job.status = JobStatus.QUEUED
             else:
                 job.mark_failed(result.error or "Unknown error")
 
