@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
+import hashlib
 from pathlib import Path
+import re
 from typing import Any
 from uuid import uuid4
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from aria.config import get_settings
@@ -37,7 +39,6 @@ class JobExtractRequest(BaseModel):
     """Job extraction request payload."""
 
     url: str
-    user_id: str = "default"
     run_matching: bool = True
     use_llm: bool = True
 
@@ -92,8 +93,9 @@ async def search_jobs_endpoint(request: JobSearchRequest) -> dict[str, Any]:
 
 
 @router.post("/extract")
-async def extract_job(request: JobExtractRequest) -> dict[str, Any]:
-    """Extract job information from URL and optionally run phase-28 match."""
+async def extract_job(request: JobExtractRequest, http_request: Request) -> dict[str, Any]:
+    """Extract a job for the authenticated principal."""
+    user_id = http_request.state.principal.user_id
     if "example.com" in request.url:
         raise HTTPException(status_code=400, detail="Example URL not supported")
 
@@ -105,9 +107,9 @@ async def extract_job(request: JobExtractRequest) -> dict[str, Any]:
 
     phase28_match = None
     if request.run_matching:
-        phase28_match = await _apply_phase28_match(job, request.user_id, use_llm=request.use_llm)
+        phase28_match = await _apply_phase28_match(job, user_id, use_llm=request.use_llm)
 
-    _save_job(job)
+    _save_job(job, user_id)
 
     payload = _serialize_job_for_api(job)
     if phase28_match is not None:
@@ -116,27 +118,32 @@ async def extract_job(request: JobExtractRequest) -> dict[str, Any]:
 
 
 @router.post("/match")
-async def match_job_endpoint(request: JobMatchRequest) -> dict[str, Any]:
-    """Run phase-28 matching on a stored job and persist the result."""
-    job = _load_job(request.job_id)
+async def match_job_endpoint(request: JobMatchRequest, http_request: Request) -> dict[str, Any]:
+    """Run phase-28 matching on one of the authenticated principal's jobs."""
+    user_id = http_request.state.principal.user_id
+    job = _load_job(request.job_id, user_id)
     if job is None:
         raise HTTPException(status_code=404, detail="Job not found")
 
-    phase28_match = await _apply_phase28_match(job, request.user_id, use_llm=request.use_llm)
+    phase28_match = await _apply_phase28_match(job, user_id, use_llm=request.use_llm)
     if phase28_match is None:
         raise HTTPException(status_code=404, detail="No compatible profile found for matching")
 
-    _save_job(job)
+    _save_job(job, user_id)
     payload = _serialize_job_for_api(job)
     payload["phase28_match"] = phase28_match
     return payload
 
 
 @router.post("/cover-letter")
-async def generate_cover_letter_endpoint(request: JobCoverLetterRequest) -> dict[str, str]:
-    """Generate cover letter for a job using phase-28 profile if available."""
+async def generate_cover_letter_endpoint(
+    request: JobCoverLetterRequest,
+    http_request: Request,
+) -> dict[str, str]:
+    """Generate a cover letter using only the authenticated principal's profile."""
+    user_id = http_request.state.principal.user_id
     if request.job_id:
-        job = _load_job(request.job_id)
+        job = _load_job(request.job_id, user_id)
         if job is None:
             raise HTTPException(status_code=404, detail="Job not found")
     elif request.job:
@@ -147,7 +154,7 @@ async def generate_cover_letter_endpoint(request: JobCoverLetterRequest) -> dict
     else:
         raise HTTPException(status_code=400, detail="Either job_id or job payload is required")
 
-    core_profile = await _load_core_profile(request.user_id)
+    core_profile = await _load_core_profile(user_id)
     if core_profile is not None:
         jd = _job_to_jd(job)
         cover_letter = await generate_phase28_cover_letter(
@@ -158,7 +165,7 @@ async def generate_cover_letter_endpoint(request: JobCoverLetterRequest) -> dict
         )
         return {"cover_letter": cover_letter}
 
-    service = JobApplyService(user_id=request.user_id)
+    service = JobApplyService(user_id=user_id)
     try:
         await service.initialize()
         cover_letter = await service.generate_cover_letter(job, template=request.template)
@@ -168,13 +175,14 @@ async def generate_cover_letter_endpoint(request: JobCoverLetterRequest) -> dict
 
 
 @router.post("/apply")
-async def apply_to_job(request: JobApplyRequest) -> dict[str, Any]:
-    """Apply to a job."""
-    job = _load_job(request.job_id)
+async def apply_to_job(request: JobApplyRequest, http_request: Request) -> dict[str, Any]:
+    """Apply to a stored job using the authenticated principal's profile."""
+    user_id = http_request.state.principal.user_id
+    job = _load_job(request.job_id, user_id)
     if job is None:
         raise HTTPException(status_code=404, detail="Job not found")
 
-    service = JobApplyService(user_id=request.user_id)
+    service = JobApplyService(user_id=user_id)
     await service.initialize()
 
     session_id = request.session_id or f"job_{job.job_id}"
@@ -185,16 +193,16 @@ async def apply_to_job(request: JobApplyRequest) -> dict[str, Any]:
             job.mark_applied(result.method)
         else:
             job.mark_failed(result.error or "Failed to apply")
-        _save_job(job)
+        _save_job(job, user_id)
         return result.model_dump(mode="json")
 
     raise HTTPException(status_code=500, detail="Failed to apply")
 
 
 @router.get("/")
-async def list_jobs(status: str | None = None, limit: int = 50) -> dict:
-    """List jobs in pipeline."""
-    jobs_dir = _jobs_dir()
+async def list_jobs(request: Request, status: str | None = None, limit: int = 50) -> dict:
+    """List only jobs belonging to the authenticated principal."""
+    jobs_dir = _jobs_dir(request.state.principal.user_id)
     jobs_dir.mkdir(parents=True, exist_ok=True)
     jobs: list[Job] = []
     allowed_statuses = _expand_status_filter(status)
@@ -214,19 +222,35 @@ async def list_jobs(status: str | None = None, limit: int = 50) -> dict:
     return {"jobs": serialized}
 
 
-def _jobs_dir() -> Path:
-    return Path(get_settings().job_apply.jobs_dir)
+def _jobs_dir(user_id: str) -> Path:
+    """Return an opaque, principal-specific job directory."""
+    owner_key = hashlib.sha256(str(user_id).encode("utf-8")).hexdigest()
+    return Path(get_settings().job_apply.jobs_dir) / "by-user" / owner_key
 
 
-def _save_job(job: Job) -> None:
-    jobs_dir = _jobs_dir()
-    jobs_dir.mkdir(parents=True, exist_ok=True)
-    path = jobs_dir / f"{job.job_id}.json"
+def _job_path(job_id: str, user_id: str) -> Path | None:
+    """Resolve a job ID inside one principal's directory, rejecting traversal."""
+    if not re.fullmatch(r"[A-Za-z0-9._-]{1,128}", str(job_id or "")):
+        return None
+    root = _jobs_dir(user_id).resolve()
+    path = (root / f"{job_id}.json").resolve()
+    if path.parent != root:
+        return None
+    return path
+
+
+def _save_job(job: Job, user_id: str) -> None:
+    path = _job_path(job.job_id, user_id)
+    if path is None:
+        raise ValueError("Invalid job ID")
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(job.model_dump_json(indent=2), encoding="utf-8")
 
 
-def _load_job(job_id: str) -> Job | None:
-    path = _jobs_dir() / f"{job_id}.json"
+def _load_job(job_id: str, user_id: str) -> Job | None:
+    path = _job_path(job_id, user_id)
+    if path is None:
+        return None
     if not path.exists():
         return None
     try:
