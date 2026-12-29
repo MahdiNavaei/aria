@@ -12,6 +12,8 @@ from aria.api.auth import (
     authenticate_api_token,
     extract_api_token,
     hitl_approval_binding_valid,
+    Principal,
+    require_admin_principal,
     principal_owns_resource,
     require_principal,
 )
@@ -147,3 +149,34 @@ def test_websocket_token_delivery_uses_header_or_auth_subprotocol_only() -> None
     assert extract_api_token(authorization_header=f"Bearer {token}") == token
     assert extract_api_token(subprotocols=[f"aria-auth.{token}"]) == token
     assert extract_api_token(subprotocols=["unknown-protocol"]) == ""
+
+@pytest.mark.asyncio
+async def test_global_admin_permission_is_explicit_and_fail_closed(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import aria.config as config_module
+
+    monkeypatch.setattr(
+        config_module,
+        "get_settings",
+        lambda: SimpleNamespace(
+            api=SimpleNamespace(
+                auth=SimpleNamespace(admin_principals=["owner"]),
+            ),
+        ),
+    )
+
+    owner = _request()
+    owner.state.principal = Principal("owner")
+    assert (await require_admin_principal(owner)).user_id == "owner"
+
+    member = _request()
+    member.state.principal = Principal("alice")
+    with pytest.raises(HTTPException) as denied:
+        await require_admin_principal(member)
+    assert denied.value.status_code == 403
+
+    unauthenticated = _request()
+    with pytest.raises(HTTPException) as missing:
+        await require_admin_principal(unauthenticated)
+    assert missing.value.status_code == 401
