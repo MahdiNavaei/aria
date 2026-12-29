@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 from uuid import uuid4
 
 from fastapi import APIRouter, HTTPException, Request
@@ -12,6 +13,9 @@ from pydantic import BaseModel, Field
 
 from aria.api.job_storage import principal_job_path, principal_jobs_dir
 from aria.config import get_settings
+from aria.core.hand.guards import SSRFGuard
+from aria.core.policy_wall import rules as policy_rules
+from aria.core.policy_wall.domain_override_store import get_policy_wall_domain_override_store
 from aria.core.matching import JDExtraction, generate_cover_letter as generate_phase28_cover_letter, match_job
 from aria.core.user_context.manager import get_loaded_context
 from aria.core.user_context.schema import (
@@ -91,6 +95,7 @@ async def search_jobs_endpoint(request: JobSearchRequest) -> dict[str, Any]:
 async def extract_job(request: JobExtractRequest, http_request: Request) -> dict[str, Any]:
     """Extract a job for the authenticated principal."""
     user_id = http_request.state.principal.user_id
+    _validate_extract_url(request.url)
     if "example.com" in request.url:
         raise HTTPException(status_code=400, detail="Example URL not supported")
 
@@ -216,6 +221,23 @@ async def list_jobs(request: Request, status: str | None = None, limit: int = 50
     jobs.sort(key=lambda item: item.discovered_at or datetime.min.replace(tzinfo=UTC), reverse=True)
     serialized = [_serialize_job_for_api(job) for job in jobs[:limit]]
     return {"jobs": serialized}
+
+
+def _validate_extract_url(url: str) -> None:
+    """Apply URL syntax, SSRF, and server domain policy before any network fetch."""
+    raw_url = str(url or "").strip()
+    parsed = urlsplit(raw_url)
+    domain = policy_rules.canonical_domain(raw_url)
+    if parsed.scheme.lower() not in {"http", "https"} or not domain:
+        raise HTTPException(status_code=400, detail="Invalid job URL")
+    if not SSRFGuard.evaluate(raw_url).allowed:
+        raise HTTPException(status_code=403, detail="Job URL targets a blocked local or private destination")
+
+    config_domains = list(get_settings().policy_wall.allowlist.domains)
+    overrides = get_policy_wall_domain_override_store().snapshot()
+    allowed_domains = config_domains + list(overrides.allow_domains)
+    if not allowed_domains or not policy_rules.is_domain_allowlisted(raw_url, allowed_domains):
+        raise HTTPException(status_code=403, detail="Job URL domain is not allowlisted")
 
 
 def _jobs_dir(user_id: str) -> Path:
