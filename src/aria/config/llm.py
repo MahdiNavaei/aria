@@ -42,6 +42,7 @@ class OllamaModelOptions(BaseModel):
     num_thread: int | None = None
     num_gpu: int | None = None
     repeat_penalty: float | None = None
+    think: bool | Literal["low", "medium", "high"] | None = None
 
     @field_validator("temperature")
     @classmethod

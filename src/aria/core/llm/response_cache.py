@@ -35,7 +35,7 @@ def _cache_key(
     normalized_kwargs = {
         key: kwargs[key]
         for key in sorted(kwargs.keys())
-        if key in {"model", "temperature", "max_tokens", "fallback_models", "reliability_mode"}
+        if key in {"model", "temperature", "max_tokens", "fallback_models", "reliability_mode", "think", "format"}
     }
     payload = {
         "tenant_id": str(tenant_id or "default"),
@@ -73,7 +73,13 @@ async def generate_with_scoped_cache(
     try:
         store = await get_state_store()
         raw = await store.cache_get(key)
-        if isinstance(raw, dict) and {"content", "model", "tokens_used"}.issubset(raw.keys()):
+        if (
+            isinstance(raw, dict)
+            and {"content", "model", "tokens_used"}.issubset(raw.keys())
+            and isinstance(raw.get("content"), str)
+            and raw["content"].strip()
+            and not (kwargs.get("format") and raw.get("finish_reason") == "length")
+        ):
             cached_payload = raw
     except Exception as exc:  # noqa: BLE001
         logger.debug("LLM response cache read skipped", error=str(exc))
@@ -99,7 +105,8 @@ async def generate_with_scoped_cache(
     }
     try:
         store = await get_state_store()
-        await store.cache_set(key, payload, ttl=max(30, int(ttl_seconds)))
+        if response.content.strip() and not (kwargs.get("format") and response.finish_reason == "length"):
+            await store.cache_set(key, payload, ttl=max(30, int(ttl_seconds)))
     except Exception as exc:  # noqa: BLE001
         logger.debug("LLM response cache write skipped", error=str(exc))
 
