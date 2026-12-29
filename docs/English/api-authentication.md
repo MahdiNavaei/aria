@@ -1,0 +1,17 @@
+# Local API authentication
+
+ARIA's private HTTP routes and WebSocket endpoints require an API key mapped to a principal. There is no default principal and a caller-supplied `user_id` is never used as identity.
+
+## Configure a local owner key
+
+1. Copy `.env.example` to the ignored local `.env` file.
+2. Generate a key locally with `python -c "import secrets; print(secrets.token_urlsafe(32))"`.
+3. Set `ARIA_API_AUTH_TOKENS` in `.env` to a JSON mapping from principal ID to that key, for example `{"owner":"paste-generated-key-here"}`.
+4. Keep the key private. The frontend asks for it in memory and does not write it to browser storage. It sends it as the `X-API-Key` header for HTTP and a WebSocket subprotocol for socket connections.
+5. Restart the API, then enter the key in ARIA's local sign-in screen. The API returns the principal ID bound to that key; the UI does not choose an identity.
+
+Additional users need distinct locally configured keys and IDs. Store the environment file with owner-only filesystem permissions. Do not commit it, put keys in URLs, or copy keys into screenshots or logs.
+
+The `/health` liveness probe remains public and returns no user/task data. All other HTTP API routes, including metrics and HITL status, require a configured key. If no valid key is configured, private routes fail closed with HTTP 401. WebSocket connections also fail closed.
+
+Task records and history are partitioned by the configured principal. Access to a task ID owned by another principal returns 404. HITL approvals additionally require the request ID of the still-pending request.
