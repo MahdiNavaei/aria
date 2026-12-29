@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 
 import pytest
 
-from aria.adapters.redis.state_store import InMemoryStateStore
+from aria.adapters.redis.state_store import InMemoryStateStore, StateStore
 
 
 @pytest.mark.asyncio
@@ -136,3 +136,26 @@ async def test_respond_if_waiting_expires_before_accepting_late_approval() -> No
     assert result["reason"] == "expired"
     assert persisted["status"] == "expired"
     assert persisted["decision_state"] == "expired"
+
+
+@pytest.mark.asyncio
+async def test_redis_hitl_response_supplies_lua_expiry_clock(monkeypatch: pytest.MonkeyPatch) -> None:
+    store = StateStore()
+    captured: dict[str, object] = {}
+
+    async def _execute(*args: object) -> str:
+        captured["args"] = args
+        return '{"changed":false,"reason":"missing"}'
+
+    monkeypatch.setattr(store, "_execute", _execute)
+    result = await store.hitl_respond_if_waiting(
+        session_id="redis-clock-test",
+        request_id="request-1",
+        response={"action": "approve", "request_id": "request-1"},
+        responded_at=datetime.now(UTC).isoformat(),
+    )
+    args = captured["args"]
+    assert isinstance(args, tuple)
+    assert len(args) == 14
+    assert isinstance(args[-1], float)
+    assert result["changed"] is False

@@ -13,15 +13,16 @@ from uuid import uuid4
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field
 
-from aria.api.auth import hitl_approval_binding_valid, principal_owns_resource
-from aria.api.job_storage import principal_job_path, principal_jobs_dir
 from aria.adapters.redis import get_state_store
 from aria.adapters.redis.state_store import InMemoryStateStore
+from aria.api.auth import hitl_approval_binding_valid, principal_owns_resource
+from aria.api.job_storage import principal_job_path, principal_jobs_dir
 from aria.config import get_settings
+from aria.core.brain.nodes.hitl import submit_hitl_response
 from aria.core.hand.guards import SSRFGuard
+from aria.core.matching import JDExtraction, generate_cover_letter as generate_phase28_cover_letter, match_job
 from aria.core.policy_wall import rules as policy_rules
 from aria.core.policy_wall.domain_override_store import get_policy_wall_domain_override_store
-from aria.core.matching import JDExtraction, generate_cover_letter as generate_phase28_cover_letter, match_job
 from aria.core.user_context.manager import get_loaded_context
 from aria.core.user_context.schema import (
     Education as CoreEducation,
@@ -36,7 +37,6 @@ from aria.plugins.job_apply.extractor import JobExtractor
 from aria.plugins.job_apply.models.job import ApplicationResult, Job, JobStatus
 from aria.plugins.job_apply.models.profile import ProfileManager, UserProfile as PluginUserProfile
 from aria.plugins.job_apply.search import search_jobs
-from aria.core.brain.nodes.hitl import submit_hitl_response
 from aria.utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -307,6 +307,8 @@ async def prepare_application_draft(job_id: str, http_request: Request) -> dict[
             "created_at": created_at.isoformat(),
             "expires_at": expires_at,
         }
+        if not hasattr(store, "hitl_pending_add"):
+            raise HTTPException(status_code=503, detail="durable_hitl_index_unavailable")
         await store.set_session_state(task_id, task_state)
         await store.set_session_state(f"hitl:{task_id}", hitl_state)
         if not hasattr(store, "hitl_pending_add"):
@@ -427,6 +429,7 @@ async def decide_application_draft(
 
     finally:
         await store.release_lock(lock_name)
+
 
 def _application_profile_preview(profile: CoreUserProfile) -> dict[str, Any]:
     """Project an authenticated principal's profile into a reviewable form snapshot."""
