@@ -108,7 +108,9 @@ class ScreenshotService:
         except Exception as exc:  # noqa: BLE001
             exc_name = type(exc).__name__
             if "TargetClosed" in exc_name or "TargetClosedError" in exc_name:
-                logger.warning("Browser target closed during screenshot (non-fatal)", error=str(exc))
+                logger.warning(
+                    "Browser target closed during screenshot (non-fatal)", error=str(exc),
+                )
                 raise RuntimeError(f"Screenshot failed (target closed): {exc}") from exc
             raise
 
