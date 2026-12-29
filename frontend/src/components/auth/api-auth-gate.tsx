@@ -2,11 +2,16 @@
 
 import { useState } from "react";
 import type { FormEvent, ReactNode } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useAgentStore } from "@/stores/agent-store";
+import { useChatStore } from "@/stores/chat-store";
+import { resetWebSocketIdentity } from "@/lib/websocket/connection-manager";
 import { apiGet, ApiError, setApiToken } from "@/lib/api/client";
 
 type PrincipalResponse = { user_id: string };
 
 export function ApiAuthGate({ children }: { children: ReactNode }) {
+  const queryClient = useQueryClient();
   const [token, setToken] = useState("");
   const [principal, setPrincipal] = useState<string | null>(null);
   const [error, setError] = useState("");
@@ -34,6 +39,11 @@ export function ApiAuthGate({ children }: { children: ReactNode }) {
   }
 
   function signOut() {
+    resetWebSocketIdentity();
+    queryClient.clear();
+    useAgentStore.getState().reset();
+    useAgentStore.getState().setSessionId("");
+    useChatStore.getState().clear();
     setApiToken("");
     setPrincipal(null);
   }
