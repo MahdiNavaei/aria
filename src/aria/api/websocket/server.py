@@ -14,6 +14,7 @@ from uuid import uuid4
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 
+from aria.api.auth import hitl_approval_binding_valid
 from aria.api.task_history import record_task_history_state
 from aria.api.task_runtime import (
     ensure_task_dependencies,
@@ -795,6 +796,25 @@ async def _handle_client_message(
             if isinstance(response, dict):
                 response_task_id = str(response.get("task_id") or response.get("run_id") or "").strip()
             task_id = response_task_id or await _active_task_for_connection(session_id) or session_id
+            principal_id = str(manager.tenant_for(websocket) or "")
+            if not isinstance(response, dict) or not principal_id or not await _session_owned_by(task_id, principal_id):
+                await websocket.send_json(
+                    {"type": "error", "message": "task_not_owned_by_authenticated_principal"},
+                )
+                return
+            store = await get_state_store()
+            hitl_state = await store.get_session_state(f"hitl:{task_id}") or {}
+            pending_request = hitl_state.get("request") if isinstance(hitl_state.get("request"), dict) else {}
+            if str(response.get("action") or "").strip().lower() == "approve" and not hitl_approval_binding_valid(
+                str(response.get("action") or ""),
+                str(response.get("request_id") or ""),
+                str(pending_request.get("request_id") or ""),
+                str(hitl_state.get("status") or ""),
+            ):
+                await websocket.send_json(
+                    {"type": "error", "message": "approval_request_binding_required"},
+                )
+                return
             applied = await submit_hitl_response(task_id, response)
             await websocket.send_json(
                 {
@@ -828,6 +848,13 @@ async def _handle_client_message(
                 return
 
         try:
+            principal_id = str(manager.tenant_for(websocket) or "")
+            task_id = await _active_task_for_connection(session_id)
+            if not principal_id or not task_id or not await _session_owned_by(task_id, principal_id):
+                await websocket.send_json(
+                    {"type": "error", "message": "active_owned_task_required"},
+                )
+                return
             if trace_id is None:
                 await _emit_human_action(session_id, action_type, action_payload)
             else:
@@ -878,7 +905,6 @@ async def _handle_command(
         domain = await _resolve_domain(goal, payload.get("domain"))
         task_id = _new_task_id()
         await _register_connection_task(session_id, task_id)
-        user_id = str(payload.get("user_id") or "").strip() or "default"
         user_preferences = (
             dict(payload.get("user_preferences"))
             if isinstance(payload.get("user_preferences"), dict)
