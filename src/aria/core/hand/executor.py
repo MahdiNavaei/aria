@@ -349,6 +349,60 @@ class HandExecutor:
                     category=ErrorCategory.TRUST_BLOCKED,
                 )
 
+            # Emergency confirmation is an additional deny-by-default precondition.
+            # Enforce it before initializing Hand (which can launch a browser or
+            # desktop adapter). Approval only clears this gate; the normal
+            # runtime-aware firewall, sandbox and trust checks still follow.
+            if (
+                self._feature_flag_enabled(
+                    "PHASE9_KILL_SWITCH_FORCE_SAFE_MODE_CONFIRM",
+                    subject_id=str(call.context.session_id or ""),
+                )
+                and (
+                    policy_rules.is_high_impact_capability(call.capability)
+                    or self._safety_matrix.rule_for(call.capability).side_effect_level in {"write", "submit"}
+                )
+                and not bool(call.confirmation_token or metadata.get("phase2_approved", False))
+            ):
+                await HandTelemetry.emit_security(
+                    call=call,
+                    code=HandSecurityCode.HAND_SIDE_EFFECT_REQUIRES_HITL,
+                    reason_code="phase9_kill_switch_force_safe_mode_confirm",
+                    rationale="Kill switch forced explicit confirmation for high-impact action.",
+                    message="High-impact action requires confirmation (phase9 safe mode kill-switch).",
+                )
+                evidence_pack = self._build_evidence_pack(
+                    call=call,
+                    execution_parameters=execution_parameters,
+                    pre_evidence=pre_evidence,
+                    payload={"blocked_reason": "phase9_kill_switch_force_safe_mode_confirm"},
+                    runtime_current_url=None,
+                    success=False,
+                    status="blocked",
+                    policy_evaluation=policy_evaluation_payload,
+                    sandbox_decision=sandbox_decision_payload,
+                    trust_resolution=trust_resolution_payload,
+                )
+                return await self._build_blocked_result(
+                    call=call,
+                    code="PHASE9_FORCE_SAFE_MODE_CONFIRM",
+                    message="Kill-switch forced confirmation for high-impact action",
+                    category=ErrorCategory.PERMISSION,
+                    details={
+                        "safety_decision": "require_human",
+                        "error_code": "phase9_kill_switch_force_safe_mode_confirm",
+                        "hitl_request": self._build_hitl_request(
+                            call,
+                            "Phase9 safe mode requires explicit confirmation for this action",
+                            "phase9_kill_switch_force_safe_mode_confirm",
+                        ),
+                    },
+                    result_payload={
+                        "kill_switch": "PHASE9_KILL_SWITCH_FORCE_SAFE_MODE_CONFIRM",
+                        "evidence_pack": evidence_pack,
+                    },
+                )
+
             hand = await get_hand()
             pre_evidence = await self._collect_pre_evidence(hand=hand, call=call, execution_parameters=execution_parameters)
             matrix_decision = self._safety_matrix.evaluate(
@@ -456,56 +510,6 @@ class HandExecutor:
                     details=blocked_details,
                     result_payload={
                         "sandbox_decision": sandbox_decision_payload,
-                        "evidence_pack": evidence_pack,
-                    },
-                )
-
-            high_impact = policy_rules.is_high_impact_capability(call.capability) or (
-                matrix_decision.side_effect_level in {"write", "submit"}
-            )
-            if (
-                self._feature_flag_enabled(
-                    "PHASE9_KILL_SWITCH_FORCE_SAFE_MODE_CONFIRM",
-                    subject_id=str(call.context.session_id or ""),
-                )
-                and high_impact
-                and not self._is_phase2_approved(call)
-            ):
-                await HandTelemetry.emit_security(
-                    call=call,
-                    code=HandSecurityCode.HAND_SIDE_EFFECT_REQUIRES_HITL,
-                    reason_code="phase9_kill_switch_force_safe_mode_confirm",
-                    rationale="Kill switch forced explicit confirmation for high-impact action.",
-                    message="High-impact action requires confirmation (phase9 safe mode kill-switch).",
-                )
-                evidence_pack = self._build_evidence_pack(
-                    call=call,
-                    execution_parameters=execution_parameters,
-                    pre_evidence=pre_evidence,
-                    payload={"blocked_reason": "phase9_kill_switch_force_safe_mode_confirm"},
-                    runtime_current_url=None,
-                    success=False,
-                    status="blocked",
-                    policy_evaluation=policy_evaluation_payload,
-                    sandbox_decision=sandbox_decision_payload,
-                    trust_resolution=trust_resolution_payload,
-                )
-                return await self._build_blocked_result(
-                    call=call,
-                    code="PHASE9_FORCE_SAFE_MODE_CONFIRM",
-                    message="Kill-switch forced confirmation for high-impact action",
-                    category=ErrorCategory.PERMISSION,
-                    details={
-                        "safety_decision": "require_human",
-                        "error_code": "phase9_kill_switch_force_safe_mode_confirm",
-                        "hitl_request": self._build_hitl_request(
-                            call,
-                            "Phase9 safe mode requires explicit confirmation for this action",
-                            "phase9_kill_switch_force_safe_mode_confirm",
-                        ),
-                    },
-                    result_payload={
-                        "kill_switch": "PHASE9_KILL_SWITCH_FORCE_SAFE_MODE_CONFIRM",
                         "evidence_pack": evidence_pack,
                     },
                 )
