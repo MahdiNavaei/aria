@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import shlex
 from functools import lru_cache
@@ -564,6 +565,7 @@ def _env_overrides() -> dict[str, Any]:  # noqa: C901, PLR0912, PLR0915
         key in env
         for key in (
             "API_HOST",
+            "ARIA_API_AUTH_TOKENS",
             "API_PORT",
             "API_RELOAD",
             "CORS_ORIGINS",
@@ -598,6 +600,24 @@ def _env_overrides() -> dict[str, Any]:  # noqa: C901, PLR0912, PLR0915
             api["port"] = _parse_int(env["API_PORT"], 8000)
         if "API_RELOAD" in env:
             api["reload"] = _parse_bool(env["API_RELOAD"])
+        if "ARIA_API_AUTH_TOKENS" in env:
+            try:
+                token_subjects = json.loads(env["ARIA_API_AUTH_TOKENS"])
+            except (TypeError, json.JSONDecodeError) as exc:
+                raise ValueError("ARIA_API_AUTH_TOKENS must be a JSON object mapping user IDs to API keys") from exc
+            if (
+                not isinstance(token_subjects, dict)
+                or not token_subjects
+                or any(
+                    not isinstance(user_id, str)
+                    or not user_id.strip()
+                    or not isinstance(token, str)
+                    or len(token) < 32
+                    for user_id, token in token_subjects.items()
+                )
+            ):
+                raise ValueError("ARIA_API_AUTH_TOKENS must map non-empty user IDs to API keys of at least 32 characters")
+            api["auth"] = {"tokens": token_subjects}
 
         cors: dict[str, Any] = {}
         if "CORS_ENABLED" in env:
