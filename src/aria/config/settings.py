@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shlex
 from functools import lru_cache
 from pathlib import Path
@@ -610,13 +611,17 @@ def _env_overrides() -> dict[str, Any]:  # noqa: C901, PLR0912, PLR0915
                 or not token_subjects
                 or any(
                     not isinstance(user_id, str)
-                    or not user_id.strip()
+                    or re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.@-]{0,63}", user_id) is None
                     or not isinstance(token, str)
                     or len(token) < 32
                     for user_id, token in token_subjects.items()
                 )
+                or len(set(token_subjects.values())) != len(token_subjects)
             ):
-                raise ValueError("ARIA_API_AUTH_TOKENS must map non-empty user IDs to API keys of at least 32 characters")
+                raise ValueError(
+                    "ARIA_API_AUTH_TOKENS must map unique keys of at least 32 characters "
+                    "to safe principal IDs"
+                )
             api["auth"] = {"tokens": token_subjects}
 
         cors: dict[str, Any] = {}
