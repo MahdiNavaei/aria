@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  phase6.1_soak_canary:
+  phase6_1_soak_canary:
     name: phase6.1/soak_canary_nightly
     runs-on: ubuntu-latest
     steps:
