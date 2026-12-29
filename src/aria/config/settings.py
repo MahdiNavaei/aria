@@ -567,6 +567,7 @@ def _env_overrides() -> dict[str, Any]:  # noqa: C901, PLR0912, PLR0915
         for key in (
             "API_HOST",
             "ARIA_API_AUTH_TOKENS",
+            "ARIA_API_ADMIN_PRINCIPALS",
             "API_PORT",
             "API_RELOAD",
             "CORS_ORIGINS",
@@ -623,6 +624,15 @@ def _env_overrides() -> dict[str, Any]:  # noqa: C901, PLR0912, PLR0915
                     "to safe principal IDs"
                 )
             api["auth"] = {"tokens": token_subjects}
+        if "ARIA_API_ADMIN_PRINCIPALS" in env:
+            admin_principals = [
+                item.strip()
+                for item in env["ARIA_API_ADMIN_PRINCIPALS"].split(",")
+                if item.strip()
+            ]
+            if any(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.@-]{0,63}", item) is None for item in admin_principals):
+                raise ValueError("ARIA_API_ADMIN_PRINCIPALS must contain safe principal IDs")
+            api.setdefault("auth", {})["admin_principals"] = admin_principals
 
         cors: dict[str, Any] = {}
         if "CORS_ENABLED" in env:
