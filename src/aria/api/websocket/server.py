@@ -14,7 +14,7 @@ from uuid import uuid4
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 
-from aria.api.auth import hitl_approval_binding_valid
+from aria.api.auth import extract_api_token, hitl_approval_binding_valid
 from aria.api.task_history import record_task_history_state
 from aria.api.task_runtime import (
     ensure_task_dependencies,
@@ -334,18 +334,11 @@ def _resolve_ws_correlation_ids(
 
 def _websocket_token(websocket: WebSocket) -> str:
     """Read an API key from a header or browser subprotocol, never a URL."""
-    api_key = str(websocket.headers.get("x-api-key") or "").strip()
-    if api_key:
-        return api_key
-    authorization = str(websocket.headers.get("authorization") or "").strip()
-    scheme, separator, credential = authorization.partition(" ")
-    if separator and scheme.lower() == "bearer" and credential.strip():
-        return credential.strip()
-    for protocol in websocket.scope.get("subprotocols", []):
-        value = str(protocol)
-        if value.startswith("aria-auth."):
-            return value.removeprefix("aria-auth.")
-    return ""
+    return extract_api_token(
+        api_key_header=websocket.headers.get("x-api-key"),
+        authorization_header=websocket.headers.get("authorization"),
+        subprotocols=websocket.scope.get("subprotocols", []),
+    )
 
 
 def _resolve_ws_tenant_id(websocket: WebSocket) -> str:
