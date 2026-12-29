@@ -251,11 +251,18 @@ async def prepare_application_draft(job_id: str, http_request: Request) -> dict[
                 return _application_draft_view(latest_task_id, latest_task, latest_hitl)
 
             if current_status == "pending" and hasattr(store, "hitl_expire_if_pending"):
-                await store.hitl_expire_if_pending(
+                supersede_expiry = _coerce_expiry(latest_hitl.get("expires_at"))
+                if supersede_expiry is None:
+                    raise HTTPException(status_code=409, detail="draft_state_invalid")
+                expired = await store.hitl_expire_if_pending(
                     latest_task_id,
-                    datetime.now(UTC).timestamp(),
+                    max(datetime.now(UTC).timestamp(), supersede_expiry + 1),
                     transition_id=f"job-draft-superseded:{latest_task_id}",
                 )
+                if not bool((expired or {}).get("changed")):
+                    latest_hitl = await store.get_session_state(f"hitl:{latest_task_id}") or {}
+                    if str(latest_hitl.get("status") or "") == "pending":
+                        raise HTTPException(status_code=409, detail="draft_supersede_conflict")
 
         task_id = f"jobapp-{owner_key}-{uuid4().hex}"
         request_id = uuid4().hex
@@ -347,59 +354,72 @@ async def decide_application_draft(
     if job is None:
         raise HTTPException(status_code=404, detail="resource_not_found")
     store = await get_state_store()
-    task_state = await store.get_session_state(draft_id) or {}
-    if not principal_owns_resource(user_id, str(task_state.get("owner_id") or "")):
-        raise HTTPException(status_code=404, detail="resource_not_found")
-    hitl_state = await store.get_session_state(f"hitl:{draft_id}") or {}
-    request_payload = hitl_state.get("request") if isinstance(hitl_state.get("request"), dict) else {}
-    context = request_payload.get("context") if isinstance(request_payload.get("context"), dict) else {}
-    application_draft = context.get("application_draft") if isinstance(context.get("application_draft"), dict) else {}
-    expected_request_id = str(request_payload.get("request_id") or "")
-    if application_draft.get("job_id") != job.job_id:
-        raise HTTPException(status_code=404, detail="resource_not_found")
-    if (
-        not request.fingerprint
-        or request.fingerprint != application_draft.get("fingerprint")
-        or application_draft.get("target_url") != job.url
-    ):
-        raise HTTPException(status_code=409, detail="draft_fingerprint_mismatch")
-    if request.request_id != expected_request_id:
-        raise HTTPException(status_code=409, detail="approval_request_binding_required")
-    if str(hitl_state.get("status") or "") != "pending":
-        raise HTTPException(status_code=409, detail="draft_not_pending")
-    expires_at = _coerce_expiry(hitl_state.get("expires_at"))
-    if expires_at is None or expires_at <= datetime.now(UTC).timestamp():
-        if hasattr(store, "hitl_expire_if_pending"):
-            await store.hitl_expire_if_pending(
-                draft_id,
-                datetime.now(UTC).timestamp(),
-                transition_id=f"job-draft-expire:{request.request_id}",
-            )
-        raise HTTPException(status_code=409, detail="draft_approval_expired")
-
-    if request.action == "approve" and not hitl_approval_binding_valid(
-        request.action,
-        request.request_id,
-        expected_request_id,
-        str(hitl_state.get("status") or ""),
-    ):
-        raise HTTPException(status_code=409, detail="approval_request_binding_required")
-    applied = await submit_hitl_response(
-        draft_id,
-        {
-            "action": request.action,
-            "request_id": request.request_id,
-            "draft_fingerprint": request.fingerprint,
-        },
-    )
-    if not applied:
-        latest = await store.get_session_state(f"hitl:{draft_id}") or {}
-        if str(latest.get("status") or "") == "expired":
+    if not hasattr(store, "acquire_lock") or not hasattr(store, "release_lock"):
+        raise HTTPException(status_code=503, detail="durable_draft_lock_unavailable")
+    owner_key = hashlib.sha256(user_id.encode("utf-8")).hexdigest()[:24]
+    job_key = hashlib.sha256(job.job_id.encode("utf-8")).hexdigest()[:24]
+    lock_name = f"job-application-draft:{owner_key}:{job_key}"
+    if not await store.acquire_lock(lock_name, ttl=15):
+        raise HTTPException(status_code=409, detail="draft_request_in_progress")
+    try:
+        latest = await store.get_session_state(f"job_application_draft:latest:{owner_key}:{job_key}") or {}
+        if str(latest.get("task_id") or "") != draft_id:
+            raise HTTPException(status_code=409, detail="draft_superseded")
+        task_state = await store.get_session_state(draft_id) or {}
+        if not principal_owns_resource(user_id, str(task_state.get("owner_id") or "")):
+            raise HTTPException(status_code=404, detail="resource_not_found")
+        hitl_state = await store.get_session_state(f"hitl:{draft_id}") or {}
+        request_payload = hitl_state.get("request") if isinstance(hitl_state.get("request"), dict) else {}
+        context = request_payload.get("context") if isinstance(request_payload.get("context"), dict) else {}
+        application_draft = context.get("application_draft") if isinstance(context.get("application_draft"), dict) else {}
+        expected_request_id = str(request_payload.get("request_id") or "")
+        if application_draft.get("job_id") != job.job_id:
+            raise HTTPException(status_code=404, detail="resource_not_found")
+        if (
+            not request.fingerprint
+            or request.fingerprint != application_draft.get("fingerprint")
+            or application_draft.get("target_url") != job.url
+        ):
+            raise HTTPException(status_code=409, detail="draft_fingerprint_mismatch")
+        if request.request_id != expected_request_id:
+            raise HTTPException(status_code=409, detail="approval_request_binding_required")
+        if str(hitl_state.get("status") or "") != "pending":
+            raise HTTPException(status_code=409, detail="draft_not_pending")
+        expires_at = _coerce_expiry(hitl_state.get("expires_at"))
+        if expires_at is None or expires_at <= datetime.now(UTC).timestamp():
+            if hasattr(store, "hitl_expire_if_pending"):
+                await store.hitl_expire_if_pending(
+                    draft_id,
+                    datetime.now(UTC).timestamp(),
+                    transition_id=f"job-draft-expire:{request.request_id}",
+                )
             raise HTTPException(status_code=409, detail="draft_approval_expired")
-        raise HTTPException(status_code=409, detail="draft_not_pending")
-    latest = await store.get_session_state(f"hitl:{draft_id}") or {}
-    return _application_draft_view(draft_id, task_state, latest)
 
+        if request.action == "approve" and not hitl_approval_binding_valid(
+            request.action,
+            request.request_id,
+            expected_request_id,
+            str(hitl_state.get("status") or ""),
+        ):
+            raise HTTPException(status_code=409, detail="approval_request_binding_required")
+        applied = await submit_hitl_response(
+            draft_id,
+            {
+                "action": request.action,
+                "request_id": request.request_id,
+                "draft_fingerprint": request.fingerprint,
+            },
+        )
+        if not applied:
+            latest = await store.get_session_state(f"hitl:{draft_id}") or {}
+            if str(latest.get("status") or "") == "expired":
+                raise HTTPException(status_code=409, detail="draft_approval_expired")
+            raise HTTPException(status_code=409, detail="draft_not_pending")
+        latest = await store.get_session_state(f"hitl:{draft_id}") or {}
+        return _application_draft_view(draft_id, task_state, latest)
+
+    finally:
+        await store.release_lock(lock_name)
 
 def _application_profile_preview(profile: CoreUserProfile) -> dict[str, Any]:
     """Project an authenticated principal's profile into a reviewable form snapshot."""
