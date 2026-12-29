@@ -36,7 +36,7 @@ def compute_screenshot_hash(image_base64: str) -> str:
     For production, use perceptual hashing (pHash) via imagehash library.
     This is a fast content hash for basic change detection.
     """
-    return hashlib.md5(image_base64[:10000].encode()).hexdigest()
+    return hashlib.sha256(image_base64.encode()).hexdigest()
 
 
 def diff_observations(

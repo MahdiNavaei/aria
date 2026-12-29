@@ -573,7 +573,7 @@ class SkillExtractor:
             self._normalize_goal(trace.get("goal", "")),
             "|".join(capabilities),
         ]
-        return hashlib.md5(":".join(sig_parts).encode()).hexdigest()  # noqa: S324
+        return hashlib.sha256(":".join(sig_parts).encode()).hexdigest()
 
     def _normalize_goal(self, goal: str) -> str:
         """Normalize goal by replacing specific values with placeholders.
