@@ -264,15 +264,15 @@ async def submit_hitl(task_id: str, response: HITLResponse) -> dict[str, Any]:
     """
     try:
         # Build response payload for HITL system
-        hitl_payload = {
-            "action": response.action,
-        }
+        hitl_payload = dict(response.data or {})
+        # Top-level validated fields take precedence over arbitrary supplemental data.
+        hitl_payload["action"] = response.action
         if response.request_id:
             hitl_payload["request_id"] = response.request_id
+        else:
+            hitl_payload.pop("request_id", None)
         if response.reason:
             hitl_payload["reason"] = response.reason
-        if response.data:
-            hitl_payload.update(response.data)
 
         # Bind approvals to the exact still-pending HITL request before applying.
         store = await _safe_state_store()
