@@ -48,7 +48,10 @@ export function ApiAuthGate({ children }: { children: ReactNode }) {
           <h1 className="mt-3 text-2xl font-semibold text-foreground">Connect to ARIA</h1>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
             Enter an API key configured by the local ARIA administrator. The key stays in memory
-            for this tab and is not saved in browser storage.
+            for this tab and is not saved in browser storage. If you manage this instance, add
+            <code className="mx-1 rounded bg-muted px-1">ARIA_API_AUTH_TOKENS</code> to your local
+            <code className="mx-1 rounded bg-muted px-1">.env</code>, restart the API, and follow
+            the Local API authentication guide. Never paste a real key into screenshots or shared files.
           </p>
           <form className="mt-6 space-y-4" onSubmit={signIn}>
             <label className="block text-sm font-medium text-foreground" htmlFor="aria-api-key">
