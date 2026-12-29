@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "test": "npm run test:node && npm run test:vitest",
-    "test:node": "node --test tests/hitl-safety-contract.test.mjs tests/mcp-ui-helpers.test.mjs tests/task-history-contract.test.mjs tests/ws-session-filter.test.mjs tests/ws-url-resolver.test.mjs",
+    "test:node": "node --test tests/hitl-safety-contract.test.mjs tests/mcp-ui-helpers.test.mjs tests/task-history-contract.test.mjs tests/ws-auth-protocol.test.mjs tests/ws-session-filter.test.mjs tests/ws-url-resolver.test.mjs",
     "test:vitest": "vitest run --config vitest.config.mts tests/hitl-banner.test.mjs"
   },
   "dependencies": {
