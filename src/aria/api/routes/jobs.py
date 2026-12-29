@@ -226,11 +226,15 @@ async def list_jobs(request: Request, status: str | None = None, limit: int = 50
 def _validate_extract_url(url: str) -> None:
     """Apply URL syntax, SSRF, and server domain policy before any network fetch."""
     raw_url = str(url or "").strip()
-    parsed = urlsplit(raw_url)
-    domain = policy_rules.canonical_domain(raw_url)
+    try:
+        parsed = urlsplit(raw_url)
+        domain = policy_rules.canonical_domain(raw_url)
+        ssrf_allowed = SSRFGuard.evaluate(raw_url).allowed
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail="Invalid job URL") from exc
     if parsed.scheme.lower() not in {"http", "https"} or not domain:
         raise HTTPException(status_code=400, detail="Invalid job URL")
-    if not SSRFGuard.evaluate(raw_url).allowed:
+    if not ssrf_allowed:
         raise HTTPException(status_code=403, detail="Job URL targets a blocked local or private destination")
 
     config_domains = list(get_settings().policy_wall.allowlist.domains)
