@@ -15,14 +15,14 @@ import yaml
 
 
 REQUIRED_FILES = [
-    "Docs/observability/telemetry-contract.md",
-    "Docs/observability/dashboards.md",
-    "Docs/ops/slo.md",
-    "Docs/ops/alerting.md",
-    "Docs/ops/run-debugging-playbook.md",
-    "Docs/ops/quarantine-and-replay.md",
-    "Docs/ops/incident-template.md",
-    "Docs/ops/soak-plan.md",
+    "docs/observability/telemetry-contract.md",
+    "docs/observability/dashboards.md",
+    "docs/ops/slo.md",
+    "docs/ops/alerting.md",
+    "docs/ops/run-debugging-playbook.md",
+    "docs/ops/quarantine-and-replay.md",
+    "docs/ops/incident-template.md",
+    "docs/ops/soak-plan.md",
     "observability/alerts/phase8_alerts.yml",
     "observability/soak/soak_report.schema.json",
     "observability/soak/soak_report.sample.json",
@@ -158,7 +158,7 @@ def _validate_alerts(repo_root: Path) -> tuple[bool, dict[str, Any]]:
 
 
 def _validate_slo(repo_root: Path) -> tuple[bool, dict[str, Any]]:
-    path = repo_root / "Docs/ops/slo.md"
+    path = repo_root / "docs/ops/slo.md"
     errors: list[str] = []
     if not path.exists():
         return False, {"errors": ["missing_slo_doc"]}
