@@ -143,50 +143,65 @@ class PolicyWallEngine:
             )
             override_store = get_policy_wall_domain_override_store()
             override_snapshot = override_store.snapshot()
-            if (
-                capability.startswith("web.")
-                and enforce_domain_guard
-                and runtime_destination
-            ):
-                if override_snapshot.block_domains and rules.is_domain_allowlisted(
-                    runtime_destination,
-                    override_snapshot.block_domains,
-                ):
-                    domain = rules.canonical_domain(runtime_destination) or rules.domain_from_url(runtime_destination)
-                    return PolicyEvaluation(
-                        decision=PolicyDecision.DENY,
-                        reason_code=PolicyReasonCode.ACTION_DOMAIN_BLOCKLISTED_BY_USER,
-                        remediation_hint="Domain was explicitly blocked by user policy decision.",
-                        evidence_refs=[f"url:{runtime_destination}"],
-                        details={
-                            "runtime_url": runtime_destination,
-                            "capability": capability,
-                            "domain": domain,
-                            "source": "runtime_domain_override",
-                        },
-                    )
+            if capability.startswith("web.") and enforce_domain_guard:
                 effective_domains = list(cfg.allowlist.domains) + list(override_snapshot.allow_domains)
-                if not rules.is_domain_allowlisted(
-                    runtime_destination,
-                    effective_domains,
-                ):
-                    domain = rules.canonical_domain(runtime_destination) or rules.domain_from_url(runtime_destination)
+                blocked_domains = list(override_snapshot.block_domains)
+                explicit_destinations = [
+                    params.get(key)
+                    for key in ("target_url", "url", "href", "redirect_url", "final_url")
+                    if isinstance(params.get(key), str) and params.get(key).strip()
+                ]
+                # Validate every explicit redirect/final target too. Caller metadata
+                # and runtime_url can provide context, but cannot override a requested URL.
+                destinations = explicit_destinations or ([runtime_destination] if runtime_destination else [])
+                if not destinations or not effective_domains:
                     return PolicyEvaluation(
                         decision=PolicyDecision.ASK_USER,
                         reason_code=PolicyReasonCode.ACTION_DOMAIN_NOT_ALLOWLISTED,
-                        remediation_hint=(
-                            "Destination domain is not in allowlist. Ask user whether to add it to allowlist, "
-                            "block it, or cancel the action."
-                        ),
-                        evidence_refs=[f"url:{runtime_destination}"],
-                        details={
-                            "runtime_url": runtime_destination,
-                            "capability": capability,
-                            "domain": domain,
-                            "hitl_decision_kind": "domain_allowlist_review",
-                            "options": ["add_to_allowlist", "block", "cancel"],
-                        },
+                        remediation_hint="No validated destination or configured domain allowlist. Require explicit user review.",
+                        evidence_refs=["destination:missing_or_unconfigured"],
+                        details={"capability": capability, "hitl_decision_kind": "domain_allowlist_review"},
                     )
+                for destination in destinations:
+                    domain = rules.canonical_domain(destination)
+                    if not domain:
+                        return PolicyEvaluation(
+                            decision=PolicyDecision.ASK_USER,
+                            reason_code=PolicyReasonCode.ACTION_DOMAIN_NOT_ALLOWLISTED,
+                            remediation_hint="Destination URL is malformed or uses an unsupported scheme. Require explicit user review.",
+                            evidence_refs=["destination:invalid"],
+                            details={"capability": capability, "destination_invalid": True},
+                        )
+                    if blocked_domains and rules.is_domain_allowlisted(destination, blocked_domains):
+                        return PolicyEvaluation(
+                            decision=PolicyDecision.DENY,
+                            reason_code=PolicyReasonCode.ACTION_DOMAIN_BLOCKLISTED_BY_USER,
+                            remediation_hint="Domain was explicitly blocked by user policy decision.",
+                            evidence_refs=[f"url:{destination}"],
+                            details={
+                                "runtime_url": destination,
+                                "capability": capability,
+                                "domain": domain,
+                                "source": "runtime_domain_override",
+                            },
+                        )
+                    if not rules.is_domain_allowlisted(destination, effective_domains):
+                        return PolicyEvaluation(
+                            decision=PolicyDecision.ASK_USER,
+                            reason_code=PolicyReasonCode.ACTION_DOMAIN_NOT_ALLOWLISTED,
+                            remediation_hint=(
+                                "Destination domain is not in allowlist. Ask user whether to add it to allowlist, "
+                                "block it, or cancel the action."
+                            ),
+                            evidence_refs=[f"url:{destination}"],
+                            details={
+                                "runtime_url": destination,
+                                "capability": capability,
+                                "domain": domain,
+                                "hitl_decision_kind": "domain_allowlist_review",
+                                "options": ["add_to_allowlist", "block", "cancel"],
+                            },
+                        )
 
             if rules.has_captcha_signal(params, metadata):
                 return PolicyEvaluation(
