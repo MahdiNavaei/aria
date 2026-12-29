@@ -107,7 +107,7 @@ def _request(user_id: str) -> Request:
     return request
 
 
-def _profile() -> SimpleNamespace:
+def _sample_profile() -> SimpleNamespace:
     return SimpleNamespace(
         display_name="Example Candidate",
         email="candidate@example.test",
@@ -131,7 +131,7 @@ async def test_application_draft_is_owner_bound_durable_and_one_time(monkeypatch
     job = jobs_routes.Job(job_id="job-1", url="https://jobs.example.test/1", title="Engineer", company="Example")
     monkeypatch.setattr(jobs_routes, "_load_job", lambda job_id, user_id: job if job_id == job.job_id else None)
     async def _profile(_user_id: str):
-        return _profile()
+        return _sample_profile()
     async def _store():
         return store
     monkeypatch.setattr(jobs_routes, "_load_core_profile", _profile)
