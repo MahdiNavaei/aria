@@ -1,0 +1,97 @@
+"""Regression tests for principal authentication and ownership boundaries."""
+
+from __future__ import annotations
+
+from types import SimpleNamespace
+from typing import Any
+
+import pytest
+from fastapi import HTTPException
+from starlette.requests import Request
+
+from aria.api.auth import (
+    authenticate_api_token,
+    hitl_approval_binding_valid,
+    principal_owns_resource,
+    require_principal,
+)
+
+_ALICE_KEY = "alice-test-key-" + ("a" * 40)
+_BOB_KEY = "bob-test-key-" + ("b" * 40)
+
+
+def _request(token: str | None = None, *, path_params: dict[str, str] | None = None) -> Request:
+    headers: list[tuple[bytes, bytes]] = []
+    if token is not None:
+        headers.append((b"x-api-key", token.encode("utf-8")))
+    return Request(
+        {
+            "type": "http",
+            "asgi": {"version": "3.0"},
+            "http_version": "1.1",
+            "method": "GET",
+            "scheme": "http",
+            "path": "/api/tasks",
+            "raw_path": b"/api/tasks",
+            "query_string": b"",
+            "headers": headers,
+            "client": ("127.0.0.1", 1234),
+            "server": ("127.0.0.1", 8000),
+            "path_params": path_params or {},
+        },
+    )
+
+
+def test_api_keys_resolve_distinct_principals_and_reject_missing_credentials() -> None:
+    token_subjects = {"alice": _ALICE_KEY, "bob": _BOB_KEY}
+
+    assert authenticate_api_token(_ALICE_KEY, token_subjects).user_id == "alice"  # type: ignore[union-attr]
+    assert authenticate_api_token(_BOB_KEY, token_subjects).user_id == "bob"  # type: ignore[union-attr]
+    assert authenticate_api_token(None, token_subjects) is None
+    assert authenticate_api_token("unknown-key", token_subjects) is None
+
+
+@pytest.mark.asyncio
+async def test_http_principal_is_required_and_cross_owner_task_is_hidden(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import aria.adapters.redis as redis_adapter
+    import aria.config as config_module
+
+    monkeypatch.setattr(
+        config_module,
+        "get_settings",
+        lambda: SimpleNamespace(
+            api=SimpleNamespace(auth=SimpleNamespace(tokens={"alice": _ALICE_KEY, "bob": _BOB_KEY})),
+        ),
+    )
+
+    with pytest.raises(HTTPException) as missing:
+        await require_principal(_request())
+    assert missing.value.status_code == 401
+
+    class FakeStore:
+        async def get_session_state(self, task_id: str) -> dict[str, str] | None:
+            return {"owner_id": "alice"} if task_id == "alice-task" else None
+
+    async def get_store() -> FakeStore:
+        return FakeStore()
+
+    monkeypatch.setattr(redis_adapter, "get_state_store", get_store)
+
+    alice = await require_principal(_request(_ALICE_KEY, path_params={"task_id": "alice-task"}))
+    assert alice.user_id == "alice"
+
+    with pytest.raises(HTTPException) as denied:
+        await require_principal(_request(_BOB_KEY, path_params={"task_id": "alice-task"}))
+    assert denied.value.status_code == 404
+    assert principal_owns_resource("alice", "alice")
+    assert not principal_owns_resource("bob", "alice")
+
+
+def test_high_risk_approval_requires_matching_pending_request_id() -> None:
+    assert hitl_approval_binding_valid("approve", "request-1", "request-1", "pending")
+    assert not hitl_approval_binding_valid("approve", None, "request-1", "pending")
+    assert not hitl_approval_binding_valid("approve", "request-2", "request-1", "pending")
+    assert not hitl_approval_binding_valid("approve", "request-1", "request-1", "resolved")
+    assert hitl_approval_binding_valid("reject", None, "request-1", "pending")
