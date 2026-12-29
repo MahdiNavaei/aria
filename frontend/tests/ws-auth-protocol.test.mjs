@@ -10,7 +10,7 @@ test("WebSocket auth protocol carries a validated key without URL parameters", (
   assert.equal(protocols[0].includes("?"), false);
 });
 
-test("each reconnect uses the currently configured in-memory key", () => {
+test("protocol construction reflects token rotation across connection attempts", () => {
   const firstKey = "a".repeat(43);
   const rotatedKey = "b".repeat(43);
   assert.deepEqual(buildWebSocketAuthProtocols(firstKey), [`aria-auth.${firstKey}`]);
