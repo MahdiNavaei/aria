@@ -46,8 +46,8 @@ def test_core_profile_to_plugin_converts_experience_and_preferences() -> None:
     core = CoreUserProfile(
         profile_id="p1",
         user_id="u1",
-        display_name="Mahdi Navaei",
-        email="mahdinavaei1367@gmail.com",
+        display_name="Test Candidate",
+        email="test-candidate@example.com",
         skills=[CoreSkill(name="Python"), CoreSkill(name="FastAPI")],
         experience=[
             CoreExperience(
@@ -67,8 +67,8 @@ def test_core_profile_to_plugin_converts_experience_and_preferences() -> None:
     )
 
     plugin = JobApplyService._core_profile_to_plugin(core)
-    assert plugin.full_name == "Mahdi Navaei"
-    assert plugin.email == "mahdinavaei1367@gmail.com"
+    assert plugin.full_name == "Test Candidate"
+    assert plugin.email == "test-candidate@example.com"
     assert len(plugin.experiences) == 1
     assert plugin.experiences[0].start_date == date(2020, 1, 1)
     assert plugin.preferences.remote_ok is True
@@ -172,7 +172,7 @@ def test_resolve_profile_storage_dir_avoids_user_context_overlap(monkeypatch: py
 @pytest.mark.asyncio
 async def test_apply_generic_fails_when_submit_not_possible() -> None:
     service = JobApplyService(user_id="default")
-    service._profile = UserProfile(full_name="Mahdi Navaei", email="test@example.com")
+    service._profile = UserProfile(full_name="Test Candidate", email="test@example.com")
 
     class _FakeFormFiller:
         async def fill_form(self, _form_data):  # noqa: ANN001
@@ -198,7 +198,7 @@ async def test_apply_generic_fails_when_submit_not_possible() -> None:
 @pytest.mark.asyncio
 async def test_apply_generic_succeeds_when_submit_click_works() -> None:
     service = JobApplyService(user_id="default")
-    service._profile = UserProfile(full_name="Mahdi Navaei", email="test@example.com")
+    service._profile = UserProfile(full_name="Test Candidate", email="test@example.com")
 
     class _FakeFormFiller:
         async def fill_form(self, _form_data):  # noqa: ANN001
@@ -226,7 +226,7 @@ async def test_apply_generic_succeeds_when_submit_click_works() -> None:
 @pytest.mark.asyncio
 async def test_apply_generic_ignores_screenshot_errors() -> None:
     service = JobApplyService(user_id="default")
-    service._profile = UserProfile(full_name="Mahdi Navaei", email="test@example.com")
+    service._profile = UserProfile(full_name="Test Candidate", email="test@example.com")
 
     class _FakeFormFiller:
         async def fill_form(self, _form_data):  # noqa: ANN001

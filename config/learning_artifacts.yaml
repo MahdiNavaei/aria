@@ -56,7 +56,7 @@ learning_artifacts:
     proposal_patch_path: outputs/master_pipeline_evidence/phase6_1_threshold_patch.yaml
   registry:
     backend_mode: filesystem
-    migration_plan_path: Docs/learning-registry-migration.md
+    migration_plan_path: docs/learning-registry-migration.md
     optimistic_lock_required: true
   rollback_thresholds:
     error_rate: 0.12

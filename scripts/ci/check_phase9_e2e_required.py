@@ -45,11 +45,11 @@ def main() -> int:
     errors: list[str] = []
     checks: list[dict[str, Any]] = []
 
-    matrix_path = repo_root / "Docs/testing/phase9_e2e_matrix.md"
+    matrix_path = repo_root / "docs/testing/phase9_e2e_matrix.md"
     matrix_ok = matrix_path.exists()
     checks.append({"name": "phase9_e2e_matrix_doc", "pass": matrix_ok})
     if not matrix_ok:
-        errors.append("missing_required_file:Docs/testing/phase9_e2e_matrix.md")
+        errors.append("missing_required_file:docs/testing/phase9_e2e_matrix.md")
 
     missing_required = [path for path in REQUIRED_TEST_FILES if not (repo_root / path).exists()]
     checks.append({"name": "required_e2e_tests", "pass": len(missing_required) == 0, "missing": missing_required})

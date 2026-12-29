@@ -31,3 +31,12 @@ def test_structured_scan_still_flags_real_phone_values() -> None:
     )
     assert findings
     assert any(item["type"] == "phone" for item in findings)
+
+
+def test_raw_secret_findings_do_not_echo_sensitive_values() -> None:
+    synthetic = "token=synthetic-secret-credential"
+    plain = MODULE._scan_text(synthetic)  # type: ignore[attr-defined]
+    structured = MODULE._scan_structured({"message": synthetic})  # type: ignore[attr-defined]
+    assert plain and structured
+    assert all(item["snippet"] == "[REDACTED]" for item in plain + structured)
+    assert all("synthetic-secret-credential" not in str(item) for item in plain + structured)

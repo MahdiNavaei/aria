@@ -1,4 +1,4 @@
-﻿.git
+.git
 .gitignore
 .env
 .env.*
@@ -21,3 +21,10 @@ docs/
 Makefile
 docker-compose.yml
 docker-compose.override.yml
+
+# External vendor snapshots are fetched locally; distribute only ARIA-owned adapters.
+vendor/*/*
+!vendor/*/aria_extensions/
+!vendor/*/aria_extensions/**
+vendor/**/aria_extensions/**/__pycache__/
+vendor/**/aria_extensions/**/*.pyc

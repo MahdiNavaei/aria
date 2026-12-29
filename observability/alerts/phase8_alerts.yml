@@ -12,7 +12,7 @@ groups:
           summary: "Run completion SLO burn above 5%"
           description: "User-visible failures are sustained for 10m."
           dashboard: "aria-overview-golden-signals"
-          runbook: "Docs/ops/runbooks/run-completion-slo-burn.md"
+          runbook: "docs/ops/runbooks/run-completion-slo-burn.md"
 
       - alert: AriaUserLatencyP95High
         expr: |
@@ -25,7 +25,7 @@ groups:
           summary: "User-visible p95 latency above target"
           description: "Run orchestration p95 latency crossed 8 seconds."
           dashboard: "aria-overview-golden-signals"
-          runbook: "Docs/ops/runbooks/high-latency.md"
+          runbook: "docs/ops/runbooks/high-latency.md"
 
   - name: aria-phase8-kafka-reliability
     rules:
@@ -39,7 +39,7 @@ groups:
           summary: "Kafka consumer lag high"
           description: "Consumer lag exceeded threshold for 10m."
           dashboard: "aria-kafka-health"
-          runbook: "Docs/ops/runbooks/kafka-lag.md"
+          runbook: "docs/ops/runbooks/kafka-lag.md"
 
       - alert: AriaDLQSpikeSustained
         expr: sum(rate(aria_reliability_dlq_rate_total[10m])) > 2
@@ -51,7 +51,7 @@ groups:
           summary: "Sustained DLQ spike"
           description: "DLQ growth indicates persistent processing failures."
           dashboard: "aria-kafka-health"
-          runbook: "Docs/ops/runbooks/dlq-spike.md"
+          runbook: "docs/ops/runbooks/dlq-spike.md"
 
       - alert: AriaRetryBarrierPressure
         expr: sum(rate(aria_reliability_ordered_retry_barrier_events_total{action=~"mark_in_retry|redirect_existing"}[10m])) > 5
@@ -63,7 +63,7 @@ groups:
           summary: "Ordered retry barrier pressure rising"
           description: "Hot keys or ordering contention causing retry pressure."
           dashboard: "aria-kafka-health"
-          runbook: "Docs/ops/runbooks/ordered-retry-pressure.md"
+          runbook: "docs/ops/runbooks/ordered-retry-pressure.md"
 
       - alert: AriaBreakerStuckOpen
         expr: sum(rate(aria_reliability_breaker_state_changes_total{to_state="OPEN"}[15m])) > 0 and sum(rate(aria_reliability_breaker_state_changes_total{from_state="OPEN",to_state="HALF_OPEN"}[15m])) == 0
@@ -75,7 +75,7 @@ groups:
           summary: "Critical breaker stuck open"
           description: "Dependency breaker opens but does not recover."
           dashboard: "aria-tool-adapter-sandbox"
-          runbook: "Docs/ops/runbooks/breaker-stuck-open.md"
+          runbook: "docs/ops/runbooks/breaker-stuck-open.md"
 
   - name: aria-phase8-redis-hitl
     rules:
@@ -90,7 +90,7 @@ groups:
           summary: "Redis latency spike"
           description: "Mean Redis command latency crossed 50ms."
           dashboard: "aria-redis-hitl-health"
-          runbook: "Docs/ops/runbooks/redis-latency.md"
+          runbook: "docs/ops/runbooks/redis-latency.md"
 
       - alert: AriaHITLPendingTooLong
         expr: aria_hitl_pending_sessions > 100
@@ -102,7 +102,7 @@ groups:
           summary: "HITL pending backlog high"
           description: "Pending HITL queue indicates user-impact risk."
           dashboard: "aria-redis-hitl-health"
-          runbook: "Docs/ops/runbooks/hitl-pending-backlog.md"
+          runbook: "docs/ops/runbooks/hitl-pending-backlog.md"
 
   - name: aria-phase8-teacher-judge
     rules:
@@ -116,7 +116,7 @@ groups:
           summary: "Teacher/Judge latency drift"
           description: "p95 operation latency exceeded 5 seconds."
           dashboard: "aria-teacher-judge-observability"
-          runbook: "Docs/ops/runbooks/teacher-judge-latency.md"
+          runbook: "docs/ops/runbooks/teacher-judge-latency.md"
 
       - alert: AriaJudgeAcceptRateCollapse
         expr: |
@@ -129,7 +129,7 @@ groups:
           summary: "Judge accept rate collapse"
           description: "Potential prompt/policy regression in teacher/judge loop."
           dashboard: "aria-teacher-judge-observability"
-          runbook: "Docs/ops/runbooks/judge-accept-rate-collapse.md"
+          runbook: "docs/ops/runbooks/judge-accept-rate-collapse.md"
 
       - alert: AriaTeacherCallExplosion
         expr: sum(rate(aria_teacher_judge_calls_total{role="teacher"}[10m])) > 20
@@ -141,7 +141,7 @@ groups:
           summary: "Teacher call explosion"
           description: "Trigger loop risk or drift in escalation ladder."
           dashboard: "aria-teacher-judge-observability"
-          runbook: "Docs/ops/runbooks/teacher-call-explosion.md"
+          runbook: "docs/ops/runbooks/teacher-call-explosion.md"
 
   - name: aria-phase8-security-log-signal
     rules:
@@ -155,4 +155,4 @@ groups:
           summary: "Potential secret leak pattern in logs"
           description: "High-signal secret pattern detected in runtime logs."
           dashboard: "aria-overview-golden-signals"
-          runbook: "Docs/ops/runbooks/secret-leak-response.md"
+          runbook: "docs/ops/runbooks/secret-leak-response.md"

@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 
-REQUIRED_DOC = Path("Docs/observability/telemetry-contract.md")
+REQUIRED_DOC = Path("docs/observability/telemetry-contract.md")
 REQUIRED_SOURCE_PATHS = [
     Path("src/aria/core/events/envelope_contract.py"),
     Path("src/aria/adapters/kafka/event_bus.py"),

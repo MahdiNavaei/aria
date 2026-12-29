@@ -25,7 +25,7 @@ def _write_dlq_event(tmp_path: Path, *, capability_id: str = "web.click") -> Pat
 
 
 def _run(script: Path, *args: str) -> subprocess.CompletedProcess[str]:
-    repo_root = script.parents[2]
+    repo_root = script.parents[1]
     return subprocess.run(
         [sys.executable, str(script), *args],
         cwd=repo_root,
