@@ -10,8 +10,8 @@ from typing import Any
 
 
 REQUIRED_FILES = [
-    "Docs/product/performance_budgets.md",
-    "Docs/product/golden_path_telemetry.md",
+    "docs/product/performance_budgets.md",
+    "docs/product/golden_path_telemetry.md",
     "observability/perf/perf_budgets.json",
     "observability/perf/baseline_perf_snapshot.json",
 ]
