@@ -39,8 +39,23 @@ def validate_message(message: str, config: dict[str, Any]) -> list[str]:
     if scope is not None and scope not in _configured_values(config, "scope-enum"):
         errors.append(f"unsupported commit scope: {scope}")
 
-    if match.group("subject").endswith("."):
+    subject = match.group("subject")
+    if len(header) > 72:
+        errors.append("commit header must not exceed 72 characters")
+    if subject[0].isupper():
+        errors.append("commit subject must not use sentence case")
+    if subject.endswith("."):
         errors.append("commit subject must not end with a period")
+
+    lines = message.splitlines()
+    header_index = next(
+        (index for index, line in enumerate(lines) if line.strip() and not line.lstrip().startswith("#")),
+        0,
+    )
+    body_lines = lines[header_index + 1 :]
+    if any(line.strip() and not line.lstrip().startswith("#") for line in body_lines):
+        if body_lines and body_lines[0].strip():
+            errors.append("commit body must be separated from the header by a blank line")
     return errors
 
 
