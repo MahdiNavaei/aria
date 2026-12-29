@@ -311,8 +311,6 @@ async def prepare_application_draft(job_id: str, http_request: Request) -> dict[
             raise HTTPException(status_code=503, detail="durable_hitl_index_unavailable")
         await store.set_session_state(task_id, task_state)
         await store.set_session_state(f"hitl:{task_id}", hitl_state)
-        if not hasattr(store, "hitl_pending_add"):
-            raise HTTPException(status_code=503, detail="durable_hitl_index_unavailable")
         await store.hitl_pending_add(task_id, expires_at=expires_at)
         await store.set_session_state(latest_key, {"task_id": task_id})
         return _application_draft_view(task_id, task_state, hitl_state)

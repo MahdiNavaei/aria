@@ -10,7 +10,11 @@ from pydantic import BaseModel, ConfigDict, Field
 from aria.config import get_settings
 from aria.core.mcp.client import MCPToolError, get_mcp_client
 from aria.core.mcp.endpoint import MCPResolveError, resolve_mcp_endpoint
-from aria.core.mcp.registry import build_mcp_catalog_entries, get_mcp_server_metadata, resolve_default_connect_target
+from aria.core.mcp.registry import (
+    build_mcp_catalog_entries,
+    get_mcp_server_metadata,
+    resolve_default_connect_target,
+)
 from aria.core.policy_wall.engine import get_policy_wall_engine
 from aria.core.policy_wall.models import InputPolicyRequest
 from aria.core.security import get_security_audit_log
@@ -20,6 +24,7 @@ router = APIRouter()
 logger = get_logger(__name__)
 audit_log = get_security_audit_log()
 MCP_API_SCHEMA_VERSION = "mcp.api.v1"
+
 
 def _evaluate_mcp_server_policy(
     server_name: str,

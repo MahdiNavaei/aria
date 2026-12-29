@@ -87,7 +87,6 @@ export function MCPPanel() {
     setServerName(entry?.server_name ?? server);
     setCommandText((entry?.default_command ?? []).join(" "));
     setEndpointText(entry?.default_endpoint ?? "");
-    setAllowUnknownServer(Boolean(entry && !entry.allowlisted));
     setMessage(null);
     persistPreferredServer(entry?.server_name ?? server);
   };

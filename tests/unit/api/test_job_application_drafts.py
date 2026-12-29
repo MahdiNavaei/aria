@@ -308,7 +308,15 @@ def test_application_preview_uses_core_education_schema_without_inventing_profil
         full_name="Example Candidate",
         email="candidate@example.test",
         location="Tehran, Iran",
-        education=[{"degree": "MSc", "field": "Computer Science", "institution": "Example University", "graduation_year": 2019, "gpa": 3.8}],
+        education=[
+            {
+                "degree": "MSc",
+                "field": "Computer Science",
+                "institution": "Example University",
+                "graduation_year": 2019,
+                "gpa": 3.8,
+            },
+        ],
     )
     core = jobs_routes._plugin_profile_to_core(plugin_profile, "alice")
     preview = jobs_routes._application_profile_preview(core)
