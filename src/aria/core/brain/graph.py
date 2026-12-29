@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import os
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
@@ -82,6 +83,24 @@ def _guarded_after_reasoner(
         logger.warning("after_reasoner failed, using fallback", error=str(exc), fallback=fallback)
         return fallback
     return _normalize_route(route, allowed=allowed, fallback=fallback)
+
+
+def _terminal_event_response(state: AgentState) -> str:
+    """Return a telemetry-safe copy; keep full evidence on the owner task result."""
+    from aria.core.events.validator import EventValidator
+    from aria.core.safety.pii_handler import PIIHandler
+
+    text = str(state.get("last_response") or "").strip()
+    demo = state.get("demo_result")
+    if isinstance(demo, dict) and isinstance(demo.get("evidence"), str) and demo["evidence"]:
+        text = text.replace(demo["evidence"], "[evidence available in task result]")
+    # Match the event validator exactly. A raw phone/ID/secret is not permitted
+    # in the shared event stream, even if it appeared in an otherwise valid reply.
+    patterns = [pattern for pattern, _ in EventValidator.PII_PATTERNS]
+    patterns.extend(PIIHandler.PATTERNS.values())
+    for pattern in patterns:
+        text = re.sub(pattern, "[REDACTED]", text, flags=re.IGNORECASE)
+    return text
 
 
 def _enforce_completion_postconditions(state: AgentState) -> AgentState:
@@ -566,7 +585,7 @@ class Brain:
             from aria.utils.events import EventEmitter  # noqa: PLC0415
 
             async with event_context(session_id=session_id, trace_id=initial_state["trace_id"]):
-                assistant_message = str(state.get("last_response") or "").strip()
+                assistant_message = _terminal_event_response(state)
                 if assistant_message:
                     await EventEmitter.emit(
                         EventType.ASSISTANT_MESSAGE,
@@ -584,7 +603,7 @@ class Brain:
                         "status": state.get("task_status"),
                         "error_code": state.get("error_code"),
                         "run_id": session_id,
-                        "last_response": state.get("last_response"),
+                        "last_response": assistant_message if state.get("last_response") is not None else None,
                     },
                 )
 

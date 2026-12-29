@@ -78,6 +78,11 @@ class PIIConfig(BaseModel):
             "IBAN",
             "NATIONAL_ID",
             "PASSWORD",
+            "API_KEY",
+            "IP_ADDRESS",
+            "SSN",
+            "PERSIAN_NATIONAL_ID",
+            "PERSIAN_PHONE",
         ],
     )
 

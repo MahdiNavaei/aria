@@ -88,7 +88,7 @@ class PIIHandler:
     ) -> None:
         self.redact_char = redact_char
         self._enabled_types = (
-            set(enabled_types) if enabled_types else set(self.PATTERNS)
+            set(enabled_types) if enabled_types else set(self.PATTERNS) | {PIIType.PASSWORD}
         )
         self._compiled_patterns = {
             pii_type: re.compile(pattern, re.IGNORECASE)
@@ -102,13 +102,9 @@ class PIIHandler:
         Uses Microsoft Presidio if available (30+ entity types, multilingual),
         falls back to built-in regex patterns.
         """
-        # R&D-10: Try Presidio first for superior PII detection
-        presidio_matches = self._detect_with_presidio(text)
-        if presidio_matches is not None:
-            return presidio_matches
-
-        # Fallback: built-in regex patterns
-        matches: list[PIIMatch] = []
+        # Always preserve deterministic credential and Persian-specific coverage.
+        # Optional Presidio can add evidence, never replace the baseline patterns.
+        matches: list[PIIMatch] = list(self._detect_with_presidio(text) or [])
 
         for pii_type, pattern in self._compiled_patterns.items():
             for match in pattern.finditer(text):
@@ -123,9 +119,14 @@ class PIIHandler:
                     ),
                 )
 
-        matches.extend(self._detect_passwords(text))
-
-        return sorted(matches, key=lambda item: item.start)
+        if PIIType.PASSWORD in self._enabled_types:
+            matches.extend(self._detect_passwords(text))
+        unique: dict[tuple[PIIType, int, int], PIIMatch] = {}
+        for match in matches:
+            key = (match.pii_type, match.start, match.end)
+            if key not in unique or match.confidence > unique[key].confidence:
+                unique[key] = match
+        return sorted(unique.values(), key=lambda item: (item.start, item.end, item.pii_type.value))
 
     def _detect_with_presidio(self, text: str) -> list[PIIMatch] | None:
         """Try to detect PII using Microsoft Presidio (optional dependency).
@@ -137,7 +138,23 @@ class PIIHandler:
             from presidio_analyzer import AnalyzerEngine  # noqa: PLC0415
 
             if not hasattr(self, "_presidio_analyzer"):
-                self._presidio_analyzer = AnalyzerEngine()
+                import spacy  # noqa: PLC0415
+                from presidio_analyzer.nlp_engine import SpacyNlpEngine  # noqa: PLC0415
+
+                # AnalyzerEngine() with its default NLP engine silently downloads
+                # en_core_web_lg at runtime. Use only a locally provisioned model.
+                model = next((name for name in ("en_core_web_lg", "en_core_web_sm")
+                              if spacy.util.is_package(name)), None)
+                if model is None:
+                    logger.warning("Presidio local NLP asset unavailable; using built-in PII rules")
+                    self._presidio_analyzer = None
+                else:
+                    nlp_engine = SpacyNlpEngine(models=[{"lang_code": "en", "model_name": model}])
+                    # Preload via spaCy itself, not the engine's auto-download path.
+                    nlp_engine.nlp = {"en": spacy.load(model)}
+                    self._presidio_analyzer = AnalyzerEngine(nlp_engine=nlp_engine)
+            if self._presidio_analyzer is None:
+                return None
 
             # Map Presidio entity types to our PIIType
             presidio_to_aria = {
@@ -169,22 +186,7 @@ class PIIHandler:
                         ),
                     )
 
-            # Also run our Persian-specific patterns (Presidio may not cover these)
-            for pii_type in (PIIType.PERSIAN_NATIONAL_ID, PIIType.PERSIAN_PHONE):
-                if pii_type in self._compiled_patterns:
-                    for match in self._compiled_patterns[pii_type].finditer(text):
-                        matches.append(
-                            PIIMatch(
-                                pii_type=pii_type,
-                                value=match.group(),
-                                start=match.start(),
-                                end=match.end(),
-                                confidence=0.7,
-                            ),
-                        )
-
-            matches.extend(self._detect_passwords(text))
-            return sorted(matches, key=lambda item: item.start)
+            return matches
 
         except ImportError:
             return None  # Presidio not installed, fall back to regex
@@ -225,13 +227,25 @@ class PIIHandler:
         if pii_types:
             matches = [match for match in matches if match.pii_type in pii_types]
 
-        matches = sorted(matches, key=lambda item: item.start, reverse=True)
-
+        # Merge overlapping spans before applying edits. Independent edits using
+        # original offsets can otherwise expose or corrupt a nested credential.
+        groups: list[list[PIIMatch]] = []
+        for match in sorted(matches, key=lambda item: (item.start, item.end)):
+            if groups and match.start < max(item.end for item in groups[-1]):
+                groups[-1].append(match)
+            else:
+                groups.append([match])
         result = text
-        for match in matches:
-            redacted = self._redact_value(match.value, match.pii_type)
-            result = result[: match.start] + redacted + result[match.end :]
-
+        for group in reversed(groups):
+            start = min(item.start for item in group)
+            end = max(item.end for item in group)
+            if len({(item.start, item.end, item.pii_type) for item in group}) == 1:
+                replacement = self._redact_value(group[0].value, group[0].pii_type)
+            elif len({item.pii_type for item in group}) == 1:
+                replacement = self._redact_value(text[start:end], group[0].pii_type)
+            else:
+                replacement = "[REDACTED_PII]"
+            result = result[:start] + replacement + result[end:]
         return result
 
     def _redact_value(self, value: str, pii_type: PIIType) -> str:
