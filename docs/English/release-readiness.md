@@ -18,6 +18,6 @@ This is a checkpoint-specific status report. “Implemented” means code exists
 
 ## Current verification boundary
 
-The selected workspace is read-only, so no local test/build execution happened here. Earlier tests and browser checks were on older commits. A real Redis test exposed a missing Lua expiry argument; source has been corrected and a call-contract unit test was added, but real Redis must be rerun on the latest revision. GitHub Actions were queued at a prior checkpoint; no completed workflow result is confirmed for the current head.
+The selected workspace is read-only, so no local test/build execution happened here. Parent’s exact `4a03bc9` evidence covers focused backend and real Redis persistence/concurrency only; the parent’s `c5f40d4` UI evidence covers Node/Vitest/build and Chromium draft review/isolation on synthetic fixtures. Later source edits, including MCP trusted-target enforcement and profile conversion correctness, need their own tests. At exact head `8aefef32a65b47f5b8f05d5a5e63e80ad6a83d2b`, all 14 GitHub Actions runs were queued and none had completed.
 
 The previous README historical test count is not a current result. This preview is not production-ready. Draft approval records review only; no application is submitted to an external site.
