@@ -11,7 +11,7 @@ from fastapi import Depends, FastAPI, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 from aria import __version__
-from aria.api.auth import require_principal
+from aria.api.auth import require_admin_principal, require_principal
 from aria.api.middleware import CorrelationMiddleware
 from aria.api.middleware.metrics import MetricsMiddleware
 from aria.api.routes import (
@@ -238,26 +238,26 @@ app.include_router(health.router, prefix="/health", tags=["Health"])
 app.include_router(tasks.router, prefix="/api/tasks", tags=["Tasks"], dependencies=[Depends(require_principal)])
 app.include_router(profiles.router, prefix="/api/profiles", tags=["Profiles"], dependencies=[Depends(require_principal)])
 app.include_router(jobs.router, prefix="/api/jobs", tags=["Jobs"], dependencies=[Depends(require_principal)])
-app.include_router(metrics.router, prefix="/api/metrics", tags=["Metrics"], dependencies=[Depends(require_principal)])
-app.include_router(features.router, prefix="/api", tags=["Feature Flags"], dependencies=[Depends(require_principal)])
-app.include_router(analytics.router, prefix="/api/analytics", tags=["Analytics"], dependencies=[Depends(require_principal)])
-app.include_router(alerts.router, prefix="/api", tags=["Alerts"], dependencies=[Depends(require_principal)])
-app.include_router(data_governance_routes.router, prefix="/api", tags=["Data Governance"], dependencies=[Depends(require_principal)])
-app.include_router(latency_routes.router, prefix="/api", tags=["Latency Budget"], dependencies=[Depends(require_principal)])
-app.include_router(inspector_routes.router, prefix="/api", tags=["Why NOT Inspector"], dependencies=[Depends(require_principal)])
-app.include_router(replay_routes.router, prefix="/api", tags=["Replay"], dependencies=[Depends(require_principal)])
-app.include_router(shadow_admission_routes.router, prefix="/api", tags=["Shadow Admissions"], dependencies=[Depends(require_principal)])
-app.include_router(failure_routes.router, prefix="/api", tags=["Failures"], dependencies=[Depends(require_principal)])
-app.include_router(artifacts.router, prefix="/api", tags=["Artifacts"], dependencies=[Depends(require_principal)])
-app.include_router(audit.router, prefix="/api", tags=["Audit Trail"], dependencies=[Depends(require_principal)])
-app.include_router(outcomes.router, prefix="/api", tags=["Outcomes"], dependencies=[Depends(require_principal)])
+app.include_router(metrics.router, prefix="/api/metrics", tags=["Metrics"], dependencies=[Depends(require_principal), Depends(require_admin_principal)])
+app.include_router(features.router, prefix="/api", tags=["Feature Flags"], dependencies=[Depends(require_principal), Depends(require_admin_principal)])
+app.include_router(analytics.router, prefix="/api/analytics", tags=["Analytics"], dependencies=[Depends(require_principal), Depends(require_admin_principal)])
+app.include_router(alerts.router, prefix="/api", tags=["Alerts"], dependencies=[Depends(require_principal), Depends(require_admin_principal)])
+app.include_router(data_governance_routes.router, prefix="/api", tags=["Data Governance"], dependencies=[Depends(require_principal), Depends(require_admin_principal)])
+app.include_router(latency_routes.router, prefix="/api", tags=["Latency Budget"], dependencies=[Depends(require_principal), Depends(require_admin_principal)])
+app.include_router(inspector_routes.router, prefix="/api", tags=["Why NOT Inspector"], dependencies=[Depends(require_principal), Depends(require_admin_principal)])
+app.include_router(replay_routes.router, prefix="/api", tags=["Replay"], dependencies=[Depends(require_principal), Depends(require_admin_principal)])
+app.include_router(shadow_admission_routes.router, prefix="/api", tags=["Shadow Admissions"], dependencies=[Depends(require_principal), Depends(require_admin_principal)])
+app.include_router(failure_routes.router, prefix="/api", tags=["Failures"], dependencies=[Depends(require_principal), Depends(require_admin_principal)])
+app.include_router(artifacts.router, prefix="/api", tags=["Artifacts"], dependencies=[Depends(require_principal), Depends(require_admin_principal)])
+app.include_router(audit.router, prefix="/api", tags=["Audit Trail"], dependencies=[Depends(require_principal), Depends(require_admin_principal)])
+app.include_router(outcomes.router, prefix="/api", tags=["Outcomes"], dependencies=[Depends(require_principal), Depends(require_admin_principal)])
 app.include_router(user_context.router, prefix="/api", tags=["User Context"], dependencies=[Depends(require_principal)])
-app.include_router(teacher_routes.router, prefix="/api", tags=["Teacher"], dependencies=[Depends(require_principal)])
+app.include_router(teacher_routes.router, prefix="/api", tags=["Teacher"], dependencies=[Depends(require_principal), Depends(require_admin_principal)])
 app.include_router(stt.router, prefix="/api", tags=["STT"], dependencies=[Depends(require_principal)])
-app.include_router(mcp.router, prefix="/api", tags=["MCP"], dependencies=[Depends(require_principal)])
-app.include_router(integration_routes.router, prefix="/api", tags=["Integrations"], dependencies=[Depends(require_principal)])
-app.include_router(dev_tools_routes.router, prefix="/api", tags=["Dev Tools"], dependencies=[Depends(require_principal)])
-app.include_router(warmup.router, prefix="/api/warmup", tags=["Warmup"], dependencies=[Depends(require_principal)])
+app.include_router(mcp.router, prefix="/api", tags=["MCP"], dependencies=[Depends(require_principal), Depends(require_admin_principal)])
+app.include_router(integration_routes.router, prefix="/api", tags=["Integrations"], dependencies=[Depends(require_principal), Depends(require_admin_principal)])
+app.include_router(dev_tools_routes.router, prefix="/api", tags=["Dev Tools"], dependencies=[Depends(require_principal), Depends(require_admin_principal)])
+app.include_router(warmup.router, prefix="/api/warmup", tags=["Warmup"], dependencies=[Depends(require_principal), Depends(require_admin_principal)])
 app.include_router(hitl.router, prefix="/api/hitl", tags=["HITL"], dependencies=[Depends(require_principal)])
 app.include_router(auth.router, prefix="/api/auth", tags=["Auth"], dependencies=[Depends(require_principal)])
 
@@ -269,7 +269,7 @@ app.mount("/ws", ws_app)
 # ---------------------------------------------------------------------------
 
 
-@app.get("/metrics", include_in_schema=False, dependencies=[Depends(require_principal)])
+@app.get("/metrics", include_in_schema=False, dependencies=[Depends(require_principal), Depends(require_admin_principal)])
 async def prometheus_metrics() -> Response:
     """Prometheus scrape endpoint."""
     body, content_type = generate_metrics()
