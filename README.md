@@ -142,6 +142,8 @@ source .venv/bin/activate
 
 # Install dependencies
 pip install -e ".[dev]"
+# For a headed desktop/RPA workstation only:
+# pip install -e ".[dev,desktop]"
 
 # Copy environment configuration
 cp .env.example .env
@@ -149,6 +151,11 @@ cp .env.example .env
 # Download LLM models (required)
 # See MODELS.md for detailed instructions
 python scripts/download_models.py --models core
+
+# Explicitly provision local Mem0 assets before running (network setup step)
+python -m spacy download en_core_web_sm
+hf download PartAI/Tooka-SBERT-V2-Large --revision b59682efa961122cc0e4408296d5852870c82eae
+# Set memory.mem0.embedder.config.model_name in config/memory.yaml to the returned snapshot path.
 
 # Start infrastructure services
 docker compose up -d

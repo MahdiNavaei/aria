@@ -147,7 +147,7 @@ async def test_generate_accepts_chatresponse_object(monkeypatch: pytest.MonkeyPa
 
     monkeypatch.setattr(
         "aria.core.llm.ollama.AsyncClient",
-        lambda host: FakeAsyncClientChatResponse(host),
+        lambda host, **kwargs: FakeAsyncClientChatResponse(host),
     )
     monkeypatch.setattr("aria.core.llm.ollama.get_settings", _settings)
     monkeypatch.setattr("aria.core.llm.ollama.get_circuit_breaker", lambda _: FakeBreaker())

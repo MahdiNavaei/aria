@@ -587,7 +587,7 @@ def _get_llm_response_sync(prompt: str) -> str:
         settings = get_settings()
         llm_settings = settings.llm
         base_url = llm_settings.ollama.base_url or llm_settings.base_url
-        client = OllamaSyncClient(host=base_url)
+        client = OllamaSyncClient(host=base_url, trust_env=False)
 
         # Build conversation history for context
         messages: list[dict[str, str]] = []

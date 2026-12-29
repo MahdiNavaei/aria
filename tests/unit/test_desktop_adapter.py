@@ -5,6 +5,7 @@ from __future__ import annotations
 from unittest.mock import MagicMock, patch
 
 import pytest
+from PIL import Image
 
 from aria.core.hand.capability import Capability, CapabilityResult, ExecutionContext
 
@@ -22,7 +23,10 @@ def mock_pyautogui():
     mock.PAUSE = 0.1
     mock.size.return_value = (1920, 1080)
     mock.position.return_value = (500, 500)
-    with patch("aria.adapters.desktop.adapter._get_pyautogui", return_value=mock):
+    with (
+        patch("aria.adapters.desktop.adapter._get_pyautogui", return_value=mock),
+        patch("aria.core.eye.screenshot._get_pyautogui", return_value=mock),
+    ):
         yield mock
 
 
@@ -71,14 +75,13 @@ async def test_desktop_screenshot(mock_pyautogui):
     """Desktop screenshot should call pyautogui.screenshot."""
     from aria.adapters.desktop.adapter import DesktopAdapter
 
-    mock_img = MagicMock()
-    mock_pyautogui.screenshot.return_value = mock_img
+    mock_pyautogui.screenshot.return_value = Image.new("RGB", (4, 4), "white")
 
     adapter = DesktopAdapter()
     result = await adapter.execute(Capability.DESKTOP_SCREENSHOT, {}, _ctx())
 
     assert result.success
-    # Screenshot may use pyautogui or asyncio.to_thread wrapper
+    mock_pyautogui.screenshot.assert_called_once()
     assert result.data is not None
 
 

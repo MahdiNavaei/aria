@@ -64,7 +64,8 @@ def test_build_mem0_runtime_config_normalizes_sentence_transformers(monkeypatch)
     assert config["embedder"]["provider"] == "huggingface"
     assert config["embedder"]["config"]["model"] == "PartAI/Tooka-SBERT-V2-Large"
     assert config["embedder"]["config"]["embedding_dims"] == 1024
-    assert "model_kwargs" not in config["embedder"]["config"]
+    assert config["vector_store"]["config"]["embedding_model_dims"] == 1024
+    assert config["embedder"]["config"]["model_kwargs"] == {"local_files_only": True, "trust_remote_code": False}
     assert "model_name" not in config["embedder"]["config"]
     assert config["llm"]["config"]["ollama_base_url"] == "http://localhost:11434"
 
@@ -79,3 +80,14 @@ def test_build_mem0_runtime_config_keeps_supported_provider(monkeypatch) -> None
 
     assert config["embedder"]["provider"] == "huggingface"
     assert config["vector_store"]["config"]["collection_name"] == "aria_semantic"
+
+def test_mem0_disallows_implicit_spacy_download(monkeypatch) -> None:
+    import pytest
+    from aria.core.memory.mem0_config import require_mem0_local_assets
+
+    monkeypatch.delenv("ARIA_MEM0_ALLOW_DOWNLOAD", raising=False)
+    monkeypatch.setattr("aria.core.memory.mem0_config.find_spec", lambda _: None)
+    with pytest.raises(RuntimeError, match="mem0_spacy_model_missing"):
+        require_mem0_local_assets()
+    monkeypatch.setenv("ARIA_MEM0_ALLOW_DOWNLOAD", "true")
+    require_mem0_local_assets()

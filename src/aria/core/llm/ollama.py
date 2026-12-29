@@ -53,7 +53,7 @@ class OllamaClient(LLMClient):
         self._base_scheme = str(parsed.scheme)
         self._base_host = str(parsed.hostname or "").lower()
         self._base_port = parsed.port
-        self._client = AsyncClient(host=self._base_url)
+        self._client = AsyncClient(host=self._base_url, trust_env=False)
         self._http_client = httpx.AsyncClient(
             base_url=self._base_url.rstrip("/"),
             timeout=httpx.Timeout(self._request_timeout_seconds, connect=15.0),

@@ -13,7 +13,7 @@ if (-not (Test-Path .venv)) {
 
 . .\.venv\Scripts\Activate.ps1
 
-pip install -e ".[dev]"
+pip install -e ".[dev,desktop]"
 pre-commit install
 pre-commit install --hook-type commit-msg
 playwright install
