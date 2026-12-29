@@ -2,9 +2,10 @@
 
 import { useTheme } from "next-themes";
 import { usePathname } from "next/navigation";
-import { Sun, Moon, Globe, Wifi, WifiOff, ChevronRight, Menu } from "lucide-react";
+import { Sun, Moon, Globe, Wifi, WifiOff, ChevronRight, Menu, LogOut, UserRound } from "lucide-react";
 import { useAgentStore } from "@/stores/agent-store";
 import { useI18n } from "@/lib/i18n/client";
+import { useLocalAuth } from "@/components/auth/api-auth-gate";
 
 const pageNames: Record<string, { key: string; fallback: string }> = {
   "/": { key: "nav.dashboard", fallback: "Dashboard" },
@@ -24,6 +25,9 @@ export function TopBar({ navigationOpen, onToggleNavigation }: { navigationOpen:
   const wsLastError = useAgentStore((s) => s.wsLastError);
   const pathname = usePathname();
   const { locale, toggleLocale, t } = useI18n();
+  const auth = useLocalAuth();
+  const signOutLabel = locale === "fa" ? "خروج از حساب" : "Sign out";
+  const signedInLabel = locale === "fa" ? "حساب فعال" : "Signed in as";
 
   const page = pageNames[pathname];
   const currentPage = page ? t(page.key, page.fallback) : "ARIA";
@@ -50,7 +54,7 @@ export function TopBar({ navigationOpen, onToggleNavigation }: { navigationOpen:
           <Menu className="h-5 w-5" />
         </button>
         <span className="font-semibold text-foreground">ARIA</span>
-        <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
+        <ChevronRight className="shrink-0 w-3.5 h-3.5 text-muted-foreground rtl:rotate-180" />
         <span className="truncate text-muted-foreground">{currentPage}</span>
       </div>
 
@@ -97,6 +101,21 @@ export function TopBar({ navigationOpen, onToggleNavigation }: { navigationOpen:
           <Globe className="w-4 h-4" />
           <span className="text-[10px] font-semibold hidden sm:inline">{nextLocale}</span>
         </button>
+        {auth && (
+          <div className="flex min-w-0 items-center gap-1 border-s border-border ps-1 sm:gap-2 sm:ps-2">
+            <span className="hidden max-w-32 items-center gap-1.5 text-xs text-muted-foreground lg:flex" title={`${signedInLabel} ${auth.principal}`}>
+              <UserRound className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <bdi className="truncate">{auth.principal}</bdi>
+            </span>
+            <button type="button" onClick={auth.signOut}
+              aria-label={`${signOutLabel} (${auth.principal})`}
+              title={`${signedInLabel} ${auth.principal} · ${signOutLabel}`}
+              className="flex shrink-0 items-center gap-1 rounded-md p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
+              <LogOut className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden text-xs font-medium xl:inline">{signOutLabel}</span>
+            </button>
+          </div>
+        )}
       </div>
     </header>
   );
