@@ -59,16 +59,33 @@ def hitl_approval_binding_valid(
     )
 
 
-def _request_token(request: Request) -> str:
-    """Read credentials only from an authorization header, never from a URL."""
-    api_key = str(request.headers.get("x-api-key") or "").strip()
+def extract_api_token(
+    *,
+    api_key_header: str | None = None,
+    authorization_header: str | None = None,
+    subprotocols: list[str] | tuple[str, ...] = (),
+) -> str:
+    """Read credentials from supported headers or the browser WS subprotocol."""
+    api_key = str(api_key_header or "").strip()
     if api_key:
         return api_key
-    authorization = str(request.headers.get("authorization") or "").strip()
+    authorization = str(authorization_header or "").strip()
     scheme, separator, credential = authorization.partition(" ")
-    if separator and scheme.lower() == "bearer":
+    if separator and scheme.lower() == "bearer" and credential.strip():
         return credential.strip()
+    for protocol in subprotocols:
+        value = str(protocol)
+        if value.startswith("aria-auth."):
+            return value.removeprefix("aria-auth.")
     return ""
+
+
+def _request_token(request: Request) -> str:
+    """Read credentials only from supported headers, never from a URL."""
+    return extract_api_token(
+        api_key_header=request.headers.get("x-api-key"),
+        authorization_header=request.headers.get("authorization"),
+    )
 
 
 async def require_principal(request: Request) -> Principal:
