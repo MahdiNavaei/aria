@@ -66,13 +66,12 @@ class ConnectionManager:
                 await websocket.close(code=1001)
                 return False
 
-            if bool(getattr(settings, "enforce_tenant_isolation", False)):
-                for conn, conn_session in self.active_connections.items():
-                    if conn_session != session_id:
-                        continue
-                    if str(self._tenant_ids.get(conn) or "") != str(tenant_id or ""):
-                        await websocket.close(code=4403, reason="ws_tenant_session_mismatch")
-                        return False
+            for conn, conn_session in self.active_connections.items():
+                if conn_session != session_id:
+                    continue
+                if str(self._tenant_ids.get(conn) or "") != str(tenant_id or ""):
+                    await websocket.close(code=4403, reason="ws_tenant_session_mismatch")
+                    return False
 
             await websocket.accept()
             self.active_connections[websocket] = session_id
@@ -294,30 +293,37 @@ def _resolve_ws_correlation_ids(
     return session_id, trace_id, request_id
 
 
+def _websocket_token(websocket: WebSocket) -> str:
+    """Read an API key from a header or browser subprotocol, never a URL."""
+    api_key = str(websocket.headers.get("x-api-key") or "").strip()
+    if api_key:
+        return api_key
+    authorization = str(websocket.headers.get("authorization") or "").strip()
+    scheme, separator, credential = authorization.partition(" ")
+    if separator and scheme.lower() == "bearer" and credential.strip():
+        return credential.strip()
+    for protocol in websocket.scope.get("subprotocols", []):
+        value = str(protocol)
+        if value.startswith("aria-auth."):
+            return value.removeprefix("aria-auth.")
+    return ""
+
+
 def _resolve_ws_tenant_id(websocket: WebSocket) -> str:
-    """Resolve tenant id from configured header/query parameter."""
-    header_name = str(getattr(settings, "tenant_header", "x-tenant-id") or "x-tenant-id").strip().lower()
-    header_tenant = str(websocket.headers.get(header_name) or "").strip()
-    query_tenant = str(websocket.query_params.get("tenant_id") or "").strip()
-    return header_tenant or query_tenant
+    """Resolve tenant identity only from the authenticated API key."""
+    from aria.api.auth import authenticate_api_token  # noqa: PLC0415
+
+    principal = authenticate_api_token(
+        _websocket_token(websocket),
+        dict(get_settings().api.auth.tokens or {}),
+    )
+    return principal.user_id if principal is not None else ""
 
 
 def _authorize_ws_connection(websocket: WebSocket) -> tuple[bool, str | None]:
-    """Optional token guard for websocket connections."""
-    require_token = bool(getattr(settings, "require_token", False))
-    if not require_token:
-        return True, None
-
-    expected_token = str(getattr(settings, "auth_token", "") or "").strip()
-    if not expected_token:
-        return False, "ws_auth_token_not_configured"
-
-    header_name = str(getattr(settings, "auth_header", "x-api-key") or "x-api-key").lower()
-    provided_header = str(websocket.headers.get(header_name) or "").strip()
-    provided_query = str(websocket.query_params.get("token") or "").strip()
-    provided_token = provided_header or provided_query
-    if provided_token != expected_token:
-        return False, "ws_auth_token_invalid"
+    """Require an API key mapped to a configured principal for every socket."""
+    if not _resolve_ws_tenant_id(websocket):
+        return False, "ws_auth_required"
     return True, None
 
 
