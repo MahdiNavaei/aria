@@ -191,6 +191,21 @@ class JobApplyService:
                 error="Already applied to this job",
             )
 
+        # External submissions require a task-scoped, request-bound HITL approval.
+        # The standalone job-apply endpoint currently has no such approval handoff, so
+        # fail closed before navigation, form filling, or any browser side effect.
+        logger.warning(
+            "Job application submission blocked: scoped human approval is unavailable",
+            job_id=job.job_id,
+            owner_id=self.user_id,
+        )
+        return ApplicationResult(
+            job_id=job.job_id,
+            success=False,
+            method="approval_required",
+            error="External job submission is disabled until a task-scoped HITL approval is available.",
+        )
+
         logger.info("Starting application", job_id=job.job_id, url=job.url)
         job.status = JobStatus.APPLYING
 
