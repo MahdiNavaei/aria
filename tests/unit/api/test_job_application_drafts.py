@@ -301,3 +301,27 @@ async def test_superseded_application_draft_cannot_be_approved(monkeypatch: pyte
     recovered = await jobs_routes.get_application_draft(job.job_id, _request("alice"))
     assert recovered["task_id"] == current["task_id"]
     assert recovered["status"] == "pending"
+
+
+def test_application_preview_uses_core_education_schema_without_inventing_profile_facts() -> None:
+    plugin_profile = jobs_routes.PluginUserProfile(
+        full_name="Example Candidate",
+        email="candidate@example.test",
+        location="Tehran, Iran",
+        education=[{"degree": "MSc", "field": "Computer Science", "institution": "Example University", "graduation_year": 2019, "gpa": 3.8}],
+    )
+    core = jobs_routes._plugin_profile_to_core(plugin_profile, "alice")
+    preview = jobs_routes._application_profile_preview(core)
+    assert core.location is not None
+    assert core.location.city == "Tehran, Iran"
+    assert core.location.country == ""
+    assert core.job_preferences is not None
+    assert core.job_preferences.needs_sponsorship is None
+    assert preview["education"] == [{
+        "degree": "MSc",
+        "field_of_study": "Computer Science",
+        "institution": "Example University",
+        "start_date": None,
+        "end_date": "2019",
+        "gpa": 3.8,
+    }]

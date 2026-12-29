@@ -154,7 +154,7 @@ class JobPreferences(BaseModel):
     company_sizes: list[str] = Field(default_factory=list)
     salary_expectation: SalaryExpectation | None = None
     exclude_keywords: list[str] = Field(default_factory=list)
-    needs_sponsorship: bool = False
+    needs_sponsorship: bool | None = None
     max_commute_minutes: int | None = None
 
 

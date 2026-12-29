@@ -465,9 +465,11 @@ def _application_profile_preview(profile: CoreUserProfile) -> dict[str, Any]:
         "education": [
             {
                 "degree": item.degree,
-                "field": item.field,
+                "field_of_study": item.field_of_study,
                 "institution": item.institution,
-                "graduation_year": item.graduation_year,
+                "start_date": item.start_date,
+                "end_date": item.end_date,
+                "gpa": item.gpa,
             }
             for item in profile.education[:5]
         ],
@@ -714,7 +716,7 @@ def _plugin_profile_to_core(profile: PluginUserProfile, user_id: str) -> CoreUse
     if profile.location:
         location = CoreLocation(
             city=profile.location,
-            country="US",
+            country="",
             acceptable_locations=[profile.location],
             remote_preference="flexible",
         )
@@ -738,6 +740,8 @@ def _plugin_profile_to_core(profile: PluginUserProfile, user_id: str) -> CoreUse
             institution=edu.institution,
             degree=edu.degree,
             field_of_study=edu.field,
+            end_date=str(edu.graduation_year) if edu.graduation_year else None,
+            gpa=edu.gpa,
         )
         for edu in profile.education
     ]
@@ -748,7 +752,7 @@ def _plugin_profile_to_core(profile: PluginUserProfile, user_id: str) -> CoreUse
         target_industries=list(prefs.industries),
         seniority_levels=[profile.experience_level.value],
         exclude_keywords=list(prefs.exclude_keywords),
-        needs_sponsorship=False,
+        needs_sponsorship=None,
     )
 
     return CoreUserProfile(

@@ -5,15 +5,14 @@ from __future__ import annotations
 from typing import Any
 
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from aria.config import get_settings
 from aria.core.mcp.client import MCPToolError, get_mcp_client
 from aria.core.mcp.endpoint import MCPResolveError, resolve_mcp_endpoint
-from aria.core.mcp.registry import build_mcp_catalog_entries, resolve_default_connect_target
+from aria.core.mcp.registry import build_mcp_catalog_entries, get_mcp_server_metadata, resolve_default_connect_target
 from aria.core.policy_wall.engine import get_policy_wall_engine
 from aria.core.policy_wall.models import InputPolicyRequest
-from aria.core.policy_wall.reason_codes import PolicyReasonCode
 from aria.core.security import get_security_audit_log
 from aria.utils.logging import get_logger
 
@@ -26,7 +25,6 @@ def _evaluate_mcp_server_policy(
     server_name: str,
     *,
     source: str,
-    allow_unknown_server: bool = False,
 ) -> None:
     policy = get_policy_wall_engine().evaluate_input(
         InputPolicyRequest(
@@ -37,22 +35,7 @@ def _evaluate_mcp_server_policy(
     )
     if policy.decision.value == "allow":
         return
-    if (
-        allow_unknown_server
-        and policy.decision.value == "ask_user"
-        and policy.reason_code == PolicyReasonCode.INPUT_UNKNOWN_MCP
-    ):
-        audit_log.log(
-            "integration.mcp.policy_override",
-            actor=source,
-            resource=server_name,
-            outcome="allow_unknown_server",
-            details={
-                "reason_code": policy.reason_code,
-                "remediation_hint": policy.remediation_hint,
-            },
-        )
-        return
+
     audit_log.log(
         "integration.mcp.policy_blocked",
         actor=source,
@@ -76,10 +59,11 @@ def _evaluate_mcp_server_policy(
 class MCPConnectRequest(BaseModel):
     """Connect payload for one MCP server."""
 
+    model_config = ConfigDict(extra="forbid")
+
     server_name: str = Field(min_length=1)
     command: list[str] | None = None
     endpoint: str | None = None
-    allow_unknown_server: bool = False
 
 
 class MCPCallRequest(BaseModel):
@@ -141,7 +125,7 @@ async def get_mcp_catalog() -> dict[str, Any]:
         "allowlisted_servers": sorted(allowlisted_servers),
         "authorized_servers": sorted(authorized_servers),
         "connected_servers": sorted(connected_servers),
-        "custom_server_supported": True,
+        "custom_server_supported": False,
     }
 
 
@@ -172,18 +156,18 @@ async def get_mcp_status() -> dict[str, Any]:
 @router.post("/mcp/connect")
 async def connect_mcp_server(payload: MCPConnectRequest) -> dict[str, Any]:
     """Connect to one MCP server and discover tools."""
-    _evaluate_mcp_server_policy(
-        payload.server_name,
-        source="api.mcp.connect",
-        allow_unknown_server=payload.allow_unknown_server,
-    )
+    _evaluate_mcp_server_policy(payload.server_name, source="api.mcp.connect")
+    server = get_mcp_server_metadata(payload.server_name)
+    if server is None or not server.enabled:
+        raise HTTPException(status_code=403, detail={"code": "mcp_server_not_registered"})
+    default_command, default_endpoint = resolve_default_connect_target(payload.server_name)
+    if payload.command is not None and payload.command != default_command:
+        raise HTTPException(status_code=403, detail={"code": "mcp_command_override_not_authorized"})
+    if payload.endpoint is not None and payload.endpoint != default_endpoint:
+        raise HTTPException(status_code=403, detail={"code": "mcp_endpoint_override_not_authorized"})
     client = get_mcp_client()
-    resolved_command = payload.command
-    resolved_endpoint = payload.endpoint
-    if not resolved_command and not resolved_endpoint:
-        default_command, default_endpoint = resolve_default_connect_target(payload.server_name)
-        resolved_command = default_command
-        resolved_endpoint = default_endpoint
+    resolved_command = default_command
+    resolved_endpoint = default_endpoint
 
     ok = await client.connect(
         payload.server_name,
