@@ -165,10 +165,16 @@ class ConnectionManager:
             self.disconnect(connection, reason="send_failed")
 
     async def send_to_subscribers(self, topic: str, message: dict[str, Any]) -> None:
-        """Send a message to subscribers of a topic."""
+        """Send a topic event only to sockets owned by the event's principal."""
+        session_id = str(message.get("session_id") or "").strip()
+        if not session_id:
+            return
         disconnected: list[WebSocket] = []
         for connection, topics in list(self._subscriptions.items()):
             if topic not in topics and "*" not in topics:
+                continue
+            principal_id = str(self._tenant_ids.get(connection) or "").strip()
+            if not principal_id or not await _session_owned_by(session_id, principal_id):
                 continue
             sent = await self._safe_send(connection, message)
             if not sent:
@@ -220,6 +226,20 @@ class ConnectionManager:
 
 settings = get_settings().api.websocket
 manager = ConnectionManager(max_connections=settings.max_connections)
+
+async def _session_owned_by(session_id: str, principal_id: str) -> bool:
+    """Fail closed when a task/session has no stored owner or state is unavailable."""
+    if not session_id or not principal_id:
+        return False
+    try:
+        store = await get_state_store()
+        state = await store.get_session_state(session_id)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("WebSocket ownership lookup failed", error=str(exc))
+        return False
+    owner_id = str((state or {}).get("owner_id") or (state or {}).get("user_id") or "").strip()
+    return bool(state and owner_id and owner_id == principal_id)
+
 _MAX_WS_MESSAGE_BYTES = 256_000
 _EXECUTOR_START_TIMEOUT_SECONDS = 15
 _HEARTBEAT_TIMEOUT_SECONDS = max(int(settings.ping_interval) * 2, 15)
@@ -634,11 +654,10 @@ async def _event_consumer_loop() -> None:
                 if event.session_id:
                     target_session_id = await _connection_for_task(event.session_id)
                     await manager.send_to_session(target_session_id or event.session_id, ws_message)
-                else:
-                    # Broadcast to all if no session
-                    await manager.broadcast(ws_message)
+                # Events without a persisted task session have no proven owner and
+                # are deliberately not delivered to authenticated user sockets.
 
-                # Also send to topic subscribers
+                # Also send to topic subscribers, with per-principal ownership checks.
                 topic = f"aria.{event.event_type.value.split('.')[0]}.events"
                 await manager.send_to_subscribers(topic, ws_message)
 
