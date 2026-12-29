@@ -92,10 +92,9 @@ export function useExtractJob() {
 export function useMatchJob() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (data: { job_id: string; user_id?: string; use_llm?: boolean }) =>
+    mutationFn: (data: { job_id: string; use_llm?: boolean }) =>
       apiPost<JobApiRecord>("/api/jobs/match", {
         job_id: data.job_id,
-        user_id: data.user_id ?? "default",
         use_llm: data.use_llm ?? true,
       }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["jobs"] }),
@@ -183,7 +182,6 @@ export function useGenerateCoverLetter() {
   return useMutation({
     mutationFn: (data: { job_id?: string; job_title: string; company: string; description: string }) =>
       apiPost<{ cover_letter: string }>("/api/jobs/cover-letter", {
-        user_id: "default",
         job_id: data.job_id,
         job: {
           title: data.job_title,

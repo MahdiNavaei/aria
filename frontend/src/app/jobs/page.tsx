@@ -343,10 +343,10 @@ export default function JobsPage() {
                         className="col-span-2 flex items-center justify-center gap-1.5 px-2 py-1.5 text-xs text-primary hover:bg-primary/5 rounded transition-colors disabled:opacity-40"
                       >
                         {prepareApplicationDraft.isPending ? <Loader2 className="w-3 h-3 animate-spin" /> : <FileText className="w-3 h-3" />}
-                        {locale === "fa" ? "بازبینی پیش‌نویس درخواست" : "Review application draft"}
+                        {locale === "fa" ? "بازبینی پیش‌نویس درخواست" : "Review or resume application draft"}
                       </button>
                       <button
-                        onClick={() => matchJob.mutate({ job_id: job.id, user_id: "default", use_llm: true })}
+                        onClick={() => matchJob.mutate({ job_id: job.id, use_llm: true })}
                         disabled={matchJob.isPending}
                         className="flex items-center justify-center gap-1.5 px-2 py-1 text-xs text-primary hover:bg-primary/5 rounded transition-colors disabled:opacity-40"
                       >
