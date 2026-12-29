@@ -10,6 +10,9 @@ import {
   useJobs,
   useMatchJob,
   useSearchJobs,
+  usePrepareApplicationDraft,
+  useDecideApplicationDraft,
+  type ApplicationDraft,
   type Job,
 } from "@/hooks/use-jobs";
 import { Search, Plus, Briefcase, Loader2, MapPin, Globe, FileText, X } from "lucide-react";
@@ -30,12 +33,15 @@ export default function JobsPage() {
   const [searchLocation, setSearchLocation] = useState("");
   const [coverLetterText, setCoverLetterText] = useState<string | null>(null);
   const [coverLetterJob, setCoverLetterJob] = useState<string>("");
+  const [applicationDraft, setApplicationDraft] = useState<ApplicationDraft | null>(null);
 
   const { data: jobs, isLoading, error: jobsError, refetch } = useJobs(statusFilter === "all" ? undefined : statusFilter);
   const searchJobs = useSearchJobs();
   const generateCover = useGenerateCoverLetter();
   const matchJob = useMatchJob();
   const extractJob = useExtractJob();
+  const prepareApplicationDraft = usePrepareApplicationDraft();
+  const decideApplicationDraft = useDecideApplicationDraft();
 
   const allJobs = jobs || [];
 
@@ -72,6 +78,26 @@ export default function JobsPage() {
     if (searchTerm.trim()) {
       searchJobs.mutate({ search_term: searchTerm.trim(), location: searchLocation || undefined, results_wanted: 20 });
     }
+  };
+
+  const handlePrepareApplicationDraft = (job: Job) => {
+    prepareApplicationDraft.mutate(job.job_id, {
+      onSuccess: (draft) => setApplicationDraft(draft),
+    });
+  };
+
+  const handleDraftDecision = (action: "approve" | "reject") => {
+    if (!applicationDraft) return;
+    decideApplicationDraft.mutate(
+      {
+        job_id: applicationDraft.job_id,
+        task_id: applicationDraft.task_id,
+        request_id: applicationDraft.request_id,
+        fingerprint: applicationDraft.fingerprint,
+        action,
+      },
+      { onSuccess: (draft) => setApplicationDraft(draft) },
+    );
   };
 
   const handleGenerateCoverLetter = (job: Job) => {
@@ -312,6 +338,14 @@ export default function JobsPage() {
                     />
                     <div className="mt-1 grid grid-cols-2 gap-1">
                       <button
+                        onClick={() => handlePrepareApplicationDraft(job)}
+                        disabled={prepareApplicationDraft.isPending}
+                        className="col-span-2 flex items-center justify-center gap-1.5 px-2 py-1.5 text-xs text-primary hover:bg-primary/5 rounded transition-colors disabled:opacity-40"
+                      >
+                        {prepareApplicationDraft.isPending ? <Loader2 className="w-3 h-3 animate-spin" /> : <FileText className="w-3 h-3" />}
+                        {locale === "fa" ? "بازبینی پیش‌نویس درخواست" : "Review application draft"}
+                      </button>
+                      <button
                         onClick={() => matchJob.mutate({ job_id: job.id, user_id: "default", use_llm: true })}
                         disabled={matchJob.isPending}
                         className="flex items-center justify-center gap-1.5 px-2 py-1 text-xs text-primary hover:bg-primary/5 rounded transition-colors disabled:opacity-40"
@@ -336,6 +370,69 @@ export default function JobsPage() {
                 ))}
               </div>
             )}
+            {applicationDraft && (
+              <section className="rounded-lg border border-border bg-card p-4 sm:p-5" aria-live="polite">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h2 className="font-semibold">
+                      {locale === "fa" ? "پیش‌نویس بازبینی درخواست" : "Application draft review"}
+                    </h2>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {applicationDraft.title} · {applicationDraft.company}
+                    </p>
+                  </div>
+                  <span className="rounded bg-secondary px-2 py-1 text-xs font-medium">
+                    {applicationDraft.status}
+                  </span>
+                </div>
+                <p className="mt-3 text-sm text-muted-foreground">{applicationDraft.message}</p>
+                <a className="mt-2 block break-all text-xs text-primary underline" href={applicationDraft.target_url} target="_blank" rel="noopener noreferrer">
+                  {applicationDraft.target_url}
+                </a>
+                <div className="mt-3 rounded-md border border-border bg-background p-3">
+                  <p className="mb-2 text-xs font-semibold">
+                    {locale === "fa" ? "اطلاعات نامزد" : "Candidate fields"}
+                  </p>
+                  <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-words text-xs text-muted-foreground">
+                    {JSON.stringify(applicationDraft.candidate, null, 2)}
+                  </pre>
+                </div>
+                <p className="mt-3 break-all font-mono text-[10px] text-muted-foreground">
+                  {locale === "fa" ? "اثر انگشت محتوا و مقصد" : "Content and target fingerprint"}: {applicationDraft.fingerprint}
+                </p>
+                {applicationDraft.status === "pending" && (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleDraftDecision("approve")}
+                      disabled={decideApplicationDraft.isPending}
+                      className="rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50"
+                    >
+                      {locale === "fa" ? "تأیید همین پیش‌نمایش" : "Approve this exact preview"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDraftDecision("reject")}
+                      disabled={decideApplicationDraft.isPending}
+                      className="rounded-md border border-border px-3 py-2 text-sm disabled:opacity-50"
+                    >
+                      {locale === "fa" ? "رد پیش‌نویس" : "Reject draft"}
+                    </button>
+                  </div>
+                )}
+                {applicationDraft.status === "approved_preview" && (
+                  <p className="mt-3 rounded-md border border-emerald-500/30 bg-emerald-500/5 p-3 text-sm text-emerald-300">
+                    {locale === "fa" ? "پیش‌نمایش تأیید شد؛ هیچ درخواستی ارسال نشده است." : "Preview approved; no application was submitted."}
+                  </p>
+                )}
+                {decideApplicationDraft.isError && (
+                  <p role="alert" className="mt-3 text-sm text-destructive">
+                    {locale === "fa" ? "ثبت تصمیم ناموفق بود؛ پیش‌نویس دوباره بارگیری کنید." : "Decision could not be recorded. Reload the draft before trying again."}
+                  </p>
+                )}
+              </section>
+            )}
+
             {/* Cover Letter Modal */}
             {coverLetterText && (
               <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">

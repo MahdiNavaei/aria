@@ -111,6 +111,44 @@ export function useApplyToJob() {
   });
 }
 
+export interface ApplicationDraft {
+  task_id: string;
+  job_id: string;
+  request_id: string;
+  fingerprint: string;
+  status: "pending" | "approved_preview" | "rejected" | "expired" | "unavailable";
+  submitted: false;
+  target_url: string;
+  title: string;
+  company: string;
+  candidate: Record<string, unknown>;
+  expires_at: number | null;
+  message: string;
+}
+
+export function usePrepareApplicationDraft() {
+  return useMutation({
+    mutationFn: (jobId: string) =>
+      apiPost<ApplicationDraft>(`/api/jobs/${encodeURIComponent(jobId)}/application-draft`),
+  });
+}
+
+export function useDecideApplicationDraft() {
+  return useMutation({
+    mutationFn: (data: {
+      job_id: string;
+      task_id: string;
+      request_id: string;
+      fingerprint: string;
+      action: "approve" | "reject";
+    }) =>
+      apiPost<ApplicationDraft>(
+        `/api/jobs/${encodeURIComponent(data.job_id)}/application-draft/${encodeURIComponent(data.task_id)}/decision`,
+        { request_id: data.request_id, fingerprint: data.fingerprint, action: data.action },
+      ),
+  });
+}
+
 interface SearchJobsParams {
   search_term: string;
   location?: string;
