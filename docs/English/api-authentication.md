@@ -7,8 +7,9 @@ ARIA's private HTTP routes and WebSocket endpoints require an API key mapped to 
 1. Copy `.env.example` to the ignored local `.env` file.
 2. Generate a key locally with `python -c "import secrets; print(secrets.token_urlsafe(32))"`.
 3. Set `ARIA_API_AUTH_TOKENS` in `.env` to a JSON mapping from principal ID to that key, for example `{"owner":"paste-generated-key-here"}`.
-4. Keep the key private. The frontend asks for it in memory and does not write it to browser storage. It sends it as the `X-API-Key` header for HTTP and a WebSocket subprotocol for socket connections.
-5. Restart the API, then enter the key in ARIA's local sign-in screen. The API returns the principal ID bound to that key; the UI does not choose an identity.
+4. If this principal needs global administration, set `ARIA_API_ADMIN_PRINCIPALS=owner` (comma-separated IDs). Admin access is denied by default. MCP control, analytics, audit, replay, metrics, and global artifact/integration governance routes require this explicit setting.
+5. Keep the key private. The frontend asks for it in memory and does not write it to browser storage. It sends it as the `X-API-Key` header for HTTP and a WebSocket subprotocol for socket connections.
+6. Restart the API, then enter the key in ARIA's local sign-in screen. The API returns the principal ID bound to that key; the UI does not choose an identity.
 
 Additional users need distinct locally configured keys and IDs. Store the environment file with owner-only filesystem permissions. Do not commit it, put keys in URLs, or copy keys into screenshots or logs.
 
