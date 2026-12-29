@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 import subprocess
 import sys
 
@@ -26,3 +27,13 @@ def test_phase10_gate_script_smoke_passes() -> None:
     names = {item.get("name") for item in payload.get("checks", [])}
     assert "required_files" in names
     assert "required_evidence_files" in names
+
+    evidence_dir = Path("evidence/phase10")
+    d8 = json.loads((evidence_dir / "D8_drills_summary.json").read_text(encoding="utf-8"))
+    assert d8["pass"] is True
+    assert all(item["observed"]["pass"] for item in d8["drills"])
+
+    d9 = json.loads((evidence_dir / "D9_internal_tools_validation.json").read_text(encoding="utf-8"))
+    assert d9["pass"] is True
+    assert all(item["pass"] and item["status"] == 200 for item in d9["checks"])
+    assert (evidence_dir / "D9_permission_simulator_e2e.log").is_file()

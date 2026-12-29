@@ -8,9 +8,9 @@ import json
 from pathlib import Path
 from typing import Any
 
-from fastapi.testclient import TestClient
 
 from aria.api.main import app
+from internal_test_auth import authenticated_local_client
 from aria.core.config import get_feature_flag_manager
 
 
@@ -43,7 +43,7 @@ def main() -> int:
     ):
         _set_flag(flag, True)
 
-    with TestClient(app) as client:
+    with authenticated_local_client(app, admin=True) as client:
         perm_resp = client.post(
             "/api/integrations/mcp/simulate-state",
             json={

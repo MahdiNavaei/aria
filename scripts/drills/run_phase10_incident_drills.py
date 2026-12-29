@@ -10,9 +10,11 @@ import subprocess
 import sys
 from typing import Any
 
-from fastapi.testclient import TestClient
 
 from aria.api.main import app
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "phase10"))
+from internal_test_auth import authenticated_local_client  # noqa: E402
 from aria.config import get_settings
 from aria.core.config import get_feature_flag_manager
 from aria.core.learning_artifacts.models import ArtifactType
@@ -130,10 +132,10 @@ def main() -> int:
     # Drill 4: quarantine + replay procedure
     _set_flag("PHASE9_KILL_SWITCH_QUARANTINE_NEW_RUNS", True)
     try:
-        with TestClient(app) as client:
+        with authenticated_local_client(app, admin=False) as client:
             resp = client.post(
                 "/api/tasks/",
-                json={"goal": "phase10 quarantine drill", "domain": "auto", "auto_execute": True, "user_id": "phase10-drill"},
+                json={"goal": "phase10 quarantine drill", "domain": "auto", "auto_execute": True},
             )
             body = resp.json() if resp.content else {}
             task_id = str(body.get("task_id") or body.get("session_id") or "")
