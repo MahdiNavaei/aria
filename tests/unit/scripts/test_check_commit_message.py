@@ -48,6 +48,7 @@ def test_rejects_header_too_long_and_body_without_separator() -> None:
     assert validate_message(long_header, CONFIG) == [
         "commit header must not exceed 72 characters",
     ]
-    assert validate_message("fix(ui): update state\\nbody without blank line", CONFIG) == [
+    assert validate_message("fix(ui): update state\nbody without blank line", CONFIG) == [
         "commit body must be separated from the header by a blank line",
     ]
+    assert validate_message("fix(ui): update state\n\nbody separated correctly", CONFIG) == []
