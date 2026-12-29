@@ -233,7 +233,7 @@ else:
 # Routes
 # ---------------------------------------------------------------------------
 
-app.include_router(health.router, prefix="/health", tags=["Health"], dependencies=[Depends(require_principal)])
+app.include_router(health.router, prefix="/health", tags=["Health"])
 app.include_router(tasks.router, prefix="/api/tasks", tags=["Tasks"], dependencies=[Depends(require_principal)])
 app.include_router(profiles.router, prefix="/api/profiles", tags=["Profiles"], dependencies=[Depends(require_principal)])
 app.include_router(jobs.router, prefix="/api/jobs", tags=["Jobs"], dependencies=[Depends(require_principal)])
