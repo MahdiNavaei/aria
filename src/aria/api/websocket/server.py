@@ -774,7 +774,7 @@ async def _handle_client_message(
     if msg_type == "command":
         command_name = str(payload.get("command", ""))
         try:
-            await _handle_command(session_id, payload)
+            await _handle_command(session_id, payload, principal_id=manager.tenant_for(websocket))
             await websocket.send_json({"type": "ack", "command": command_name})
         except Exception as exc:  # noqa: BLE001
             logger.exception("WebSocket command failed", session_id=session_id, command=command_name)
@@ -853,7 +853,12 @@ async def _handle_client_message(
     await websocket.send_json({"type": "error", "message": "unknown_message"})
 
 
-async def _handle_command(session_id: str, payload: dict[str, Any]) -> None:
+async def _handle_command(
+    session_id: str,
+    payload: dict[str, Any],
+    *,
+    principal_id: str | None,
+) -> None:
     command = payload.get("command")
     nested_payload = payload.get("payload")
     if isinstance(nested_payload, dict):
@@ -879,8 +884,24 @@ async def _handle_command(session_id: str, payload: dict[str, Any]) -> None:
             if isinstance(payload.get("user_preferences"), dict)
             else None
         )
+        if not principal_id:
+            raise ValueError("authenticated_principal_required")
+        user_id = principal_id
         await _set_control_flag(task_id, "start")
         await _ensure_domain_dependencies(domain, user_preferences=user_preferences)
+        await _update_status_flag(
+            task_id,
+            "running",
+            state_updates={
+                "task_id": task_id,
+                "session_id": task_id,
+                "connection_session_id": session_id,
+                "goal": goal,
+                "domain": domain,
+                "user_id": user_id,
+                "owner_id": user_id,
+            },
+        )
         _spawn_background_task(
             _run_brain_session(
                 goal=goal,
@@ -892,17 +913,6 @@ async def _handle_command(session_id: str, payload: dict[str, Any]) -> None:
                 dependencies_ready=True,
             ),
             name=f"brain_run:{task_id}",
-        )
-        await _update_status_flag(
-            task_id,
-            "running",
-            state_updates={
-                "task_id": task_id,
-                "session_id": task_id,
-                "connection_session_id": session_id,
-                "goal": goal,
-                "domain": domain,
-            },
         )
 
         # Start screenshot streaming
@@ -916,6 +926,8 @@ async def _handle_command(session_id: str, payload: dict[str, Any]) -> None:
     if command == "stop":
         task_id = str(payload.get("task_id") or payload.get("run_id") or "").strip()
         task_id = task_id or await _active_task_for_connection(session_id) or session_id
+        if not principal_id or not await _session_owned_by(task_id, principal_id):
+            raise ValueError("task_not_owned_by_authenticated_principal")
         await _set_control_flag(task_id, command)
         # Stop screenshot streaming
         try:
@@ -928,6 +940,8 @@ async def _handle_command(session_id: str, payload: dict[str, Any]) -> None:
     if command in {"pause", "resume"}:
         task_id = str(payload.get("task_id") or payload.get("run_id") or "").strip()
         task_id = task_id or await _active_task_for_connection(session_id) or session_id
+        if not principal_id or not await _session_owned_by(task_id, principal_id):
+            raise ValueError("task_not_owned_by_authenticated_principal")
         await _set_control_flag(task_id, command)
         return
 
@@ -979,6 +993,8 @@ async def _run_brain_session(
         "connection_session_id": target_session_id,
         "goal": goal,
         "domain": domain,
+        "user_id": user_id,
+        "owner_id": user_id,
     }
     await _reset_session_lifecycle(session_id)
     submitted = await _transition_session_lifecycle(session_id, incoming_status="submitted")
