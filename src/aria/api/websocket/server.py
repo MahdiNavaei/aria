@@ -14,7 +14,7 @@ from uuid import uuid4
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 
-from aria.api.auth import extract_api_token, hitl_approval_binding_valid
+from aria.api.auth import extract_api_token, hitl_approval_binding_valid, websocket_response_subprotocol
 from aria.api.task_history import record_task_history_state
 from aria.api.task_runtime import (
     ensure_task_dependencies,
@@ -60,6 +60,7 @@ class ConnectionManager:
         trace_id: str,
         request_id: str,
         tenant_id: str,
+        subprotocol: str | None = None,
     ) -> bool:
         """Accept and register a websocket connection."""
         async with self._lock:
@@ -74,7 +75,7 @@ class ConnectionManager:
                     await websocket.close(code=4403, reason="ws_tenant_session_mismatch")
                     return False
 
-            await websocket.accept()
+            await websocket.accept(subprotocol=subprotocol)
             self.active_connections[websocket] = session_id
             self._trace_ids[websocket] = trace_id
             self._request_ids[websocket] = request_id
@@ -1296,6 +1297,9 @@ async def _websocket_loop(
         trace_id=trace_id,
         request_id=request_id,
         tenant_id=tenant_id,
+        subprotocol=websocket_response_subprotocol(
+            list(websocket.scope.get("subprotocols", [])),
+        ),
     )
     if not connected:
         return
