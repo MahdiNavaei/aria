@@ -29,32 +29,43 @@ def _write(path: Path, payload: dict[str, Any]) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def _run_phase9_drill(repo_root: Path) -> dict[str, Any]:
-    cmd = [sys.executable, "scripts/drills/run_kill_switch_drill.py", "--repo-root", "."]
+def _run_phase9_drill(repo_root: Path, out_dir: Path) -> dict[str, Any]:
+    out_path = out_dir / "D8_phase9_kill_switch_drill.json"
+    log_path = out_dir / "D8_phase9_kill_switch_drill.log"
+    out_path.unlink(missing_ok=True)
+    log_path.unlink(missing_ok=True)
+    cmd = [
+        sys.executable,
+        "scripts/drills/run_kill_switch_drill.py",
+        "--repo-root",
+        ".",
+        "--out",
+        str(out_path),
+        "--log",
+        str(log_path),
+    ]
     proc = subprocess.run(cmd, cwd=repo_root, capture_output=True, text=True, check=False)
     payload: dict[str, Any] = {}
-    try:
-        payload = json.loads(proc.stdout.strip().splitlines()[-1]) if proc.stdout.strip() else {}
-    except Exception:  # noqa: BLE001
-        for i in range(len(proc.stdout.splitlines()) - 1, -1, -1):
-            line = proc.stdout.splitlines()[i].strip()
-            if line.startswith("{") and line.endswith("}"):
-                try:
-                    payload = json.loads(line)
-                except Exception:  # noqa: BLE001
-                    payload = {}
-                break
-    if not payload:
-        # fallback: try reading default output file
-        out_path = repo_root / "evidence" / "phase9" / "kill_switch_drill.json"
-        if out_path.exists():
-            payload = json.loads(out_path.read_text(encoding="utf-8"))
+    for line in reversed(proc.stdout.splitlines()):
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            candidate = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(candidate, dict):
+            payload = candidate
+            break
+    if not payload and proc.returncode == 0 and out_path.is_file():
+        payload = json.loads(out_path.read_text(encoding="utf-8"))
     return {
         "command": " ".join(cmd),
         "returncode": proc.returncode,
         "stdout": proc.stdout,
         "stderr": proc.stderr,
         "payload": payload,
+        "evidence_path": str(out_path),
     }
 
 
@@ -81,8 +92,10 @@ def main() -> int:
 
     errors: list[str] = []
 
-    phase9 = _run_phase9_drill(repo_root)
+    phase9 = _run_phase9_drill(repo_root, out_dir)
     base_payload = phase9.get("payload") if isinstance(phase9.get("payload"), dict) else {}
+    if phase9.get("returncode") != 0 or not base_payload.get("pass"):
+        errors.append("phase9_kill_switch_drill_failed")
 
     drill1 = {
         "drill": "disable_tool_execution_mid_run",

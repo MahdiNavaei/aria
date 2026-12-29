@@ -49,6 +49,7 @@ REQUIRED_EVIDENCE = [
     "D6_teacher_judge_latency.csv",
     "D7_rollout_decisions.jsonl",
     "D7_canary_vs_control_report.md",
+    "D8_phase9_kill_switch_drill.json",
     "D8_drill_1_tool_kill.log",
     "D8_drill_2_teacher_kill.log",
     "D8_drill_3_learning_rollback.log",
