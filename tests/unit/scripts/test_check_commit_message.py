@@ -6,8 +6,16 @@ from scripts.ci.check_commit_message import validate_message
 
 CONFIG = {
     "rules": {
-        "type-enum": [2, "always", ["feat", "fix", "docs", "style", "refactor", "test", "chore", "ci"]],
-        "scope-enum": [2, "always", ["core", "brain", "eye", "hand", "memory", "ui", "api", "config"]],
+        "type-enum": [
+            2,
+            "always",
+            ["feat", "fix", "docs", "style", "refactor", "test", "chore", "ci"],
+        ],
+        "scope-enum": [
+            2,
+            "always",
+            ["core", "brain", "eye", "hand", "memory", "ui", "api", "config"],
+        ],
     },
 }
 
