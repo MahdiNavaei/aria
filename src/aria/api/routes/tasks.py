@@ -101,7 +101,7 @@ async def create_task(task: TaskCreate, request: Request) -> TaskResponse:
     journey_id = _normalize_journey_id(task.golden_path_journey_id, session_id=session_id)
     phase9_enabled = is_feature_enabled("PHASE9_GOLDEN_PATH_ENABLED", subject_id=user_id)
     rollout_cohort = "phase9-enabled" if phase9_enabled else "phase9-control"
-    quarantine_new_runs = is_feature_enabled("PHASE9_KILL_SWITCH_QUARANTINE_NEW_RUNS", subject_id=task.user_id)
+    quarantine_new_runs = is_feature_enabled("PHASE9_KILL_SWITCH_QUARANTINE_NEW_RUNS", subject_id=user_id)
     status = "quarantined" if quarantine_new_runs else "created"
 
     if task.auto_execute and not quarantine_new_runs:
@@ -123,7 +123,7 @@ async def create_task(task: TaskCreate, request: Request) -> TaskResponse:
         logger.warning(
             "New run quarantined by kill-switch",
             session_id=session_id,
-            user_id=task.user_id,
+            user_id=user_id,
         )
 
     payload = {
