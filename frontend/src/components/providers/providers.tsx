@@ -9,6 +9,7 @@ import { CommandPalette } from "@/components/organisms/command-palette";
 import { ShortcutsHelpDialog } from "@/components/organisms/shortcuts-help-dialog";
 import { OnboardingProvider } from "@/components/onboarding/onboarding-provider";
 import { useKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts";
+import { ApiAuthGate } from "@/components/auth/api-auth-gate";
 
 function KeyboardShortcutsInit() {
   useKeyboardShortcuts();
@@ -33,14 +34,16 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
         <LocaleProvider>
-          <WebSocketProvider>
-            <OnboardingProvider>
-              <KeyboardShortcutsInit />
-              <CommandPalette />
-              <ShortcutsHelpDialog />
-              {children}
-            </OnboardingProvider>
-          </WebSocketProvider>
+          <ApiAuthGate>
+            <WebSocketProvider>
+              <OnboardingProvider>
+                <KeyboardShortcutsInit />
+                <CommandPalette />
+                <ShortcutsHelpDialog />
+                {children}
+              </OnboardingProvider>
+            </WebSocketProvider>
+          </ApiAuthGate>
         </LocaleProvider>
       </ThemeProvider>
     </QueryClientProvider>
