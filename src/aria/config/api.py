@@ -49,6 +49,12 @@ class WebSocketConfig(BaseModel):
     tenant_header: str = "x-tenant-id"
 
 
+class APIAuthConfig(BaseModel):
+    """Locally configured API key to principal mapping."""
+
+    tokens: dict[str, str] = Field(default_factory=dict)
+
+
 class APIConfig(BaseModel):
     """Top-level API configuration."""
 
@@ -57,6 +63,6 @@ class APIConfig(BaseModel):
     host: str = "0.0.0.0"  # noqa: S104
     port: int = 8000
     reload: bool = True
-    cors: CORSConfig = Field(default_factory=CORSConfig)
+    auth: APIAuthConfig = Field(default_factory=APIAuthConfig)\n    cors: CORSConfig = Field(default_factory=CORSConfig)
     websocket: WebSocketConfig = Field(default_factory=WebSocketConfig)
     hitl_timeout_worker: HITLTimeoutWorkerConfig = Field(default_factory=HITLTimeoutWorkerConfig)
