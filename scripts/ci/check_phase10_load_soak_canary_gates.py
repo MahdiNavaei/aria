@@ -14,12 +14,12 @@ from typing import Any
 
 
 REQUIRED_FILES = [
-    "Docs/ops/phase10_load_soak_execution.md",
-    "Docs/ops/phase10_staging_to_prod_runbook.md",
-    "Docs/ops/phase10_incident_response.md",
-    "Docs/ops/phase10_real_users_e2e_plan.md",
-    "Docs/ops/phase10_launch_readiness_checklist.md",
-    "Docs/ops/phase10_compliance_checklist.md",
+    "docs/ops/phase10_load_soak_execution.md",
+    "docs/ops/phase10_staging_to_prod_runbook.md",
+    "docs/ops/phase10_incident_response.md",
+    "docs/ops/phase10_real_users_e2e_plan.md",
+    "docs/ops/phase10_launch_readiness_checklist.md",
+    "docs/ops/phase10_compliance_checklist.md",
     "feature_flags/phase10_flags.yml",
     "scripts/phase10/collect_observability_baseline.py",
     "scripts/phase10/run_phase10_profiles.py",
