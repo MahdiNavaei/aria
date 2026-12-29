@@ -1,31 +1,31 @@
 version: 1
 vendors:
+  - name: aihawk
+    path: vendor/aihawk
+    source_url: https://github.com/feder-cr/Jobs_Applier_AI_Agent
+    pinned_ref: a0ed6e1d30ec79c73b411659baf17ccd4a1dc3c7
+    pin_type: git_commit_sha1
+    materialization: on_demand
+  - name: skyvern
+    path: vendor/skyvern
+    source_url: https://github.com/Skyvern-AI/skyvern
+    pinned_ref: 0990e348aca02953e1dfda2ff53955d389cd27c3
+    pin_type: git_commit_sha1
+    materialization: on_demand
   - name: browser-use
     path: vendor/browser-use
     source_url: https://github.com/browser-use/browser-use
-    pinned_ref: main
-    checksum: unmanaged
-    scorecard_score: 6.8
-  - name: mcp-playwright
-    path: vendor/mcp-playwright
-    source_url: https://github.com/microsoft/playwright-mcp
-    pinned_ref: main
-    checksum: unmanaged
-    scorecard_score: 7.4
-  - name: playwright-mcp
-    path: vendor/playwright-mcp
-    source_url: https://github.com/microsoft/playwright-mcp
-    pinned_ref: main
-    checksum: unmanaged
-    scorecard_score: 7.4
-  - name: servers
-    path: vendor/servers
-    source_url: https://github.com/modelcontextprotocol/servers
-    pinned_ref: main
-    checksum: unmanaged
-    scorecard_score: 7.9
+    pinned_ref: fb2d8d0d31b2ad1203c291c9f304a53e833d360f
+    pin_type: git_commit_sha1
+    materialization: on_demand
+  - name: openadapt
+    path: vendor/openadapt
+    source_url: https://github.com/OpenAdaptAI/OpenAdapt
+    pinned_ref: 95c0ba7a15e104c825a052d463ea8da2732aa46b
+    pin_type: git_commit_sha1
+    materialization: on_demand
 policy:
   require_https_source: true
-  require_pinned_ref: true
-  require_checksum_field: true
-  min_scorecard_score: 5.0
+  require_full_commit_pin: true
+  reject_duplicate_source_url: true
+  require_runtime_snapshot: false
