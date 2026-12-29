@@ -3,6 +3,7 @@ import { useChatStore } from "@/stores/chat-store";
 import { buildSessionWebSocketUrl, resolveWebSocketBaseUrl } from "@/lib/websocket/url-resolver";
 import { shouldProcessMessageForSession } from "@/lib/websocket/session-filter";
 import { getApiToken } from "@/lib/api/client";
+import { buildWebSocketAuthProtocols } from "@/lib/websocket/auth-protocol.js";
 
 const HEARTBEAT_INTERVAL = 30000;
 const MAX_RECONNECT = 10;
@@ -125,7 +126,7 @@ export function connectWebSocket() {
   }
 
   try {
-    ws = new WebSocket(url, [`aria-auth.${apiToken}`]);
+    ws = new WebSocket(url, buildWebSocketAuthProtocols(apiToken));
   } catch (error) {
     store.setConnectionState("failed");
     store.setWsLastError(error instanceof Error ? error.message : "Failed to construct websocket");
