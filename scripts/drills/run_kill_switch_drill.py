@@ -9,15 +9,11 @@ import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
-from typing import Any
 from types import SimpleNamespace
+from typing import Any
 from uuid import uuid4
 
-
 from aria.api.main import app
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "phase10"))
-from internal_test_auth import authenticated_local_client  # noqa: E402
 from aria.core.config import get_feature_flag_manager
 from aria.core.hand.executor import HandExecutor
 from aria.core.learning_artifacts.models import ArtifactType
@@ -122,6 +118,9 @@ def main() -> int:
     args = parser.parse_args()
 
     repo_root = Path(args.repo_root).resolve()
+    sys.path.insert(0, str(repo_root / "scripts" / "phase10"))
+    from internal_test_auth import authenticated_local_client  # noqa: PLC0415
+
     checks: list[dict[str, Any]] = []
     errors: list[str] = []
 

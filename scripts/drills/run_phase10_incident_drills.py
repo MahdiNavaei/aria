@@ -10,11 +10,7 @@ import subprocess
 import sys
 from typing import Any
 
-
 from aria.api.main import app
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "phase10"))
-from internal_test_auth import authenticated_local_client  # noqa: E402
 from aria.config import get_settings
 from aria.core.config import get_feature_flag_manager
 from aria.core.learning_artifacts.models import ArtifactType
@@ -77,6 +73,9 @@ def main() -> int:
     args = parser.parse_args()
 
     repo_root = Path(args.repo_root).resolve()
+    sys.path.insert(0, str(repo_root / "scripts" / "phase10"))
+    from internal_test_auth import authenticated_local_client  # noqa: PLC0415
+
     out_dir = (repo_root / args.out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
 
