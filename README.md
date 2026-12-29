@@ -6,7 +6,7 @@
 
 <img src="docs/English/phases/aria-agent-overview.png" alt="ARIA Agent Overview" width="800"/>
 
-*An agentic AI system for autonomous task execution with human-in-the-loop safety*
+*A local-first agent framework with authenticated task controls, review gates, and experimental automation components*
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
@@ -26,15 +26,15 @@
 
 **ARIA** is a modular, event-sourced AI agent framework designed for complex automation tasks that require visual perception, intelligent planning, and safe execution with human oversight. Built with a cognitive architecture inspired by human cognition (Brain/Eye/Hand/Memory), ARIA can observe, reason, plan, and act autonomously while maintaining safety through human-in-the-loop checkpoints.
 
-The first production plugin focuses on **intelligent job application automation**, demonstrating ARIA's capabilities in form filling, web navigation, and adaptive learning from user feedback.
+The job workflow supports search, extraction, matching, and reviewable application drafts. Third-party application submission is currently blocked; approving a draft records review only and does not submit a form.
 
 ### Key Differentiators
 
 - **Cognitive Architecture**: Modular Brain (planning), Eye (perception), Hand (execution), Memory (context) design
 - **Event Sourcing**: Full audit trail and replay capability via Kafka/Redpanda
-- **Human-in-the-Loop**: Safety gates for sensitive actions (CAPTCHA, login, payment)
-- **Continuous Learning**: Extracts skills and policies from successful executions
-- **Vision-First**: VLM-powered UI understanding with multi-locator fallback
+- **Human-in-the-Loop**: Request-bound review gates are available for selected flows; external application submission remains blocked.
+- **Learning**: Skill and policy learning components exist; promotion quality and end-to-end safety gates require current evidence.
+- **Vision**: Screenshot and VLM components are implemented; supported-model and headed desktop behavior are not verified for this preview.
 
 ---
 
@@ -107,13 +107,11 @@ The first production plugin focuses on **intelligent job application automation*
 - **Real-time UI**: Next.js dashboard with live activity and HITL workflows
 - **REST API & WebSocket**: Full programmatic control and real-time updates
 
-### Job Apply Plugin
+### Job Preparation
 
-- Multi-platform support (LinkedIn, Indeed, company career pages)
-- Intelligent job matching with skill-based scoring
-- Smart form filling with vision fallback
-- Resume/cover letter customization per job
-- Application tracking and analytics
+- Search, extraction, matching, and cover-letter generation are available subject to configured integrations.
+- Authenticated users can create a persisted draft preview and approve or reject its exact fingerprint.
+- Approval records review only. Third-party submission remains blocked because a safe task-bound executor is not wired.
 
 ---
 
@@ -309,11 +307,7 @@ ruff check src/aria/
 ruff check tests/
 ```
 
-**Test Coverage:**
-- Unit Tests: 49 tests covering core logic
-- Integration Tests: 28 tests with real services
-- E2E Tests: 3 full workflow tests
-- **Total: 81 tests, 77 passed, 4 skipped (intentional)**
+**Test status:** Historical counts above are not current verification. See [release readiness](docs/English/release-readiness.md) for checkpoint-specific evidence and open gates.
 
 ---
 
@@ -363,10 +357,10 @@ Comprehensive documentation is available in the `docs/` directory (English in
 - [x] Phase 3: Brain (LangGraph Orchestration)
 - [x] Phase 4: Eye (VLM Perception)
 - [x] Phase 5: Hand (Execution Adapters)
-- [x] Phase 6: Job Apply Plugin
-- [x] Phase 7: Learning Loop
+- [ ] Phase 6: Job application submission (draft review available; external submit blocked)
+- [ ] Phase 7: Learning-loop release evidence
 - [x] Phase 8: UI & Dashboard
-- [x] Phase 9: Testing & Integration
+- [ ] Phase 9: Current-head testing and integration
 - [ ] Phase 10: Production Deployment
 - [ ] Phase 11: Additional Plugins (Email, Calendar)
 
