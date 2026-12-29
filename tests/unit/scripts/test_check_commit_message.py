@@ -38,3 +38,16 @@ def test_rejects_non_conventional_subject_and_period() -> None:
     assert validate_message("fix(ui): handle missing state.", CONFIG) == [
         "commit subject must not end with a period",
     ]
+    assert validate_message("fix(ui): Handle missing state", CONFIG) == [
+        "commit subject must not use sentence case",
+    ]
+
+
+def test_rejects_header_too_long_and_body_without_separator() -> None:
+    long_header = "fix(ui): " + ("a" * 64)
+    assert validate_message(long_header, CONFIG) == [
+        "commit header must not exceed 72 characters",
+    ]
+    assert validate_message("fix(ui): update state\\nbody without blank line", CONFIG) == [
+        "commit body must be separated from the header by a blank line",
+    ]
