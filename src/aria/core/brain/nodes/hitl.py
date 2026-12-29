@@ -300,6 +300,14 @@ async def submit_hitl_response(session_id: str, response: dict) -> bool:
     except Exception:  # noqa: BLE001
         pending_record = None
     incoming_request_id = str(response.get("request_id") or "").strip()
+    pending_request = pending_record.get("request") if isinstance(pending_record, dict) else {}
+    pending_context = pending_request.get("context") if isinstance(pending_request, dict) else {}
+    application_draft = pending_context.get("application_draft") if isinstance(pending_context, dict) else {}
+    if isinstance(application_draft, dict) and application_draft:
+        expected_fingerprint = str(application_draft.get("fingerprint") or "")
+        if not expected_fingerprint or str(response.get("draft_fingerprint") or "") != expected_fingerprint:
+            logger.warning("Ignoring generic HITL response for owner-bound job draft", session_id=session_id)
+            return False
     action = str(response.get("action") or "").strip().lower()
     decision_state = _decision_state_for_action(action)
     if decision_state is None:

@@ -286,6 +286,8 @@ async def submit_hitl(task_id: str, response: HITLResponse) -> dict[str, Any]:
         request_payload = hitl_state.get("request") if isinstance(hitl_state, dict) else {}
         pending_request_id = str((request_payload or {}).get("request_id") or "").strip()
         pending_status = str((hitl_state or {}).get("status") or "").strip().lower()
+        if str((request_payload or {}).get("reason") or "") == "job_application_draft_review":
+            raise HTTPException(status_code=409, detail="job_draft_use_review_endpoint")
         raw_expiry = (hitl_state or {}).get("expires_at")
         if pending_status == "pending" and raw_expiry is not None:
             try:

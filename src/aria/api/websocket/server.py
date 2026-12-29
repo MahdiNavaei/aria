@@ -799,6 +799,9 @@ async def _handle_client_message(
             store = await get_state_store()
             hitl_state = await store.get_session_state(f"hitl:{task_id}") or {}
             pending_request = hitl_state.get("request") if isinstance(hitl_state.get("request"), dict) else {}
+            if str(pending_request.get("reason") or "") == "job_application_draft_review":
+                await websocket.send_json({"type": "error", "message": "job_draft_use_review_endpoint"})
+                return
             if str(response.get("action") or "").strip().lower() == "approve" and not hitl_approval_binding_valid(
                 str(response.get("action") or ""),
                 str(response.get("request_id") or ""),
