@@ -140,3 +140,10 @@ async def require_admin_principal(request: Request) -> Principal:
     if principal.user_id not in admins:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="administrator_permission_required")
     return principal
+
+
+def websocket_response_subprotocol(subprotocols: list[str] | tuple[str, ...]) -> str | None:
+    """Select only a neutral protocol token; never echo the auth credential."""
+    if "aria-v1" in subprotocols:
+        return "aria-v1"
+    return None
