@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import asyncio
+import ipaddress
 import json
+import re
 import shutil
 import time
 import tracemalloc
-import urllib.error
-import urllib.request
 from datetime import UTC, datetime
+from urllib.parse import urlsplit, urlunsplit
+
+import httpx
 
 from aria.config import get_settings
 from aria.core.resilience.health import (
@@ -24,6 +27,55 @@ _OLLAMA_PROBE_TTL_SECONDS = 45.0
 _OLLAMA_PROBE_CACHE_FAST: HealthCheckResult | None = None
 _OLLAMA_PROBE_CACHE_FAST_TS: float = 0.0
 _OLLAMA_PROBE_FAST_TTL_SECONDS = 15.0
+_OLLAMA_PROBE_CACHE_KEY: tuple[str, str] | None = None
+_OLLAMA_PROBE_CACHE_FAST_KEY: tuple[str, str] | None = None
+_MAX_HEALTH_RESPONSE_BYTES = 1024 * 1024
+
+
+def _validate_service_base_url(value: str) -> str:
+    """Only direct HTTP(S) requests to an operator-configured endpoint."""
+    if not isinstance(value, str) or any(ord(char) <= 32 or ord(char) == 127 for char in value):
+        raise ValueError("Invalid service health endpoint")
+    try:
+        parts = urlsplit(value)
+        if (
+            parts.scheme not in {"http", "https"} or not parts.hostname
+            or parts.username is not None or parts.password is not None
+            or parts.query or parts.fragment or "\\" in value
+            or "%" in parts.netloc or "?" in value or "#" in value
+            or (parts.port is not None and not 1 <= parts.port <= 65535)
+        ):
+            raise ValueError("Invalid service health endpoint")
+        return urlunsplit((parts.scheme, parts.netloc, parts.path.rstrip("/"), "", ""))
+    except ValueError:
+        raise ValueError("Invalid service health endpoint") from None
+
+
+def _qdrant_base_url(host: str, port: int) -> str:
+    if not isinstance(host, str) or not 1 <= port <= 65535:
+        raise ValueError("Invalid Qdrant health endpoint")
+    try:
+        address = ipaddress.ip_address(host.strip("[]"))
+    except ValueError:
+        if not re.fullmatch(r"[a-zA-Z0-9](?:[a-zA-Z0-9.-]*[a-zA-Z0-9])?\.?", host):
+            raise ValueError("Invalid Qdrant health endpoint") from None
+        address_text = host
+    else:
+        address_text = f"[{address}]" if address.version == 6 else str(address)
+    return _validate_service_base_url(f"http://{address_text}:{port}")
+
+
+def _probe_http(url: str, *, timeout: float, body: dict | None = None) -> tuple[int, bytes]:
+    """Never follow redirects or inherit proxy credentials for local health probes."""
+    with httpx.Client(follow_redirects=False, trust_env=False, timeout=timeout) as client:
+        with client.stream("POST" if body is not None else "GET", url, json=body) as response:
+            response.raise_for_status()
+            chunks = bytearray()
+            for chunk in response.iter_bytes():
+                if len(chunks) + len(chunk) > _MAX_HEALTH_RESPONSE_BYTES:
+                    raise ValueError("Service health response exceeds size limit")
+                chunks.extend(chunk)
+            return response.status_code, bytes(chunks)
 
 
 async def check_redis() -> HealthCheckResult:
@@ -54,17 +106,29 @@ async def check_ollama(*, fast: bool = False) -> HealthCheckResult:
     """Health check for Ollama."""
     global _OLLAMA_PROBE_CACHE, _OLLAMA_PROBE_CACHE_TS  # noqa: PLW0603
     global _OLLAMA_PROBE_CACHE_FAST, _OLLAMA_PROBE_CACHE_FAST_TS  # noqa: PLW0603
+    global _OLLAMA_PROBE_CACHE_KEY, _OLLAMA_PROBE_CACHE_FAST_KEY  # noqa: PLW0603
+    settings = get_settings().llm
+    try:
+        base_url = _validate_service_base_url(settings.ollama.base_url or settings.base_url)
+    except ValueError:
+        return HealthCheckResult(
+            component_name="ollama",
+            component_type=ComponentType.SERVICE,
+            status=HealthStatus.UNHEALTHY,
+            error="Invalid service health endpoint",
+        )
+    cache_key = (base_url, settings.ollama.models.model_dump_json())
     now = time.time()
     if fast:
-        if _OLLAMA_PROBE_CACHE_FAST and (
+        if _OLLAMA_PROBE_CACHE_FAST and _OLLAMA_PROBE_CACHE_FAST_KEY == cache_key and (
             now - _OLLAMA_PROBE_CACHE_FAST_TS
         ) < _OLLAMA_PROBE_FAST_TTL_SECONDS:
             return _OLLAMA_PROBE_CACHE_FAST
-    elif _OLLAMA_PROBE_CACHE and (now - _OLLAMA_PROBE_CACHE_TS) < _OLLAMA_PROBE_TTL_SECONDS:
+    elif (
+        _OLLAMA_PROBE_CACHE and _OLLAMA_PROBE_CACHE_KEY == cache_key
+        and (now - _OLLAMA_PROBE_CACHE_TS) < _OLLAMA_PROBE_TTL_SECONDS
+    ):
         return _OLLAMA_PROBE_CACHE
-
-    settings = get_settings().llm
-    base_url = settings.ollama.base_url or settings.base_url
 
     def _normalize_model_name(name: str) -> str:
         normalized = name.strip()
@@ -83,8 +147,8 @@ async def check_ollama(*, fast: bool = False) -> HealthCheckResult:
         return f"{normalized}:latest" in tags
 
     def _fetch_tags(timeout_seconds: float = 3.0) -> set[str]:
-        with urllib.request.urlopen(f"{base_url}/api/tags", timeout=timeout_seconds) as response:
-            payload = json.loads(response.read().decode("utf-8"))
+        _, raw = _probe_http(f"{base_url}/api/tags", timeout=timeout_seconds)
+        payload = json.loads(raw.decode("utf-8"))
         models = payload.get("models", [])
         tags: set[str] = set()
         for item in models:
@@ -101,24 +165,15 @@ async def check_ollama(*, fast: bool = False) -> HealthCheckResult:
             "stream": False,
             "options": {"temperature": 0, "num_predict": 4},
         }
-        request = urllib.request.Request(
-            f"{base_url}/api/chat",
-            data=json.dumps(body).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
         try:
-            with urllib.request.urlopen(request, timeout=timeout_seconds) as response:
-                _ = response.status
+            _probe_http(f"{base_url}/api/chat", body=body, timeout=timeout_seconds)
             return True, None
-        except urllib.error.HTTPError as exc:
-            try:
-                response_body = exc.read().decode("utf-8", errors="ignore")
-            except Exception:  # noqa: BLE001
-                response_body = str(exc)
-            return False, response_body[:240]
+        except httpx.TimeoutException:
+            return False, "Model probe timed out"
+        except httpx.HTTPStatusError as exc:
+            return False, f"Model probe HTTP {exc.response.status_code}"
         except Exception as exc:  # noqa: BLE001
-            return False, str(exc)
+            return False, f"Model probe failed ({type(exc).__name__})"
 
     try:
         start = datetime.now(UTC)
@@ -214,23 +269,27 @@ async def check_ollama(*, fast: bool = False) -> HealthCheckResult:
         if fast:
             _OLLAMA_PROBE_CACHE_FAST = result
             _OLLAMA_PROBE_CACHE_FAST_TS = now
+            _OLLAMA_PROBE_CACHE_FAST_KEY = cache_key
         else:
             _OLLAMA_PROBE_CACHE = result
             _OLLAMA_PROBE_CACHE_TS = now
+            _OLLAMA_PROBE_CACHE_KEY = cache_key
         return result
     except Exception as exc:  # noqa: BLE001
         result = HealthCheckResult(
             component_name="ollama",
             component_type=ComponentType.SERVICE,
             status=HealthStatus.UNHEALTHY,
-            error=str(exc),
+            error=f"Service health probe failed ({type(exc).__name__})",
         )
         if fast:
             _OLLAMA_PROBE_CACHE_FAST = result
             _OLLAMA_PROBE_CACHE_FAST_TS = now
+            _OLLAMA_PROBE_CACHE_FAST_KEY = cache_key
         else:
             _OLLAMA_PROBE_CACHE = result
             _OLLAMA_PROBE_CACHE_TS = now
+            _OLLAMA_PROBE_CACHE_KEY = cache_key
         return result
 
 
@@ -343,11 +402,11 @@ async def check_qdrant() -> HealthCheckResult:
         settings = get_settings().memory.mem0.vector_store.config
         host = settings.host
         port = int(settings.port)
-        base_url = f"http://{host}:{port}"
+        base_url = _qdrant_base_url(host, port)
 
         def _probe(path: str) -> int:
-            with urllib.request.urlopen(f"{base_url}{path}", timeout=2.0) as response:
-                return int(getattr(response, "status", 0) or 0)
+            status, _ = _probe_http(f"{base_url}{path}", timeout=2.0)
+            return status
 
         start = datetime.now(UTC)
         status_code = 0
@@ -381,7 +440,7 @@ async def check_qdrant() -> HealthCheckResult:
             component_name="qdrant",
             component_type=ComponentType.SERVICE,
             status=HealthStatus.UNHEALTHY,
-            error=str(exc),
+            error=f"Qdrant health probe failed ({type(exc).__name__})",
         )
 
 

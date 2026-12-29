@@ -12,17 +12,39 @@ Optimizations:
 from __future__ import annotations
 
 import logging
-from typing import TYPE_CHECKING
+import os
+import re
+from pathlib import Path
 
 import torch
-
-if TYPE_CHECKING:
-    from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
 # Whisper sample rate requirement
 WHISPER_SAMPLE_RATE = 16000
+PERSIAN_MODEL_ID = "nezamisafa/whisper-persian-v4"
+PERSIAN_MODEL_REVISION = "b84fc89f5d8c6a08acbd0930c74010f8bb555253"
+FAST_MODEL_ID = "Systran/faster-whisper-large-v3"
+FAST_MODEL_REVISION = "edaa852ec7e145841d8ffdb056a99866b5f0a478"
+
+
+def _model_source(
+    model_name: str, revision: str | None, defaults: dict[str, str]
+) -> tuple[str, str | None]:
+    """Accept an explicitly local directory or a full immutable Hub revision."""
+    if Path(model_name).is_dir():
+        return str(Path(model_name).resolve()), None
+    pin = revision or defaults.get(model_name)
+    if not pin or not re.fullmatch(r"[a-fA-F0-9]{40}", pin):
+        raise ValueError("Remote STT models require a full immutable model revision")
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", model_name):
+        raise ValueError("Remote STT model requires an explicit namespace/repository")
+    return model_name, pin.lower()
+
+
+def _allow_model_download() -> bool:
+    """Offline by default; an operator must opt in to remote model acquisition."""
+    return os.environ.get("ARIA_STT_ALLOW_DOWNLOAD", "").lower() in {"1", "true", "yes"}
 
 
 class PersianSTT:
@@ -37,22 +59,26 @@ class PersianSTT:
 
     def __init__(
         self,
-        model_name: str = "nezamisafa/whisper-persian-v4",
+        model_name: str = PERSIAN_MODEL_ID,
         device: str | None = None,
         *,
+        revision: str | None = None,
         use_fp16: bool = True,
         use_flash_attention: bool = True,
     ) -> None:
         """Initialize the Persian STT engine.
 
         Args:
-            model_name: HuggingFace model name.
+            model_name: Pinned Hugging Face model ID or an explicit local directory.
+            revision: Full model commit hash for non-default Hub repositories.
             device: Device to use (cuda/cpu).
             use_fp16: Use FP16 precision on CUDA.
             use_flash_attention: Use Flash Attention 2 if available.
 
         """
-        self.model_name = model_name
+        self.model_name, self.revision = _model_source(
+            model_name, revision, {PERSIAN_MODEL_ID: PERSIAN_MODEL_REVISION}
+        )
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.use_fp16 = use_fp16 and self.device == "cuda"
         self.use_flash_attention = use_flash_attention and self.device == "cuda"
@@ -73,7 +99,13 @@ class PersianSTT:
             WhisperProcessor,
         )
 
-        self._processor = WhisperProcessor.from_pretrained(self.model_name)
+        local_only = self.revision is None or not _allow_model_download()
+        self._processor = WhisperProcessor.from_pretrained(
+            self.model_name,
+            revision=self.revision,
+            local_files_only=local_only,
+            token=False,
+        )
         
         # Load with optimizations
         model_kwargs: dict[str, object] = {}
@@ -86,6 +118,10 @@ class PersianSTT:
         try:
             self._model = WhisperForConditionalGeneration.from_pretrained(
                 self.model_name,
+                revision=self.revision,
+                local_files_only=local_only,
+                token=False,
+                use_safetensors=True,
                 **model_kwargs,
             )
         except TypeError as exc:
@@ -97,6 +133,10 @@ class PersianSTT:
                 model_kwargs.pop("attn_implementation", None)
                 self._model = WhisperForConditionalGeneration.from_pretrained(
                     self.model_name,
+                    revision=self.revision,
+                    local_files_only=local_only,
+                    token=False,
+                    use_safetensors=True,
                     **model_kwargs,
                 )
             else:
@@ -213,14 +253,18 @@ def get_stt() -> PersianSTT:
 class FastPersianSTT:
     """Alternative STT using faster-whisper for speed."""
 
-    def __init__(self, model_size: str = "large-v3") -> None:
+    def __init__(self, model_size: str = "large-v3", *, revision: str | None = None) -> None:
         """Initialize with the specified model size.
 
         Args:
-            model_size: Whisper model size (e.g. large-v3).
+            model_size: Default large-v3 alias, a local CTranslate2 directory, or Hub repository.
+            revision: Full immutable commit for a non-default Hub repository.
 
         """
-        self.model_size = model_size
+        source = FAST_MODEL_ID if model_size == "large-v3" else model_size
+        self.model_size, self.revision = _model_source(
+            source, revision, {FAST_MODEL_ID: FAST_MODEL_REVISION}
+        )
         self._model = None
 
     def load(self) -> None:
@@ -228,8 +272,26 @@ class FastPersianSTT:
         if self._model is None:
             from faster_whisper import WhisperModel  # noqa: PLC0415
 
+            local_path = self.model_size
+            if self.revision is not None:
+                from huggingface_hub import snapshot_download  # noqa: PLC0415
+
+                local_path = snapshot_download(
+                    self.model_size,
+                    revision=self.revision,
+                    local_files_only=not _allow_model_download(),
+                    token=False,
+                    allow_patterns=[
+                        "config.json", "preprocessor_config.json", "model.bin",
+                        "tokenizer.json", "vocabulary.*",
+                    ],
+                )
+            # Older faster-whisper versions fall back to a Hub tokenizer if this is missing.
+            if not (Path(local_path) / "tokenizer.json").is_file():
+                raise ValueError("STT model directory is missing tokenizer.json")
             self._model = WhisperModel(
-                self.model_size,
+                local_path,
+                local_files_only=True,
                 device="cuda" if torch.cuda.is_available() else "cpu",
                 compute_type="float16" if torch.cuda.is_available() else "int8",
             )
