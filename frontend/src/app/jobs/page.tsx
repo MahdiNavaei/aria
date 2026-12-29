@@ -4,6 +4,7 @@ import React, { useState } from "react";
 
 import { AppShell } from "@/components/layout/app-shell";
 import { JobCard } from "@/components/molecules/job-card";
+import { ApplicationDraftReview } from "@/components/jobs/application-draft-review";
 import {
   useExtractJob,
   useGenerateCoverLetter,
@@ -135,14 +136,14 @@ export default function JobsPage() {
               <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">
                 <Globe className="w-4 h-4" /> {t("jobs.search_platforms", "Search Jobs Across Platforms")}
               </h3>
-              <div className="flex gap-2 mb-2">
+              <div className="flex flex-col gap-2 mb-2 sm:flex-row">
                 <input
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleSearch()}
                   placeholder={t("jobs.search", "Search jobs...")}
-                  className="flex-1 bg-secondary rounded-md px-3 py-2 text-sm border border-border focus:border-primary focus:outline-none"
+                  className="min-w-0 flex-1 bg-secondary rounded-md px-3 py-2 text-sm border border-border focus:border-primary focus:outline-none"
                 />
                 <div className="flex items-center gap-1 bg-secondary rounded-md px-2 border border-border">
                   <MapPin className="w-3.5 h-3.5 text-muted-foreground" />
@@ -151,7 +152,7 @@ export default function JobsPage() {
                     value={searchLocation}
                     onChange={(e) => setSearchLocation(e.target.value)}
                     placeholder={t("jobs.location", "Location")}
-                    className="bg-transparent text-sm w-28 focus:outline-none"
+                    className="min-w-0 flex-1 bg-transparent text-sm sm:w-28 focus:outline-none"
                   />
                 </div>
                 <button
@@ -210,7 +211,7 @@ export default function JobsPage() {
                 onChange={(e) => setJobUrl(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleExtract()}
                 placeholder={t("jobs.add_url", "Paste a job URL to extract details...")}
-                className="flex-1 bg-secondary rounded-md px-3 py-2 text-sm border border-border focus:border-primary focus:outline-none"
+                className="min-w-0 flex-1 bg-secondary rounded-md px-3 py-2 text-sm border border-border focus:border-primary focus:outline-none"
               />
               <button
                 onClick={handleExtract}
@@ -235,8 +236,14 @@ export default function JobsPage() {
               </div>
             )}
 
+            {prepareApplicationDraft.isError && (
+              <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
+                {locale === "fa" ? "آماده‌سازی پیش‌نویس ممکن نبود. اتصال حافظه پایدار و تکمیل پروفایل را بررسی کنید." : "Draft could not be prepared. Check durable storage and your candidate profile, then retry."}
+              </div>
+            )}
+
             {/* Filters */}
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-1 bg-secondary rounded-md px-2.5 py-1.5">
                 <Search className="w-3.5 h-3.5 text-muted-foreground" />
                 <input
@@ -247,7 +254,7 @@ export default function JobsPage() {
                   className="bg-transparent text-sm w-40 focus:outline-none"
                 />
               </div>
-              <div className="flex gap-1">
+              <div className="flex flex-wrap gap-1">
                 {STATUSES.map((s) => (
                   <button
                     key={s}
@@ -274,7 +281,7 @@ export default function JobsPage() {
               </div>
 
               {/* Sort */}
-              <div className="ml-auto flex items-center gap-1.5 text-xs text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground sm:ml-auto">
                 <span>{locale === "fa" ? "مرتب‌سازی" : "Sort"}:</span>
                 {(["date", "match", "company"] as SortKey[]).map((s) => (
                   <button
@@ -297,7 +304,7 @@ export default function JobsPage() {
             </div>
 
             {/* Stats Bar */}
-            <div className="flex items-center gap-6 py-2 px-3 rounded-lg bg-secondary/50 border border-border text-xs">
+            <div className="grid grid-cols-2 gap-3 py-2 px-3 rounded-lg bg-secondary/50 border border-border text-xs sm:flex sm:flex-wrap sm:items-center sm:gap-6">
               <div><span className="text-muted-foreground">{locale === "fa" ? "کل" : "Total"}:</span> <span className="font-mono font-medium">{formatNumber(statsTotal)}</span></div>
               <div><span className="text-muted-foreground">{locale === "fa" ? "ارسال‌شده" : "Applied"}:</span> <span className="font-mono font-medium text-blue-400">{formatNumber(statsApplied)}</span></div>
               <div><span className="text-muted-foreground">{locale === "fa" ? "مصاحبه" : "Interview"}:</span> <span className="font-mono font-medium text-amber-400">{formatNumber(statsInterview)}</span></div>
@@ -324,7 +331,7 @@ export default function JobsPage() {
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {filtered.map((job) => (
-                  <div key={job.id}>
+                  <div key={job.id} className="min-w-0">
                     <JobCard
                       title={job.title}
                       company={job.company}
@@ -371,66 +378,15 @@ export default function JobsPage() {
               </div>
             )}
             {applicationDraft && (
-              <section className="rounded-lg border border-border bg-card p-4 sm:p-5" aria-live="polite">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <h2 className="font-semibold">
-                      {locale === "fa" ? "پیش‌نویس بازبینی درخواست" : "Application draft review"}
-                    </h2>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {applicationDraft.title} · {applicationDraft.company}
-                    </p>
-                  </div>
-                  <span className="rounded bg-secondary px-2 py-1 text-xs font-medium">
-                    {applicationDraft.status}
-                  </span>
-                </div>
-                <p className="mt-3 text-sm text-muted-foreground">{applicationDraft.message}</p>
-                <a className="mt-2 block break-all text-xs text-primary underline" href={applicationDraft.target_url} target="_blank" rel="noopener noreferrer">
-                  {applicationDraft.target_url}
-                </a>
-                <div className="mt-3 rounded-md border border-border bg-background p-3">
-                  <p className="mb-2 text-xs font-semibold">
-                    {locale === "fa" ? "اطلاعات نامزد" : "Candidate fields"}
-                  </p>
-                  <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-words text-xs text-muted-foreground">
-                    {JSON.stringify(applicationDraft.candidate, null, 2)}
-                  </pre>
-                </div>
-                <p className="mt-3 break-all font-mono text-[10px] text-muted-foreground">
-                  {locale === "fa" ? "اثر انگشت محتوا و مقصد" : "Content and target fingerprint"}: {applicationDraft.fingerprint}
-                </p>
-                {applicationDraft.status === "pending" && (
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      onClick={() => handleDraftDecision("approve")}
-                      disabled={decideApplicationDraft.isPending}
-                      className="rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50"
-                    >
-                      {locale === "fa" ? "تأیید همین پیش‌نمایش" : "Approve this exact preview"}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleDraftDecision("reject")}
-                      disabled={decideApplicationDraft.isPending}
-                      className="rounded-md border border-border px-3 py-2 text-sm disabled:opacity-50"
-                    >
-                      {locale === "fa" ? "رد پیش‌نویس" : "Reject draft"}
-                    </button>
-                  </div>
-                )}
-                {applicationDraft.status === "approved_preview" && (
-                  <p className="mt-3 rounded-md border border-emerald-500/30 bg-emerald-500/5 p-3 text-sm text-emerald-300">
-                    {locale === "fa" ? "پیش‌نمایش تأیید شد؛ هیچ درخواستی ارسال نشده است." : "Preview approved; no application was submitted."}
-                  </p>
-                )}
-                {decideApplicationDraft.isError && (
-                  <p role="alert" className="mt-3 text-sm text-destructive">
-                    {locale === "fa" ? "ثبت تصمیم ناموفق بود؛ پیش‌نویس دوباره بارگیری کنید." : "Decision could not be recorded. Reload the draft before trying again."}
-                  </p>
-                )}
-              </section>
+              <ApplicationDraftReview
+                draft={applicationDraft}
+                locale={locale}
+                isPending={decideApplicationDraft.isPending || prepareApplicationDraft.isPending}
+                decisionError={decideApplicationDraft.isError}
+                onDecision={handleDraftDecision}
+                onRefresh={() => prepareApplicationDraft.mutate(applicationDraft.job_id, { onSuccess: setApplicationDraft })}
+                onClose={() => setApplicationDraft(null)}
+              />
             )}
 
             {/* Cover Letter Modal */}
