@@ -122,3 +122,19 @@ class TestSalaryService:
         )
         _, percentile = service._position(0, rng)
         assert 0 <= percentile <= 100
+
+
+def test_illustrative_salary_data_does_not_claim_measured_statistics(service, provider):
+    import json
+
+    insight = service.evaluate_offer(60000, SalaryQuery(role="software engineer"))
+    assert not insight.range.verified_market_data
+    assert insight.range.provenance == "illustrative_heuristic"
+    assert insight.sample_size is None
+    assert insight.confidence is None
+    assert insight.data_freshness is None
+    assert insight.trend is None
+    assert insight.trend_percent is None
+    assert "not verified market data" in insight.comparison_text
+    assert "Illustrative" in insight.range.format()
+    assert json.loads(provider._path.read_text())["verified_market_data"] is False

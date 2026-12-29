@@ -15,6 +15,7 @@ from typing import Any
 from pydantic import BaseModel, Field
 
 from aria.core.user_context.storage import get_context_storage
+from aria.utils.storage_paths import storage_component
 
 logger = logging.getLogger(__name__)
 
@@ -43,7 +44,7 @@ class FeedbackCollector:
     """Collects and manages user feedback."""
 
     def __init__(self, user_id: str) -> None:
-        self.user_id = user_id
+        self.user_id = storage_component(user_id)
         self.storage = get_context_storage()
 
     async def collect(
@@ -71,21 +72,28 @@ class FeedbackCollector:
         return entry
 
     async def _save_feedback(self, entry: FeedbackEntry) -> None:
-        feedback_path = self.storage.history_path / self.user_id / "feedback"
+        feedback_path = self.storage.checked_path("history", self.user_id, "feedback")
         feedback_path.mkdir(parents=True, exist_ok=True)
-        filename = f"{entry.timestamp.strftime('%Y%m%d')}_{entry.feedback_id}.json"
-        with open(feedback_path / filename, "w", encoding="utf-8") as f:
+        filename = f"{entry.timestamp.strftime('%Y%m%d')}_{storage_component(entry.feedback_id)}.json"
+        path = self.storage.checked_path("history", self.user_id, "feedback", filename)
+        with path.open("w", encoding="utf-8") as f:
             json.dump(entry.model_dump(mode="json"), f, indent=2, default=str)
 
     async def get_recent_feedback(self, limit: int = 10) -> list[FeedbackEntry]:
-        feedback_path = self.storage.history_path / self.user_id / "feedback"
+        feedback_path = self.storage.checked_path("history", self.user_id, "feedback")
         if not feedback_path.exists():
             return []
         entries = []
         files = sorted(feedback_path.glob("*.json"), reverse=True)[:limit]
         for f in files:
-            with open(f, encoding="utf-8") as fh:
-                entries.append(FeedbackEntry.model_validate(json.load(fh)))
+            try:
+                path = self.storage.checked_path("history", self.user_id, "feedback", f.name)
+                with path.open(encoding="utf-8") as fh:
+                    entry = FeedbackEntry.model_validate(json.load(fh))
+                if entry.user_id == self.user_id:
+                    entries.append(entry)
+            except (ValueError, OSError):
+                continue
         return entries
 
     async def get_average_rating(self, domain: str | None = None) -> float | None:

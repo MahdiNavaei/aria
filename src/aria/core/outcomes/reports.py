@@ -14,6 +14,8 @@ from typing import Any
 
 from aria.core.outcomes.analyzer import OutcomeAnalyzer, get_analyzer
 
+from aria.utils.storage_paths import bounded_storage_path, storage_component
+
 logger = logging.getLogger(__name__)
 
 
@@ -137,12 +139,13 @@ class ReportGenerator:
 
     def save_report(self, report: str | dict, filename: str, format: str = "text") -> Path:
         ext = {"json": ".json", "html": ".html"}.get(format, ".txt")
-        filepath = self.output_path / f"{filename}{ext}"
+        name = storage_component(filename)
+        filepath = bounded_storage_path(self.output_path, f"{name}{ext}")
         if format == "json":
-            with open(filepath, "w") as f:
+            with filepath.open("w", encoding="utf-8") as f:
                 json_mod.dump(report, f, indent=2)
         else:
-            with open(filepath, "w") as f:
+            with filepath.open("w", encoding="utf-8") as f:
                 f.write(str(report))
         return filepath
 

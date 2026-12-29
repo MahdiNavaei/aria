@@ -20,6 +20,8 @@ from aria.core.outcomes.schema import (
     create_outcome,
 )
 
+from aria.utils.storage_paths import bounded_storage_path, storage_component
+
 logger = logging.getLogger(__name__)
 
 
@@ -54,20 +56,30 @@ class OutcomeTracker:
                     self.storage_path = Path("data/outcomes")
             except Exception:
                 self.storage_path = Path("data/outcomes")
+        self.storage_path = self.storage_path.resolve(strict=False)
         self.storage_path.mkdir(parents=True, exist_ok=True)
 
-        self._index_path = self.storage_path / "index.json"
+        self._index_path = bounded_storage_path(self.storage_path, "index.json")
         self._index: dict[str, str] = {}  # outcome_id -> filename
         self._app_index: dict[str, str] = {}  # application_id -> outcome_id
         self._load_index()
 
     def _load_index(self) -> None:
-        if self._index_path.exists():
+        index_path = bounded_storage_path(self.storage_path, "index.json")
+        if index_path.exists():
             try:
-                with open(self._index_path) as f:
+                with index_path.open(encoding="utf-8") as f:
                     data = json.load(f)
-                    self._index = data.get("outcomes", data) if isinstance(data, dict) else {}
-                    self._app_index = data.get("applications", {}) if isinstance(data, dict) else {}
+                    raw = data.get("outcomes", data) if isinstance(data, dict) else {}
+                    apps = data.get("applications", {}) if isinstance(data, dict) else {}
+                    if not isinstance(raw, dict) or not isinstance(apps, dict):
+                        raise ValueError("invalid_outcome_index")
+                    for oid, filename in raw.items():
+                        expected = self._outcome_path(oid)
+                        if filename != expected.name:
+                            raise ValueError("invalid_outcome_index_entry")
+                    self._index = raw
+                    self._app_index = {aid: oid for aid, oid in apps.items() if isinstance(oid, str) and oid in self._index}
             except Exception as e:
                 logger.error(f"Error loading index: {e}")
                 self._rebuild_index()
@@ -79,9 +91,12 @@ class OutcomeTracker:
         self._app_index = {}
         for file in self.storage_path.glob("outcome_*.json"):
             try:
-                with open(file) as f:
+                checked = bounded_storage_path(self.storage_path, file.name)
+                with checked.open(encoding="utf-8") as f:
                     data = json.load(f)
                     oid = data.get("outcome_id", "")
+                    if self._outcome_path(oid) != checked:
+                        continue
                     self._index[oid] = file.name
                     aid = data.get("application_id", "")
                     if aid:
@@ -91,14 +106,15 @@ class OutcomeTracker:
         self._save_index()
 
     def _save_index(self) -> None:
-        with open(self._index_path, "w") as f:
+        with bounded_storage_path(self.storage_path, "index.json").open("w", encoding="utf-8") as f:
             json.dump({"outcomes": self._index, "applications": self._app_index}, f, indent=2)
 
     def _outcome_path(self, outcome_id: str) -> Path:
-        filename = self._index.get(outcome_id)
-        if filename:
-            return self.storage_path / filename
-        return self.storage_path / f"{outcome_id}.json"
+        identifier = storage_component(outcome_id)
+        if not identifier.startswith("outcome_"):
+            raise ValueError("invalid_outcome_id")
+        # Never trust a disk index to select a filename.
+        return bounded_storage_path(self.storage_path, f"{identifier}.json")
 
     # ===== CRUD =====
 
@@ -128,21 +144,23 @@ class OutcomeTracker:
         return outcome
 
     def get(self, outcome_id: str) -> ApplicationOutcome | None:
-        path = self._outcome_path(outcome_id)
-        if not path.exists():
-            return None
         try:
-            with open(path) as f:
-                return ApplicationOutcome.model_validate(json.load(f))
-        except Exception as e:
-            logger.error(f"Error loading outcome {outcome_id}: {e}")
+            path = self._outcome_path(outcome_id)
+            if not path.is_file():
+                return None
+            with path.open(encoding="utf-8") as f:
+                outcome = ApplicationOutcome.model_validate(json.load(f))
+            return outcome if outcome.outcome_id == outcome_id else None
+        except (ValueError, OSError):
             return None
 
     def get_by_application(self, application_id: str) -> ApplicationOutcome | None:
         """O(1) lookup by application_id via index."""
         oid = self._app_index.get(application_id)
         if oid:
-            return self.get(oid)
+            matched = self.get(oid)
+            if matched is not None and matched.application_id == application_id:
+                return matched
         # Fallback linear scan
         for outcome in self.list_all():
             if outcome.application_id == application_id:
@@ -188,8 +206,11 @@ class OutcomeTracker:
         return outcome
 
     def delete(self, outcome_id: str) -> bool:
-        path = self._outcome_path(outcome_id)
-        if path.exists():
+        try:
+            path = self._outcome_path(outcome_id)
+        except ValueError:
+            return False
+        if self.get(outcome_id) is not None:
             path.unlink()
             # Clean up indices
             app_id = None
@@ -206,7 +227,7 @@ class OutcomeTracker:
 
     def _save(self, outcome: ApplicationOutcome) -> None:
         path = self._outcome_path(outcome.outcome_id)
-        with open(path, "w") as f:
+        with path.open("w", encoding="utf-8") as f:
             json.dump(outcome.model_dump(mode="json"), f, indent=2, default=str)
         self._index[outcome.outcome_id] = path.name
         self._app_index[outcome.application_id] = outcome.outcome_id
@@ -215,14 +236,10 @@ class OutcomeTracker:
     # ===== Query Methods =====
 
     def list_all(self) -> Iterator[ApplicationOutcome]:
-        for filename in list(self._index.values()):
-            path = self.storage_path / filename
-            if path.exists():
-                try:
-                    with open(path) as f:
-                        yield ApplicationOutcome.model_validate(json.load(f))
-                except Exception as e:
-                    logger.error(f"Error loading {filename}: {e}")
+        for outcome_id in list(self._index):
+            outcome = self.get(outcome_id)
+            if outcome is not None:
+                yield outcome
 
     def list_by_status(self, status: OutcomeStatus) -> Iterator[ApplicationOutcome]:
         for outcome in self.list_all():
