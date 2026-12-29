@@ -220,3 +220,51 @@ async def test_extract_text_handles_vendor_errors(monkeypatch) -> None:
     assert len(fake_llm.calls) == 2
     assert fake_llm.calls[0]["model"] == "aria-eye-ocr"
     assert "model" not in fake_llm.calls[1]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("response", [
+    "not JSON", '{"state":"ready","page_type":"form","elements":null,"blockers":[]}',
+    '{"state":"ready","page_type":"form","elements":[{"text":[]}],"blockers":[]}',
+    '{"state":"mystery","page_type":"form","elements":[],"blockers":[]}',
+])
+async def test_invalid_analysis_returns_explicit_error(monkeypatch, response):
+    fake_llm = FakeLLM(response)
+    monkeypatch.setattr("aria.core.eye.vlm.get_llm_client", lambda: fake_llm)
+    monkeypatch.setattr("aria.core.eye.vlm.get_settings", lambda: _fake_settings())
+    analysis = await VLMAnalyzer().analyze(FakeScreenshot())
+    assert analysis["state"] == "error"
+    assert analysis["blockers"]
+    assert fake_llm.calls[0]["format"] == "json"
+    assert fake_llm.calls[0]["think"] is False
+
+
+@pytest.mark.asyncio
+async def test_locate_rejects_missing_found_flag(monkeypatch):
+    fake_llm = FakeLLM('{"element":{"type":"button","text":"Submit"}}')
+    monkeypatch.setattr("aria.core.eye.vlm.get_llm_client", lambda: fake_llm)
+    assert await VLMAnalyzer().locate_element(FakeScreenshot(), "Submit") is None
+
+
+@pytest.mark.asyncio
+async def test_truncated_vision_output_never_becomes_ready(monkeypatch):
+    class TruncatedLLM:
+        async def generate(self, messages, **kwargs):
+            return LLMResponse(
+                content='{"state":"ready","page_type":"form","elements":[],"blockers":[]}',
+                model="fake", tokens_used=5, finish_reason="length",
+            )
+    monkeypatch.setattr("aria.core.eye.vlm.get_llm_client", lambda: TruncatedLLM())
+    monkeypatch.setattr("aria.core.eye.vlm.get_settings", lambda: _fake_settings())
+    analysis = await VLMAnalyzer().analyze(FakeScreenshot())
+    assert analysis["state"] == "error"
+    assert analysis["blockers"]
+
+
+@pytest.mark.asyncio
+async def test_declared_error_cannot_omit_blocker(monkeypatch):
+    fake_llm = FakeLLM('{"state":"error","page_type":"unknown","elements":[],"blockers":[]}')
+    monkeypatch.setattr("aria.core.eye.vlm.get_llm_client", lambda: fake_llm)
+    analysis = await VLMAnalyzer().analyze(FakeScreenshot())
+    assert analysis["state"] == "error"
+    assert analysis["blockers"]

@@ -139,7 +139,12 @@ class VLMAnalyzer:
                 role=ModelRole.EYE,
                 temperature=self._settings.temperature,
                 max_tokens=self._settings.max_tokens,
+                format="json",
+                think=False,
             )
+            if response.finish_reason == "length":
+                raise ValueError("Truncated VLM analysis")
+            analysis = validate_analysis(_parse_json_response(response.content))
         except asyncio.CancelledError:
             raise
         except Exception as primary_err:  # noqa: BLE001
@@ -155,7 +160,12 @@ class VLMAnalyzer:
                         model=fallback_model,
                         temperature=self._settings.temperature,
                         max_tokens=self._settings.max_tokens,
+                        format="json",
+                        think=False,
                     )
+                    if response.finish_reason == "length":
+                        raise ValueError("Truncated fallback VLM analysis")
+                    analysis = validate_analysis(_parse_json_response(response.content))
                 else:
                     raise
             except asyncio.CancelledError:
@@ -166,11 +176,10 @@ class VLMAnalyzer:
                     "page_type": "unknown",
                     "elements": [],
                     "state": "error",
-                    "blockers": [],
-                    "error": str(primary_err),
+                    "blockers": [{"type": "error", "description": "VLM analysis unavailable or invalid"}],
+                    "error": "vlm_analysis_invalid",
                 }
 
-        analysis = _parse_json_response(response.content)
         logger.debug(
             "VLM analysis complete",
             page_type=analysis.get("page_type"),
@@ -209,12 +218,15 @@ class VLMAnalyzer:
             "role": ModelRole.EYE,
             "temperature": 0.1,
             "max_tokens": 2000,
+            "think": False,
         }
         if ocr_model:
             generate_kwargs["model"] = ocr_model
 
         try:
             response = await self.llm.generate(messages, **generate_kwargs)
+            if response.finish_reason == "length":
+                raise ValueError("Truncated OCR output")
             return str(response.content).strip()
         except asyncio.CancelledError:
             raise
@@ -227,7 +239,10 @@ class VLMAnalyzer:
                         role=ModelRole.EYE,
                         temperature=0.1,
                         max_tokens=2000,
+                        think=False,
                     )
+                    if response.finish_reason == "length":
+                        raise ValueError("Truncated fallback OCR output")
                     return str(response.content).strip()
                 except asyncio.CancelledError:
                     raise
@@ -253,21 +268,65 @@ class VLMAnalyzer:
             ),
         ]
 
-        response = await self.llm.generate(
-            messages,
-            role=ModelRole.EYE,
-            temperature=self._settings.temperature,
-            max_tokens=self._settings.max_tokens,
-        )
+        try:
+            response = await self.llm.generate(
+                messages,
+                role=ModelRole.EYE,
+                temperature=self._settings.temperature,
+                max_tokens=self._settings.max_tokens,
+                format="json",
+                think=False,
+            )
+            if response.finish_reason == "length":
+                return None
+            data = _parse_json_response(response.content)
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            logger.warning("VLM element location failed", error_type=type(exc).__name__)
+            return None
 
-        data = _parse_json_response(response.content)
-        if data.get("found") is False:
+        if data.get("found") is not True:
             return None
 
         element = data.get("element")
         if isinstance(element, dict):
             return element
         return None
+
+
+def validate_analysis(analysis: Any) -> dict[str, Any]:
+    """Fail closed if an untrusted VLM response lacks required observation fields."""
+    if not isinstance(analysis, dict):
+        raise ValueError("Invalid VLM analysis object")
+    if not isinstance(analysis.get("state"), str) or analysis["state"] not in {"ready", "loading", "error", "blocked"}:
+        raise ValueError("Invalid VLM observation state")
+    if not isinstance(analysis.get("page_type"), str) or not analysis["page_type"].strip():
+        raise ValueError("Missing VLM page type")
+    elements = analysis.get("elements")
+    blockers = analysis.get("blockers")
+    if not isinstance(elements, list) or not all(isinstance(item, dict) for item in elements):
+        raise ValueError("Invalid VLM elements")
+    if not isinstance(blockers, list) or not all(isinstance(item, (str, dict)) for item in blockers):
+        raise ValueError("Invalid VLM blockers")
+    for item in elements:
+        for field in ("type", "id", "text", "label", "state"):
+            if item.get(field) is not None and not isinstance(item[field], str):
+                raise ValueError("Invalid VLM element field")
+        if item.get("value") is not None and not isinstance(item["value"], (str, int, float, bool)):
+            raise ValueError("Invalid VLM element value")
+        if "attributes" in item and not isinstance(item["attributes"], dict):
+            raise ValueError("Invalid VLM element attributes")
+    for blocker in blockers:
+        if isinstance(blocker, dict) and any(
+            key in blocker and not isinstance(blocker[key], str) for key in ("type", "description")
+        ):
+            raise ValueError("Invalid VLM blocker field")
+    if analysis.get("title") is not None and not isinstance(analysis["title"], str):
+        raise ValueError("Invalid VLM title")
+    if not blockers and analysis["state"] in {"blocked", "error"}:
+        analysis = {**analysis, "blockers": [{"type": "error", "description": "VLM reported blocked or error state"}]}
+    return analysis
 
 
 def _parse_json_response(content: str) -> dict[str, Any]:
