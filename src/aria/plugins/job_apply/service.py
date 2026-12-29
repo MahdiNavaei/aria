@@ -208,45 +208,6 @@ class JobApplyService:
             error="External job submission is disabled until a task-scoped HITL approval is available.",
         )
 
-        logger.info("Starting application", job_id=job.job_id, url=job.url)
-        job.status = JobStatus.APPLYING
-
-        await _emit_event(
-            EventType.HAND_EXECUTION_STARTED,
-            {"action": "apply", "job_id": job.job_id, "job_title": job.title},
-        )
-
-        try:
-            result = await self._hand.execute(
-                Capability.WEB_NAVIGATE,
-                {"url": job.url},
-                self._hand_context(session_id, expected_url=job.url),
-            )
-
-            if not result.success:
-                return ApplicationResult(
-                    job_id=job.job_id,
-                    success=False,
-                    method="navigate",
-                    error=result.error,
-                )
-
-            await self._safe_capture_screenshot(session_id)
-
-            if "linkedin.com" in job.url:
-                return await self._apply_linkedin(job, session_id)
-
-            return await self._apply_generic(job, session_id)
-
-        except Exception as exc:
-            logger.exception("Application failed", job_id=job.job_id)
-            return ApplicationResult(
-                job_id=job.job_id,
-                success=False,
-                method="error",
-                error=str(exc),
-            )
-
     async def _apply_linkedin(self, job: Job, session_id: str) -> ApplicationResult:
         if self._aihawk_enabled:
             aihawk_result = await self._apply_linkedin_aihawk(job, session_id)
