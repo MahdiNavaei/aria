@@ -1316,6 +1316,7 @@ return cjson.encode({
             max(1, int(ttl)),
             transition,
             fencing_value,
+            time.time(),
         )
         parsed = _parse_hitl_transition_payload(raw, fallback_session_id=sid)
         parsed.setdefault("session_id", sid)

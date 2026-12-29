@@ -16,6 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from aria.api.auth import hitl_approval_binding_valid, principal_owns_resource
 from aria.api.job_storage import principal_job_path, principal_jobs_dir
 from aria.adapters.redis import get_state_store
+from aria.adapters.redis.state_store import InMemoryStateStore
 from aria.config import get_settings
 from aria.core.hand.guards import SSRFGuard
 from aria.core.policy_wall import rules as policy_rules
@@ -217,6 +218,8 @@ async def prepare_application_draft(job_id: str, http_request: Request) -> dict[
         store = await get_state_store()
     except Exception as exc:  # noqa: BLE001
         raise HTTPException(status_code=503, detail="draft_state_unavailable") from exc
+    if isinstance(store, InMemoryStateStore):
+        raise HTTPException(status_code=503, detail="durable_draft_store_unavailable")
 
     owner_key = hashlib.sha256(user_id.encode("utf-8")).hexdigest()[:24]
     job_key = hashlib.sha256(job.job_id.encode("utf-8")).hexdigest()[:24]
@@ -325,6 +328,8 @@ async def get_application_draft(job_id: str, http_request: Request) -> dict[str,
     owner_key = hashlib.sha256(user_id.encode("utf-8")).hexdigest()[:24]
     job_key = hashlib.sha256(job.job_id.encode("utf-8")).hexdigest()[:24]
     store = await get_state_store()
+    if isinstance(store, InMemoryStateStore):
+        raise HTTPException(status_code=503, detail="durable_draft_store_unavailable")
     latest = await store.get_session_state(f"job_application_draft:latest:{owner_key}:{job_key}") or {}
     task_id = str(latest.get("task_id") or "")
     if not task_id:
@@ -354,6 +359,8 @@ async def decide_application_draft(
     if job is None:
         raise HTTPException(status_code=404, detail="resource_not_found")
     store = await get_state_store()
+    if isinstance(store, InMemoryStateStore):
+        raise HTTPException(status_code=503, detail="durable_draft_store_unavailable")
     if not hasattr(store, "acquire_lock") or not hasattr(store, "release_lock"):
         raise HTTPException(status_code=503, detail="durable_draft_lock_unavailable")
     owner_key = hashlib.sha256(user_id.encode("utf-8")).hexdigest()[:24]
@@ -362,12 +369,12 @@ async def decide_application_draft(
     if not await store.acquire_lock(lock_name, ttl=15):
         raise HTTPException(status_code=409, detail="draft_request_in_progress")
     try:
-        latest = await store.get_session_state(f"job_application_draft:latest:{owner_key}:{job_key}") or {}
-        if str(latest.get("task_id") or "") != draft_id:
-            raise HTTPException(status_code=409, detail="draft_superseded")
         task_state = await store.get_session_state(draft_id) or {}
         if not principal_owns_resource(user_id, str(task_state.get("owner_id") or "")):
             raise HTTPException(status_code=404, detail="resource_not_found")
+        latest = await store.get_session_state(f"job_application_draft:latest:{owner_key}:{job_key}") or {}
+        if str(latest.get("task_id") or "") != draft_id:
+            raise HTTPException(status_code=409, detail="draft_superseded")
         hitl_state = await store.get_session_state(f"hitl:{draft_id}") or {}
         request_payload = hitl_state.get("request") if isinstance(hitl_state.get("request"), dict) else {}
         context = request_payload.get("context") if isinstance(request_payload.get("context"), dict) else {}
