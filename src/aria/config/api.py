@@ -50,9 +50,10 @@ class WebSocketConfig(BaseModel):
 
 
 class APIAuthConfig(BaseModel):
-    """Locally configured API key to principal mapping."""
+    """Locally configured API keys and explicit administrator principals."""
 
     tokens: dict[str, str] = Field(default_factory=dict)
+    admin_principals: list[str] = Field(default_factory=list)
 
 
 class APIConfig(BaseModel):
