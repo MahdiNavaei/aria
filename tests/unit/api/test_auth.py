@@ -15,6 +15,7 @@ from aria.api.auth import (
     require_principal,
 )
 from aria.api.task_history import read_task_history_state, record_task_history_state
+from aria.api.routes.hitl import _pending_sessions_for_owner
 
 _ALICE_KEY = "alice-test-key-" + ("a" * 40)
 _BOB_KEY = "bob-test-key-" + ("b" * 40)
@@ -124,3 +125,17 @@ async def test_task_history_is_partitioned_between_principals() -> None:
     bob_history = await read_task_history_state(store, owner_id="bob")
     assert [item["task_id"] for item in alice_history] == ["task-a"]
     assert [item["task_id"] for item in bob_history] == ["task-b"]
+
+@pytest.mark.asyncio
+async def test_pending_hitl_sessions_are_filtered_by_owner() -> None:
+    class FakeStore:
+        async def hitl_pending_smembers(self) -> set[str]:
+            return {"task-a", "task-b"}
+
+        async def get_session_state(self, session_id: str) -> dict[str, str] | None:
+            owners = {"task-a": "alice", "task-b": "bob"}
+            owner = owners.get(session_id)
+            return {"owner_id": owner} if owner else None
+
+    owned = await _pending_sessions_for_owner(FakeStore(), "alice")
+    assert owned == ["task-a"]
