@@ -4,7 +4,7 @@
 
 ### Adaptive Reasoning & Intelligent Automation
 
-<img src="Docs/phases/aria-agent-overview.png" alt="ARIA Agent Overview" width="800"/>
+<img src="docs/English/phases/aria-agent-overview.png" alt="ARIA Agent Overview" width="800"/>
 
 *An agentic AI system for autonomous task execution with human-in-the-loop safety*
 
@@ -42,7 +42,7 @@ The first production plugin focuses on **intelligent job application automation*
 
 <div align="center">
 
-<img src="Docs/phases/aria-architecture.png" alt="ARIA Cognitive Architecture" width="600"/>
+<img src="docs/English/phases/aria-architecture.png" alt="ARIA Cognitive Architecture" width="600"/>
 
 *Cognitive Architecture: Brain, Eye, Hand, Memory, and Learning components*
 
@@ -160,6 +160,12 @@ docker compose ps
 ```
 
 > **⚠️ Important**: LLM model files are **not included** in this repository. You must download them separately. See [MODELS.md](MODELS.md) for complete setup instructions.
+>
+> **⚠️ Important**: Third-party clones under `vendor/` are **not stored in git** either. Only ARIA's own packages (`vendor/*/aria_extensions/`) are tracked. Fetch the upstream clones locally before building Docker images or using the vendor integrations:
+>
+> ```bash
+> bash scripts/vendor-clone.sh
+> ```
 
 ### Running the Application
 
@@ -237,15 +243,17 @@ aria/
 │   ├── unit/              # 49 unit tests
 │   ├── integration/       # 28 integration tests
 │   └── e2e/               # 3 end-to-end tests
-├── vendor/                # Vendored dependencies
-│   ├── browser-use/       # Browser automation
-│   ├── skyvern/           # Form filling
-│   ├── aihawk/            # LinkedIn automation
-│   └── openadapt/         # Action recording
-└── Docs/                  # Documentation
-    ├── phases/            # Development phase specs
-    ├── adr/               # Architecture decisions
-    └── *.md               # Technical documentation
+├── vendor/                # Third-party clones (local only, see below)
+│   ├── browser-use/       # Browser automation (aria_extensions tracked)
+│   ├── skyvern/           # Form filling (aria_extensions tracked)
+│   ├── aihawk/            # LinkedIn automation (aria_extensions tracked)
+│   └── openadapt/         # Action recording (aria_extensions tracked)
+├── docs/                  # Documentation (English / Persian / product / research)
+│   ├── English/           # English docs, ADRs and phase specs
+│   │   ├── phases/        # Development phase specs and diagrams
+│   │   └── adr/           # Architecture decisions
+│   └── Persian/           # Persian docs and QA reports
+└── scripts/               # Setup, vendor cloning, CI helpers
 ```
 
 ---
@@ -275,7 +283,7 @@ Key configuration files:
 
 <div align="center">
 
-![ARIA Test Results](Docs/phases/aria-test-results.png)
+![ARIA Test Results](docs/English/phases/aria-test-results.png)
 
 </div>
 
@@ -311,19 +319,20 @@ ruff check tests/
 
 ## Documentation
 
-Comprehensive documentation is available in the `Docs/` directory:
+Comprehensive documentation is available in the `docs/` directory (English in
+`docs/English/`, Persian in `docs/Persian/`):
 
-- **[Architecture Overview](Docs/architecture.md)** - System design and components
-- **[Project Structure](Docs/project-structure.md)** - Codebase organization
-- **[Configuration Guide](Docs/configuration.md)** - Settings and environment
-- **[Event Model](Docs/event-model.md)** - Event sourcing design
-- **[Testing Strategy](Docs/testing-strategy.md)** - Test approach and coverage
+- **[Architecture Overview](docs/English/architecture.md)** - System design and components
+- **[Project Structure](docs/English/project-structure.md)** - Codebase organization
+- **[Configuration Guide](docs/English/configuration.md)** - Settings and environment
+- **[Event Model](docs/English/event-model.md)** - Event sourcing design
+- **[Testing Strategy](docs/English/testing-strategy.md)** - Test approach and coverage
 
 ### Architecture Decision Records (ADRs)
 
-- [ADR-001: Event Sourcing](Docs/adr/ADR-001-event-sourcing.md)
-- [ADR-006: HITL First-Class](Docs/adr/ADR-006-hitl-first-class.md)
-- [ADR-007: Vision Fallback](Docs/adr/ADR-007-vision-fallback.md)
+- [ADR-001: Event Sourcing](docs/English/adr/ADR-001-event-sourcing.md)
+- [ADR-006: HITL First-Class](docs/English/adr/ADR-006-hitl-first-class.md)
+- [ADR-007: Vision Fallback](docs/English/adr/ADR-007-vision-fallback.md)
 
 ---
 
