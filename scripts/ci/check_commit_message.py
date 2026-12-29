@@ -10,7 +10,10 @@ from typing import Any
 
 import yaml
 
-HEADER = re.compile(r"^(?P<type>[a-z]+)(?:\((?P<scope>[a-z0-9_-]+)\))?(?P<breaking>!)?: (?P<subject>\S.*)$")
+HEADER = re.compile(
+    r"^(?P<type>[a-z]+)(?:\((?P<scope>[a-z0-9_-]+)\))?"
+    r"(?P<breaking>!)?: (?P<subject>\S.*)$",
+)
 
 
 def _configured_values(config: dict[str, Any], rule_name: str) -> set[str]:
