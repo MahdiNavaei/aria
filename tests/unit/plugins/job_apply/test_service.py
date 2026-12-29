@@ -249,3 +249,16 @@ async def test_apply_generic_ignores_screenshot_errors() -> None:
     )
     assert result.success is True
     assert result.method == "form_fill_submit"
+
+
+@pytest.mark.asyncio
+async def test_apply_to_job_fails_closed_without_task_bound_human_approval() -> None:
+    service = JobApplyService(user_id="alice")
+    job = Job(url="https://example.org/job/approval", title="ML Engineer", company="Example")
+
+    result = await service.apply_to_job(job, session_id="task-alice-1")
+
+    assert result.success is False
+    assert result.method == "approval_required"
+    assert "task-scoped HITL approval" in (result.error or "")
+    assert job.status.value == "discovered"
