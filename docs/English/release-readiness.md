@@ -1,22 +1,23 @@
 # ARIA preview: capability and release readiness
 
-This file describes the current release-preparation branch, not a general guarantee for every configuration or deployment. “Implemented” means code exists; it does not mean the behavior passed current-head end-to-end verification.
+This is a checkpoint-specific status report. “Implemented” means code exists; it does not mean the latest branch passed end-to-end tests.
 
-| Area | Current status | Evidence required before release |
+| Area | Status | Evidence still required |
 | --- | --- | --- |
-| API authentication and owner isolation | Implemented in branch | Current-head API integration tests with separate principals and missing/invalid credentials |
-| WebSocket auth and reconnect | Implemented in branch | Current-head real-browser handshake, reconnect, and stale-session tests |
-| Job search, extraction, matching, profile-based draft | Implemented with configured dependencies | Provider integration checks and profile ownership tests |
-| Draft review | Persisted owner/task-bound preview with target/content fingerprint, expiring one-time approve/reject, and retry reuse | Run new API contract tests, restart/recovery tests, and concurrent decision tests at current head |
-| External job submission | Blocked | Requires safe isolated browser context, request-bound approval consumption, and observable destination success evidence |
-| Destination policy | Server allowlist and redirect/final target checks implemented | Run current-head red-team and policy suite; independently verify metadata cannot widen scope |
-| Vendor bootstrap | Exact source pins and bootstrap checks implemented | Fresh clone/materialization test plus compatibility and redistribution review |
-| UI | Dashboard and draft review controls implemented | Current-head clean npm install/build and real desktop/mobile browser testing |
-| Multilingual, local models, desktop, learning admission, event replay | Components and historical reports exist; current end-to-end status varies | Report source paths and current measured gates before asserting support |
-| Release gates | Not complete | Completed CI, signing, dependency review, SAST triage, real D8/D9 evidence if required |
+| API authentication and owner isolation | Implemented | Re-run current-head tests for missing credentials, two principals, task/history/HITL ownership |
+| WebSocket auth and reconnect | Implemented | Current-head browser handshake, reconnect, and stale-session isolation |
+| Job search, extraction, matching, cover-letter generation | Implemented with configured dependencies | Provider integration and user-profile ownership checks |
+| Draft review | Durable Redis-backed owner/task-bound preview, fingerprint, expiring one-time approve/reject, idempotent retry and recovery | Current-head unit, ASGI, real Redis restart and concurrent-decision tests |
+| External application submission | Blocked | Safe per-principal browser context, request-bound approval consumption, and observable success evidence |
+| Policy Wall | Implemented; earlier focused suite passed | Current-head red-team and policy tests |
+| Vendor bootstrap | Exact pin materialization verified on earlier source | Adapter compatibility and redistribution review |
+| Mem0 | Telemetry off by default; configurable local runtime directory; focused checks passed in parent environment | Re-run on final head; independently verify configured integrations’ network behavior |
+| Frontend | Earlier clean Node 20/npm 10 install, tests/build and Chromium smoke passed | Re-run current-head clean install/build and draft interaction browser checks |
+| Local models, desktop, learning admission, replay and phase reports | Status varies; historical reports are not current proof | Current measured results for each advertised capability |
+| Release | Not ready | Current CI, signing, dependency review, SAST triage, official Scorecard evidence, and real D8/D9 evidence if required |
 
-## Verification boundaries
+## Current verification boundary
 
-Earlier checks on prior commits covered focused backend tests, frontend tests/build, and a synthetic Chromium auth/session-isolation smoke. They are not evidence for later changes. At the latest recorded inspection, 14 GitHub Actions runs for the branch were queued or pending, with no completed result confirmed. The selected environment is read-only, so no local tests or builds could run here.
+The selected workspace is read-only, so no local test/build execution happened here. Earlier tests and browser checks were on older commits. A real Redis test exposed a missing Lua expiry argument; source has been corrected and a call-contract unit test was added, but real Redis must be rerun on the latest revision. GitHub Actions were queued at a prior checkpoint; no completed workflow result is confirmed for the current head.
 
-The root README's previous historical test counts are not a current result. This preview must not be described as production-ready. No application was submitted to a real third-party service.
+The previous README historical test count is not a current result. This preview is not production-ready. Draft approval records review only; no application is submitted to an external site.
