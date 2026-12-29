@@ -46,7 +46,9 @@ async def test_desktop_type_ascii(mock_pyautogui):
     from aria.adapters.desktop.adapter import DesktopAdapter
 
     adapter = DesktopAdapter()
-    result = await adapter.execute(Capability.DESKTOP_TYPE, {"text": "hello", "interval": 0.05}, _ctx())
+    result = await adapter.execute(
+        Capability.DESKTOP_TYPE, {"text": "hello", "interval": 0.05}, _ctx(),
+    )
 
     assert result.success
     mock_pyautogui.typewrite.assert_called_once_with("hello", interval=0.05)
