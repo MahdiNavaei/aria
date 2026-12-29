@@ -32,6 +32,25 @@ def principal_owns_resource(principal_id: str, owner_id: str | None) -> bool:
     return bool(principal_id and owner_id and hmac.compare_digest(principal_id, owner_id))
 
 
+def hitl_approval_binding_valid(
+    action: str,
+    request_id: str | None,
+    pending_request_id: str | None,
+    pending_status: str | None,
+) -> bool:
+    """Require an exact request ID for an approval on a still-pending HITL request."""
+    if str(action or "").strip().lower() != "approve":
+        return True
+    incoming = str(request_id or "").strip()
+    expected = str(pending_request_id or "").strip()
+    return bool(
+        str(pending_status or "").strip().lower() == "pending"
+        and incoming
+        and expected
+        and hmac.compare_digest(incoming, expected)
+    )
+
+
 def _request_token(request: Request) -> str:
     """Read credentials only from an authorization header, never from a URL."""
     api_key = str(request.headers.get("x-api-key") or "").strip()
