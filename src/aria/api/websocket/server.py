@@ -152,15 +152,33 @@ class ConnectionManager:
             self.disconnect(connection, reason="send_failed")
 
     async def send_to_session(self, session_id: str, message: dict[str, Any]) -> None:
-        """Send a message to a specific session."""
-        disconnected: list[WebSocket] = []
+        """Send task messages only to connections authenticated as that task's owner."""
+        message_type = str(message.get("type") or "")
+        if message_type not in {"connected", "ping", "pong"}:
+            task_id = str(message.get("session_id") or session_id).strip()
+            if not task_id:
+                return
+            disconnected: list[WebSocket] = []
+            for connection, conn_session in list(self.active_connections.items()):
+                if conn_session != session_id:
+                    continue
+                principal_id = str(self._tenant_ids.get(connection) or "").strip()
+                if not principal_id or not await _session_owned_by(task_id, principal_id):
+                    continue
+                sent = await self._safe_send(connection, message)
+                if not sent:
+                    disconnected.append(connection)
+            for connection in disconnected:
+                self.disconnect(connection, reason="send_failed")
+            return
+
+        disconnected = []
         for connection, conn_session in list(self.active_connections.items()):
             if conn_session != session_id:
                 continue
             sent = await self._safe_send(connection, message)
             if not sent:
                 disconnected.append(connection)
-
         for connection in disconnected:
             self.disconnect(connection, reason="send_failed")
 
