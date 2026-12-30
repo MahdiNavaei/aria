@@ -186,3 +186,16 @@ folder. The original blob was restored byte-for-byte; the historical
 checksum was not changed. This restores provenance, not proof of a new
 Windows or live-model execution. The static check and all other release
 gates must still be verified on the resulting commit.
+
+
+## Windows scenario entry point
+
+Use the ARIA-branded launcher for supported runs:
+
+`python scripts/e2e/run_aria_windows_scenarios.py`
+
+It forwards supported arguments to the byte-preserved historical runner and
+chooses `~/Desktop/ARIAScenarioOutputs` unless `--output-dir` is supplied.
+The historical file and its SHA-256 manifest remain unchanged; its legacy
+`WorkFinderScenarioOutputs` default is retained for provenance. The launcher
+has no verified real Windows runtime result in this preview.

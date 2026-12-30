@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import hashlib
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -12,8 +14,22 @@ sys.modules["windows_real_scenarios"] = MODULE
 SPEC.loader.exec_module(MODULE)
 
 
-def test_default_output_dir_uses_aria_brand() -> None:
-    assert MODULE._default_output_dir().name == "ARIAScenarioOutputs"
+def test_frozen_runner_hash_and_legacy_default_are_unchanged() -> None:
+    manifest = json.loads(Path("config/scenario_hashes.json").read_text(encoding="utf-8"))
+    frozen_path = Path("scripts/e2e/run_windows_real_world_scenarios.py")
+    expected = manifest["scripts/e2e/run_windows_real_world_scenarios.py"]
+    assert hashlib.sha256(frozen_path.read_bytes()).hexdigest() == expected
+    assert MODULE._default_output_dir().name == "WorkFinderScenarioOutputs"
+
+
+def test_supported_launcher_uses_aria_default_and_honors_overrides(monkeypatch, tmp_path: Path) -> None:
+    monkeypatch.setattr("pathlib.Path.home", lambda: tmp_path)
+    from scripts.e2e.run_aria_windows_scenarios import build_command
+
+    default = build_command([])
+    assert default[-2:] == ["--output-dir", str(tmp_path / "Desktop" / "ARIAScenarioOutputs")]
+    assert build_command(["--output-dir", "/tmp/custom"])[-2:] == ["--output-dir", "/tmp/custom"]
+    assert build_command(["--output-dir=/tmp/equal"])[-1] == "--output-dir=/tmp/equal"
 
 
 def test_extract_json_object_parses_embedded_payload() -> None:
