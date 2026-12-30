@@ -29,7 +29,10 @@ from aria.core.hand.guards.url_canonicalizer import UrlCanonicalizer
 
 _Authorizer = Callable[[str], bool | Awaitable[bool]]
 _Resolver = Callable[..., Awaitable[Any]]
-_Connector = Callable[[NumericEndpoint], Awaitable[tuple[asyncio.StreamReader, asyncio.StreamWriter]]]
+_Connector = Callable[
+    [NumericEndpoint],
+    Awaitable[tuple[asyncio.StreamReader, asyncio.StreamWriter]],
+]
 
 _MAX_HEADER_BYTES = 8192
 _MAX_HEADER_LINES = 64
@@ -82,7 +85,11 @@ class LoopbackConnectProxy:
             ("maximum_duration", max_connection_duration),
         ):
             _validate_timeout(value, name)
-        if isinstance(max_connections, bool) or not isinstance(max_connections, int) or max_connections < 1:
+        if (
+            isinstance(max_connections, bool)
+            or not isinstance(max_connections, int)
+            or max_connections < 1
+        ):
             raise ValueError("invalid_max_connections")
         self._authorize_host = authorize_host
         self._resolver = resolver
@@ -232,15 +239,18 @@ class LoopbackConnectProxy:
             except (DestinationResolutionError, TimeoutError, OSError):
                 await self._write_status(client_writer, 403, deadline)
                 return
-            except Exception:
+            except Exception:  # noqa: BLE001
                 await self._write_status(client_writer, 403, deadline)
                 return
 
             try:
-                upstream_reader, upstream_writer = await self._connect_numeric(destination, deadline)
+                upstream_reader, upstream_writer = await self._connect_numeric(
+                    destination,
+                    deadline,
+                )
             except asyncio.CancelledError:
                 raise
-            except Exception:
+            except Exception:  # noqa: BLE001
                 await self._write_status(client_writer, 502, deadline)
                 return
             self._writers.add(upstream_writer)
@@ -249,7 +259,7 @@ class LoopbackConnectProxy:
             await self._tunnel(reader, client_writer, upstream_reader, upstream_writer, deadline)
         except asyncio.CancelledError:
             raise
-        except Exception:
+        except Exception:  # noqa: BLE001
             if not tunnel_started:
                 await self._write_status(client_writer, 502, deadline)
         finally:
@@ -335,7 +345,7 @@ class LoopbackConnectProxy:
             return bool(result)
         except asyncio.CancelledError:
             raise
-        except Exception:
+        except Exception:  # noqa: BLE001
             return False
 
     async def _connect_numeric(
@@ -361,7 +371,7 @@ class LoopbackConnectProxy:
                 return await asyncio.wait_for(operation, timeout=remaining)
             except asyncio.CancelledError:
                 raise
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 failures.append(exc)
         if failures:
             raise ConnectionError("numeric_endpoint_unavailable") from failures[-1]
@@ -396,7 +406,10 @@ class LoopbackConnectProxy:
         destination: asyncio.StreamWriter,
     ) -> None:
         while True:
-            data = await asyncio.wait_for(source.read(_COPY_CHUNK_BYTES), timeout=self._idle_timeout)
+            data = await asyncio.wait_for(
+                source.read(_COPY_CHUNK_BYTES),
+                timeout=self._idle_timeout,
+            )
             if not data:
                 if destination.can_write_eof():
                     destination.write_eof()
@@ -423,18 +436,15 @@ class LoopbackConnectProxy:
                 writer.drain(),
                 timeout=max(0.01, min(self._header_timeout, self._remaining(deadline))),
             )
-        except Exception:
+        except Exception:  # noqa: BLE001
             pass
 
     async def _write_success(self, writer: asyncio.StreamWriter, deadline: float) -> None:
-        try:
-            writer.write(b"HTTP/1.1 200 Connection Established\r\n\r\n")
-            await asyncio.wait_for(
-                writer.drain(),
-                timeout=max(0.01, min(self._header_timeout, self._remaining(deadline))),
-            )
-        except Exception:
-            raise
+        writer.write(b"HTTP/1.1 200 Connection Established\r\n\r\n")
+        await asyncio.wait_for(
+            writer.drain(),
+            timeout=max(0.01, min(self._header_timeout, self._remaining(deadline))),
+        )
 
     @staticmethod
     def _remaining(deadline: float) -> float:
@@ -475,7 +485,9 @@ def _parse_connect_authority(authority: str) -> str:
     try:
         ipaddress.ip_address(hostname)
     except ValueError:
-        if len(hostname) > 253 or any(not _DNS_LABEL.fullmatch(label) for label in hostname.split(".")):
+        if len(hostname) > 253 or any(
+            not _DNS_LABEL.fullmatch(label) for label in hostname.split(".")
+        ):
             raise ValueError("invalid_connect_authority")
     return hostname
 
