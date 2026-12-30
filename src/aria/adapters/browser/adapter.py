@@ -14,7 +14,7 @@ import subprocess
 import sys
 import time
 import types
-from urllib.parse import parse_qs, quote_plus, unquote, urljoin, urlparse
+from urllib.parse import parse_qs, quote_plus, unquote, urljoin, urlparse, urlsplit
 from pathlib import Path
 from typing import Any
 
