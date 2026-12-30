@@ -229,3 +229,20 @@ main branch, and does not establish whether the credential is active. The owner
 was notified to revoke and replace it. Credential rotation and any coordinated
 history remediation are separate from release acceptance; no live credential was
 used to test activity.
+
+
+## Docker image promotion boundary
+
+Automatic Docker Hub publication is disabled. The tag-triggered workflow in
+`.github/workflows/build.yml` now validates a Docker build only; it does not
+log in to a registry or push an image. The separate tag-triggered attestation
+workflow attests and verifies the Python wheel and source archive only. It does
+not attest or promote a container image.
+
+Do not publish or manually push a Docker image from this branch. Container
+promotion requires a reviewed workflow that builds the exact source, verifies
+a trusted container-image attestation against the repository, signer workflow,
+source commit and tag, then promotes only that verified digest. That workflow
+does not exist yet. No production registry credentials or promotion job are
+configured here. Tag protection, workflow review and a real signed release
+acceptance run remain required.
