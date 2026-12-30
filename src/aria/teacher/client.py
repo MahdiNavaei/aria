@@ -16,6 +16,8 @@ import time
 from typing import Any
 
 from aria.core.artifacts.schemas.trace import ExecutionTrace
+from aria.core.hand.capability import Capability
+from aria.core.teacher_judge.redaction import OutboundRedactor
 from aria.teacher.contract import (
     FeedbackConfidence,
     FeedbackIssue,
@@ -58,33 +60,39 @@ class TeacherClient:
         try:
             raw = await self._call_llm(prompt)
             feedback = self._parse_response(raw, trace.trace_id)
+            if feedback.analysis_source != "invalid_response":
+                feedback.analysis_source = "mock" if self._provider == "mock" else "external_structural"
+                feedback.teacher_model = "mock" if self._provider == "mock" else self._model
         except Exception as exc:  # noqa: BLE001
-            logger.error("Teacher analysis failed", error=str(exc))
+            # Provider failures are not mock outputs or successful inference;
+            # exception strings can contain credentials and response content.
+            logger.warning("Teacher analysis unavailable", error_type=type(exc).__name__)
             feedback = TeacherFeedback(
-                trace_id=trace.trace_id,
-                verdict=FeedbackVerdict.NEEDS_REVIEW,
-                confidence=FeedbackConfidence.LOW,
-                summary=f"Analysis failed: {str(exc)[:200]}",
-                issues=[FeedbackIssue(issue_type=IssueType.ROBUSTNESS, severity=IssueSeverity.HIGH, description="Teacher analysis failed")],
+                trace_id=trace.trace_id, verdict=FeedbackVerdict.NEEDS_REVIEW,
+                confidence=FeedbackConfidence.LOW, summary="Teacher provider unavailable; human review required.",
+                analysis_source="unavailable",
+                issues=[FeedbackIssue(issue_type=IssueType.ROBUSTNESS, severity=IssueSeverity.HIGH,
+                                      description="Teacher analysis failed")],
             )
-        feedback.teacher_model = self._model
+        feedback.requested_teacher_model = self._model
         feedback.analysis_duration_ms = int((time.time() - t0) * 1000)
         return feedback
 
     def _build_prompt(self, trace: ExecutionTrace, desc: str | None) -> str:
+        # Legacy offline Teacher providers are external. Only share a small
+        # structural summary; never goal, free-text errors or tool params.
+        known = {item.value for item in Capability}
         lines: list[str] = []
         for i, step in enumerate(trace.steps[:20]):
-            cap = step.input.capability
+            cap = step.input.capability if step.input.capability in known else "unknown_capability"
             outcome = step.output.outcome.value
-            err = step.output.error or ""
-            lines.append(f"Step {i + 1} [{cap}]: {outcome}" + (f" error={err[:80]}" if err else ""))
+            lines.append(f"Step {i + 1} [{cap}]: {outcome}" + (" error_present" if step.output.error else ""))
         if len(trace.steps) > 20:
             lines.append(f"... +{len(trace.steps) - 20} more")
         return TEACHER_PROMPT.format(
-            task_description=desc or trace.goal or "Unknown",
+            task_description="Private goal omitted; structural review only.",
             execution_result=trace.final_outcome.value if trace.final_outcome else "unknown",
-            duration_ms=trace.total_duration_ms or 0,
-            step_count=len(trace.steps),
+            duration_ms=trace.total_duration_ms or 0, step_count=len(trace.steps),
             trace_summary="\n".join(lines),
         )
 
@@ -95,8 +103,9 @@ class TeacherClient:
             return await self._call_openai(prompt)
         if self._provider == "anthropic":
             return await self._call_anthropic(prompt)
-        # default: mock
-        return self._mock_response()
+        if self._provider == "mock":
+            return self._mock_response()
+        raise RuntimeError("unsupported_teacher_provider")
 
     async def _call_together(self, prompt: str) -> str:
         """Call Together AI (OpenAI-compatible API)."""
@@ -124,12 +133,8 @@ class TeacherClient:
                 msg = "Together response choice has no text content"
                 raise ValueError(msg)
             return content
-        except ImportError:
-            logger.warning("together SDK not installed, falling back to mock")
-            return self._mock_response()
-        except Exception as exc:  # noqa: BLE001
-            logger.warning("Together API call failed, falling back to mock", error=str(exc))
-            return self._mock_response()
+        except Exception:  # noqa: BLE001
+            raise RuntimeError("teacher_provider_unavailable") from None
 
     async def _call_openai(self, prompt: str) -> str:
         """Call OpenAI API."""
@@ -155,12 +160,8 @@ class TeacherClient:
                 msg = "OpenAI response choice has no text content"
                 raise ValueError(msg)
             return content
-        except ImportError:
-            logger.warning("openai SDK not installed, falling back to mock")
-            return self._mock_response()
-        except Exception as exc:  # noqa: BLE001
-            logger.warning("OpenAI API call failed, falling back to mock", error=str(exc))
-            return self._mock_response()
+        except Exception:  # noqa: BLE001
+            raise RuntimeError("teacher_provider_unavailable") from None
 
     async def _call_anthropic(self, prompt: str) -> str:
         """Call Anthropic API."""
@@ -182,12 +183,8 @@ class TeacherClient:
                 msg = "Anthropic response content block has no text"
                 raise ValueError(msg)
             return text
-        except ImportError:
-            logger.warning("anthropic SDK not installed, falling back to mock")
-            return self._mock_response()
-        except Exception as exc:  # noqa: BLE001
-            logger.warning("Anthropic API call failed, falling back to mock", error=str(exc))
-            return self._mock_response()
+        except Exception:  # noqa: BLE001
+            raise RuntimeError("teacher_provider_unavailable") from None
 
     @staticmethod
     def _mock_response() -> str:
@@ -204,33 +201,36 @@ class TeacherClient:
         try:
             json_str = self._extract_json(raw)
             data = json.loads(json_str)
+            redactor = OutboundRedactor()
             issues = [
                 FeedbackIssue(
                     issue_type=self._safe_enum(IssueType, d.get("issue_type"), IssueType.ROBUSTNESS),
                     severity=self._safe_enum(IssueSeverity, d.get("severity"), IssueSeverity.MEDIUM),
-                    description=d.get("description", ""),
-                    affected_step_id=d.get("affected_step_id"),
-                    evidence=d.get("evidence"),
-                    potential_impact=d.get("potential_impact"),
+                    description=redactor.sanitize_text(str(d.get("description", ""))),
+                    affected_step_id=redactor.sanitize_text(str(d["affected_step_id"])) if d.get("affected_step_id") else None,
+                    evidence=redactor.sanitize_text(str(d["evidence"])) if d.get("evidence") else None,
+                    potential_impact=redactor.sanitize_text(str(d["potential_impact"])) if d.get("potential_impact") else None,
                 )
                 for d in data.get("issues", [])
             ]
             suggestions = [
-                FeedbackSuggestion(action=s.get("action", ""), rationale=s.get("rationale", ""), priority=s.get("priority", 1))
+                FeedbackSuggestion(action=redactor.sanitize_text(str(s.get("action", ""))), rationale=redactor.sanitize_text(str(s.get("rationale", ""))), priority=s.get("priority", 1))
                 for s in data.get("suggestions", [])
             ]
             return TeacherFeedback(
                 trace_id=trace_id,
                 verdict=self._safe_enum(FeedbackVerdict, data.get("verdict"), FeedbackVerdict.NEEDS_REVIEW),
                 confidence=self._safe_enum(FeedbackConfidence, data.get("confidence"), FeedbackConfidence.LOW),
-                summary=str(data.get("summary", ""))[:500],
+                summary=redactor.sanitize_text(str(data.get("summary", ""))),
                 issues=issues,
                 suggestions=suggestions,
                 scores=data.get("scores", {}),
             )
         except Exception as exc:  # noqa: BLE001
-            logger.error("Parse failed", error=str(exc))
-            return TeacherFeedback(trace_id=trace_id, verdict=FeedbackVerdict.NEEDS_REVIEW, confidence=FeedbackConfidence.LOW, summary=f"Parse error: {str(exc)[:200]}")
+            logger.warning("Teacher response validation failed", error_type=type(exc).__name__)
+            return TeacherFeedback(trace_id=trace_id, verdict=FeedbackVerdict.NEEDS_REVIEW,
+                                   confidence=FeedbackConfidence.LOW, summary="Teacher response invalid.",
+                                   analysis_source="invalid_response")
 
     @staticmethod
     def _safe_enum(enum_cls: type, value: Any, default: Any) -> Any:

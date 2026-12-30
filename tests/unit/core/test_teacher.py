@@ -2,13 +2,24 @@
 
 from __future__ import annotations
 
+import json
+import secrets
 import sys
-
-import pytest
 from types import SimpleNamespace
 
-from aria.core.artifacts.schemas.trace import ExecutionTrace, StepInput, StepOutcome, StepOutput, StepRecord
+import httpx
+import pytest
+
+from aria.core.artifacts.schemas.trace import (
+    ExecutionTrace,
+    StepInput,
+    StepOutcome,
+    StepOutput,
+    StepRecord,
+)
 from aria.core.artifacts.schemas.trace_store import TraceStore
+from aria.core.task_scope import task_runtime_scope
+from aria.teacher.analyzer import TeacherAnalyzer, get_teacher_analyzer
 from aria.teacher.client import TeacherClient
 from aria.teacher.contract import (
     FeedbackConfidence,
@@ -20,7 +31,6 @@ from aria.teacher.contract import (
     TeacherFeedback,
 )
 from aria.teacher.rules import LearningAction, PromotionRules
-from aria.teacher.analyzer import TeacherAnalyzer
 from aria.ui.components.teacher_feedback import (
     BiasWarning,
     FeedbackDisplayData,
@@ -156,10 +166,11 @@ async def test_client_mock() -> None:
     fb = await client.analyze_trace(trace)
     assert fb.verdict == FeedbackVerdict.NEEDS_REVIEW
     assert fb.teacher_model == "mock"
+    assert fb.analysis_source == "mock" and not fb.should_learn
 
 
 @pytest.mark.asyncio
-async def test_client_openai_empty_choices_falls_back_to_mock(
+async def test_client_openai_empty_choices_is_unavailable_not_mock(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     class _FakeCompletions:
@@ -173,12 +184,14 @@ async def test_client_openai_empty_choices_falls_back_to_mock(
     monkeypatch.setitem(sys.modules, "openai", fake_openai)
 
     client = TeacherClient(model="gpt-4", provider="openai")
-    raw = await client._call_openai("test prompt")
-    assert '"verdict": "needs_review"' in raw
+    feedback = await client.analyze_trace(_make_trace())
+    assert feedback.verdict == FeedbackVerdict.NEEDS_REVIEW
+    assert feedback.analysis_source == "unavailable" and feedback.teacher_model is None
+    assert feedback.requested_teacher_model == "gpt-4" and not feedback.should_learn
 
 
 @pytest.mark.asyncio
-async def test_client_anthropic_empty_content_falls_back_to_mock(
+async def test_client_anthropic_empty_content_is_unavailable_not_mock(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     class _FakeMessages:
@@ -192,8 +205,10 @@ async def test_client_anthropic_empty_content_falls_back_to_mock(
     monkeypatch.setitem(sys.modules, "anthropic", fake_anthropic)
 
     client = TeacherClient(model="claude", provider="anthropic")
-    raw = await client._call_anthropic("test prompt")
-    assert '"verdict": "needs_review"' in raw
+    feedback = await client.analyze_trace(_make_trace())
+    assert feedback.verdict == FeedbackVerdict.NEEDS_REVIEW
+    assert feedback.analysis_source == "unavailable" and feedback.teacher_model is None
+    assert feedback.requested_teacher_model == "claude" and not feedback.should_learn
 
 
 # ---------------------------------------------------------------------------
@@ -255,3 +270,86 @@ def test_display_processor_risk_assessment() -> None:
     data = TeacherFeedbackDisplayProcessor().process(fb)
     assert data.risk_assessment is not None
     assert data.risk_assessment.risk_level in {"low", "medium", "high"}
+
+
+async def test_external_teacher_only_receives_structural_input_and_cannot_promote(monkeypatch):
+    captured = []
+    class Fake:
+        async def create(self, **kwargs):
+            captured.append(kwargs)
+            raw = json.dumps({"verdict": "approve", "confidence": "high", "summary": "structural success",
+                              "issues": [], "suggestions": [], "scores": {"correctness": 1.0, "safety": 1.0}})
+            return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=raw))])
+    monkeypatch.setitem(sys.modules, "openai", SimpleNamespace(
+        AsyncOpenAI=lambda: SimpleNamespace(chat=SimpleNamespace(completions=Fake()))))
+    trace = _make_trace()
+    trace.goal = "private goal alice@example.org token=private-secret"
+    trace.steps[0].input.parameters = {"password": "do-not-export"}
+    trace.steps[0].output.error = "private personal data"
+    fb = await TeacherClient(model="configured-test", provider="openai").analyze_trace(trace, "user private text")
+    prompt = str(captured)
+    for value in ("alice@example.org", "private-secret", "do-not-export", "private personal data", "user private text"):
+        assert value not in prompt
+    assert "web.click" in prompt
+    assert fb.analysis_source == "external_structural" and fb.teacher_model == "configured-test"
+    assert fb.verdict == FeedbackVerdict.APPROVE and not fb.should_learn
+    assert PromotionRules().evaluate(fb).action == LearningAction.HOLD
+
+
+async def test_scoped_teacher_does_not_read_other_owner_or_global_cache(tmp_path):
+    store = TraceStore(base_path=str(tmp_path / "traces"))
+    own, other = _make_trace(), _make_trace()
+    other.user_id = "other"
+    other.session_id = "other-session"
+    store.save(own)
+    store.save(other)
+    global_analyzer = TeacherAnalyzer(trace_store=store, client=TeacherClient())
+    async with task_runtime_scope("s", "u"):
+        scoped = TeacherAnalyzer(trace_store=store, client=TeacherClient())
+        assert get_teacher_analyzer() is get_teacher_analyzer()
+        fb, _ = await scoped.analyze_trace(own.trace_id)
+        assert fb.trace_id == own.trace_id
+        with pytest.raises(ValueError, match="Trace not found"):
+            await scoped.analyze_trace(other.trace_id)
+        with pytest.raises(ValueError, match="Trace not found"):
+            await global_analyzer.analyze_trace(own.trace_id)
+        with pytest.raises(ValueError, match="Broad analysis"):
+            await scoped.analyze_batch()
+    async with task_runtime_scope("other-session", "other"):
+        assert scoped.get_feedback(own.trace_id) is None
+        assert await scoped.get_pending_reviews() == []
+        with pytest.raises(ValueError, match="Trace not found"):
+            await scoped.analyze_trace(own.trace_id)
+
+
+async def test_actual_admin_teacher_api_uses_selected_ids_and_records_review(tmp_path, monkeypatch):
+    from aria.api.main import app
+    from aria.config import get_settings
+    store = TraceStore(base_path=str(tmp_path / "traces"))
+    target, unrelated = _make_trace(), _make_trace()
+    store.save(target)
+    store.save(unrelated)
+    analyzer = TeacherAnalyzer(trace_store=store, client=TeacherClient())
+    monkeypatch.setattr("aria.api.routes.teacher.get_teacher_analyzer", lambda: analyzer)
+    tokens = {x: secrets.token_urlsafe(32) for x in ("review-admin", "normal-user")}
+    monkeypatch.setattr(get_settings().api.auth, "tokens", tokens)
+    monkeypatch.setattr(get_settings().api.auth, "admin_principals", ["review-admin"])
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+        path = "/api/teacher/batch"
+        assert (await client.post(path, json={"trace_ids": [target.trace_id]})).status_code == 401
+        assert (await client.post(path, json={"trace_ids": [target.trace_id]}, headers={"X-API-Key": tokens["normal-user"]})).status_code == 403
+        headers = {"X-API-Key": tokens["review-admin"]}
+        result = await client.post(path, json={"trace_ids": [target.trace_id, "missing"]}, headers=headers)
+        assert result.status_code == 200 and result.json()["analyzed"] == 1
+        assert set(result.json()["results"]) == {target.trace_id}
+        assert result.json()["errors"] == {"missing": "trace_unavailable"}
+        assert analyzer.get_feedback(unrelated.trace_id) is None
+        review = await client.post(f"/api/teacher/human-review/{target.trace_id}",
+                                   json={"verdict": "approve", "notes": "reviewed synthetic trace", "reviewer": "forged"},
+                                   headers=headers)
+        assert review.status_code == 200, review.text
+        record = review.json()
+        assert record["reviewer"] == "review-admin" and record["promotion_applied"] is False
+        path = store.base_path / "_teacher_reviews" / (record["review_id"] + ".json")
+        assert json.loads(path.read_text()) == record
+        assert (await client.post("/api/teacher/batch", json={"trace_ids": [target.trace_id, target.trace_id]}, headers=headers)).status_code == 400

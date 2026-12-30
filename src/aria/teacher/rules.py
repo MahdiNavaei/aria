@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 from enum import Enum
-from typing import Any
 
 from pydantic import BaseModel, Field
 
@@ -67,6 +66,14 @@ class PromotionRules:
         if fb.verdict == FeedbackVerdict.NEEDS_REVIEW:
             rules.append("R3: verdict=NEEDS_REVIEW")
             return LearningDecision(trace_id=fb.trace_id, feedback_id=fb.feedback_id, action=LearningAction.HOLD, reason="Human review required", rules_applied=rules, learning_weight=0.0)
+
+        # Legacy structural external analysis is not the independent
+        # Judge-gated learning path. Never auto-promote a mock or partial
+        # structural assessment even if it happens to say APPROVE.
+        if fb.analysis_source in {"mock", "unavailable", "invalid_response", "external_structural"}:
+            return LearningDecision(trace_id=fb.trace_id, feedback_id=fb.feedback_id,
+                                    action=LearningAction.HOLD, reason="Independent review required",
+                                    rules_applied=["R3b: advisory source"], learning_weight=0.0)
 
         # APPROVE path
         rules.append("R4: verdict=APPROVE")

@@ -72,6 +72,8 @@ class TeacherFeedback(BaseModel):
     scores: dict[str, float] = Field(default_factory=dict)
 
     teacher_model: str | None = None
+    analysis_source: str = "legacy_unverified"
+    requested_teacher_model: str | None = None
     analysis_duration_ms: int | None = None
 
     @property
@@ -81,7 +83,8 @@ class TeacherFeedback(BaseModel):
     @property
     def should_learn(self) -> bool:
         return (
-            self.verdict == FeedbackVerdict.APPROVE
+            self.analysis_source not in {"mock", "unavailable", "invalid_response", "external_structural"}
+            and self.verdict == FeedbackVerdict.APPROVE
             and self.confidence in {FeedbackConfidence.HIGH, FeedbackConfidence.MEDIUM}
             and not self.has_critical_issues
         )
@@ -96,4 +99,7 @@ class TeacherFeedback(BaseModel):
             "suggestions_count": len(self.suggestions),
             "should_learn": self.should_learn,
             "scores": self.scores,
+            "analysis_source": self.analysis_source,
+            "teacher_model": self.teacher_model,
+            "requested_teacher_model": self.requested_teacher_model,
         }

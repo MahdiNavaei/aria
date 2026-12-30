@@ -13,6 +13,7 @@ from uuid import uuid4
 
 from pydantic import BaseModel, Field
 
+from aria.core.task_scope import current_task_scope
 from aria.core.trust import LearningConstraints, TrustLevel, get_trust_envelope
 from aria.core.trust.constraints import get_learning_constraints_for_level
 from aria.failures import get_analyzer as get_failure_analyzer
@@ -173,6 +174,8 @@ class LearningGuardrails:
         source: LearningSource = LearningSource.EXECUTION,
     ) -> LearnedItem | None:
         """Create a new candidate learning item if trust constraints allow it."""
+        if current_task_scope() is not None:
+            return None
         constraints = self._get_learning_constraints()
         if not self._is_learning_allowed(item_type, constraints):
             logger.warning(
@@ -221,6 +224,8 @@ class LearningGuardrails:
         success: bool,
     ) -> bool:
         """Register validation signal and trigger promotion flow when eligible."""
+        if current_task_scope() is not None:
+            return False
         item = self._items.get(item_id)
         if item is None:
             return False
@@ -247,6 +252,9 @@ class LearningGuardrails:
 
     async def promote_learning(self, item_id: str, *, teacher_approved: bool = False) -> bool:
         """Promote validated learning to ACTIVE if all constraints are satisfied."""
+        # Legacy teacher_approved is not an authoritative Judge grant.
+        if current_task_scope() is not None:
+            return False
         item = self._items.get(item_id)
         if item is None:
             return False
@@ -285,6 +293,8 @@ class LearningGuardrails:
 
     async def quarantine_learning(self, item_id: str, reason: str) -> bool:
         """Move an item to quarantine."""
+        if current_task_scope() is not None:
+            return False
         item = self._items.get(item_id)
         if item is None:
             return False
@@ -302,6 +312,8 @@ class LearningGuardrails:
         error_message: str | None = None,
     ) -> None:
         """Record runtime usage signal for confidence tracking and demotion."""
+        if current_task_scope() is not None:
+            return
         item = self._items.get(item_id)
         if item is None:
             return
@@ -330,6 +342,8 @@ class LearningGuardrails:
 
     async def apply_decay(self) -> None:
         """Decay confidence for stale learnings and retire very old ones."""
+        if current_task_scope() is not None:
+            return
         constraints = self._get_learning_constraints()
         now = datetime.now(UTC)
         max_age = timedelta(days=max(1, constraints.max_age_days_for_learning))
@@ -353,6 +367,8 @@ class LearningGuardrails:
 
     async def rollback_learning(self, item_id: str, reason: str) -> bool:
         """Retire a learning item and add a negative-learning constraint."""
+        if current_task_scope() is not None:
+            return False
         item = self._items.get(item_id)
         if item is None:
             return False
@@ -385,6 +401,8 @@ class LearningGuardrails:
 
     def get_item(self, item_id: str) -> LearnedItem | None:
         """Return one learned item by id."""
+        if current_task_scope() is not None:
+            return None
         return self._items.get(item_id)
 
     def get_active_items(
@@ -393,6 +411,8 @@ class LearningGuardrails:
         domain: str | None = None,
     ) -> list[LearnedItem]:
         """Return all active learnings, optionally filtered by type/domain."""
+        if current_task_scope() is not None:
+            return []
         items = []
         for item in self._items.values():
             if item.state != LearningState.ACTIVE:
@@ -406,6 +426,8 @@ class LearningGuardrails:
 
     def get_constraints(self, domain: str | None = None) -> list[LearnedItem]:
         """Return active negative-learning constraints."""
+        if current_task_scope() is not None:
+            return []
         constraints = []
         for item in self._items.values():
             if item.item_type != "constraint" or item.state != LearningState.ACTIVE:
@@ -416,6 +438,10 @@ class LearningGuardrails:
         return constraints
 
     async def _review_for_promotion(self, item: LearnedItem) -> None:
+        # Keep scoped learning in the independent Judge-gated pipeline, not
+        # the legacy automatic promotion path (including missing trace cases).
+        if current_task_scope() is not None:
+            return
         constraints = self._get_learning_constraints()
         if item.success_rate < constraints.min_success_rate_for_learning:
             await self.quarantine_learning(

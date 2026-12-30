@@ -241,3 +241,23 @@ Success means only that the exact field value was observed on the same
 node/document/URL, not that any external transaction succeeded. No raw
 value, review token or source is in the result or ledger; learning is
 ineligible. Generic browser writes remain closed even after approval.
+
+### Teacher/Judge: truthful advisory sources and scoped learning
+
+Legacy offline Teacher now transmits only a structural capability/outcome
+summary to an explicitly configured external model: no task goal, raw
+errors, tool parameter values, or trace content. Mock, unavailable,
+invalid-response and external-structural provenance is explicit in the
+feedback contract; provider errors never masquerade as real inference.
+External structural approval alone cannot promote a learning artifact.
+Authenticated task scopes cannot read or mutate the legacy process-wide
+learning store or use a retained other-scope Teacher analyzer; exact
+owned trace analysis is allowed only within the live worker scope.
+
+The admin-only Teacher batch endpoint now analyzes exactly the selected
+trace IDs, not unrelated recent traces. Human review records the actual
+authenticated administrator, trace and feedback identity, and a durable
+local audit file, without claiming or applying promotion or action
+authorization. Runtime Teacher/Judge independent validation remains
+separate. Real model quality and on/off ablation require a genuine model
+run; synthetic integration tests do not establish benchmark superiority.
