@@ -136,6 +136,12 @@ class SemanticMemory:
         else:
             self._watcher = None
 
+    def close(self) -> None:
+        """Stop this instance's optional artifact watcher."""
+        if self._watcher is not None:
+            self._watcher.stop()
+            self._watcher = None
+
     @staticmethod
     def _scoped_identity(value: str) -> str:
         if not isinstance(value, str) or not value or value != value.strip():

@@ -9,6 +9,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from aria.core.task_scope import current_task_scope
 from aria.config import get_settings
 from aria.core.config import is_feature_enabled
 from aria.core.events.baggage_policy import apply_boundary_policy_to_payload
@@ -1731,6 +1732,9 @@ _executor: HandExecutor | None = None
 
 def get_hand_executor() -> HandExecutor:
     """Return singleton HandExecutor."""
+    scope = current_task_scope()
+    if scope is not None:
+        return scope.service("hand_executor", HandExecutor)
     global _executor  # noqa: PLW0603
     if _executor is None:
         _executor = HandExecutor()

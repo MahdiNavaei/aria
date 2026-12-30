@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from typing import Any, NamedTuple
 
+from aria.core.task_scope import current_task_scope
 from aria.core.eye.uiref import Locator, LocatorType, UIRef, normalize_locator_type
 from aria.core.memory import SemanticMemory
 from aria.models.events import EventType
@@ -31,10 +32,11 @@ class UIRefResolver:
         self,
         confidence_decay_days: int = 7,
         min_confidence: float = 0.1,
+        semantic_memory: SemanticMemory | None = None,
     ) -> None:
         self.confidence_decay_days = confidence_decay_days
         self.min_confidence = min_confidence
-        self.semantic_memory = SemanticMemory()
+        self.semantic_memory = semantic_memory or SemanticMemory()
 
     async def resolve(
         self,
@@ -260,6 +262,10 @@ _uiref_resolver: UIRefResolver | None = None
 
 def get_uiref_resolver() -> UIRefResolver:
     """Get UIRef resolver singleton."""
+    scope = current_task_scope()
+    if scope is not None:
+        memory = scope.service("uiref_memory", lambda: SemanticMemory(scope_id=f"api-uiref:{scope.user_id}"))
+        return scope.service("uiref_resolver", lambda: UIRefResolver(semantic_memory=memory))
     global _uiref_resolver  # noqa: PLW0603
     if _uiref_resolver is None:
         _uiref_resolver = UIRefResolver()

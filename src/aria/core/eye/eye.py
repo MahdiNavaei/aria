@@ -6,6 +6,7 @@ import math
 from typing import Any
 from uuid import uuid4
 
+from aria.core.task_scope import current_task_scope
 from aria.core.eye.models import (
     Blocker,
     BlockerType,
@@ -324,6 +325,9 @@ _eye: Eye | None = None
 
 async def get_eye() -> Eye:
     """Return singleton Eye instance."""
+    scope = current_task_scope()
+    if scope is not None:
+        return scope.service("eye", Eye)
     global _eye  # noqa: PLW0603
     if _eye is None:
         _eye = Eye()

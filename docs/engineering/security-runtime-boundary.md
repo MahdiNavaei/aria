@@ -13,6 +13,16 @@ from model output. In this release-preparation branch:
   reservation for the configured ledger lifetime and cannot be automatically
   repeated during that time. This does not claim global exactly-once behavior
   across different tasks, expired reservations, or third-party systems.
+- Authenticated API task runs now use task-local Hand, Eye, browser screenshot
+  storage and UIRef services. Screenshot streams select only the active task's
+  own browser source; a missing/closed scope emits no frame and never falls
+  back to the process-global CLI Eye. Each task closes its browser resources
+  and revokes source visibility when execution ends or is cancelled. UIRef
+  memory has a distinct authenticated-principal namespace. This separates
+  browser cookies, local storage, pages and screenshots in a worker; it is not
+  evidence of OS, physical desktop, shared filesystem, external MCP, DNS or
+  multi-worker runtime isolation. Shared hardware and external services still
+  require dedicated per-user execution environments before multi-tenant use.
 - Plaintext websocket transport is limited to loopback; remote endpoints
   require TLS. Deployments must configure valid HTTPS/WSS termination.
 - The controlled Python-downloads read-only demonstration is a named

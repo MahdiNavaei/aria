@@ -9,6 +9,7 @@ from typing import Any
 
 from pydantic import BaseModel, Field
 
+from aria.core.task_scope import current_task_scope
 from aria.config import get_settings
 from aria.core.memory import SemanticMemory
 from aria.utils.logging import get_logger
@@ -302,6 +303,10 @@ _uiref_extractor: UIRefExtractor | None = None
 
 def get_uiref_extractor() -> UIRefExtractor:
     """Return singleton UIRefExtractor instance."""
+    scope = current_task_scope()
+    if scope is not None:
+        memory = scope.service("uiref_memory", lambda: SemanticMemory(scope_id=f"api-uiref:{scope.user_id}"))
+        return scope.service("uiref_extractor", lambda: UIRefExtractor(semantic_memory=memory))
     global _uiref_extractor  # noqa: PLW0603
     if _uiref_extractor is None:
         _uiref_extractor = UIRefExtractor()

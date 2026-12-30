@@ -4,13 +4,16 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import hashlib
 import io
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
 
 from PIL import Image
 
+from aria.core.task_scope import current_task_scope
 from aria.config import get_settings
 from aria.utils.logging import get_logger
 
@@ -187,9 +190,11 @@ class ScreenshotService:
 
     def get_screenshot(self, ref: str) -> Screenshot | None:
         """Load screenshot by reference."""
+        if not isinstance(ref, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", ref):
+            return None
         for extension in ("png", "jpg", "jpeg"):
             filepath = self.storage_dir / f"{ref}.{extension}"
-            if filepath.exists():
+            if filepath.is_file() and filepath.resolve().is_relative_to(self.storage_dir.resolve()):
                 image_bytes = filepath.read_bytes()
                 width, height = _resolve_dimensions(image_bytes, None)
                 return Screenshot(
@@ -276,6 +281,10 @@ _screenshot_service: ScreenshotService | None = None
 
 def get_screenshot_service() -> ScreenshotService:
     """Return singleton ScreenshotService instance."""
+    scope = current_task_scope()
+    if scope is not None:
+        key = hashlib.sha256(f"{scope.user_id}\0{scope.session_id}".encode()).hexdigest()
+        return scope.service("screenshot_service", lambda: ScreenshotService(Path(get_settings().eye.screenshot.dir) / "task-scoped" / key))
     global _screenshot_service  # noqa: PLW0603
     if _screenshot_service is None:
         _screenshot_service = ScreenshotService()

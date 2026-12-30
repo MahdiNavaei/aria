@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from typing import Any
 
+from aria.core.task_scope import current_task_scope
 from aria.adapters.browser import BrowserAdapter
 from aria.adapters.cursor import CursorAdapter
 from aria.adapters.desktop import DesktopAdapter
@@ -342,6 +343,21 @@ _hand: Hand | None = None
 
 async def get_hand() -> Hand:
     """Return singleton Hand instance."""
+    scope = current_task_scope()
+    if scope is not None:
+        async with scope.hand_lock:
+            hand = scope.service("hand", Hand)
+            try:
+                await hand.initialize()
+            except BaseException:
+                # Failed/cancelled initialization must not leave a partially
+                # initialized adapter reachable or overwrite it on retry.
+                try:
+                    await hand.cleanup()
+                finally:
+                    scope.services.pop("hand", None)
+                raise
+            return hand
     global _hand  # noqa: PLW0603
     if _hand is None:
         _hand = Hand()

@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 from PIL import Image
 
 from aria.config import get_settings
-from aria.core.eye import get_eye
+from aria.core.task_scope import active_task_scope
 from aria.utils.logging import get_logger
 
 if TYPE_CHECKING:
@@ -40,75 +40,53 @@ class ScreenshotStreamer:
         """
         self.interval = interval
         self.quality = quality
-        self._running = False
-        self._task: asyncio.Task[None] | None = None
-        self._session_id: str | None = None
-        self._missing_page_logged = False
+        self._tasks: dict[str, asyncio.Task[None]] = {}
 
     async def start(self, session_id: str) -> None:
-        """Start streaming for a session."""
-        if self._running and self._session_id == session_id:
+        """Start one stream per task; never replace another task's stream."""
+        existing = self._tasks.get(session_id)
+        if existing is not None and not existing.done():
             return
-        if self._running and self._session_id != session_id:
-            await self.stop()
-
-        self._running = True
-        self._session_id = session_id
-        self._task = asyncio.create_task(self._stream_loop(session_id))
+        self._tasks[session_id] = asyncio.create_task(self._stream_loop(session_id))
         logger.info("Screenshot streaming started", session_id=session_id)
 
     async def stop(self, session_id: str | None = None) -> None:
-        """Stop streaming."""
-        if session_id and self._session_id and self._session_id != session_id:
-            return
-        self._running = False
-        if self._task:
-            self._task.cancel()
+        """Stop only the selected task (or all streams on service shutdown)."""
+        keys = [session_id] if session_id is not None else list(self._tasks)
+        tasks = [task for key in keys if (task := self._tasks.pop(key, None)) is not None]
+        for task in tasks:
+            task.cancel()
+        for task in tasks:
             with contextlib.suppress(asyncio.CancelledError):
-                await self._task
-            self._task = None
-        self._session_id = None
-        self._missing_page_logged = False
+                await task
 
     async def _stream_loop(self, session_id: str) -> None:
-        """Run the main streaming loop."""
-        eye = await get_eye()
+        """Capture only the browser page attached to the active scoped task."""
         ui_settings = get_settings().ui.screenshot_streaming
         interval = max(0.2, ui_settings.interval_ms / 1000)
-
-        while self._running:
+        while True:
             try:
-                screenshot = await eye.screenshot_service.capture()
-                self._missing_page_logged = False
-                compressed = self._compress_screenshot(
-                    screenshot.image_bytes,
-                    max_width=ui_settings.max_width,
-                )
-                manager = _get_manager()
-                await manager.send_to_session(
-                    session_id,
-                    {
-                        "type": "screenshot",
-                        "session_id": session_id,
-                        "data": compressed,
-                        "width": screenshot.width,
-                        "height": screenshot.height,
-                        "timestamp": screenshot.timestamp.isoformat(),
-                    },
-                )
-            except RuntimeError as exc:
-                if "browser page not set" in str(exc).lower():
-                    if not self._missing_page_logged:
-                        logger.debug(
-                            "Screenshot streaming waiting for browser page",
-                            session_id=session_id,
+                scope = active_task_scope(session_id)
+                service = scope.services.get("screenshot_service") if scope else None
+                if service is not None and service.has_browser_page:
+                    screenshot = await service.capture(source="browser")
+                    # Scope closed or replaced during asynchronous capture: drop
+                    # the frame. There is deliberately no singleton fallback.
+                    if active_task_scope(session_id) is scope:
+                        compressed = self._compress_screenshot(screenshot.image_bytes, max_width=ui_settings.max_width)
+                        await _get_manager().send_to_session(
+                            session_id,
+                            {
+                                "type": "screenshot",
+                                "session_id": session_id,
+                                "data": compressed,
+                                "width": screenshot.width,
+                                "height": screenshot.height,
+                                "timestamp": screenshot.timestamp.isoformat(),
+                            },
                         )
-                        self._missing_page_logged = True
-                else:
-                    logger.debug("Screenshot streaming error", error=str(exc))
             except Exception as exc:  # noqa: BLE001
-                logger.debug("Screenshot streaming error", error=str(exc))
-
+                logger.debug("Scoped screenshot unavailable", error_type=type(exc).__name__)
             await asyncio.sleep(interval)
 
     def _compress_screenshot(self, image_bytes: bytes, *, max_width: int) -> str:
