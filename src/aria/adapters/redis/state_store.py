@@ -1335,6 +1335,49 @@ return cjson.encode({
             await self._cleanup_hitl_pending_legacy_aliases(sid)
         return parsed
 
+    async def consume_scoped_action_approval(
+        self, session_id: str, request_id: str, owner_id: str, binding: dict[str, str],
+    ) -> bool:
+        """Burn exactly one unexpired approved challenge atomically in Redis."""
+        if not session_id or not request_id or not owner_id or not binding:
+            return False
+        script = """
+local raw_task = redis.call('GET', KEYS[1])
+local raw_hitl = redis.call('GET', KEYS[2])
+if not raw_task or not raw_hitl then return 0 end
+local ok_task, task = pcall(cjson.decode, raw_task)
+local ok_hitl, record = pcall(cjson.decode, raw_hitl)
+local ok_binding, binding = pcall(cjson.decode, ARGV[3])
+if not ok_task or type(task) ~= 'table' or not ok_hitl or type(record) ~= 'table' or not ok_binding or type(binding) ~= 'table' then return 0 end
+if tostring(task['owner_id'] or task['user_id'] or '') ~= ARGV[2] or record['owner_id'] ~= ARGV[2] then return 0 end
+if record['status'] ~= 'responded' or record['decision_state'] ~= 'approved' or record['scoped_action_consumed'] ~= nil then return 0 end
+local request = record['request']
+local response = record['response']
+if type(request) ~= 'table' or type(response) ~= 'table' or request['request_id'] ~= ARGV[1] or response['request_id'] ~= ARGV[1] or request['reason'] ~= 'scoped_web_action_review' or response['action'] ~= 'approve' then return 0 end
+local context = request['context']
+if type(context) ~= 'table' then return 0 end
+local persisted = context['scoped_action_binding']
+if type(persisted) ~= 'table' then return 0 end
+for key, value in pairs(binding) do if persisted[key] ~= value then return 0 end end
+for key, value in pairs(persisted) do if binding[key] ~= value then return 0 end end
+if binding['owner_id'] ~= ARGV[2] or binding['session_id'] ~= ARGV[4] or context['step_id'] ~= binding['step_id'] or context['capability'] ~= binding['capability'] then return 0 end
+local now = redis.call('TIME')
+local now_ts = tonumber(now[1]) + tonumber(now[2]) / 1000000
+local expires_at = tonumber(record['expires_at'] or 0)
+if not expires_at or expires_at <= now_ts then return 0 end
+record['scoped_action_consumed'] = request['request_id']
+record['scoped_action_consumed_at'] = now_ts
+record['version'] = tonumber(record['version'] or 0) + 1
+redis.call('SETEX', KEYS[2], tonumber(ARGV[5]), cjson.encode(record))
+return 1
+"""
+        raw = await self._execute(
+            "eval", script, 2, self._prefix("session", session_id), self._prefix("session", f"hitl:{session_id}"),
+            request_id, owner_id, json.dumps(binding, ensure_ascii=False), session_id,
+            max(1, int(self._ttl("session_state", 86400))),
+        )
+        return raw == 1
+
     async def apply_transition_cas(
         self,
         session_id: str,
@@ -2036,6 +2079,45 @@ class InMemoryStateStore:
                 "transition_id": transition,
                 "fencing_token": _coerce_int(current.get("fencing_token"), 0),
             }
+
+    async def consume_scoped_action_approval(
+        self, session_id: str, request_id: str, owner_id: str, binding: dict[str, str],
+    ) -> bool:
+        if not session_id or not request_id or not owner_id or not binding:
+            return False
+        key = f"hitl:{session_id}"
+        async with self._lock:
+            task = self._sessions.get(session_id)
+            record = self._sessions.get(key)
+            if not isinstance(task, dict) or not isinstance(record, dict):
+                return False
+            if str(task.get("owner_id") or task.get("user_id") or "") != owner_id or record.get("owner_id") != owner_id:
+                return False
+            if record.get("status") != "responded" or record.get("decision_state") != "approved" or "scoped_action_consumed" in record:
+                return False
+            request = record.get("request")
+            response = record.get("response")
+            if not isinstance(request, dict) or not isinstance(response, dict):
+                return False
+            if (request.get("request_id") != request_id or response.get("request_id") != request_id
+                    or request.get("reason") != "scoped_web_action_review" or response.get("action") != "approve"):
+                return False
+            context = request.get("context")
+            if (not isinstance(context, dict) or context.get("scoped_action_binding") != binding
+                    or binding.get("owner_id") != owner_id or binding.get("session_id") != session_id
+                    or context.get("step_id") != binding.get("step_id") or context.get("capability") != binding.get("capability")):
+                return False
+            now = time.time()
+            try:
+                if not float(record.get("expires_at") or 0) > now:
+                    return False
+            except (TypeError, ValueError):
+                return False
+            record["scoped_action_consumed"] = request_id
+            record["scoped_action_consumed_at"] = now
+            record["version"] = _coerce_int(record.get("version"), 0) + 1
+            self._sessions[key] = _deep_copy(record)
+            return True
 
     async def apply_transition_cas(
         self,

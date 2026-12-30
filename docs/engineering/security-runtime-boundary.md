@@ -71,7 +71,12 @@ from model output. In this release-preparation branch:
   polling and timeout CAS reject stale generations, and expiry cannot move a
   still-live request. Generic owned responses and automation flags do not mint
   phase-2 authorization. The complete one-time action/parameter/destination
-  grant and authenticated browser transport isolation are still pending.
+  grant is now available as an opt-in primitive but remains unwired to actual
+  dispatch. It binds a live owner/session, exact step and capability, observed
+  canonical URL and deterministic JSON-parameter digest, and the backend burns
+  the explicit, unexpired owned approval atomically. Upload and autonomous
+  delegation are deliberately unsupported; authenticated browser transport
+  isolation and full guarded browser integration are still pending.
 - Plaintext websocket transport is limited to loopback; remote endpoints
   require TLS. Deployments must configure valid HTTPS/WSS termination.
 - The controlled Python-downloads read-only demonstration is a named

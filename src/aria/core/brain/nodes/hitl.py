@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from aria.adapters.redis import get_state_store
 from aria.core.brain.state import AgentState, TaskStatus
+from aria.core.hand.guards.scoped_action_approval import REVIEW_KIND, get_scoped_action_approvals
 from aria.core.policy_wall import rules
 from aria.core.policy_wall.domain_override_store import get_policy_wall_domain_override_store
 from aria.core.task_scope import active_task_scope, current_task_scope
@@ -67,6 +68,10 @@ class HITLNode:
             # A request generation is a server-generated unique ID, not a
             # reusable deterministic step label. The store CAS verifies it.
             hitl_request = hitl_request.model_copy(update={"request_id": str(uuid4())})
+
+        if hitl_request.reason == REVIEW_KIND:
+            if scope is None or not get_scoped_action_approvals().owns_challenge(hitl_request.context):
+                return {"hitl_request": None, "task_status": TaskStatus.FAILED, "error": "Unissued action approval challenge"}
 
         logger.info(
             "HITL request initiated",
@@ -431,6 +436,9 @@ async def submit_hitl_response(session_id: str, response: dict, *, principal_id:
             logger.warning("Ignoring generic HITL response for owner-bound job draft", session_id=session_id)
             return False
     action = str(response.get("action") or "").strip().lower()
+    if isinstance(pending_request, dict) and pending_request.get("reason") == REVIEW_KIND:
+        if not pending_owner or not owned or action not in {"approve", "reject", "cancel"}:
+            return False
     decision_state = _decision_state_for_action(action)
     if decision_state is None:
         logger.info(

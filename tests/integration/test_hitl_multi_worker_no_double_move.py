@@ -73,3 +73,31 @@ async def test_real_redis_expiry_is_generation_bound_and_due(state_store):
     assert (await state_store.get_session_state(f"hitl:{sid}"))["status"] == "pending"
     expired = await state_store.hitl_expire_if_pending(sid, now + 60, expected_request_id="current")
     assert expired["changed"] and expired["reason"] == "expired"
+
+
+@pytest.mark.integration
+async def test_real_redis_scoped_action_grant_consumption_is_atomic(state_store):
+    from time import time
+    from uuid import uuid4
+
+    from aria.core.hand.guards.scoped_action_approval import (
+        REVIEW_KIND,
+        get_scoped_action_approvals,
+    )
+    from aria.core.task_scope import task_runtime_scope
+
+    sid = f"grant-test-{uuid4()}"
+    await state_store.set_session_state(sid, {"owner_id": "alice"})
+    async with task_runtime_scope(sid, "alice"):
+        approvals = get_scoped_action_approvals()
+        ctx = await approvals.issue(step_id="test", capability="web.click", observed_url="https://example.com", parameters={"selector": "#view"})
+        binding = ctx["scoped_action_binding"]
+        await state_store.set_session_state(f"hitl:{sid}", {"owner_id": "alice", "status": "responded",
+            "decision_state": "approved", "expires_at": time() + 30,
+            "request": {"request_id": "request", "reason": REVIEW_KIND, "context": ctx},
+            "response": {"action": "approve", "request_id": "request"}})
+        assert not await state_store.consume_scoped_action_approval(sid, "request", "alice", {**binding, "step_id": "forged"})
+        results = await asyncio.gather(*(state_store.consume_scoped_action_approval(sid, "request", "alice", binding) for _ in range(5)))
+        assert results.count(True) == 1
+        record = await state_store.get_session_state(f"hitl:{sid}")
+        assert record["scoped_action_consumed"] == "request"
