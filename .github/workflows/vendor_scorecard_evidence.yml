@@ -1,0 +1,95 @@
+name: Vendor Scorecard Evidence
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/vendor_scorecard_evidence.yml"
+      - "contracts/supply_chain/vendor_sources.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Independent diagnostic evidence; this workflow neither publishes results to
+# OpenSSF nor changes the vendor policy threshold or release acceptance.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    name: OpenSSF / ${{ matrix.vendor }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - vendor: aihawk
+            repo: feder-cr/Jobs_Applier_AI_Agent
+            commit: a0ed6e1d30ec79c73b411659baf17ccd4a1dc3c7
+          - vendor: skyvern
+            repo: Skyvern-AI/skyvern
+            commit: 0990e348aca02953e1dfda2ff53955d389cd27c3
+          - vendor: browser-use
+            repo: browser-use/browser-use
+            commit: fb2d8d0d31b2ad1203c291c9f304a53e833d360f
+          - vendor: openadapt
+            repo: OpenAdaptAI/OpenAdapt
+            commit: 95c0ba7a15e104c825a052d463ea8da2732aa46b
+    steps:
+      - name: Acquire verified official Scorecard CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/scorecard"
+          cd "$RUNNER_TEMP/scorecard"
+          curl --fail --silent --show-error --location --max-time 120 \
+            https://github.com/ossf/scorecard/releases/download/v5.7.0/scorecard_5.7.0_linux_amd64.tar.gz \
+            --output scorecard.tar.gz
+          echo "3b08ec0a8681806c3e744ec9210742a502c7d66f06f25523b70f7128738235d3  scorecard.tar.gz" | sha256sum --check
+          tar -xzf scorecard.tar.gz scorecard
+          ./scorecard version
+      - name: Assess pinned vendor without executing vendor code
+        shell: bash
+        env:
+          GITHUB_AUTH_TOKEN: ${{ github.token }}
+          VENDOR: ${{ matrix.vendor }}
+          TARGET_REPO: ${{ matrix.repo }}
+          TARGET_COMMIT: ${{ matrix.commit }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/vendor-scorecard"
+          "$RUNNER_TEMP/scorecard/scorecard" \
+            --repo="github.com/$TARGET_REPO" --commit="$TARGET_COMMIT" \
+            --format=json --output="$RUNNER_TEMP/vendor-scorecard/$VENDOR.json"
+      - name: Verify result identity and display bounded summary
+        shell: bash
+        env:
+          VENDOR: ${{ matrix.vendor }}
+          TARGET_REPO: ${{ matrix.repo }}
+          TARGET_COMMIT: ${{ matrix.commit }}
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/vendor-scorecard/$VENDOR.json"
+          jq -e --arg sha "$TARGET_COMMIT" --arg repo "github.com/$TARGET_REPO" '
+            (.repo.commit == $sha) and
+            ((.repo.name | ascii_downcase) == ($repo | ascii_downcase)) and
+            (.scorecard.commit == "d7552fb3cdc05e9f6426177d3328887304fce554") and
+            (.scorecard.version == "v5.7.0" or .scorecard.version == "5.7.0") and
+            (.score | type == "number") and
+            (.score >= 0 and .score <= 10) and
+            (.checks | type == "array" and length > 0)
+          ' "$report"
+          jq '{date, repo, scorecard, score, checks: [.checks[] | {name, score}]}' "$report"
+          # Keep missing/inconclusive checks and below-threshold scores visible.
+          # The contract gate is independent and remains fail-closed.
+          jq -e '.score >= 5' "$report"
+      - name: Preserve raw assessment
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: vendor-scorecard-${{ matrix.vendor }}
+          path: ${{ runner.temp }}/vendor-scorecard/${{ matrix.vendor }}.json
+          if-no-files-found: warn
+          retention-days: 14

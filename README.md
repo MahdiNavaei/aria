@@ -31,10 +31,10 @@ The job workflow supports search, extraction, matching, and reviewable applicati
 ### Key Differentiators
 
 - **Cognitive Architecture**: Modular Brain (planning), Eye (perception), Hand (execution), Memory (context) design
-- **Event Sourcing**: Full audit trail and replay capability via Kafka/Redpanda
+- **Event Sourcing**: Event history and trace replay components via Kafka/Redpanda
 - **Human-in-the-Loop**: Request-bound review gates are available for selected flows; external application submission remains blocked.
 - **Learning**: Skill and policy learning components exist; promotion quality and end-to-end safety gates require current evidence.
-- **Vision**: Screenshot and VLM components are implemented; supported-model and headed desktop behavior are not verified for this preview.
+- **Vision**: Screenshot and VLM components are implemented, with limited real CPU model/scene evidence; broad visual grounding and headed desktop behavior remain unverified.
 
 ---
 
@@ -95,15 +95,15 @@ The job workflow supports search, extraction, matching, and reviewable applicati
 |-----------|-------------|
 | **Brain** | LangGraph-based orchestration with Planner, Executor, Observer, and HITL nodes |
 | **Eye** | VLM-powered perception with screenshot capture, element detection, and OCR |
-| **Hand** | Multi-adapter execution (Browser via Playwright, Desktop via PyAutoGUI, ML inference) |
+| **Hand** | Browser and deterministic ML execution in authenticated API task scopes; local desktop/IDE adapters require an unscoped CLI runtime until dedicated user isolation is verified |
 | **Memory** | Three-tier memory: Working (Redis), Episodic (Mem0), Semantic (Qdrant vectors) |
 
-### Production Features
+### Additional capabilities (release gates pending)
 
-- **Event Sourcing**: Complete audit trail with replay capability
+- **Event Sourcing**: Kafka/Redis-backed event and replay components; configured fixtures verified, production acceptance pending
 - **Human-in-the-Loop**: Configurable safety gates for sensitive operations
-- **Learning Loop**: Automatic skill extraction and policy learning from feedback
-- **Persian Language Support**: Native Farsi STT (Whisper) and embedding models
+- **Learning Loop**: Skill extraction and policy-learning components with quarantine and review gates; live production promotion remains unverified
+- **Persian Language Support**: Local Persian embeddings and one real CPU speech-transcription fixture verified; representative WER and GPU tests remain pending
 - **Real-time UI**: Next.js dashboard with live activity and HITL workflows
 - **REST API & WebSocket**: Full programmatic control and real-time updates
 

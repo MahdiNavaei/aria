@@ -93,3 +93,27 @@ def test_scorecard_empty_contract_fails_closed(tmp_path) -> None:
     assert json.loads(proc.stdout)["failures"] == [
         {"name": "contract", "reason": "missing_vendor_records"}
     ]
+
+
+def test_vendor_scorecard_evidence_matrix_matches_pins() -> None:
+    repo_root = Path(__file__).resolve().parents[3]
+    contract = yaml.safe_load(
+        (repo_root / "contracts/supply_chain/vendor_sources.yml").read_text(encoding="utf-8")
+    )
+    workflow = yaml.safe_load(
+        (repo_root / ".github/workflows/vendor_scorecard_evidence.yml").read_text(
+            encoding="utf-8"
+        )
+    )
+    expected = {
+        (vendor["name"], vendor["source_url"].removeprefix("https://github.com/"),
+         vendor["pinned_ref"])
+        for vendor in contract["vendors"]
+    }
+    actual = [
+        (entry["vendor"], entry["repo"], entry["commit"])
+        for entry in workflow["jobs"]["scan"]["strategy"]["matrix"]["include"]
+    ]
+    assert len(actual) == len(set(actual))
+    assert set(actual) == expected
+    assert workflow["permissions"] == {"contents": "read"}
