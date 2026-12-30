@@ -71,6 +71,10 @@ async def test_mixed_public_and_private_answers_fail_as_a_whole() -> None:
         "fc00::1",
         "fe80::1",
         "::ffff:10.0.0.1",
+        "2001:0000:4136:e378:8000:63bf:3fff:fdd2",
+        "2002:0808:0808::1",
+        "64:ff9b::808:808",
+        "2606:4700:4700::1111%eth0",
     ],
 )
 async def test_non_global_answers_are_rejected(address: str) -> None:
@@ -131,6 +135,53 @@ async def test_ssrf_denial_and_non_explicit_schemes_skip_resolution() -> None:
         await resolve_destination("ftp://example.com/file", resolver=resolver)
 
     assert calls == []
+
+
+
+@pytest.mark.asyncio
+async def test_explicit_zero_port_is_rejected_before_resolution() -> None:
+    calls = []
+
+    async def resolver(hostname: str, port: int):
+        calls.append((hostname, port))
+        return [_addrinfo("8.8.8.8", port)]
+
+    with pytest.raises(DestinationResolutionError, match="invalid_destination_port"):
+        await resolve_destination("https://example.com:0/", resolver=resolver)
+    assert calls == []
+
+
+@pytest.mark.asyncio
+async def test_canonical_authority_must_match_original_url(monkeypatch) -> None:  # noqa: ANN001
+    from types import SimpleNamespace
+
+    calls = []
+
+    async def resolver(hostname: str, port: int):
+        calls.append((hostname, port))
+        return [_addrinfo("8.8.8.8", port)]
+
+    monkeypatch.setattr(
+        resolved_destination.SSRFGuard,
+        "evaluate",
+        lambda _url: SimpleNamespace(
+            allowed=True,
+            canonical_url="https://other.example/",
+            canonical_host="other.example",
+        ),
+    )
+    with pytest.raises(DestinationResolutionError, match="canonical_authority_mismatch"):
+        await resolve_destination("https://example.com/", resolver=resolver)
+    assert calls == []
+
+
+@pytest.mark.asyncio
+async def test_resolver_answer_count_is_bounded() -> None:
+    async def resolver(_hostname: str, port: int):
+        return [_addrinfo("8.8.8.8", port) for _ in range(65)]
+
+    with pytest.raises(DestinationResolutionError, match="too_many_resolver_answers"):
+        await resolve_destination("https://example.com/", resolver=resolver)
 
 
 @pytest.mark.asyncio
@@ -234,17 +285,20 @@ async def test_injected_connector_receives_only_validated_numeric_endpoint() -> 
 
 
 @pytest.mark.asyncio
-async def test_connection_timeout_fails_closed() -> None:
+async def test_connection_deadline_is_shared_across_numeric_endpoints() -> None:
     async def resolver(_hostname: str, port: int):
-        return [_addrinfo("8.8.8.8", port)]
+        return [_addrinfo("8.8.8.8", port), _addrinfo("1.1.1.1", port)]
 
     destination = await resolve_destination("http://example.com/", resolver=resolver)
+    connector_calls = []
 
-    async def slow_connector(_endpoint: NumericEndpoint, _tls_server_name: str | None):
+    async def slow_connector(endpoint: NumericEndpoint, _tls_server_name: str | None):
+        connector_calls.append(endpoint.address)
         await asyncio.sleep(1)
 
     with pytest.raises(DestinationConnectionError, match="validated_endpoints_unavailable"):
-        await destination.connect(connector=slow_connector, timeout=0.01)
+        await destination.connect(connector=slow_connector, timeout=0.02)
+    assert len(connector_calls) == 1
 
 
 @pytest.mark.asyncio
