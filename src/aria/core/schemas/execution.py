@@ -546,6 +546,13 @@ class ExecutionResult(BaseModel):
     def mark_completed(self, *, success: bool) -> None:
         """Finalize timing and success status."""
         self.success = success
+        if not success:
+            # A failed or blocked action never represents semantic success.
+            self.semantic_success = False
+            self.semantic_score = 0.0
+            self.semantic_reason = self.semantic_reason or "execution_failed"
+            if self.status in {"blocked", "duplicate_prevented"}:
+                self.learning_eligible = False
         self.completed_at = datetime.now(UTC)
         delta = self.completed_at - self.started_at
         self.duration_ms = int(delta.total_seconds() * 1000)

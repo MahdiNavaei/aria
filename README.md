@@ -144,6 +144,8 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 # For a headed desktop/RPA workstation only:
 # pip install -e ".[dev,desktop]"
+# Legacy Streamlit interface without development tools (optional):
+# pip install -e ".[legacy-ui]"
 
 # Copy environment configuration
 cp .env.example .env

@@ -32,6 +32,10 @@ dependencies = [
     "aiofiles>=23.0.0",
     "opencv-python-headless>=4.8.0",
 
+    # Offer extraction and spreadsheet persistence run without a desktop session.
+    "pandas>=2.2,<4",
+    "openpyxl>=3.1,<4",
+
     # Protocol
     "mcp>=1.0.0",
 
@@ -97,6 +101,12 @@ dev = [
     "ruff>=0.2.0",
     "mypy>=1.8.0",
     "pre-commit>=3.6.0",
+    # Collect and exercise the legacy Streamlit UI tests on headless CI.
+    "streamlit>=1.40,<2",
+]
+
+legacy-ui = [
+    "streamlit>=1.40,<2",
 ]
 
 voice = [

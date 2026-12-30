@@ -25,6 +25,7 @@ def _settings(tmp_path) -> SimpleNamespace:
 
 def test_phase6_1_break_glass_requires_reason_and_expiry(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:
     monkeypatch.setattr(break_glass_module, "get_settings", lambda: _settings(tmp_path))
+    monkeypatch.setenv("CI", "0")
     monkeypatch.setenv("ARIA_LEARNING_BREAK_GLASS", "1")
     monkeypatch.delenv("ARIA_LEARNING_BREAK_GLASS_REASON", raising=False)
     monkeypatch.delenv("ARIA_LEARNING_BREAK_GLASS_EXPIRES_AT", raising=False)
@@ -32,6 +33,22 @@ def test_phase6_1_break_glass_requires_reason_and_expiry(monkeypatch: pytest.Mon
     decision = break_glass_module.evaluate_break_glass()
     assert decision.active is False
     assert decision.reason_code == "break_glass_reason_missing"
+
+    monkeypatch.setenv("ARIA_LEARNING_BREAK_GLASS_REASON", "synthetic-incident")
+    decision = break_glass_module.evaluate_break_glass()
+    assert decision.active is False
+    assert decision.reason_code == "break_glass_expiry_missing"
+
+
+def test_phase6_1_break_glass_ci_blocks_without_drill(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:
+    monkeypatch.setattr(break_glass_module, "get_settings", lambda: _settings(tmp_path))
+    monkeypatch.setenv("CI", "true")
+    monkeypatch.setenv("ARIA_LEARNING_BREAK_GLASS", "1")
+    monkeypatch.delenv("ARIA_LEARNING_BREAK_GLASS_DRILL", raising=False)
+    decision = break_glass_module.evaluate_break_glass()
+    assert decision.active is False
+    assert decision.reason_code == "break_glass_blocked_in_ci_without_drill_flag"
+    assert not (tmp_path / "phase6_1_break_glass_audit.jsonl").exists()
 
 
 def test_phase6_1_break_glass_writes_audit_and_manifest(
