@@ -247,8 +247,87 @@ class MLExtractJobInfoParams(BaseModel):
     text: str = Field(min_length=1)
 
 
+class WorkspacePathParams(BaseModel):
+    """Path-bearing contract; actual containment is enforced by the runtime."""
+    model_config = ConfigDict(extra="forbid")
+    path: str = Field(min_length=1, max_length=4096)
+
+
+class WorkspaceWriteParams(WorkspacePathParams):
+    content: str
+    protected: bool = False
+
+
+class WorkspaceEditParams(WorkspacePathParams):
+    old_text: str = Field(min_length=1)
+    new_text: str
+
+
+class WorkspaceRenameParams(WorkspacePathParams):
+    destination: str = Field(min_length=1, max_length=4096)
+
+
+class RepoSearchParams(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    query: str = Field(min_length=1)
+    path: str | None = None
+
+
+class LocalGitScopeParams(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    path: str | None = None
+
+
+class LocalGitLogParams(LocalGitScopeParams):
+    limit: int = Field(default=20, ge=1, le=500)
+
+
+class LocalGitBranchParams(LocalGitScopeParams):
+    branch: str = Field(min_length=1, max_length=255)
+
+
+class LocalGitCommitParams(LocalGitScopeParams):
+    message: str = Field(min_length=1, max_length=4096)
+
+
+def _embedding_workspace_specs() -> list[CapabilitySpec]:
+    """Describe existing capability enum/safety contracts, not installed adapters.
+
+    The embedding runtime must independently provide a workspace-bound adapter;
+    stock Hand still fails closed when there is no matching adapter.
+    """
+    read = SideEffectLevel.READ
+    write = SideEffectLevel.WRITE
+    submit = SideEffectLevel.SUBMIT
+    rows = [
+        ("fs.write", WorkspaceWriteParams, write, False),
+        ("git.status", LocalGitScopeParams, read, False),
+        ("git.diff", LocalGitScopeParams, read, False),
+        ("git.log", LocalGitLogParams, read, False),
+        ("git.create_local_branch", LocalGitBranchParams, write, True),
+        ("git.local_commit", LocalGitCommitParams, submit, True),
+        ("repo.read_file", WorkspacePathParams, read, False),
+        ("repo.search", RepoSearchParams, read, False),
+        ("repo.write_file", WorkspaceWriteParams, write, False),
+        ("repo.edit_file", WorkspaceEditParams, write, False),
+        ("repo.modify_dependency_manifest", WorkspaceWriteParams, write, True),
+        ("repo.modify_protected_config", WorkspaceWriteParams, write, True),
+        ("repo.rename_protected_file", WorkspaceRenameParams, write, True),
+    ]
+    return [
+        CapabilitySpec(
+            capability, params_model=model, side_effect_level=effect,
+            expected_output_keys=_MINIMAL_OUTPUT_STATUS if effect != read else (),
+            default_requires_human=human,
+            default_execution_config=ExecutionConfig(timeout_ms=30_000, retry_count=0),
+        )
+        for capability, model, effect, human in rows
+    ]
+
+
 def _default_specs() -> list[CapabilitySpec]:
     return [
+        *_embedding_workspace_specs(),
         CapabilitySpec(
             capability_id="web.agent",
             params_model=AgentParams,

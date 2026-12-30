@@ -25,7 +25,9 @@ class _FakeHandNoUrlPayload:
 
 class _AllowingTrustGate:
     @staticmethod
-    async def check_execution(capability: str, parameters: dict, context: dict) -> tuple[bool, str | None]:
+    async def check_execution(
+        capability: str, parameters: dict, context: dict
+    ) -> tuple[bool, str | None]:
         _ = capability, parameters, context
         return True, None
 
@@ -74,7 +76,9 @@ async def test_runtime_domain_block_uses_browser_source_of_truth_even_without_ur
     async def _capture_emit(event_type, payload):  # noqa: ANN001
         if getattr(event_type, "value", "") == "agent.error":
             emitted_codes.append(str((payload or {}).get("code") or ""))
-            emitted_reason_codes.append(str(((payload or {}).get("context") or {}).get("reason_code") or ""))
+            emitted_reason_codes.append(
+                str(((payload or {}).get("context") or {}).get("reason_code") or "")
+            )
         return "evt-id"
 
     monkeypatch.setattr(hand_executor_module, "get_hand", _fake_get_hand)
@@ -115,7 +119,9 @@ async def test_runtime_domain_block_uses_browser_source_of_truth_even_without_ur
 
     assert result.success is False
     assert result.error is not None
-    assert "blocked:https://evil.example/phishing" in result.error.message
+    assert result.error.code == "EFFECT_OUTCOME_UNKNOWN"
+    assert result.error.recoverable is False
+    assert result.learning_eligible is False
     assert isinstance(result.result, dict)
     assert result.result.get("current_url") == "https://evil.example/phishing"
     assert result.result.get("safety_decision") == "block"

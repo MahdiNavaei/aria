@@ -13,7 +13,9 @@ from aria.core.schemas.execution import CapabilityCall, ExecutionContext
 
 class _FakeTrustGate:
     @staticmethod
-    async def check_execution(capability: str, parameters: dict, context: dict) -> tuple[bool, str | None]:
+    async def check_execution(
+        capability: str, parameters: dict, context: dict
+    ) -> tuple[bool, str | None]:
         _ = capability, parameters, context
         return True, None
 
@@ -47,7 +49,9 @@ class _FakeTrustRegistry:
 class _WebHand:
     async def execute(self, capability: str, parameters: dict, context: dict) -> CapabilityResult:
         _ = capability, parameters, context
-        return CapabilityResult.ok({"status": "ok", "current_url": "https://www.linkedin.com/jobs/view/42"})
+        return CapabilityResult.ok(
+            {"status": "ok", "current_url": "https://www.linkedin.com/jobs/view/42"}
+        )
 
     async def get_web_current_url(self) -> str:
         return "https://www.linkedin.com/jobs/view/42"
@@ -72,6 +76,7 @@ async def test_hand_executor_attaches_phase_c_producer_summaries(
         return hand
 
     monkeypatch.setattr("aria.core.hand.idempotency.redis_store.get_state_store", _fake_store)
+    monkeypatch.setattr("aria.core.reliability.effect_ledger.get_state_store", _fake_store)
     monkeypatch.setattr("aria.core.hand.executor.get_hand", _fake_get_hand)
     monkeypatch.setattr(
         "aria.core.learning.producer_instrumentation.get_settings",
@@ -90,7 +95,12 @@ async def test_hand_executor_attaches_phase_c_producer_summaries(
             step_id="step-phasec",
             session_id="sess-phasec",
             domain="web",
-            metadata={"automation_mode": True, "goal_domain": "job_apply", "approved_domains": ["linkedin.com"]},
+            metadata={
+                "automation_mode": True,
+                "goal_domain": "job_apply",
+                "approved_domains": ["linkedin.com"],
+                "domain_scope_source": "user_goal",
+            },
         ),
     )
 

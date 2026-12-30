@@ -37,7 +37,7 @@ dependencies = [
     "openpyxl>=3.1,<4",
 
     # Protocol
-    "mcp>=1.0.0",
+    "mcp>=1.29.0,<2",
 
     # Events & Data
     "aiokafka>=0.9.0",

@@ -3,26 +3,21 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
 
-from fastapi.testclient import TestClient
-
-from aria.api.main import app
 from aria.config import get_settings
 from aria.core.mcp.client import MCPToolError
 from aria.core.policy_wall.models import PolicyDecision, PolicyEvaluation
 from aria.core.policy_wall.reason_codes import PolicyReasonCode
 
-client = TestClient(app)
 
-
-def test_health() -> None:
-    response = client.get("/health/")
+def test_health(owner_client) -> None:
+    response = owner_client.get("/health/")
     assert response.status_code == 200
     assert response.json().get("status") == "ok"
 
 
-def test_warmup_status_schema() -> None:
+def test_warmup_status_schema(admin_client) -> None:
     """GET /api/warmup/status returns expected schema."""
-    response = client.get("/api/warmup/status")
+    response = admin_client.get("/api/warmup/status")
     assert response.status_code == 200
     body = response.json()
     assert "state" in body
@@ -32,17 +27,17 @@ def test_warmup_status_schema() -> None:
     assert body["state"] in ("idle", "running", "completed", "completed_with_failures")
 
 
-def test_warmup_run_returns_run_id() -> None:
+def test_warmup_run_returns_run_id(admin_client) -> None:
     """POST /api/warmup/run returns run_id immediately."""
-    response = client.post("/api/warmup/run")
+    response = admin_client.post("/api/warmup/run")
     assert response.status_code == 200
     body = response.json()
     assert "run_id" in body
     assert body["state"] == "running"
 
 
-def test_create_task() -> None:
-    response = client.post(
+def test_create_task(owner_client) -> None:
+    response = owner_client.post(
         "/api/tasks/",
         json={"goal": "Test task", "domain": "job_apply", "auto_execute": False},
     )
@@ -52,60 +47,72 @@ def test_create_task() -> None:
     assert body["status"] in {"created", "running"}
 
 
-def test_create_task_auto_domain_routes_to_desktop() -> None:
-    response = client.post(
+def test_create_task_auto_domain_routes_to_desktop(owner_client) -> None:
+    response = owner_client.post(
         "/api/tasks/",
-        json={"goal": "Open Excel and click the first cell", "domain": "auto", "auto_execute": False},
+        json={
+            "goal": "Open Excel and click the first cell",
+            "domain": "auto",
+            "auto_execute": False,
+        },
     )
     assert response.status_code == 200
     body = response.json()
     assert body["domain"] == "desktop"
 
 
-def test_task_lifecycle_works_with_fallback_store(monkeypatch) -> None:  # noqa: ANN001
+def test_task_lifecycle_works_with_fallback_store(
+    owner_client, monkeypatch, api_principals
+) -> None:
+    # The real InMemoryStateStore is installed by the fixture and is the same
+    # authority used for creation and subsequent owner checks.
+    created = owner_client.post(
+        "/api/tasks/",
+        json={"goal": "Fallback task", "domain": "job_apply", "auto_execute": False},
+    )
+    assert created.status_code == 200
+    task_id = created.json()["task_id"]
+    fetched = owner_client.get(f"/api/tasks/{task_id}")
+    assert fetched.status_code == 200
+    assert fetched.json()["status"] == "created"
+    assert fetched.json()["goal"] == "Fallback task"
+    other_headers = {"x-api-key": api_principals["integration-other"]}
+    assert owner_client.get(f"/api/tasks/{task_id}", headers=other_headers).status_code == 404
+    history = owner_client.get("/api/tasks/").json()["tasks"]
+    assert any(item["task_id"] == task_id and item["goal"] == "Fallback task" for item in history)
+
+
+def test_create_task_fails_closed_when_authoritative_store_unavailable(
+    owner_client, monkeypatch
+) -> None:
     from aria.api.routes import tasks as tasks_module
-    from aria.api import task_history
 
-    async def _no_store():  # noqa: ANN202
-        return None
+    async def unavailable():
+        raise ConnectionError("synthetic disconnected store")
 
-    monkeypatch.setattr(tasks_module, "_safe_state_store", _no_store)
-    tasks_module._TASK_STATE_FALLBACK.clear()
-    task_history._TASK_HISTORY_FALLBACK["tasks"] = []
-    try:
-        created = client.post(
-            "/api/tasks/",
-            json={"goal": "Fallback task", "domain": "job_apply", "auto_execute": False},
-        )
-        assert created.status_code == 200
-        task_id = created.json()["task_id"]
+    def unexpected_start(*args, **kwargs):
+        raise AssertionError("an unowned task must never start")
 
-        fetched = client.get(f"/api/tasks/{task_id}")
-        assert fetched.status_code == 200
-        payload = fetched.json()
-        assert payload["status"] == "created"
-        assert payload["goal"] == "Fallback task"
-
-        history = client.get("/api/tasks/")
-        assert history.status_code == 200
-        history_payload = history.json()
-        assert history_payload["tasks"][0]["task_id"] == task_id
-        assert history_payload["tasks"][0]["goal"] == "Fallback task"
-    finally:
-        tasks_module._TASK_STATE_FALLBACK.clear()
-        task_history._TASK_HISTORY_FALLBACK["tasks"] = []
+    monkeypatch.setattr(tasks_module, "get_state_store", unavailable)
+    monkeypatch.setattr(tasks_module, "_spawn_background_task", unexpected_start)
+    result = owner_client.post(
+        "/api/tasks/",
+        json={"goal": "Do not start this task", "domain": "job_apply", "auto_execute": True},
+    )
+    assert result.status_code == 503
+    assert result.json()["detail"] == "task_ownership_store_unavailable"
 
 
-def test_extract_job() -> None:
-    response = client.post(
+def test_extract_job(owner_client) -> None:
+    response = owner_client.post(
         "/api/jobs/extract",
         json={"url": "https://example.com/job"},
     )
     assert response.status_code in {200, 400}
 
 
-def test_metrics_health_includes_adaptive_and_qlora_state() -> None:
-    response = client.get("/api/metrics/health")
+def test_metrics_health_includes_adaptive_and_qlora_state(admin_client) -> None:
+    response = admin_client.get("/api/metrics/health")
     assert response.status_code == 200
     payload = response.json()
     assert "mcp" in payload
@@ -116,8 +123,8 @@ def test_metrics_health_includes_adaptive_and_qlora_state() -> None:
     assert "qlora_running_runs" in payload
 
 
-def test_metrics_web_vitals_endpoint() -> None:
-    response = client.post(
+def test_metrics_web_vitals_endpoint(admin_client) -> None:
+    response = admin_client.post(
         "/api/metrics/web-vitals",
         json={
             "name": "LCP",
@@ -132,8 +139,8 @@ def test_metrics_web_vitals_endpoint() -> None:
     assert response.json().get("status") == "ok"
 
 
-def test_analytics_frontend_contract_fields() -> None:
-    response = client.get("/api/analytics/?period=week")
+def test_analytics_frontend_contract_fields(admin_client) -> None:
+    response = admin_client.get("/api/analytics/?period=week")
     assert response.status_code == 200
     payload = response.json()
     assert "applications" in payload
@@ -141,7 +148,9 @@ def test_analytics_frontend_contract_fields() -> None:
     assert "applications_chart" in payload
 
 
-def test_metrics_handles_none_values_in_yesterday_cache(monkeypatch, tmp_path) -> None:  # noqa: ANN001
+def test_metrics_handles_none_values_in_yesterday_cache(
+    admin_client, monkeypatch, tmp_path
+) -> None:  # noqa: ANN001
     from aria.api.routes import metrics as metrics_module
 
     jobs_dir = tmp_path / "jobs"
@@ -174,7 +183,7 @@ def test_metrics_handles_none_values_in_yesterday_cache(monkeypatch, tmp_path) -
         lambda: SimpleNamespace(job_apply=SimpleNamespace(jobs_dir=str(jobs_dir))),
     )
 
-    response = client.get("/api/metrics/")
+    response = admin_client.get("/api/metrics/")
     assert response.status_code == 200
     payload = response.json()
     assert isinstance(payload["tasks_delta"], int)
@@ -183,7 +192,9 @@ def test_metrics_handles_none_values_in_yesterday_cache(monkeypatch, tmp_path) -
     assert isinstance(payload["hitl_delta"], float)
 
 
-def test_metrics_uses_task_history_as_dashboard_authority(monkeypatch, tmp_path) -> None:  # noqa: ANN001
+def test_metrics_uses_task_history_as_dashboard_authority(
+    admin_client, monkeypatch, tmp_path
+) -> None:  # noqa: ANN001
     from aria.api.routes import metrics as metrics_module
 
     now = datetime.now(UTC).isoformat()
@@ -234,7 +245,7 @@ def test_metrics_uses_task_history_as_dashboard_authority(monkeypatch, tmp_path)
         lambda: SimpleNamespace(job_apply=SimpleNamespace(jobs_dir=str(tmp_path / "jobs"))),
     )
 
-    response = client.get("/api/metrics/")
+    response = admin_client.get("/api/metrics/")
     assert response.status_code == 200
     payload = response.json()
     assert payload["tasks_today"] == 2
@@ -243,7 +254,7 @@ def test_metrics_uses_task_history_as_dashboard_authority(monkeypatch, tmp_path)
     assert payload["jobs_applied"] == 0
 
 
-def test_recent_tasks_falls_back_to_task_history(monkeypatch) -> None:  # noqa: ANN001
+def test_recent_tasks_falls_back_to_task_history(admin_client, monkeypatch) -> None:  # noqa: ANN001
     from aria.api.routes import metrics as metrics_module
 
     now = datetime.now(UTC).isoformat()
@@ -272,7 +283,7 @@ def test_recent_tasks_falls_back_to_task_history(monkeypatch) -> None:  # noqa: 
     monkeypatch.setattr(metrics_module, "_store_cache_get", _fake_store_cache_get)
     monkeypatch.setattr(metrics_module, "read_task_history_state", _fake_read_task_history_state)
 
-    response = client.get("/api/metrics/recent-tasks?limit=1")
+    response = admin_client.get("/api/metrics/recent-tasks?limit=1")
     assert response.status_code == 200
     payload = response.json()
     assert payload[0]["id"] == "phase70-history"
@@ -280,8 +291,8 @@ def test_recent_tasks_falls_back_to_task_history(monkeypatch) -> None:  # noqa: 
     assert payload[0]["evidence_bundle_ref"]["manifest_path"] == "manifest.json"
 
 
-def test_failures_analysis_frontend_contract_fields() -> None:
-    response = client.get("/api/failures/analysis?hours=24")
+def test_failures_analysis_frontend_contract_fields(admin_client) -> None:
+    response = admin_client.get("/api/failures/analysis?hours=24")
     assert response.status_code == 200
     payload = response.json()
     assert "top_clusters" in payload
@@ -290,16 +301,17 @@ def test_failures_analysis_frontend_contract_fields() -> None:
     assert isinstance(payload["recent_failures"], list)
 
 
-def test_inspector_trace_frontend_contract_fields() -> None:
-    response = client.get("/api/why-not/trace/test-trace")
+def test_inspector_trace_frontend_contract_fields(admin_client) -> None:
+    response = admin_client.get("/api/why-not/trace/test-trace")
     assert response.status_code == 200
     payload = response.json()
     assert "explanations" in payload
     assert isinstance(payload["explanations"], list)
 
 
-def test_artifact_promote_and_rollback_endpoints() -> None:
+def test_artifact_promote_and_rollback_endpoints(admin_client, tmp_path, monkeypatch) -> None:
     settings = get_settings()
+    monkeypatch.setattr(settings.learning, "artifacts_dir", str(tmp_path / "artifacts"))
     skill_path = Path(settings.learning.artifacts_dir) / "skills" / "__test_artifact__.json"
     skill_path.parent.mkdir(parents=True, exist_ok=True)
     skill_path.write_text(
@@ -307,13 +319,13 @@ def test_artifact_promote_and_rollback_endpoints() -> None:
         encoding="utf-8",
     )
     try:
-        promote = client.post("/api/artifacts/__test_artifact__/promote")
+        promote = admin_client.post("/api/artifacts/__test_artifact__/promote")
         assert promote.status_code == 200
         promoted_payload = json.loads(skill_path.read_text(encoding="utf-8"))
         assert promoted_payload.get("lifecycle_status") == "promoted"
         assert float(promoted_payload.get("confidence", 0.0)) >= 0.8
 
-        rollback = client.post("/api/artifacts/__test_artifact__/rollback")
+        rollback = admin_client.post("/api/artifacts/__test_artifact__/rollback")
         assert rollback.status_code == 200
         rolled_payload = json.loads(skill_path.read_text(encoding="utf-8"))
         assert rolled_payload.get("lifecycle_status") == "rolled_back"
@@ -323,13 +335,13 @@ def test_artifact_promote_and_rollback_endpoints() -> None:
             skill_path.unlink()
 
 
-def test_stt_transcribe_endpoint(monkeypatch) -> None:  # noqa: ANN001
+def test_stt_transcribe_endpoint(owner_client, monkeypatch) -> None:  # noqa: ANN001
     def _fake_transcribe(self, _path):  # noqa: ANN001
         return "سلام دنیا"
 
     monkeypatch.setattr("aria.core.voice.stt.FastPersianSTT.transcribe", _fake_transcribe)
 
-    response = client.post(
+    response = owner_client.post(
         "/api/stt/transcribe?language=fa&engine=fast",
         files={"file": ("sample.webm", b"fake-audio-bytes", "audio/webm")},
     )
@@ -339,7 +351,7 @@ def test_stt_transcribe_endpoint(monkeypatch) -> None:  # noqa: ANN001
     assert payload["language"] == "fa"
 
 
-def test_mcp_status_and_connect_routes(monkeypatch) -> None:  # noqa: ANN001
+def test_mcp_status_and_connect_routes(admin_client, monkeypatch) -> None:  # noqa: ANN001
     class _FakeMCP:
         def __init__(self) -> None:
             self.sessions = {"cursor": object()}
@@ -380,7 +392,7 @@ def test_mcp_status_and_connect_routes(monkeypatch) -> None:  # noqa: ANN001
     fake = _FakeMCP()
     monkeypatch.setattr("aria.api.routes.mcp.get_mcp_client", lambda: fake)
 
-    status = client.get("/api/mcp/status")
+    status = admin_client.get("/api/mcp/status")
     assert status.status_code == 200
     assert status.json()["schema_version"].startswith("mcp.api.")
     assert status.json()["connection_state"] in {"connected", "disconnected", "degraded", "blocked"}
@@ -394,12 +406,18 @@ def test_mcp_status_and_connect_routes(monkeypatch) -> None:  # noqa: ANN001
     assert "start_command_hint" in diagnostics
     assert "last_mcp_tool_failure" in diagnostics
 
-    connect = client.post("/api/mcp/connect", json={"server_name": "cursor", "command": ["node", "server.js"]})
+    connect = admin_client.post("/api/mcp/connect", json={"server_name": "cursor"})
     assert connect.status_code == 200
     assert connect.json()["connected"] is True
+    blocked = admin_client.post(
+        "/api/mcp/connect",
+        json={"server_name": "cursor", "command": ["node", "unregistered-fixture.js"]},
+    )
+    assert blocked.status_code == 403
+    assert blocked.json()["detail"]["code"] == "mcp_command_override_not_authorized"
 
 
-def test_mcp_connect_failure_returns_typed_diagnostic(monkeypatch) -> None:  # noqa: ANN001
+def test_mcp_connect_failure_returns_typed_diagnostic(admin_client, monkeypatch) -> None:  # noqa: ANN001
     class _FailMCP:
         sessions = {}
 
@@ -426,14 +444,14 @@ def test_mcp_connect_failure_returns_typed_diagnostic(monkeypatch) -> None:  # n
             }
 
     monkeypatch.setattr("aria.api.routes.mcp.get_mcp_client", lambda: _FailMCP())
-    response = client.post("/api/mcp/connect", json={"server_name": "cursor", "command": ["node", "server.js"]})
+    response = admin_client.post("/api/mcp/connect", json={"server_name": "cursor"})
     assert response.status_code == 400
     payload = response.json()["detail"]
     assert payload["code"] == "MCP_PORT_CLOSED"
     assert "retry" in payload["retry_hint"].lower()
 
 
-def test_mcp_call_timeout_returns_deterministic_error_code(monkeypatch) -> None:  # noqa: ANN001
+def test_mcp_call_timeout_returns_deterministic_error_code(admin_client, monkeypatch) -> None:  # noqa: ANN001
     class _ToolFailMCP:
         sessions = {"cursor": object()}
 
@@ -449,7 +467,7 @@ def test_mcp_call_timeout_returns_deterministic_error_code(monkeypatch) -> None:
             )
 
     monkeypatch.setattr("aria.api.routes.mcp.get_mcp_client", lambda: _ToolFailMCP())
-    response = client.post(
+    response = admin_client.post(
         "/api/mcp/call",
         json={"tool_name": "cursor.playwright_navigate", "arguments": {"url": "about:blank"}},
     )
@@ -459,7 +477,7 @@ def test_mcp_call_timeout_returns_deterministic_error_code(monkeypatch) -> None:
     assert payload["tool_name"] == "cursor.playwright_navigate"
 
 
-def test_mcp_status_normalizes_legacy_diagnostics(monkeypatch) -> None:  # noqa: ANN001
+def test_mcp_status_normalizes_legacy_diagnostics(admin_client, monkeypatch) -> None:  # noqa: ANN001
     class _LegacyMCP:
         sessions = {}
 
@@ -478,11 +496,16 @@ def test_mcp_status_normalizes_legacy_diagnostics(monkeypatch) -> None:  # noqa:
             }
 
     monkeypatch.setattr("aria.api.routes.mcp.get_mcp_client", lambda: _LegacyMCP())
-    response = client.get("/api/mcp/status")
+    response = admin_client.get("/api/mcp/status")
     assert response.status_code == 200
     diagnostics = response.json()["diagnostics"]
     assert response.json()["schema_version"].startswith("mcp.api.")
-    assert response.json()["connection_state"] in {"connected", "disconnected", "degraded", "blocked"}
+    assert response.json()["connection_state"] in {
+        "connected",
+        "disconnected",
+        "degraded",
+        "blocked",
+    }
     assert diagnostics["configured_endpoint"]
     assert diagnostics["resolved_endpoint"].startswith("stdio://")
     assert diagnostics["endpoint"] == diagnostics["resolved_endpoint"]
@@ -491,7 +514,7 @@ def test_mcp_status_normalizes_legacy_diagnostics(monkeypatch) -> None:  # noqa:
     assert "last_mcp_tool_failure" in diagnostics
 
 
-def test_mcp_catalog_lists_known_and_discovered_servers(monkeypatch) -> None:  # noqa: ANN001
+def test_mcp_catalog_lists_known_and_discovered_servers(admin_client, monkeypatch) -> None:  # noqa: ANN001
     class _CatalogMCP:
         sessions = {"cursor": object(), "memory": object()}
 
@@ -499,18 +522,22 @@ def test_mcp_catalog_lists_known_and_discovered_servers(monkeypatch) -> None:  #
     monkeypatch.setattr(
         "aria.api.routes.mcp.get_settings",
         lambda: SimpleNamespace(
-            policy_wall=SimpleNamespace(allowlist=SimpleNamespace(mcp_servers=["cursor", "playwright"])),
+            policy_wall=SimpleNamespace(
+                allowlist=SimpleNamespace(mcp_servers=["cursor", "playwright"])
+            ),
             tooling_execution=SimpleNamespace(
-                sandbox=SimpleNamespace(mcp_authorized_endpoints=["cursor", "playwright", "memory"]),
+                sandbox=SimpleNamespace(
+                    mcp_authorized_endpoints=["cursor", "playwright", "memory"]
+                ),
             ),
         ),
     )
 
-    response = client.get("/api/mcp/catalog")
+    response = admin_client.get("/api/mcp/catalog")
     assert response.status_code == 200
     payload = response.json()
     assert payload["schema_version"].startswith("mcp.api.")
-    assert payload["custom_server_supported"] is True
+    assert payload["custom_server_supported"] is False
     assert payload["allowlisted_servers"] == ["cursor", "playwright"]
     assert payload["authorized_servers"] == ["cursor", "memory", "playwright"]
 
@@ -529,7 +556,7 @@ def test_mcp_catalog_lists_known_and_discovered_servers(monkeypatch) -> None:  #
     assert servers["memory"]["requires_explicit_approval"] is True
 
 
-def test_mcp_connect_unknown_server_needs_explicit_override(monkeypatch) -> None:  # noqa: ANN001
+def test_mcp_connect_unknown_server_rejects_caller_override(admin_client, monkeypatch) -> None:  # noqa: ANN001
     class _PolicyWallAskUser:
         @staticmethod
         def evaluate_input(_request):  # noqa: ANN001
@@ -561,7 +588,7 @@ def test_mcp_connect_unknown_server_needs_explicit_override(monkeypatch) -> None
     monkeypatch.setattr("aria.api.routes.mcp.get_mcp_client", lambda: fake_client)
     monkeypatch.setattr("aria.api.routes.mcp.get_policy_wall_engine", lambda: _PolicyWallAskUser())
 
-    blocked = client.post(
+    blocked = admin_client.post(
         "/api/mcp/connect",
         json={"server_name": "custom-mcp", "command": ["node", "custom-server.js"]},
     )
@@ -569,7 +596,7 @@ def test_mcp_connect_unknown_server_needs_explicit_override(monkeypatch) -> None
     blocked_detail = blocked.json()["detail"]
     assert blocked_detail["code"] == PolicyReasonCode.INPUT_UNKNOWN_MCP
 
-    allowed = client.post(
+    allowed = admin_client.post(
         "/api/mcp/connect",
         json={
             "server_name": "custom-mcp",
@@ -577,6 +604,5 @@ def test_mcp_connect_unknown_server_needs_explicit_override(monkeypatch) -> None
             "allow_unknown_server": True,
         },
     )
-    assert allowed.status_code == 200
-    assert allowed.json()["connected"] is True
-    assert fake_client.connected == ["custom-mcp"]
+    assert allowed.status_code == 422
+    assert fake_client.connected == []

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from typing import Any
 
 from fastapi import APIRouter, Request
@@ -32,23 +33,50 @@ async def _pending_sessions_for_owner(store: Any, owner_id: str) -> list[str]:  
     return owned
 
 
+async def _pending_requests_for_owner(store: Any, owner_id: str) -> list[tuple[str, dict[str, Any]]]:
+    """Filter the indexed requests by ownership, live status and persisted expiry."""
+    rows: list[tuple[str, dict[str, Any]]] = []
+    now_ts = datetime.now(UTC).timestamp()
+    for session_id in await _pending_sessions_for_owner(store, owner_id):
+        state = await store.get_session_state(f"hitl:{session_id}")
+        if not isinstance(state, dict) or state.get("status") != "pending":
+            continue
+        if state.get("expires_at") is not None:
+            try:
+                if float(state["expires_at"]) <= now_ts:
+                    continue
+            except (TypeError, ValueError):
+                continue
+        rows.append((session_id, state))
+    return rows
+
+
+def _pending_order(row: tuple[str, dict[str, Any]]) -> tuple[float, str]:
+    session_id, state = row
+    try:
+        created = datetime.fromisoformat(str(state.get("created_at") or "").replace("Z", "+00:00"))
+        if created.tzinfo is None:
+            created = created.replace(tzinfo=UTC)
+        timestamp = created.timestamp()
+    except (TypeError, ValueError, OverflowError):
+        timestamp = 0.0
+    return timestamp, session_id
+
+
 @router.get("/pending_count")
 async def hitl_pending_count(request: Request) -> dict[str, int]:
-    """Return only this principal's pending HITL count."""
+    """Return only this principal's live pending HITL count."""
     store = await get_state_store()
-    session_ids = await _pending_sessions_for_owner(store, request.state.principal.user_id)
-    return {"count": len(session_ids)}
+    rows = await _pending_requests_for_owner(store, request.state.principal.user_id)
+    return {"count": len(rows)}
 
 
 @router.get("/latest_pending")
 async def hitl_latest_pending(request: Request) -> dict[str, Any]:
-    """Return the latest pending HITL request owned by the authenticated principal."""
+    """Return the newest live pending request owned by the authenticated principal."""
     store = await get_state_store()
-    members = await _pending_sessions_for_owner(store, request.state.principal.user_id)
-    for session_id in reversed(members):
-        hitl_state = await store.get_session_state(f"hitl:{session_id}")
-        if not hitl_state or hitl_state.get("status") != "pending":
-            continue
+    rows = await _pending_requests_for_owner(store, request.state.principal.user_id)
+    for session_id, hitl_state in sorted(rows, key=_pending_order, reverse=True):
         request_payload = hitl_state.get("request") or {}
         timeout_seconds = int(request_payload.get("timeout_seconds") or 60)
         risk_level = str(request_payload.get("risk_level") or "medium")

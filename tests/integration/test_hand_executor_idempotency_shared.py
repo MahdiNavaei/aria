@@ -29,7 +29,9 @@ class _FakeHand:
 
 class _AllowingTrustGate:
     @staticmethod
-    async def check_execution(capability: str, parameters: dict, context: dict) -> tuple[bool, str | None]:
+    async def check_execution(
+        capability: str, parameters: dict, context: dict
+    ) -> tuple[bool, str | None]:
         _ = capability, parameters, context
         return True, None
 
@@ -79,6 +81,7 @@ async def test_shared_idempotency_prevents_duplicate_side_effect_across_workers(
 
     monkeypatch.setattr(hand_executor_module, "get_hand", _fake_get_hand)
     monkeypatch.setattr("aria.core.hand.idempotency.redis_store.get_state_store", _shared_store)
+    monkeypatch.setattr("aria.core.reliability.effect_ledger.get_state_store", _shared_store)
     monkeypatch.setattr("aria.utils.events.EventEmitter.emit", _noop_emit)
 
     trace = f"trace-{uuid4().hex[:8]}"
@@ -91,6 +94,8 @@ async def test_shared_idempotency_prevents_duplicate_side_effect_across_workers(
         metadata={
             "goal_domain": "job_apply",
             "approved_domains": ["linkedin.com"],
+            "domain_scope_source": "user_goal",
+            "judge_approved": True,
             "automation_mode": True,
             "phase2_approved": True,
         },
@@ -105,12 +110,12 @@ async def test_shared_idempotency_prevents_duplicate_side_effect_across_workers(
 
     call_1 = CapabilityCall(
         capability="web.click",
-        parameters={"text": "Apply now"},
+        parameters={"text": "Details"},
         context=base_context.model_copy(deep=True),
     )
     call_2 = CapabilityCall(
         capability="web.click",
-        parameters={"text": "Apply now"},
+        parameters={"text": "Details"},
         context=base_context.model_copy(deep=True),
     )
 
@@ -133,7 +138,7 @@ async def test_shared_idempotency_prevents_duplicate_side_effect_across_workers(
     worker_c = _executor()
     call_3 = CapabilityCall(
         capability="web.click",
-        parameters={"text": "Apply now"},
+        parameters={"text": "Details"},
         context=base_context.model_copy(deep=True),
     )
     res_c = await worker_c.execute(call_3)

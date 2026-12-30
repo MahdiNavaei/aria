@@ -8,7 +8,12 @@ import aria.core.brain.nodes.executor as executor_module
 from aria.core.brain.executor_core import ExecutorCore
 from aria.core.brain.nodes.executor import ExecutorNode
 from aria.core.brain.state import ExecutionRecord, Plan, Step, TaskStatus, create_initial_state
-from aria.core.schemas.execution import ErrorCategory, ExecutionConfig, ExecutionError, ExecutionResult
+from aria.core.schemas.execution import (
+    ErrorCategory,
+    ExecutionConfig,
+    ExecutionError,
+    ExecutionResult,
+)
 
 
 class _DummyError:
@@ -51,7 +56,9 @@ class _UnexpectedHandExecutor:
 
 
 class _DummyCapabilityResult:
-    def __init__(self, *, success: bool, error: str | None = None, data: dict | None = None) -> None:
+    def __init__(
+        self, *, success: bool, error: str | None = None, data: dict | None = None
+    ) -> None:
         self.success = success
         self.error = error
         self.data = data or {}
@@ -67,7 +74,9 @@ class _CaptureBrainHand:
 
 
 @pytest.mark.asyncio
-async def test_executor_uses_execution_config_not_step_parameters(monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_executor_uses_execution_config_not_step_parameters(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     async def _trust_ok(*_args, **_kwargs):  # noqa: ANN002, ANN003
         return True, None
 
@@ -107,7 +116,9 @@ async def test_executor_uses_execution_config_not_step_parameters(monkeypatch: p
 
 
 @pytest.mark.asyncio
-async def test_executor_validation_failure_returns_validation_result(monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_executor_validation_failure_returns_validation_result(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     async def _trust_ok(*_args, **_kwargs):  # noqa: ANN002, ANN003
         return True, None
 
@@ -140,7 +151,9 @@ async def test_executor_validation_failure_returns_validation_result(monkeypatch
 
 
 @pytest.mark.asyncio
-async def test_executor_rejects_unknown_capability_before_dispatch(monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_executor_rejects_unknown_capability_before_dispatch(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     async def _trust_ok(*_args, **_kwargs):  # noqa: ANN002, ANN003
         return True, None
 
@@ -174,7 +187,9 @@ async def test_executor_rejects_unknown_capability_before_dispatch(monkeypatch: 
 
 
 @pytest.mark.asyncio
-async def test_executor_runtime_domain_guard_blocks_local_resource(monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_executor_runtime_domain_guard_blocks_local_resource(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     async def _trust_ok(*_args, **_kwargs):  # noqa: ANN002, ANN003
         return True, None
 
@@ -436,7 +451,9 @@ async def test_executor_does_not_treat_reasoner_uncertainty_as_safety_approval(
         max_retries=2,
     )
     plan = Plan(plan_id="p-reasoner-hitl", goal="Navigate", steps=[step])
-    state = create_initial_state("sess-reasoner-hitl", "user-reasoner-hitl", "Navigate", "job_apply")
+    state = create_initial_state(
+        "sess-reasoner-hitl", "user-reasoner-hitl", "Navigate", "job_apply"
+    )
     state["task_status"] = TaskStatus.EXECUTING
     state["plan"] = plan
     state["current_observation"] = {"state": "ready", "page_url": "https://example.com"}
@@ -504,7 +521,9 @@ async def test_executor_auto_approve_marks_phase2_for_automation_mode(
 
 
 @pytest.mark.asyncio
-async def test_executor_propagates_semantic_failure_signal_without_changing_success(monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_executor_propagates_semantic_failure_signal_without_changing_success(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     async def _trust_ok(*_args, **_kwargs):  # noqa: ANN002, ANN003
         return True, None
 
@@ -556,7 +575,9 @@ async def test_executor_propagates_semantic_failure_signal_without_changing_succ
 
 
 @pytest.mark.asyncio
-async def test_brain_capability_success_can_carry_semantic_failure_signal(monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_brain_capability_success_can_carry_semantic_failure_signal(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     node = ExecutorNode()
 
     async def _dispatch(*_args, **_kwargs):  # noqa: ANN002, ANN003
@@ -591,7 +612,9 @@ async def test_brain_capability_success_can_carry_semantic_failure_signal(monkey
 
 
 @pytest.mark.asyncio
-async def test_brain_write_excel_projects_artifacts_into_state_update(monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_brain_write_excel_projects_artifacts_into_state_update(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     node = ExecutorNode()
 
     async def _dispatch(*_args, **_kwargs):  # noqa: ANN002, ANN003
@@ -630,15 +653,17 @@ async def test_brain_write_excel_projects_artifacts_into_state_update(monkeypatc
 
 
 @pytest.mark.asyncio
-async def test_executor_additively_propagates_unified_failure_to_event_and_learning(monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_executor_additively_propagates_unified_failure_to_event_and_learning(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     async def _trust_ok(*_args, **_kwargs):  # noqa: ANN002, ANN003
         return True, None
 
     async def _no_policies(*_args, **_kwargs):  # noqa: ANN002, ANN003
         return None
 
-    from aria.core.trust.integration import TrustGate  # noqa: PLC0415
     import aria.core.learning.lessons as lessons_module  # noqa: PLC0415
+    from aria.core.trust.integration import TrustGate  # noqa: PLC0415
 
     monkeypatch.setattr(TrustGate, "check_execution", _trust_ok)
     node = ExecutorNode()
@@ -668,6 +693,7 @@ async def test_executor_additively_propagates_unified_failure_to_event_and_learn
     execution_result.mark_completed(success=False)
     hand = _CaptureHandExecutor(execution_result)
     monkeypatch.setattr(executor_module, "get_hand_executor", lambda: hand)
+
     async def _fake_capture_failure_screenshot(*_args, **_kwargs):  # noqa: ANN002, ANN003
         return None
 
@@ -700,7 +726,11 @@ async def test_executor_additively_propagates_unified_failure_to_event_and_learn
     assert history[-1].unified_failure_type is not None
     assert history[-1].unified_failure_type.value == "external_block"
 
-    step_completed_events = [payload for event_type, payload in captured_events if str(event_type).endswith("BRAIN_STEP_COMPLETED")]
+    step_completed_events = [
+        payload
+        for event_type, payload in captured_events
+        if str(event_type).endswith("BRAIN_STEP_COMPLETED")
+    ]
     assert step_completed_events
     assert step_completed_events[-1]["unified_failure_type"] == "external_block"
 
@@ -719,9 +749,9 @@ async def test_executor_additively_propagates_structural_fields_and_drift_to_his
     async def _no_policies(*_args, **_kwargs):  # noqa: ANN002, ANN003
         return None
 
+    import aria.core.learning.lessons as lessons_module  # noqa: PLC0415
     from aria.core.brain.structural_intelligence import extract_structure, observe  # noqa: PLC0415
     from aria.core.trust.integration import TrustGate  # noqa: PLC0415
-    import aria.core.learning.lessons as lessons_module  # noqa: PLC0415
 
     monkeypatch.setattr(TrustGate, "check_execution", _trust_ok)
     node = ExecutorNode()
@@ -761,7 +791,9 @@ async def test_executor_additively_propagates_structural_fields_and_drift_to_his
     )
     plan = Plan(plan_id="p-structural", goal="Extract offers", steps=[step])
 
-    state = create_initial_state("sess-structural", "user-structural", "Extract offers", "job_apply")
+    state = create_initial_state(
+        "sess-structural", "user-structural", "Extract offers", "job_apply"
+    )
     state["task_status"] = TaskStatus.EXECUTING
     state["plan"] = plan
     state["current_observation"] = {"state": "ready", "page_url": "https://example.com"}
@@ -806,7 +838,9 @@ async def test_executor_additively_propagates_structural_fields_and_drift_to_his
     assert action_events[-1]["result"]["observable_effect_occurred"] is True
 
 
-def test_append_learning_outcome_event_includes_structural_summary_fields(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_append_learning_outcome_event_includes_structural_summary_fields(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     import aria.core.learning.lessons as lessons_module  # noqa: PLC0415
 
     captured: list[dict] = []
@@ -831,7 +865,11 @@ def test_append_learning_outcome_event_includes_structural_summary_fields(monkey
             "structure_representation": {"summary": {"top_affinity": "list"}},
             "inferred_schema": {"domain_hints": ["list"]},
             "drift_report": {"drift_kind": "none", "significance_score": 0.0},
-            "state_diff_report": {"effect_occurred": False, "diff_type": "cli", "significance_score": 0.0},
+            "state_diff_report": {
+                "effect_occurred": False,
+                "diff_type": "cli",
+                "significance_score": 0.0,
+            },
         },
     )
 
@@ -884,7 +922,9 @@ async def test_executor_additively_propagates_world_model_fields_to_history_payl
         max_retries=1,
     )
     plan = Plan(plan_id="p-world-model", goal="Extract offers", steps=[step])
-    state = create_initial_state("sess-world-model", "user-world-model", "Extract offers", "job_apply")
+    state = create_initial_state(
+        "sess-world-model", "user-world-model", "Extract offers", "job_apply"
+    )
     state["task_status"] = TaskStatus.EXECUTING
     state["plan"] = plan
     state["current_observation"] = {"state": "ready", "visible_ui_refs": ["offers"]}
@@ -893,10 +933,26 @@ async def test_executor_additively_propagates_world_model_fields_to_history_payl
             "transitions": [
                 {
                     "domain": "web",
-                    "pre_state": {"domain": "web", "state_fingerprint": "s0", "affordance_signature": "a"},
-                    "action": {"kind": "capability", "capability": "web.extract", "parameters_fingerprint": "fp"},
-                    "post_state": {"domain": "web", "state_fingerprint": "s1", "affordance_signature": "b"},
-                    "state_diff_report": {"diff_type": "web", "effect_occurred": True, "domain_hint": "web"},
+                    "pre_state": {
+                        "domain": "web",
+                        "state_fingerprint": "s0",
+                        "affordance_signature": "a",
+                    },
+                    "action": {
+                        "kind": "capability",
+                        "capability": "web.extract",
+                        "parameters_fingerprint": "fp",
+                    },
+                    "post_state": {
+                        "domain": "web",
+                        "state_fingerprint": "s1",
+                        "affordance_signature": "b",
+                    },
+                    "state_diff_report": {
+                        "diff_type": "web",
+                        "effect_occurred": True,
+                        "domain_hint": "web",
+                    },
                     "semantic_success": True,
                     "unified_failure_type": "none",
                 }
@@ -921,15 +977,17 @@ async def test_executor_additively_propagates_world_model_fields_to_history_payl
 
 
 @pytest.mark.asyncio
-async def test_executor_adaptive_policy_can_branch_to_alternate_action(monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_executor_adaptive_policy_can_branch_to_alternate_action(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     async def _trust_ok(*_args, **_kwargs):  # noqa: ANN002, ANN003
         return True, None
 
     async def _no_policies(*_args, **_kwargs):  # noqa: ANN002, ANN003
         return None
 
-    from aria.core.trust.integration import TrustGate  # noqa: PLC0415
     from aria.core.brain.world_memory import append_transition  # noqa: PLC0415
+    from aria.core.trust.integration import TrustGate  # noqa: PLC0415
 
     monkeypatch.setattr(TrustGate, "check_execution", _trust_ok)
     node = ExecutorNode()
@@ -951,9 +1009,19 @@ async def test_executor_adaptive_policy_can_branch_to_alternate_action(monkeypat
     for _ in range(3):
         store = append_transition(
             store,
-            state={"domain": "web", "state_fingerprint": "s0", "primary_signature": "s0", "affordance_signature": "a"},
+            state={
+                "domain": "web",
+                "state_fingerprint": "s0",
+                "primary_signature": "s0",
+                "affordance_signature": "a",
+            },
             action={"capability": "web.extract", "parameters": {"instruction": "extract offers"}},
-            next_state={"domain": "web", "state_fingerprint": "s1", "primary_signature": "s1", "affordance_signature": "b"},
+            next_state={
+                "domain": "web",
+                "state_fingerprint": "s1",
+                "primary_signature": "s1",
+                "affordance_signature": "b",
+            },
             diff_report={"diff_type": "web", "effect_occurred": True, "domain_hint": "web"},
             semantic_success=True,
             unified_failure_type="none",
@@ -961,9 +1029,19 @@ async def test_executor_adaptive_policy_can_branch_to_alternate_action(monkeypat
     for _ in range(2):
         store = append_transition(
             store,
-            state={"domain": "web", "state_fingerprint": "s0", "primary_signature": "s0", "affordance_signature": "a"},
+            state={
+                "domain": "web",
+                "state_fingerprint": "s0",
+                "primary_signature": "s0",
+                "affordance_signature": "a",
+            },
             action={"capability": "web.wait", "parameters": {"seconds": 1}},
-            next_state={"domain": "web", "state_fingerprint": "s0", "primary_signature": "s0", "affordance_signature": "a"},
+            next_state={
+                "domain": "web",
+                "state_fingerprint": "s0",
+                "primary_signature": "s0",
+                "affordance_signature": "a",
+            },
             diff_report={"diff_type": "web", "effect_occurred": False, "domain_hint": "web"},
             semantic_success=False,
             unified_failure_type="semantic_empty_success",
@@ -977,7 +1055,9 @@ async def test_executor_adaptive_policy_can_branch_to_alternate_action(monkeypat
         max_retries=1,
     )
     plan = Plan(plan_id="p-adapt-branch", goal="Extract offers", steps=[step])
-    state = create_initial_state("sess-adapt-branch", "user-adapt-branch", "Extract offers", "job_apply")
+    state = create_initial_state(
+        "sess-adapt-branch", "user-adapt-branch", "Extract offers", "job_apply"
+    )
     state["task_status"] = TaskStatus.EXECUTING
     state["plan"] = plan
     state["current_observation"] = {"state": "ready", "visible_ui_refs": ["offers"]}
@@ -999,7 +1079,11 @@ async def test_executor_adaptive_policy_can_branch_to_alternate_action(monkeypat
                     "candidate_id": "planner_alt_1",
                     "score": 2.0,
                     "action_sequence": [
-                        {"kind": "capability", "capability": "web.extract", "parameters": {"instruction": "extract offers"}}
+                        {
+                            "kind": "capability",
+                            "capability": "web.extract",
+                            "parameters": {"instruction": "extract offers"},
+                        }
                     ],
                 }
             ]
@@ -1012,7 +1096,10 @@ async def test_executor_adaptive_policy_can_branch_to_alternate_action(monkeypat
     assert hand.last_call is not None
     assert hand.last_call.capability == "web.extract"
     assert isinstance(update["last_result"].get("adaptive_decision_summary"), dict)
-    assert update["last_result"]["adaptive_decision_summary"]["selected_capability"] in {"web.extract", "web.wait"}
+    assert update["last_result"]["adaptive_decision_summary"]["selected_capability"] in {
+        "web.extract",
+        "web.wait",
+    }
 
 
 @pytest.mark.asyncio
@@ -1051,7 +1138,12 @@ async def test_executor_adaptive_policy_blocks_incompatible_web_agent_downgrade(
         max_retries=1,
     )
     plan = Plan(plan_id="p-adapt-agent", goal="Find target product", steps=[step])
-    state = create_initial_state("sess-adapt-agent", "user-adapt-agent", "Find target product", "job_apply")
+    state = create_initial_state(
+        "sess-adapt-agent",
+        "user-adapt-agent",
+        "Find target product on https://www.digikala.com/",
+        "job_apply",
+    )
     state["task_status"] = TaskStatus.EXECUTING
     state["plan"] = plan
     state["current_observation"] = {"state": "ready", "current_url": "https://www.digikala.com/"}
@@ -1090,20 +1182,25 @@ async def test_executor_adaptive_policy_blocks_incompatible_web_agent_downgrade(
     assert hand.last_call.capability == "web.agent"
     summary = update["last_result"].get("adaptive_decision_summary") or {}
     assert summary.get("selected_capability") == "web.agent"
-    if summary.get("selected_action") in {"simulate_alternative_path", "retry_action_with_exploration"}:
+    if summary.get("selected_action") in {
+        "simulate_alternative_path",
+        "retry_action_with_exploration",
+    }:
         assert summary.get("branch_blocked_reason") == "incompatible_capability_transition"
 
 
 @pytest.mark.asyncio
-async def test_executor_adaptive_policy_can_trigger_pre_execution_replan(monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_executor_adaptive_policy_can_trigger_pre_execution_replan(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     async def _trust_ok(*_args, **_kwargs):  # noqa: ANN002, ANN003
         return True, None
 
     async def _no_policies(*_args, **_kwargs):  # noqa: ANN002, ANN003
         return None
 
-    from aria.core.trust.integration import TrustGate  # noqa: PLC0415
     from aria.core.brain.world_memory import append_transition  # noqa: PLC0415
+    from aria.core.trust.integration import TrustGate  # noqa: PLC0415
 
     monkeypatch.setattr(TrustGate, "check_execution", _trust_ok)
     node = ExecutorNode()
@@ -1116,15 +1213,31 @@ async def test_executor_adaptive_policy_can_trigger_pre_execution_replan(monkeyp
     for _ in range(3):
         store = append_transition(
             store,
-            state={"domain": "web", "state_fingerprint": "s0", "primary_signature": "s0", "affordance_signature": "a"},
+            state={
+                "domain": "web",
+                "state_fingerprint": "s0",
+                "primary_signature": "s0",
+                "affordance_signature": "a",
+            },
             action={"capability": "web.wait", "parameters": {"seconds": 1}},
-            next_state={"domain": "web", "state_fingerprint": "s0", "primary_signature": "s0", "affordance_signature": "a"},
+            next_state={
+                "domain": "web",
+                "state_fingerprint": "s0",
+                "primary_signature": "s0",
+                "affordance_signature": "a",
+            },
             diff_report={"diff_type": "web", "effect_occurred": False, "domain_hint": "web"},
             semantic_success=False,
             unified_failure_type="external_block",
         )
 
-    step = Step(step_id="s-adapt-replan", action="Wait", capability="web.wait", parameters={"seconds": 1}, max_retries=1)
+    step = Step(
+        step_id="s-adapt-replan",
+        action="Wait",
+        capability="web.wait",
+        parameters={"seconds": 1},
+        max_retries=1,
+    )
     plan = Plan(plan_id="p-adapt-replan", goal="Wait", steps=[step])
     state = create_initial_state("sess-adapt-replan", "user-adapt-replan", "Wait", "job_apply")
     state["task_status"] = TaskStatus.EXECUTING
@@ -1162,7 +1275,9 @@ async def test_executor_resume_directive_mismatch_forces_deterministic_replan() 
         parameters={"url": "https://example.com"},
     )
     plan = Plan(plan_id="p-resume-mismatch", goal="Navigate", steps=[step])
-    state = create_initial_state("sess-resume-mismatch", "user-resume-mismatch", "Navigate", "job_apply")
+    state = create_initial_state(
+        "sess-resume-mismatch", "user-resume-mismatch", "Navigate", "job_apply"
+    )
     state["task_status"] = TaskStatus.EXECUTING
     state["plan"] = plan
     state["resume_directive"] = {
@@ -1203,7 +1318,9 @@ async def test_executor_consumes_scoped_approval_nonce_one_shot(
     monkeypatch.setattr(node._core, "should_default_require_human", lambda **_kwargs: False)
     monkeypatch.setattr(executor_module, "get_hand", lambda: None)
 
-    success_result = ExecutionResult(call_id="call-once-shot", success=True, status="completed", result={"ok": True})
+    success_result = ExecutionResult(
+        call_id="call-once-shot", success=True, status="completed", result={"ok": True}
+    )
     success_result.mark_completed(success=True)
     hand = _CaptureHandExecutor(success_result)
     monkeypatch.setattr(executor_module, "get_hand_executor", lambda: hand)
@@ -1253,7 +1370,9 @@ async def test_brain_verify_product_page_prefers_runtime_product_match_and_skips
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     node = ExecutorNode()
-    state = create_initial_state("sess-verify-fast", "user-verify-fast", "verify product", "job_apply")
+    state = create_initial_state(
+        "sess-verify-fast", "user-verify-fast", "verify product", "job_apply"
+    )
     state["last_result"] = {
         "current_url": "https://www.digikala.com/product/dkp-123456/test/",
         "page_title": "Galaxy S25 Ultra",
@@ -1286,7 +1405,9 @@ async def test_brain_verify_product_page_uses_web_agent_history_product_match(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     node = ExecutorNode()
-    state = create_initial_state("sess-verify-history", "user-verify-history", "verify product", "job_apply")
+    state = create_initial_state(
+        "sess-verify-history", "user-verify-history", "verify product", "job_apply"
+    )
     state["last_result"] = {"status": "unrelated_result"}
     state["execution_history"] = [
         ExecutionRecord(
@@ -1310,7 +1431,9 @@ async def test_brain_verify_product_page_uses_web_agent_history_product_match(
     ]
 
     async def _unexpected_get_eye():  # noqa: ANN202
-        raise AssertionError("verify fast-path should not call get_eye when history evidence is sufficient")
+        raise AssertionError(
+            "verify fast-path should not call get_eye when history evidence is sufficient"
+        )
 
     import aria.core.eye as eye_module  # noqa: PLC0415
 
@@ -1329,7 +1452,9 @@ async def test_brain_discover_seller_area_auto_approve_marks_phase2_metadata(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     node = ExecutorNode()
-    state = create_initial_state("sess-discover-auto", "user-discover-auto", "Find seller area", "job_apply")
+    state = create_initial_state(
+        "sess-discover-auto", "user-discover-auto", "Find seller area", "job_apply"
+    )
     state["automation_mode"] = True
     state["user_preferences"]["auto_approve"] = True
 
@@ -1367,8 +1492,8 @@ async def test_brain_discover_seller_area_auto_approve_marks_phase2_metadata(
         return hand
 
     import aria.core.eye as eye_module  # noqa: PLC0415
-    import aria.core.llm as llm_module  # noqa: PLC0415
     import aria.core.learning.lessons as lessons_module  # noqa: PLC0415
+    import aria.core.llm as llm_module  # noqa: PLC0415
 
     llm_client = _LlmClient()
     monkeypatch.setattr(eye_module, "get_eye", _get_eye)
@@ -1393,7 +1518,9 @@ async def test_brain_discover_seller_area_degrades_in_automation_mode(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     node = ExecutorNode()
-    state = create_initial_state("sess-discover-degraded", "user-discover-degraded", "Find seller area", "job_apply")
+    state = create_initial_state(
+        "sess-discover-degraded", "user-discover-degraded", "Find seller area", "job_apply"
+    )
     state["automation_mode"] = True
     state["user_preferences"]["auto_approve"] = True
 
@@ -1437,8 +1564,8 @@ async def test_brain_discover_seller_area_degrades_in_automation_mode(
         learning_events.append(dict(payload))
 
     import aria.core.eye as eye_module  # noqa: PLC0415
-    import aria.core.llm as llm_module  # noqa: PLC0415
     import aria.core.learning.lessons as lessons_module  # noqa: PLC0415
+    import aria.core.llm as llm_module  # noqa: PLC0415
 
     monkeypatch.setattr(eye_module, "get_eye", _get_eye)
     monkeypatch.setattr(llm_module, "get_llm_client", lambda: _LlmClient())
@@ -1490,7 +1617,9 @@ async def test_brain_verify_learning_pipeline_degrades_on_kafka_probe_failure(
     assert result["degraded"] is True
     assert result["reason"] == "kafka_learning_verification_failed"
     assert any(item.get("type") == "learning_verification_degraded" for item in logged)
-    assert any(item["payload"].get("code") == "kafka_learning_verification_failed" for item in warnings)
+    assert any(
+        item["payload"].get("code") == "kafka_learning_verification_failed" for item in warnings
+    )
 
 
 @pytest.mark.asyncio

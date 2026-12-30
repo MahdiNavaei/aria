@@ -40,7 +40,9 @@ def test_phase02_context_load_script_generates_inventories(tmp_path: Path) -> No
     assert summary["root_report_count"] > 0
     assert summary["qa_report_inventory_count"] >= 0
 
-    docs_hits = json.loads((out_dir / "context_docs_persian_event_fabric_hits.json").read_text(encoding="utf-8"))
+    docs_hits = json.loads(
+        (out_dir / "context_docs_persian_event_fabric_hits.json").read_text(encoding="utf-8")
+    )
     assert "keyword_totals" in docs_hits
     assert "kafka" in docs_hits["keyword_totals"]
 
@@ -49,7 +51,9 @@ def test_phase02_collect_artifacts_script_generates_expected_files(tmp_path: Pat
     repo_root = Path(__file__).resolve().parents[3]
     out_root = tmp_path / "phase02"
     script = repo_root / "scripts/qa_phase2_collect_artifacts.py"
-    phase1_fingerprints = repo_root / "Docs/Persian/QA/report/phase-01/artifacts/phase-01/fingerprints"
+    phase1_fingerprints = (
+        repo_root / "docs/Persian/QA/report/phase-01/artifacts/phase-01/fingerprints"
+    )
 
     _run_script(
         script,
@@ -72,6 +76,8 @@ def test_phase02_collect_artifacts_script_generates_expected_files(tmp_path: Pat
     for path in required:
         assert path.exists(), f"missing artifact: {path}"
 
-    consistency = json.loads((out_root / "consistency/diffs/index.json").read_text(encoding="utf-8"))
+    consistency = json.loads(
+        (out_root / "consistency/diffs/index.json").read_text(encoding="utf-8")
+    )
     assert consistency["scenario_count"] >= 5
     assert consistency["overall_pass"] is True

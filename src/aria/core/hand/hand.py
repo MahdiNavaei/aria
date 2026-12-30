@@ -122,10 +122,10 @@ class Hand:
             known_fields = set(ExecutionContext.model_fields.keys())
             extras = {k: v for k, v in context_data.items() if k not in known_fields}
             normalized = {k: v for k, v in context_data.items() if k in known_fields}
-            metadata = dict(normalized.get("metadata") or {})
-            metadata.update(extras)
+            metadata = {**extras, **dict(normalized.get("metadata") or {})}
             normalized["metadata"] = metadata
             context = ExecutionContext(**normalized)
+            context_data = context.model_dump()
         else:
             context_data = context.model_dump()
 

@@ -149,7 +149,7 @@ async def test_process_job_url_match_survives_memory_failures(monkeypatch) -> No
 
 
 @pytest.mark.asyncio
-async def test_apply_to_job_generic(monkeypatch) -> None:
+async def test_apply_to_job_generic_blocks_unapproved_submission(monkeypatch) -> None:
     profile = UserProfile(full_name="Test User", email="test@example.com")
     job = Job(url="https://example.com/job", title="Engineer", company="Acme")
 
@@ -164,5 +164,6 @@ async def test_apply_to_job_generic(monkeypatch) -> None:
 
     result = await service.apply_to_job(job, session_id="sess-2")
 
-    assert result.success
-    assert result.method == "form_fill_submit"
+    assert not result.success
+    assert result.method == "approval_required"
+    assert job.status != JobStatus.APPLIED

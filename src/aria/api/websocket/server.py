@@ -63,6 +63,12 @@ class ConnectionManager:
         subprotocol: str | None = None,
     ) -> bool:
         """Accept and register a websocket connection."""
+        # The previous socket can be gone while its task is still active.
+        # A caller-selected connection ID is not a transferable ownership token.
+        active_task = await _active_task_for_connection(session_id)
+        if active_task and not await _session_owned_by(active_task, tenant_id):
+            await websocket.close(code=4403, reason="ws_tenant_session_mismatch")
+            return False
         async with self._lock:
             if len(self.active_connections) >= self._max_connections:
                 await websocket.close(code=1001)
@@ -140,12 +146,16 @@ class ConnectionManager:
         return max(0.0, time.monotonic() - ts)
 
     async def broadcast(self, message: dict[str, Any]) -> None:
-        """Broadcast a message to all connected clients."""
-        if not self.active_connections:
+        """Broadcast a task event only to its authenticated owner."""
+        task_id = str(message.get("session_id") or "").strip()
+        if not task_id:
             return
 
         disconnected: list[WebSocket] = []
         for connection in list(self.active_connections.keys()):
+            principal_id = str(self._tenant_ids.get(connection) or "").strip()
+            if not principal_id or not await _session_owned_by(task_id, principal_id):
+                continue
             sent = await self._safe_send(connection, message)
             if not sent:
                 disconnected.append(connection)
@@ -286,7 +296,7 @@ def _session_hash(session_id: str | None) -> str:
 
 
 def _new_task_id() -> str:
-    return uuid4().hex[:8]
+    return uuid4().hex
 
 
 async def _register_connection_task(connection_session_id: str, task_id: str) -> None:
@@ -853,10 +863,10 @@ async def _handle_client_message(
                 )
                 return
             if trace_id is None:
-                await _emit_human_action(session_id, action_type, action_payload)
+                await _emit_human_action(task_id, action_type, action_payload)
             else:
                 await _emit_human_action(
-                    session_id,
+                    task_id,
                     action_type,
                     action_payload,
                     trace_id=trace_id,
@@ -899,32 +909,30 @@ async def _handle_command(
         goal = payload.get("goal")
         if not goal:
             raise ValueError("Missing goal")
+        if not principal_id:
+            raise ValueError("authenticated_principal_required")
+        user_id = principal_id
         domain = await _resolve_domain(goal, payload.get("domain"))
         task_id = _new_task_id()
-        await _register_connection_task(session_id, task_id)
         user_preferences = (
             dict(payload.get("user_preferences"))
             if isinstance(payload.get("user_preferences"), dict)
             else None
         )
-        if not principal_id:
-            raise ValueError("authenticated_principal_required")
-        user_id = principal_id
+        initial_state = {
+            "task_id": task_id,
+            "session_id": task_id,
+            "connection_session_id": session_id,
+            "status": "running",
+            "goal": goal,
+            "domain": domain,
+            "user_id": user_id,
+            "owner_id": user_id,
+        }
+        await _persist_initial_owned_ws_task(task_id, initial_state)
+        await _register_connection_task(session_id, task_id)
         await _set_control_flag(task_id, "start")
         await _ensure_domain_dependencies(domain, user_preferences=user_preferences)
-        await _update_status_flag(
-            task_id,
-            "running",
-            state_updates={
-                "task_id": task_id,
-                "session_id": task_id,
-                "connection_session_id": session_id,
-                "goal": goal,
-                "domain": domain,
-                "user_id": user_id,
-                "owner_id": user_id,
-            },
-        )
         _spawn_background_task(
             _run_brain_session(
                 goal=goal,
@@ -1071,6 +1079,7 @@ async def _run_brain_session(
                 target_session_id,
                 {
                     "type": "error",
+                    "session_id": session_id,
                     "message": preparation.error_code or "task_preparation_failed",
                     "detail": preparation.error or "Task preparation failed.",
                 },
@@ -1157,6 +1166,7 @@ async def _run_brain_session(
                 target_session_id,
                 {
                     "type": "error",
+                    "session_id": session_id,
                     "message": outcome.error_code,
                     "detail": outcome.error or "Task execution failed.",
                 },
@@ -1185,6 +1195,7 @@ async def _run_brain_session(
             target_session_id,
             {
                 "type": "error",
+                "session_id": session_id,
                 "message": "brain_run_failed",
                 "detail": str(exc),
             },
@@ -1196,6 +1207,24 @@ async def _run_brain_session(
             await streamer.stop(session_id)
         except Exception as stream_exc:  # noqa: BLE001
             logger.debug("Failed to stop screenshot streaming after run", error=str(stream_exc))
+
+
+async def _persist_initial_owned_ws_task(task_id: str, state: dict[str, Any]) -> None:
+    """Fail closed before scheduling an unowned or unverifiable WebSocket task."""
+    try:
+        store = await asyncio.wait_for(get_state_store(), timeout=12.0)
+        await asyncio.wait_for(store.set_session_state(task_id, state), timeout=5.0)
+        persisted = await asyncio.wait_for(store.get_session_state(task_id), timeout=5.0)
+        if not persisted or persisted.get("owner_id") != state.get("owner_id"):
+            raise RuntimeError("initial_owner_state_unverified")
+    except Exception as exc:
+        raise RuntimeError("task_ownership_store_unavailable") from exc
+
+    try:
+        await record_task_history_state(store, task_id, persisted)
+    except Exception:
+        logger.warning("Initial WebSocket task history index unavailable", session_id=task_id)
+        await record_task_history_state(None, task_id, persisted)
 
 
 async def _set_control_flag(session_id: str, action: str) -> None:
@@ -1322,9 +1351,14 @@ async def _websocket_loop(
             "ws_heartbeat_seconds": _HEARTBEAT_INTERVAL_SECONDS,
         },
     )
-    snapshot = await _session_status_message(session_id)
-    if snapshot is not None:
-        await manager.send_to_session(session_id, snapshot)
+    active_task = await _active_task_for_connection(session_id)
+    if active_task and await _session_owned_by(active_task, tenant_id):
+        snapshot = await _session_status_message(active_task)
+        if snapshot is not None:
+            snapshot["data"].update(
+                {"task_id": active_task, "run_id": active_task, "connection_session_id": session_id},
+            )
+            await manager.send_to_session(session_id, snapshot)
 
     try:
         while True:

@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 import json
+import os
+import shlex
+import subprocess
 import sys
 from pathlib import Path
 
@@ -235,7 +238,7 @@ def test_qlora_pipeline_create_run_ids_are_unique(tmp_path: Path) -> None:
     assert len(pipeline.list_runs()) == 2
 
 
-def test_qlora_pipeline_command_quotes_windows_paths(tmp_path: Path) -> None:
+def test_qlora_pipeline_command_quotes_native_paths(tmp_path: Path) -> None:
     registry = ModelRegistry(path=str(tmp_path / "registry.json"))
     deployer = ModelDeployer()
     deployer._registry = registry
@@ -251,9 +254,20 @@ def test_qlora_pipeline_command_quotes_windows_paths(tmp_path: Path) -> None:
         adapter_name="adapter-coder",
         dataset_paths=["data/with space/feedback.jsonl"],
     )
-    command = pipeline.build_training_command(run.run_id, output_dir="data/with space/artifacts")
-    assert '"data/with space/feedback.jsonl"' in command
-    assert '--output_dir "data\\with space\\artifacts\\adapter-coder\\' in command
+    args, command = pipeline.prepare_training_execution(
+        run.run_id, output_dir=str(tmp_path / "with space" / "artifacts")
+    )
+    assert args[args.index("--dataset_name") + 1] == "data/with space/feedback.jsonl"
+    assert (
+        Path(args[args.index("--output_dir") + 1])
+        == tmp_path / "with space" / "artifacts" / "adapter-coder" / run.run_id
+    )
+    if os.name == "nt":
+        assert command == subprocess.list2cmdline(args)
+        assert '"data/with space/feedback.jsonl"' in command
+    else:
+        assert shlex.split(command) == args
+        assert "'data/with space/feedback.jsonl'" in command
 
 
 def test_qlora_pipeline_build_training_args_uses_active_python(tmp_path: Path) -> None:

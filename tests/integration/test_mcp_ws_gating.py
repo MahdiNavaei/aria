@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import importlib
+import secrets
 from typing import Any
 
 from fastapi.testclient import TestClient
@@ -18,6 +19,11 @@ def test_websocket_start_autoconnects_required_mcp(monkeypatch) -> None:  # noqa
     from aria.api.websocket import server as websocket_server
 
     websocket_server = importlib.reload(websocket_server)
+    from aria.adapters.redis import state_store
+
+    key = secrets.token_urlsafe(32)
+    monkeypatch.setattr(get_settings().api.auth, "tokens", {"ws-fixture": key})
+    monkeypatch.setattr(state_store, "_state_store", state_store.InMemoryStateStore())
 
     class _FakeMcpClient:
         def __init__(self) -> None:
@@ -67,12 +73,21 @@ def test_websocket_start_autoconnects_required_mcp(monkeypatch) -> None:  # noqa
     monkeypatch.setattr(websocket_server, "get_screenshot_streamer", lambda: _FakeStreamer())
 
     try:
-        with TestClient(websocket_server.app) as client, client.websocket_connect("/session/ws-mcp-gating") as websocket:
+        with (
+            TestClient(websocket_server.app) as client,
+            client.websocket_connect(
+                "/session/ws-mcp-gating", headers={"x-api-key": key}
+            ) as websocket,
+        ):
             websocket.receive_json()  # connected
             websocket.send_json(
                 {
                     "type": "command",
-                    "data": {"command": "start", "goal": "open excel and write report", "domain": "desktop"},
+                    "data": {
+                        "command": "start",
+                        "goal": "open excel and write report",
+                        "domain": "desktop",
+                    },
                 },
             )
             response = websocket.receive_json()

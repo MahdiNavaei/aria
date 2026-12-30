@@ -3106,6 +3106,7 @@ class ExecutorNode:
             "domain": state.get("domain", "generic"),
             "user_id": state.get("user_id", "unknown"),
             "approved_domains": approved_domains,
+            "domain_scope_source": "user_goal",
             "user_preferences": dict(state.get("user_preferences") or {}),
             "automation_mode": bool(state.get("automation_mode", False)),
             "metadata": {

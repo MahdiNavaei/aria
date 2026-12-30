@@ -14,18 +14,25 @@ async def test_web_extraction_respects_runtime_budget(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
 ) -> None:
-    state = create_initial_state("sess-extract-budget", "user-extract-budget", "extract offers", "job_apply")
+    state = create_initial_state(
+        "sess-extract-budget", "user-extract-budget", "extract offers", "job_apply"
+    )
+    state["partial_results_jsonl_path"] = str(tmp_path / "offers.jsonl")
     state["automation_mode"] = True
     state["user_preferences"]["extraction_max_seconds"] = 60
 
     class _Eye:
         async def observe(self, **_kwargs):  # noqa: ANN003
-            raise AssertionError("observe should not be called when runtime budget is exhausted at loop start")
+            raise AssertionError(
+                "observe should not be called when runtime budget is exhausted at loop start"
+            )
 
     class _Hand:
         async def execute(self, capability, params, context):  # noqa: ANN001
             _ = capability, params, context
-            raise AssertionError("hand.execute should not run when extraction loop exits immediately")
+            raise AssertionError(
+                "hand.execute should not run when extraction loop exits immediately"
+            )
 
     async def _get_eye():  # noqa: ANN202
         return _Eye()
@@ -45,13 +52,12 @@ async def test_web_extraction_respects_runtime_budget(
     def _monotonic() -> float:
         return next(monotonic_values)
 
-    import aria.core.eye as eye_module  # noqa: PLC0415
-    import aria.core.hand as hand_module  # noqa: PLC0415
-    import aria.core.learning.lessons as lessons_module  # noqa: PLC0415
     import aria.core.brain.playbooks.web_extraction as playbook_module  # noqa: PLC0415
+    import aria.core.eye as eye_module  # noqa: PLC0415
+    import aria.core.learning.lessons as lessons_module  # noqa: PLC0415
 
     monkeypatch.setattr(eye_module, "get_eye", _get_eye)
-    monkeypatch.setattr(hand_module, "get_hand", _get_hand)
+    monkeypatch.setattr(playbook_module, "get_hand", _get_hand)
     monkeypatch.setattr(lessons_module, "append_learning_event", _append_learning_event)
     monkeypatch.setattr(playbook_module, "time", SimpleNamespace(monotonic=_monotonic))
 

@@ -36,3 +36,13 @@ network isolation for deployments processing untrusted web content.
 The current release is not accepted while full CI, dependency and
 supply-chain evidence, platform-specific desktop tests, or other applicable
 release gates are incomplete.
+
+## Historical benchmarking and release evidence
+
+The June 2026 read-only benchmark compiler requires original local benchmark
+artifacts, screenshots, and model-store inventory. A normal clean checkout
+does not contain those inputs. The compiler must fail if they are missing;
+unit checks only exercise synthetic transformations, never create substitute
+historical measurements. Independent release evidence must use actual current
+model/runtime runs. OpenSSF vendor scorecard data and production signing
+remain independently required gates when not available.

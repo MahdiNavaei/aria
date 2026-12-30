@@ -152,16 +152,20 @@ def admin_client(api_principals: dict[str, str]):
 
 
 @pytest.fixture
-def owner_client(api_principals: dict[str, str], monkeypatch: pytest.MonkeyPatch):
-    """Exercise HTTP ownership against the real in-memory StateStore implementation.
-
-    Deployed Redis is tested separately by the infrastructure/E2E suites.
-    """
+def owner_state_store(monkeypatch: pytest.MonkeyPatch):
+    """Real in-memory implementation for isolated API contract tests."""
     from aria.adapters.redis import state_store as module
-    from aria.api.main import app
 
     store = module.InMemoryStateStore()
     monkeypatch.setattr(module, "_state_store", store)
+    return store
+
+
+@pytest.fixture
+def owner_client(api_principals: dict[str, str], owner_state_store):
+    """Authenticated owner; real Redis is tested separately."""
+    from aria.api.main import app
+
     client = TestClient(app, headers={"x-api-key": api_principals["integration-user"]})
     try:
         yield client

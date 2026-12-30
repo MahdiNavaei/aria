@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import importlib
+import secrets
 
 import pytest
 from fastapi.testclient import TestClient
@@ -24,37 +25,49 @@ def _enable_tenant_isolation_env(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("WS_PING_INTERVAL", "1")
 
 
+def _tenant_keys(monkeypatch):
+    keys = {tenant: secrets.token_urlsafe(32) for tenant in ("tenant-a", "tenant-b")}
+    monkeypatch.setattr(get_settings().api.auth, "tokens", keys)
+    return keys
+
+
 def _reset_runtime_state() -> None:
     asyncio.run(close_event_bus())
     get_settings.cache_clear()
 
 
-def test_ws_tenant_isolation_rejects_missing_tenant_header(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_ws_tenant_isolation_rejects_missing_authentication(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     _enable_tenant_isolation_env(monkeypatch)
     _reset_runtime_state()
     websocket_server = _reload_ws_server()
+    keys = _tenant_keys(monkeypatch)
 
     try:
         with TestClient(websocket_server.app) as client:
             with pytest.raises(WebSocketDisconnect) as exc:
                 with client.websocket_connect("/session/tenant-a:run-1"):
                     pass
-        assert exc.value.code == 4403
+        assert exc.value.code == 4401
     finally:
         _reset_runtime_state()
 
 
-def test_ws_tenant_isolation_rejects_cross_tenant_session_binding(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_ws_tenant_isolation_rejects_cross_tenant_session_binding(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     _enable_tenant_isolation_env(monkeypatch)
     _reset_runtime_state()
     websocket_server = _reload_ws_server()
+    keys = _tenant_keys(monkeypatch)
 
     try:
         with TestClient(websocket_server.app) as client:
             with pytest.raises(WebSocketDisconnect) as exc:
                 with client.websocket_connect(
                     "/session/tenant-a:run-1",
-                    headers={"x-tenant-id": "tenant-b"},
+                    headers={"x-api-key": keys["tenant-b"], "x-tenant-id": "tenant-a"},
                 ):
                     pass
         assert exc.value.code == 4403
@@ -62,16 +75,22 @@ def test_ws_tenant_isolation_rejects_cross_tenant_session_binding(monkeypatch: p
         _reset_runtime_state()
 
 
-def test_ws_tenant_isolation_blocks_wildcard_and_foreign_topics(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_ws_tenant_isolation_blocks_wildcard_and_foreign_topics(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     _enable_tenant_isolation_env(monkeypatch)
     _reset_runtime_state()
     websocket_server = _reload_ws_server()
+    keys = _tenant_keys(monkeypatch)
 
     try:
-        with TestClient(websocket_server.app) as client, client.websocket_connect(
-            "/session/tenant-a:run-2",
-            headers={"x-tenant-id": "tenant-a"},
-        ) as websocket:
+        with (
+            TestClient(websocket_server.app) as client,
+            client.websocket_connect(
+                "/session/tenant-a:run-2",
+                headers={"x-api-key": keys["tenant-a"]},
+            ) as websocket,
+        ):
             connected = websocket.receive_json()
             assert connected.get("type") == "connected"
 
@@ -79,7 +98,9 @@ def test_ws_tenant_isolation_blocks_wildcard_and_foreign_topics(monkeypatch: pyt
             wildcard_error = websocket.receive_json()
             assert wildcard_error == {"type": "error", "message": "tenant_wildcard_forbidden"}
 
-            websocket.send_json({"type": "subscribe", "topics": ["tenant:tenant-b:aria.session.events"]})
+            websocket.send_json(
+                {"type": "subscribe", "topics": ["tenant:tenant-b:aria.session.events"]}
+            )
             foreign_error = websocket.receive_json()
             assert foreign_error.get("type") == "error"
             assert foreign_error.get("message") == "tenant_topic_forbidden"

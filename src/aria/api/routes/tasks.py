@@ -128,7 +128,7 @@ async def create_task(task: TaskCreate, request: Request) -> TaskResponse:
     }
     if quarantine_new_runs:
         payload["quarantine_reason"] = "phase9_kill_switch_new_runs"
-    await _store_task_state(session_id, payload)
+    await _persist_new_owned_task(session_id, payload)
     emit_task_submission_shadow(
         task_id=session_id,
         goal=task.goal,
@@ -605,6 +605,32 @@ def _format_structured_result_response(result: dict[str, Any]) -> str:
         if value is not None:
             lines.append(f"{labels[key]}: {value}")
     return "\n".join(lines)
+
+
+async def _persist_new_owned_task(session_id: str, state: dict[str, Any]) -> None:
+    """Persist ownership in the same backend used by authentication before scheduling.
+
+    Redis startup/fallback can take longer than the ordinary status-read budget.
+    Never acknowledge or start a new task using only the route-local cache.
+    """
+    try:
+        # The singleton may deliberately choose its in-memory backend on a local
+        # Redis outage. That is still the authoritative store for this process.
+        store = await asyncio.wait_for(get_state_store(), timeout=12.0)
+        await asyncio.wait_for(store.set_session_state(session_id, state), timeout=5.0)
+        persisted = await asyncio.wait_for(store.get_session_state(session_id), timeout=5.0)
+        if not persisted or persisted.get("owner_id") != state.get("owner_id"):
+            raise RuntimeError("initial_owner_state_unverified")
+    except Exception as exc:
+        logger.warning("Initial owned task state unavailable", session_id=session_id)
+        raise HTTPException(status_code=503, detail="task_ownership_store_unavailable") from exc
+
+    _TASK_STATE_FALLBACK[session_id] = dict(persisted)
+    try:
+        await record_task_history_state(store, session_id, persisted)
+    except Exception:
+        logger.warning("Initial task history index unavailable", session_id=session_id)
+        await record_task_history_state(None, session_id, persisted)
 
 
 async def _store_task_state(session_id: str, state: dict[str, Any]) -> None:
