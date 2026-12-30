@@ -5,8 +5,12 @@ certificate. The latest fully settled source checkpoint is
 [`a97d40b`](https://github.com/MahdiNavaei/aria/commit/a97d40b1a546807b4744a8e7b5345d0dd10e3ba4).
 The development branch remains an open [draft PR](https://github.com/MahdiNavaei/aria/pull/1).
 The original main revision `4c112fc` has not been merged, tagged, or replaced.
-The follow-up compatibility-lockfile and CI job changes below are separately
-tested locally; their full CI results must be checked on the actual new head.
+The follow-up compatibility-lockfile and CI job changes were also verified in
+[CI at 1cb5a29](https://github.com/MahdiNavaei/aria/actions/runs/52670025461):
+1,989 unit and 294 integration tests passed; the new frontend-quality job
+passed both npm audits, all 45 frontend tests and the production build.
+All 15 workflows settled (12 passed, three failed). A subsequent exact-byte
+scenario recovery below is awaiting new-head CI; release is still blocked.
 
 ## Verified CI at a97d40b (2026-12-30)
 
@@ -55,9 +59,10 @@ See [runtime boundary](../engineering/security-runtime-boundary.md),
 
 ## Required next steps (no waiver)
 
-1. Recover and authenticate the original frozen scenario source. The tracked
-   script differs from the historical expected SHA-256 even on baseline main;
-   updating the checksum without authenticating the source is not acceptance.
+1. Verify the restored original frozen scenario source in the new-head CI.
+   The original script was recovered from the owner's local Git history;
+   its raw bytes match the existing SHA-256. No checksum or historical
+   evidence was changed. The actual Windows scenario run remains unverified.
 2. Resolve historical formatting, type/lint, malformed JSON artifacts and
    secret-scan findings without destroying original evidence or weakening
    pre-commit controls. Original evidence must remain traceable.
@@ -165,3 +170,19 @@ scenario static check. This validates the configured JavaScript checks only.
 No vendor was enabled, rebuilt, redistributed or declared safe based on these
 records. Actual pinned lockfile reachability and license/compatibility
 review remain required for any vendor deployment.
+
+## Historical scenario integrity recovery (2026-12-30)
+
+The original source of `scripts/e2e/run_windows_real_world_scenarios.py`
+was found in the repository owner's local ARIA Git history, in baseline
+commit `318605bf9c7af9236863e4b3b26795a077ea95fc` (2026-02-12).
+The original blob `772a65463c79c59fc771ad1a41b27e76bf32d1fa` is exactly
+54,625 bytes with SHA-256
+`bd42fdc574cd678092c361960678d57fea65d89380f17e64abaa71f0acd512e4`,
+matching the unchanged historical integrity contract. The later blob
+`ad8c174d360a8f3d8e1046d956ab56310074f0a1` differed only by changing
+`WorkFinderScenarioOutputs` to `ARIAScenarioOutputs` in the default output
+folder. The original blob was restored byte-for-byte; the historical
+checksum was not changed. This restores provenance, not proof of a new
+Windows or live-model execution. The static check and all other release
+gates must still be verified on the resulting commit.
