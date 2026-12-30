@@ -8,7 +8,7 @@ connector that uses only the validated numeric endpoints.
 from __future__ import annotations
 
 import asyncio
-from collections.abc import Awaitable, Callable, Iterable
+from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass
 import ipaddress
 import math
@@ -18,9 +18,11 @@ from typing import Any, TypeVar
 from urllib.parse import urlsplit
 
 from aria.core.hand.guards import SSRFGuard
+from aria.core.hand.guards.url_canonicalizer import UrlCanonicalizer
 
 _AddressInfo = tuple[int, int, int, str, tuple[Any, ...]]
-_Resolver = Callable[[str, int], Awaitable[Iterable[_AddressInfo]]]
+_Resolver = Callable[[str, int], Awaitable[Sequence[_AddressInfo]]]
+_MAX_RESOLVER_ANSWERS = 64
 _T = TypeVar("_T")
 _Connector = Callable[["NumericEndpoint", str | None], Awaitable[_T]]
 
@@ -34,6 +36,11 @@ class DestinationConnectionError(ConnectionError):
 
 
 def _is_globally_routable(address: ipaddress.IPv4Address | ipaddress.IPv6Address) -> bool:
+    if isinstance(address, ipaddress.IPv6Address):
+        if address.scope_id is not None or address.teredo is not None or address.sixtofour is not None:
+            return False
+        if address in ipaddress.ip_network("64:ff9b::/96") or address in ipaddress.ip_network("64:ff9b:1::/48"):
+            return False
     effective = address.ipv4_mapped if isinstance(address, ipaddress.IPv6Address) else None
     candidate = effective or address
     return bool(
@@ -112,14 +119,19 @@ class ResolvedDestination:
             raise DestinationConnectionError("no_validated_endpoints")
         server_name = self.hostname if self.scheme == "https" else None
         failures: list[Exception] = []
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + timeout
         for endpoint in self.endpoints:
+            remaining = deadline - loop.time()
+            if remaining <= 0:
+                break
             try:
                 operation = (
                     connector(endpoint, server_name)
                     if connector is not None
                     else _connect_numeric_endpoint(endpoint, server_name=server_name)
                 )
-                return await asyncio.wait_for(operation, timeout=timeout)
+                return await asyncio.wait_for(operation, timeout=remaining)
             except asyncio.CancelledError:
                 raise
             except Exception as exc:  # noqa: BLE001
@@ -206,6 +218,12 @@ async def resolve_destination(
     scheme = raw_parts.scheme.lower()
     if scheme not in {"http", "https"} or not raw_parts.netloc or not raw_parts.hostname:
         raise DestinationResolutionError("explicit_http_or_https_url_required")
+    try:
+        explicit_port = raw_parts.port
+    except ValueError as exc:
+        raise DestinationResolutionError("invalid_destination_port") from exc
+    if explicit_port is not None and not 1 <= explicit_port <= 65535:
+        raise DestinationResolutionError("invalid_destination_port")
 
     decision = SSRFGuard.evaluate(raw_url)
     if not decision.allowed or not decision.canonical_url or not decision.canonical_host:
@@ -213,17 +231,33 @@ async def resolve_destination(
     try:
         canonical = urlsplit(decision.canonical_url)
         canonical_scheme = canonical.scheme.lower()
-        host = decision.canonical_host
-        port = canonical.port or (443 if canonical_scheme == "https" else 80)
+        canonical_host = canonical.hostname or ""
+        original_host = UrlCanonicalizer.canonicalize(raw_url).host_normalized
+        default_port = 443 if scheme == "https" else 80
+        expected_port = explicit_port if explicit_port is not None else default_port
+        canonical_port = canonical.port if canonical.port is not None else default_port
     except ValueError as exc:
         raise DestinationResolutionError("invalid_canonical_destination") from exc
-    if canonical_scheme not in {"http", "https"} or not host or not 1 <= port <= 65535:
-        raise DestinationResolutionError("invalid_canonical_destination")
+    if (
+        canonical_scheme != scheme
+        or not canonical_host
+        or decision.canonical_host != original_host
+        or canonical_host != original_host
+        or canonical_port != expected_port
+        or not 1 <= canonical_port <= 65535
+    ):
+        raise DestinationResolutionError("canonical_authority_mismatch")
+    host = original_host
+    port = canonical_port
 
     resolve = resolver or _system_getaddrinfo
     try:
         records = await asyncio.wait_for(resolve(host, port), timeout=timeout)
-        answers = list(records)
+        if not isinstance(records, (list, tuple)):
+            raise DestinationResolutionError("malformed_resolver_answer")
+        if len(records) > _MAX_RESOLVER_ANSWERS:
+            raise DestinationResolutionError("too_many_resolver_answers")
+        answers = records
     except asyncio.CancelledError:
         raise
     except TimeoutError as exc:
