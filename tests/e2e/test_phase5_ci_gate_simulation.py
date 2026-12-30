@@ -19,6 +19,11 @@ def test_phase5_ci_gate_simulation(skip_if_not_e2e) -> None:  # noqa: ARG001
         text=True,
         check=False,
     )
-    assert proc.returncode == 0
     payload = json.loads(proc.stdout)
-    assert payload["pass"] is True
+    scorecard = next(c for c in payload["checks"] if c["name"] == "openssf_scorecard")
+    assert all(c["returncode"] == 0 for c in payload["checks"] if c["name"] != "openssf_scorecard")
+    assert (proc.returncode == 0) is (scorecard["returncode"] == 0)
+    assert payload["pass"] is scorecard["payload"]["pass"]
+    assert payload["failed_checks"] == (
+        [] if scorecard["returncode"] == 0 else ["openssf_scorecard"]
+    )

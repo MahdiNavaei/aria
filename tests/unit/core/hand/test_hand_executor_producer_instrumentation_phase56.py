@@ -62,9 +62,20 @@ def _settings_with_artifacts_dir(path: Path) -> SimpleNamespace:
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("external_target", "capability", "high_risk"),
+    [
+        (None, "web.navigate", True),
+        ("fixture-external-tool", "web.navigate", True),
+        ("fixture-external-tool", "web.extract", False),
+    ],
+)
 async def test_hand_executor_attaches_phase_c_producer_summaries(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
+    external_target: str | None,
+    capability: str,
+    high_risk: bool,
 ) -> None:
     store = InMemoryStateStore()
     hand = _WebHand()
@@ -85,11 +96,22 @@ async def test_hand_executor_attaches_phase_c_producer_summaries(
 
     executor = HandExecutor()
     executor._trust_gate = _FakeTrustGate()  # noqa: SLF001
-    executor._trust_registry = _FakeTrustRegistry()  # noqa: SLF001
+    registry = _FakeTrustRegistry()
+    resolved = []
+    original_resolve = registry.resolve
+
+    def capture_resolve(**kwargs):
+        resolved.append(kwargs)
+        return original_resolve(**kwargs)
+
+    monkeypatch.setattr(registry, "resolve", capture_resolve)
+    executor._trust_registry = registry  # noqa: SLF001
 
     call = CapabilityCall(
-        capability="web.navigate",
-        parameters={"url": "https://www.linkedin.com/jobs"},
+        capability=capability,
+        parameters={"url": "https://www.linkedin.com/jobs"}
+        if capability == "web.navigate"
+        else {"selector": "main"},
         context=ExecutionContext(
             trace_id="trace-phasec",
             step_id="step-phasec",
@@ -100,6 +122,7 @@ async def test_hand_executor_attaches_phase_c_producer_summaries(
                 "goal_domain": "job_apply",
                 "approved_domains": ["linkedin.com"],
                 "domain_scope_source": "user_goal",
+                **({"mcp_server": external_target} if external_target else {}),
             },
         ),
     )
@@ -107,6 +130,12 @@ async def test_hand_executor_attaches_phase_c_producer_summaries(
     result = await executor.execute(call)
 
     assert result.success is True
+    if external_target:
+        assert len(resolved) == 1
+        assert resolved[0]["mcp_server"] == external_target
+        assert resolved[0]["high_risk"] is high_risk
+    else:
+        assert not resolved
     assert result.evidence_bundle_ref is not None
     assert result.decision_context_summary is not None
     assert result.root_cause_features is not None

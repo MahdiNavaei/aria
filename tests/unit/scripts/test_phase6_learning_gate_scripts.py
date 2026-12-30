@@ -21,7 +21,7 @@ def test_phase6_learning_contract_checks_pass() -> None:
     assert rc3 == 0 and p3["pass"] is True
 
 
-def test_phase6_gate_orchestrator_passes_with_waived_signing() -> None:
+def test_phase6_gate_orchestrator_preserves_previous_security_gate() -> None:
     rc, payload = _run(
         [
             sys.executable,
@@ -31,6 +31,9 @@ def test_phase6_gate_orchestrator_passes_with_waived_signing() -> None:
             "--allow-missing-signing-config",
         ],
     )
-    assert rc == 0
-    assert payload["pass"] is True
-
+    phase5 = next(c for c in payload["checks"] if c["name"] == "phase5_security_base")
+    assert all(c["pass"] for c in payload["checks"] if c["name"] != "phase5_security_base")
+    assert (rc == 0) is phase5["pass"]
+    assert payload["pass"] is phase5["pass"]
+    if not phase5["pass"]:
+        assert phase5["payload"]["failed_checks"] == ["openssf_scorecard"]

@@ -27,6 +27,9 @@ jobs:
       - name: Install dependencies
         run: pip install -e ".[dev]"
 
+      - name: Install report-search dependency
+        run: sudo apt-get update && sudo apt-get install -y ripgrep
+
       - name: Run PRR
         run: python -m aria.testing.prr run --skip-manual --output reports/prr-report.md --json-output reports/prr-report.json --ci
 

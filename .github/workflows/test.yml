@@ -47,6 +47,9 @@ jobs:
       - name: Install dependencies
         run: pip install -e ".[dev]"
 
+      - name: Install report-search dependency
+        run: sudo apt-get update && sudo apt-get install -y ripgrep
+
       - name: Run unit tests
         run: pytest tests/unit/ -v --cov=src/aria --cov-report=xml
 

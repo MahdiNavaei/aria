@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -34,8 +35,14 @@ def main() -> int:
     failures: list[dict[str, Any]] = []
     checked: list[dict[str, Any]] = []
 
+    if not vendors:
+        failures.append({"name": "contract", "reason": "missing_vendor_records"})
+    if not math.isfinite(args.min_score) or not 0 <= args.min_score <= 10:
+        failures.append({"name": "contract", "reason": "invalid_minimum_score"})
+
     for vendor in vendors:
         if not isinstance(vendor, dict):
+            failures.append({"name": "contract", "reason": "invalid_vendor_record"})
             continue
         name = str(vendor.get("name") or "unknown")
         score = vendor.get("scorecard_score")
@@ -43,8 +50,12 @@ def main() -> int:
             failures.append({"name": name, "reason": "missing_scorecard_score"})
             continue
         try:
+            if isinstance(score, bool):
+                raise ValueError("boolean is not a score")
             numeric = float(score)
-        except Exception:
+            if not math.isfinite(numeric) or not 0 <= numeric <= 10:
+                raise ValueError("score out of range")
+        except (TypeError, ValueError):
             failures.append({"name": name, "reason": "invalid_scorecard_score"})
             continue
         checked.append({"name": name, "scorecard_score": numeric})
@@ -53,10 +64,12 @@ def main() -> int:
 
     payload = {
         "pass": len(failures) == 0,
-        "contract": str(contract_path.relative_to(repo_root)) if contract_path.exists() else str(contract_path),
+        "contract": str(contract_path.relative_to(repo_root))
+        if contract_path.exists()
+        else str(contract_path),
         "checked": checked,
         "failures": failures,
-        "min_score": float(args.min_score),
+        "min_score": float(args.min_score) if math.isfinite(args.min_score) else None,
     }
     print(json.dumps(payload, ensure_ascii=False, indent=2))
     return 0 if payload["pass"] else 1

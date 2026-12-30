@@ -98,7 +98,7 @@ dev = [
     "aioresponses>=0.7.6",
     "httpx>=0.26.0",
     "testcontainers>=3.7.0",
-    "ruff>=0.2.0",
+    "ruff==0.17.8",
     "mypy>=1.8.0",
     "pre-commit>=3.6.0",
     # Collect and exercise the legacy Streamlit UI tests on headless CI.

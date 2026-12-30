@@ -570,6 +570,12 @@ class HandExecutor:
             if trust_target is None:
                 trust_resolution_payload = {"enabled": False, "reason_code": "trust_scoring_skipped_local"}
             elif trust_enabled:
+                # Use the evaluated side-effect level as well as explicit high-impact
+                # capability names; unknown/external tools must not bypass scoring.
+                high_impact = (
+                    policy_rules.is_high_impact_capability(call.capability)
+                    or matrix_decision.side_effect_level in {"write", "submit"}
+                )
                 trust_resolution = self._trust_registry.resolve(
                     tool_id=call.capability,
                     mcp_server=trust_target,

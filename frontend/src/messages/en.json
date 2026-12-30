@@ -97,11 +97,7 @@
       "skip": "Skip",
       "abort": "Abort",
       "retry": "Retry"
-    },
-    "what_action": "What will happen",
-    "why_approval": "Why approval is needed",
-    "if_approved": "If approved",
-    "if_rejected": "If rejected"
+    }
   },
   "jobs": {
     "title": "Jobs",
