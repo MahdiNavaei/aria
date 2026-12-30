@@ -5,9 +5,11 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from typing import Any
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import JSONResponse
 
 from aria.adapters.redis import get_state_store
+from aria.core.hand.guards.scoped_text_fill_preview import get_pending_text_fill_preview
 
 router = APIRouter()
 
@@ -103,3 +105,16 @@ async def hitl_latest_pending(request: Request) -> dict[str, Any]:
             },
         }
     return {"pending": None}
+
+
+@router.get("/preview/{session_id}/{request_id}")
+async def hitl_private_preview(session_id: str, request_id: str, request: Request) -> JSONResponse:
+    """Return exact pending text-fill preview only to its authenticated owner."""
+    headers = {"Cache-Control": "no-store, private", "Pragma": "no-cache"}
+    store = await get_state_store()
+    result = await get_pending_text_fill_preview(
+        store, session_id=session_id, request_id=request_id, principal_id=request.state.principal.user_id,
+    )
+    if result is None:
+        raise HTTPException(status_code=404, detail="review_preview_unavailable", headers=headers)
+    return JSONResponse(result, headers=headers)

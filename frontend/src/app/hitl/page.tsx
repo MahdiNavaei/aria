@@ -11,13 +11,8 @@ export default function HITLCenterPage() {
   const { hitlRequests, respondToHitl } = useAgentStore();
   const { t, locale } = useI18n();
 
-  const handleRespond = async (id: string, action: string, reason?: string) => {
-    // Uses intent-based action with contract validation
-    const result = await respondToHitl(id, action, reason);
-    if (!result.success) {
-      console.warn("HITL respond blocked:", result.reason);
-    }
-  };
+  const handleRespond = (id: string, action: string, reason?: string, reviewToken?: string) =>
+    respondToHitl(id, action, reason, reviewToken);
 
   return (
     <AppShell><div className="space-y-6">
@@ -69,6 +64,7 @@ export default function HITLCenterPage() {
                     <HITLDecisionCard
                       key={hitlRequests[0].id}
                       id={hitlRequests[0].id}
+                      taskId={hitlRequests[0].taskId || (typeof hitlRequests[0].context.task_id === "string" ? hitlRequests[0].context.task_id : undefined)}
                       reason={hitlRequests[0].reason}
                       context={hitlRequests[0].context}
                       riskLevel={hitlRequests[0].riskLevel}
@@ -79,7 +75,7 @@ export default function HITLCenterPage() {
                       ifApproved={hitlRequests[0].ifApproved}
                       ifRejected={hitlRequests[0].ifRejected}
                       userExplanation={hitlRequests[0].userExplanation}
-                      onRespond={(action, reason) => void handleRespond(hitlRequests[0].id, action, reason)}
+                      onRespond={(action, reason, reviewToken) => handleRespond(hitlRequests[0].id, action, reason, reviewToken)}
                     />
                   )}
                 </div>

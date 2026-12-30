@@ -1362,6 +1362,7 @@ if type(persisted) ~= 'table' then return 0 end
 for key, value in pairs(binding) do if persisted[key] ~= value then return 0 end end
 for key, value in pairs(persisted) do if binding[key] ~= value then return 0 end end
 if binding['owner_id'] ~= ARGV[2] or binding['session_id'] ~= ARGV[4] or context['step_id'] ~= binding['step_id'] or context['capability'] ~= binding['capability'] then return 0 end
+if binding['review_preview_id'] ~= nil and response['scoped_preview_verified'] ~= binding['review_preview_id'] then return 0 end
 local now = redis.call('TIME')
 local now_ts = tonumber(now[1]) + tonumber(now[2]) / 1000000
 local expires_at = record['expires_at']
@@ -2107,6 +2108,9 @@ class InMemoryStateStore:
             if (not isinstance(context, dict) or context.get("scoped_action_binding") != binding
                     or binding.get("owner_id") != owner_id or binding.get("session_id") != session_id
                     or context.get("step_id") != binding.get("step_id") or context.get("capability") != binding.get("capability")):
+                return False
+            preview_id = binding.get("review_preview_id")
+            if preview_id is not None and response.get("scoped_preview_verified") != preview_id:
                 return False
             now = time.time()
             expiry = record.get("expires_at")

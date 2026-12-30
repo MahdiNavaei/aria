@@ -2,13 +2,16 @@
 from __future__ import annotations
 
 import os
+import secrets
 from unittest.mock import AsyncMock
 
+import httpx
 import pytest
 from playwright.async_api import async_playwright
 
 from aria.adapters.browser.adapter import BrowserAdapter
 from aria.adapters.redis.state_store import InMemoryStateStore
+from aria.api.main import app
 from aria.config import get_settings
 from aria.core.brain.nodes.hitl import HITLNode, submit_hitl_response
 from aria.core.brain.state import HITLRequest, TaskStatus, create_initial_state
@@ -35,6 +38,9 @@ async def test_real_prepared_text_fill_binds_identity_without_dispatch(skip_if_n
     store = InMemoryStateStore()
     await store.set_session_state("target-review", {"owner_id": "alice"})
     monkeypatch.setattr("aria.core.brain.nodes.hitl.get_state_store", AsyncMock(return_value=store))
+    monkeypatch.setattr("aria.api.routes.hitl.get_state_store", AsyncMock(return_value=store))
+    tokens = {name: secrets.token_urlsafe(32) for name in ("alice", "bob")}
+    monkeypatch.setattr(get_settings().api.auth, "tokens", tokens)
     async with async_playwright() as pw:
         opts = {"headless": True, "args": ["--disable-background-networking", "--no-proxy-server", "--host-resolver-rules=MAP * ~NOTFOUND"]}
         if os.getenv("ARIA_TEST_CHROMIUM_EXECUTABLE"):
@@ -79,8 +85,26 @@ async def test_real_prepared_text_fill_binds_identity_without_dispatch(skip_if_n
                         node = HITLNode(poll_interval=0.01)
                         async def event(event_type, payload):
                             if event_type == EventType.HUMAN_ACTION_RECEIVED:
-                                assert not await submit_hitl_response("target-review", {"action": "approve", "request_id": payload["request_id"]}, principal_id="bob")
-                                assert await submit_hitl_response("target-review", {"action": "approve", "request_id": payload["request_id"]})
+                                rid = payload["request_id"]
+                                assert "synthetic input" not in str(payload)
+                                assert not await submit_hitl_response("target-review", {"action": "approve", "request_id": rid}, principal_id="bob")
+                                assert not await submit_hitl_response("target-review", {"action": "approve", "request_id": rid, "scoped_preview_verified": challenge["scoped_action_binding"]["review_preview_id"]})
+                                async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+                                    path = f"/api/hitl/preview/target-review/{rid}"
+                                    assert (await client.get(path)).status_code == 401
+                                    assert (await client.get(path, headers={"X-API-Key": tokens["bob"]})).status_code == 404
+                                    assert (await client.get("/api/hitl/preview/target-review/old", headers={"X-API-Key": tokens["alice"]})).status_code == 404
+                                    preview = await client.get(path, headers={"X-API-Key": tokens["alice"]})
+                                    assert preview.status_code == 200 and "no-store" in preview.headers["Cache-Control"]
+                                    raw = preview.json()
+                                    assert (raw["url"], raw["field"], raw["value"]) == (url, "Name", "synthetic input")
+                                    token = raw["review_token"]
+                                    assert not await submit_hitl_response("target-review", {"action": "approve", "request_id": rid, "review_token": "wrong"})
+                                    assert await submit_hitl_response("target-review", {"action": "approve", "request_id": rid, "review_token": token})
+                                    saved = await store.get_session_state("hitl:target-review")
+                                    assert token not in str(saved) and "synthetic input" not in str(saved)
+                                    assert saved["response"]["scoped_preview_verified"] == challenge["scoped_action_binding"]["review_preview_id"]
+                                    assert (await client.get(path, headers={"X-API-Key": tokens["alice"]})).status_code == 404
                         monkeypatch.setattr(node, "_emit_event", event)
                         update = await node(state)
                         assert update["task_status"] == TaskStatus.EXECUTING

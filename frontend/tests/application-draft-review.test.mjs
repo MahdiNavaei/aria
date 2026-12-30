@@ -46,3 +46,18 @@ describe("Application draft review", () => {
     expect(html).toContain("هیچ درخواستی ارسال نمی‌شود");
   });
 });
+
+import { PrivateTextFillPreview } from "../src/components/organisms/private-text-fill-preview.tsx";
+
+describe("Private text fill preview", () => {
+  it("renders the exact target and text without rendering the token or executable HTML", () => {
+    const preview = {url:"https://fixture.example/",field:"Name",value:"<script>test</script>",review_token:"super-private-token"};
+    const html = renderToStaticMarkup(createElement(PrivateTextFillPreview,{preview,locale:"en"}));
+    expect(html).toContain("https://fixture.example/");
+    expect(html).toContain("Name");
+    expect(html).toContain("&lt;script&gt;test&lt;/script&gt;");
+    expect(html).not.toContain("<script>");
+    expect(html).not.toContain("super-private-token");
+    expect(html).toContain("reviewed execution is not enabled");
+  });
+});

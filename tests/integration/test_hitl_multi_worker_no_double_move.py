@@ -112,3 +112,39 @@ async def test_real_redis_scoped_action_grant_consumption_is_atomic(state_store)
         assert not await approvals.ready(state_store, **kwargs)
         record = await state_store.get_session_state(f"hitl:{sid}")
         assert record["scoped_action_consumed"] == "request"
+
+
+@pytest.mark.integration
+async def test_real_redis_private_preview_requires_server_verified_ack(state_store):
+    from time import time
+    from uuid import uuid4
+
+    from aria.core.hand.guards.scoped_action_approval import (
+        REVIEW_KIND,
+        get_scoped_action_approvals,
+    )
+    from aria.core.task_scope import task_runtime_scope
+
+    sid = f"private-preview-{uuid4()}"
+    await state_store.set_session_state(sid, {"owner_id": "alice"})
+    async with task_runtime_scope(sid, "alice"):
+        approvals = get_scoped_action_approvals()
+        params = {"selector": "Name", "value": "synthetic", "review_target_id": "preview-id"}
+        ctx = await approvals.issue(step_id="test", capability="web.fill", observed_url="https://example.com", parameters=params, review_preview_id="preview-id")
+        binding = ctx["scoped_action_binding"]
+        record = {"owner_id": "alice", "status": "responded", "decision_state": "approved", "expires_at": time() + 30,
+                  "request": {"request_id": "request", "reason": REVIEW_KIND, "context": ctx},
+                  "response": {"action": "approve", "request_id": "request"}}
+        kwargs = dict(request_id="request", step_id="test", capability="web.fill", observed_url="https://example.com", parameters=params)
+        await state_store.set_session_state(f"hitl:{sid}", record)
+        assert not await approvals.ready(state_store, **kwargs)
+        assert not await state_store.consume_scoped_action_approval(sid, "request", "alice", binding)
+        record["response"]["scoped_preview_verified"] = "wrong"
+        await state_store.set_session_state(f"hitl:{sid}", record)
+        assert not await state_store.consume_scoped_action_approval(sid, "request", "alice", binding)
+        # Synthetic trusted server response; actual HTTP owner proof is tested in the real Chromium E2E.
+        record["response"]["scoped_preview_verified"] = "preview-id"
+        await state_store.set_session_state(f"hitl:{sid}", record)
+        assert await approvals.ready(state_store, **kwargs)
+        assert await state_store.consume_scoped_action_approval(sid, "request", "alice", binding)
+        assert not await approvals.ready(state_store, **kwargs)

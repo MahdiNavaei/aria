@@ -52,10 +52,11 @@ class ScopedActionBinding:
     capability: str
     canonical_url: str
     parameters_sha256: str
+    review_preview_id: str | None = None
 
     @classmethod
     def create(cls, scope: TaskRuntimeScope, step_id: str, capability: str,
-               observed_url: str, parameters: dict[str, Any]) -> ScopedActionBinding:
+               observed_url: str, parameters: dict[str, Any], review_preview_id: str | None = None) -> ScopedActionBinding:
         if not isinstance(step_id, str) or not step_id.strip() or capability not in _SUPPORTED:
             raise ValueError("unsupported_scoped_action")
         if not isinstance(observed_url, str) or not isinstance(parameters, dict):
@@ -66,18 +67,23 @@ class ScopedActionBinding:
         # Require a full observed HTTP(S) URL rather than a bare user/domain hint.
         if not str(observed_url).startswith(("https://", "http://")):
             raise ValueError("unverified_action_destination")
+        if review_preview_id is not None and (capability != "web.fill" or not isinstance(review_preview_id, str) or not review_preview_id.strip()):
+            raise ValueError("unsupported_private_preview")
         return cls(str(uuid4()), scope.user_id, scope.session_id, step_id, capability,
-                   verdict.canonical_url, _digest(parameters))
+                   verdict.canonical_url, _digest(parameters), review_preview_id)
 
     def context(self) -> dict[str, str]:
-        return {"binding_id": self.binding_id, "owner_id": self.owner_id, "session_id": self.session_id,
-                "step_id": self.step_id, "capability": self.capability, "canonical_url": self.canonical_url,
-                "parameters_sha256": self.parameters_sha256}
+        result = {"binding_id": self.binding_id, "owner_id": self.owner_id, "session_id": self.session_id,
+                  "step_id": self.step_id, "capability": self.capability, "canonical_url": self.canonical_url,
+                  "parameters_sha256": self.parameters_sha256}
+        if self.review_preview_id is not None:
+            result["review_preview_id"] = self.review_preview_id
+        return result
 
     def matches_action(self, scope: TaskRuntimeScope, step_id: str, capability: str,
                        observed_url: str, parameters: dict[str, Any]) -> bool:
         try:
-            fresh = self.create(scope, step_id, capability, observed_url, parameters)
+            fresh = self.create(scope, step_id, capability, observed_url, parameters, self.review_preview_id)
         except (ValueError, TypeError, RecursionError, UnicodeError):
             return False
         current, expected = fresh.context(), self.context()
@@ -98,11 +104,11 @@ class ScopedActionApprovals:
         return current_task_scope() is self._scope and active_task_scope(self._scope.session_id) is self._scope
 
     async def issue(self, *, step_id: str, capability: str, observed_url: str,
-                    parameters: dict[str, Any]) -> dict[str, Any]:
+                    parameters: dict[str, Any], review_preview_id: str | None = None) -> dict[str, Any]:
         async with self._lock:
             if not self._active():
                 raise RuntimeError("action_approval_scope_invalid")
-            binding = ScopedActionBinding.create(self._scope, step_id, capability, observed_url, parameters)
+            binding = ScopedActionBinding.create(self._scope, step_id, capability, observed_url, parameters, review_preview_id)
             self._pending = binding
             return {"step_id": step_id, "capability": capability, "scoped_action_binding": binding.context()}
 
@@ -149,6 +155,7 @@ class ScopedActionApprovals:
                     and request.get("request_id") == request_id
                     and response.get("request_id") == request_id
                     and response.get("action") == "approve"
+                    and (binding.review_preview_id is None or response.get("scoped_preview_verified") == binding.review_preview_id)
                     and context.get("scoped_action_binding") == binding.context()
                     and context.get("step_id") == step_id
                     and context.get("capability") == capability

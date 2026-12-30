@@ -10,6 +10,7 @@ from uuid import uuid4
 from aria.adapters.redis import get_state_store
 from aria.core.brain.state import AgentState, TaskStatus
 from aria.core.hand.guards.scoped_action_approval import REVIEW_KIND, get_scoped_action_approvals
+from aria.core.hand.guards.scoped_text_fill_preview import validate_text_fill_preview_token
 from aria.core.policy_wall import rules
 from aria.core.policy_wall.domain_override_store import get_policy_wall_domain_override_store
 from aria.core.task_scope import active_task_scope, current_task_scope
@@ -365,6 +366,7 @@ _RESPONSE_BINDING_FIELDS = {
     "step_id", "capability", "hitl_reason", "reason_type", "owner_id", "user_id", "principal_id",
     "phase2_approved", "judge_approved", "approval_source", "approval_nonce", "recent_human_approval",
     "approved_step_id", "approved_capability", "transition_id", "fencing_token",
+    "review_token", "scoped_preview_verified",
 }
 
 
@@ -425,7 +427,17 @@ async def submit_hitl_response(session_id: str, response: dict, *, principal_id:
     if owned:
         if not isinstance(pending_request, dict) or not incoming_request_id or incoming_request_id != pending_request.get("request_id"):
             return False
+        raw_review_token = response.get("review_token")
         response = _owned_response(response, pending_request)
+        binding = pending_context.get("scoped_action_binding") if isinstance(pending_context, dict) else None
+        preview_id = binding.get("review_preview_id") if isinstance(binding, dict) else None
+        if pending_request.get("reason") == REVIEW_KIND and preview_id is not None and response.get("action") == "approve":
+            if not isinstance(preview_id, str) or not principal_id or not await validate_text_fill_preview_token(
+                store, session_id=session_id, request_id=incoming_request_id, principal_id=principal_id,
+                token=raw_review_token, preview_id=preview_id,
+            ):
+                return False
+            response["scoped_preview_verified"] = preview_id
         # Scoped requests issued by this worker must be atomically transitioned.
         if pending_owner and not hasattr(store, "hitl_respond_if_waiting"):
             return False

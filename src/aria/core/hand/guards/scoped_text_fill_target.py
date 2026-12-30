@@ -17,6 +17,7 @@ from uuid import uuid4
 
 from aria.core.hand.capability import Capability, ExecutionContext
 from aria.core.hand.guards.scoped_action_approval import get_scoped_action_approvals
+from aria.core.hand.guards.scoped_text_fill_preview import register_text_fill_preview
 from aria.core.hand.guards.ssrf_guard import SSRFGuard
 from aria.core.task_scope import TaskRuntimeScope, active_task_scope, current_task_scope
 
@@ -135,10 +136,12 @@ class PreparedTextFill:
         """Issue only a digest-bound challenge; the value stays in this object."""
         if not await self.still_matches(step_id=self.step_id, label=self._label, value=self._value):
             raise RuntimeError("reviewed_target_changed")
-        return await get_scoped_action_approvals().issue(
+        challenge = await get_scoped_action_approvals().issue(
             step_id=self.step_id, capability="web.fill", observed_url=self._observed_url,
-            parameters=self._binding_parameters(),
+            parameters=self._binding_parameters(), review_preview_id=self._target_id,
         )
+        register_text_fill_preview(self._scope, challenge, {"url": self._observed_url, "field": self._label, "value": self._value})
+        return challenge
 
     async def ready(self, store: Any, request_id: str, *, step_id: str, label: str, value: str) -> bool:
         if not await self.still_matches(step_id=step_id, label=label, value=value):

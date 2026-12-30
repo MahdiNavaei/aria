@@ -1,12 +1,15 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { ShieldAlert, Clock, CheckCircle, RotateCcw, SkipForward, XCircle } from "lucide-react";
 import { formatDuration } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n/client";
 import { normalizeHitlTimeout } from "@/lib/hitl/timeout";
+import { apiClient, getApiToken } from "@/lib/api/client";
+import { useLocalAuth } from "@/components/auth/api-auth-gate";
+import { PrivateTextFillPreview, type PrivateTextFillPreviewData } from "./private-text-fill-preview";
 
 interface HITLDecisionCardProps {
   id: string;
@@ -15,7 +18,8 @@ interface HITLDecisionCardProps {
   riskLevel: "low" | "medium" | "high";
   timeout: number;
   validActions: string[];
-  onRespond: (action: string, reason?: string) => void | Promise<void>;
+  onRespond: (action: string, reason?: string, reviewToken?: string) => void | Promise<void | { success: boolean; reason?: string }>;
+  taskId?: string;
   className?: string;
   /** What action will happen */
   actionSummary?: string;
@@ -49,14 +53,61 @@ const actionIcons: Record<string, React.ReactNode> = {
 };
 
 export function HITLDecisionCard({
-  id, reason, context, riskLevel, timeout, validActions, onRespond, className,
+  id, reason, context, riskLevel, timeout, validActions, onRespond, className, taskId,
   actionSummary, riskDescription, ifApproved, ifRejected, userExplanation,
 }: HITLDecisionCardProps) {
   const { locale, t } = useI18n();
+  const principal = useLocalAuth()?.principal;
   const effectiveTimeout = normalizeHitlTimeout(timeout);
   const [remaining, setRemaining] = useState(effectiveTimeout);
   const [rejectionReason, setRejectionReason] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [privateReview, setPrivateReview] = useState<{ data: PrivateTextFillPreviewData; principal: string; taskId: string; requestId: string } | null>(null);
+  const [previewFailed, setPreviewFailed] = useState(false);
+  const [previewAttempt, setPreviewAttempt] = useState(0);
+  const [responseFailed, setResponseFailed] = useState(false);
+  const previewAuth = useRef("");
+  const exactReview = reason === "scoped_web_action_review";
+  const binding = context.scoped_action_binding;
+  const hasPrivatePreview = Boolean(binding && typeof binding === "object" && "review_preview_id" in binding);
+  const preview = privateReview?.data;
+  const previewCurrent = Boolean(remaining >= 1 && privateReview && principal && privateReview.principal === principal && privateReview.taskId === taskId && privateReview.requestId === id);
+
+  useEffect(() => {
+    setPrivateReview(null);
+    setPreviewFailed(false);
+    setResponseFailed(false);
+    previewAuth.current = "";
+    if (!exactReview) return;
+    if (!taskId || !principal || !hasPrivatePreview || !getApiToken()) {
+      setPreviewFailed(true);
+      return;
+    }
+    const controller = new AbortController();
+    const auth = getApiToken();
+    void apiClient<PrivateTextFillPreviewData>(`/api/hitl/preview/${encodeURIComponent(taskId)}/${encodeURIComponent(id)}`, {
+      method: "GET", cache: "no-store", signal: controller.signal,
+    }).then((data) => {
+      if (controller.signal.aborted || getApiToken() !== auth) return;
+      if (typeof data.url !== "string" || typeof data.field !== "string" || typeof data.value !== "string"
+          || typeof data.review_token !== "string" || !/^[a-f0-9]{64}$/.test(data.review_token)) {
+        setPreviewFailed(true);
+        return;
+      }
+      previewAuth.current = auth;
+      setPrivateReview({ data, principal, taskId, requestId: id });
+    }).catch(() => {
+      if (!controller.signal.aborted) setPreviewFailed(true);
+    });
+    return () => { controller.abort(); previewAuth.current = ""; };
+  }, [id, taskId, principal, exactReview, hasPrivatePreview, previewAttempt]);
+
+  useEffect(() => {
+    if (exactReview && remaining <= 0 && privateReview) {
+      setPrivateReview(null);
+      previewAuth.current = "";
+    }
+  }, [exactReview, remaining, privateReview]);
 
   const fallbackExplanation = useMemo(() => {
     const reasonText = reason.replace(/_/g, " ");
@@ -66,7 +117,9 @@ export function HITLDecisionCard({
     return `The agent needs your approval to continue this step (${reasonText}). Choose Approve to continue, Reject to stop this action, or Retry to request a re-evaluation.`;
   }, [locale, reason]);
 
-  const explanationText = userExplanation || fallbackExplanation;
+  const explanationText = exactReview
+    ? (locale === "fa" ? "جزئیات دقیق این عملیات را بررسی کنید؛ تایید به درخواست دیگری منتقل نمی‌شود." : "Inspect the exact action below. Approval never transfers to another request.")
+    : userExplanation || fallbackExplanation;
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -123,7 +176,7 @@ export function HITLDecisionCard({
             <p className="text-xs text-foreground mt-0.5">{riskDescription}</p>
           </div>
         )}
-        {ifApproved && (
+        {ifApproved && !exactReview && (
           <div>
             <span className="text-[10px] font-semibold text-emerald-500/80 uppercase">{t("hitl.if_approved", "If approved")}</span>
             <p className="text-xs text-foreground mt-0.5">{ifApproved}</p>
@@ -143,6 +196,22 @@ export function HITLDecisionCard({
           <p className="text-xs text-red-400 mt-1">{String(context.error)}</p>
         ) : null}
       </div>
+
+      {exactReview ? (
+        <div className="mb-3">
+          {previewCurrent && preview ? <PrivateTextFillPreview preview={preview} locale={locale} /> : (
+            <div className="rounded border border-border p-3 text-xs text-muted-foreground" role="status">
+              <p>{remaining <= 0
+                ? (locale === "fa" ? "مهلت بازبینی پایان یافته است." : "Review expired.")
+                : previewFailed
+                  ? (locale === "fa" ? "پیش‌نمایش خصوصی در دسترس نیست؛ تایید غیرفعال است." : "Private preview unavailable. Approval is disabled.")
+                  : (locale === "fa" ? "در حال دریافت پیش‌نمایش خصوصی…" : "Loading private preview…")}</p>
+              {previewFailed && remaining >= 1 && <button type="button" className="mt-2 text-primary underline" onClick={() => setPreviewAttempt((n) => n + 1)}>{locale === "fa" ? "بازخوانی وضعیت" : "Refresh preview"}</button>}
+            </div>
+          )}
+        </div>
+      ) : null}
+      {responseFailed ? <p role="alert" className="mb-3 text-xs text-red-400">{locale === "fa" ? "نتیجه تایید نشده؛ وضعیت درخواست را دوباره بررسی کنید." : "The decision was not verified. Check the current request."}</p> : null}
 
       {/* Screenshot (if available) */}
       {screenshotSrc ? (
@@ -181,25 +250,34 @@ export function HITLDecisionCard({
 
       {/* Actions - first action is default (highlighted) */}
       <div className="flex gap-2 flex-wrap">
-        {validActions.map((action, idx) => {
+        {(exactReview ? ["approve", "reject", "cancel"] : validActions).map((action, idx) => {
           const isDefault = action === "approve" || idx === 0;
+          const approvalBlocked = exactReview && action === "approve" && !previewCurrent;
           return (
             <button
               key={action}
               onClick={() => {
-                if (submitting) return;
+                if (submitting || remaining <= 0 || approvalBlocked || (exactReview && action === "approve" && previewAuth.current !== getApiToken())) return;
                 void (async () => {
                   setSubmitting(true);
+                  setResponseFailed(false);
                   try {
-                    await onRespond(action, rejectionReason || undefined);
+                    const outcome = await onRespond(action, rejectionReason || undefined, exactReview && action === "approve" ? preview?.review_token : undefined);
+                    if (outcome && !outcome.success) {
+                      setResponseFailed(true);
+                      if (exactReview) { setPrivateReview(null); previewAuth.current = ""; setPreviewFailed(true); }
+                    }
+                  } catch {
+                    setResponseFailed(true);
+                    if (exactReview) { setPrivateReview(null); previewAuth.current = ""; setPreviewFailed(true); }
                   } finally {
                     setSubmitting(false);
                   }
                 })();
               }}
-              disabled={submitting}
+              disabled={submitting || remaining <= 0 || approvalBlocked}
               className={cn(
-                "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors",
+                "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50",
                 action === "done" || (isDefault && action !== "abort")
                   ? "bg-emerald-500 text-white hover:bg-emerald-600 ring-2 ring-emerald-500/30"
                   : action === "abort"

@@ -104,6 +104,18 @@ from model output. In this release-preparation branch:
   may grant one dispatch. This preparation is not yet a user-visible review or
   executed fill. Real intercepted Chromium tests exercise target identity and
   approval readiness, and verify generic dispatch still cannot mutate the DOM.
+- Exact text-field reviews can now expose an immutable private value preview
+  through an authenticated, owner- and request-bound, no-store HTTP endpoint.
+  The value and ephemeral preview token never enter the general HITL event or
+  persisted response. A typed approval requires the owner-only token for that
+  exact live pending request, with server-verified acknowledgement enforced
+  again by readiness and the Redis/InMemory consumption CAS. If the task
+  runs in another worker, has ended, or its pending review changed, the
+  endpoint fails closed rather than widening access. The HITL center renders
+  the preview only for the current authenticated principal, requires explicit
+  approval and never retries a stale decision against another request ID.
+  No browser form mutation or submission is enabled by this preview; approval-
+  to-dispatch integration and independent network isolation are still pending.
 - Plaintext websocket transport is limited to loopback; remote endpoints
   require TLS. Deployments must configure valid HTTPS/WSS termination.
 - The controlled Python-downloads read-only demonstration is a named
