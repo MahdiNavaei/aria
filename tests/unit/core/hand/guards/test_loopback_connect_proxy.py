@@ -541,3 +541,25 @@ def test_basic_credentials_are_distinct_per_instance() -> None:
 def test_invalid_proxy_auth_mode_is_rejected() -> None:
     with pytest.raises(ValueError, match="unsupported_proxy_auth_mode"):
         LoopbackConnectProxy(auth_mode="none")  # type: ignore[arg-type]
+
+
+@pytest.mark.asyncio
+async def test_stop_does_not_wait_for_pending_header_timeout() -> None:
+    proxy = LoopbackConnectProxy(header_timeout=10)
+    await proxy.start()
+    address = proxy.listen_address
+    reader, writer = await asyncio.open_connection(*address)
+    try:
+        async def handler_ready() -> None:
+            while not proxy.handler_count:
+                await asyncio.sleep(0)
+
+        await asyncio.wait_for(handler_ready(), 1)
+        await asyncio.wait_for(proxy.stop(), 1)
+        assert await asyncio.wait_for(reader.read(), 1) == b""
+        assert proxy.handler_count == 0
+        with pytest.raises(OSError):
+            await asyncio.open_connection(*address)
+    finally:
+        await _close_writer(writer)
+        await proxy.stop()

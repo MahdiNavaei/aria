@@ -134,6 +134,7 @@ class LoopbackConnectProxy:
         else:
             self._expected_authorization = f"Bearer {self._auth_token}"
         self._server: asyncio.AbstractServer | None = None
+        self._stopping = False
         self._active_connections = 0
         self._tasks: set[asyncio.Task[Any]] = set()
         self._writers: set[asyncio.StreamWriter] = set()
@@ -174,6 +175,7 @@ class LoopbackConnectProxy:
         """Start the listener on IPv4 loopback only."""
         if self._server is not None:
             return self.listen_address
+        self._stopping = False
         self._server = await asyncio.start_server(
             self._handle_client,
             host="127.0.0.1",
@@ -189,10 +191,10 @@ class LoopbackConnectProxy:
 
     async def stop(self) -> None:
         """Close the listener and cancel/clean every active tunnel task."""
+        self._stopping = True
         server, self._server = self._server, None
         if server is not None:
             server.close()
-            await server.wait_closed()
         current = asyncio.current_task()
         tasks = [task for task in self._tasks if task is not current and not task.done()]
         for writer in tuple(self._writers):
@@ -201,6 +203,10 @@ class LoopbackConnectProxy:
             task.cancel()
         if tasks:
             await asyncio.gather(*tasks, return_exceptions=True)
+        # On Python 3.12+, wait_closed can wait for active connections.
+        # Revoke/cancel them before awaiting listener closure.
+        if server is not None:
+            await server.wait_closed()
         self._writers.clear()
 
     async def __aenter__(self) -> LoopbackConnectProxy:
@@ -224,6 +230,8 @@ class LoopbackConnectProxy:
         tunnel_started = False
         deadline = asyncio.get_running_loop().time() + self._max_connection_duration
         try:
+            if self._stopping:
+                return
             if self._active_connections >= self._max_connections:
                 await self._write_status(client_writer, 503, deadline)
                 return

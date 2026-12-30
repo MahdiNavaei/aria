@@ -17,6 +17,7 @@ from aria.utils.logging import get_logger
 
 logger = get_logger(__name__)
 T = TypeVar("T")
+PROXY_LEASE_SERVICE = "scoped_connect_proxy_lease"
 
 
 @dataclass(slots=True)
@@ -64,6 +65,13 @@ async def task_runtime_scope(session_id: str, user_id: str) -> AsyncIterator[Tas
         if _active.get(session_id) is scope:
             del _active[session_id]
         try:
+            # Revoke any retained opt-in proxy before other task resources.
+            proxy_lease = scope.services.get(PROXY_LEASE_SERVICE)
+            if proxy_lease is not None:
+                try:
+                    await proxy_lease.close()
+                except Exception as exc:
+                    logger.warning("Task-local proxy cleanup failed", error_type=type(exc).__name__)
             hand = scope.services.get("hand")
             if hand is not None:
                 try:
