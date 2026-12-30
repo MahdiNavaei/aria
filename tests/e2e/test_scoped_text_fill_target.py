@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 import secrets
+import time
 from unittest.mock import AsyncMock
 
 import httpx
@@ -17,8 +18,8 @@ from aria.core.brain.nodes.hitl import HITLNode, submit_hitl_response
 from aria.core.brain.state import HITLRequest, TaskStatus, create_initial_state
 from aria.core.hand.capability import Capability, ExecutionContext
 from aria.core.hand.guards.domain_guard import RuntimeDomainGuard
-from aria.core.hand.guards.scoped_action_approval import REVIEW_KIND
-from aria.core.hand.guards.scoped_text_fill_target import prepare_text_fill
+from aria.core.hand.guards.scoped_action_approval import REVIEW_KIND, get_scoped_action_approvals
+from aria.core.hand.guards.scoped_text_fill_target import get_ready_text_fill, prepare_text_fill
 from aria.core.policy_wall import domain_override_store as domains
 from aria.core.safety.domain_policy import DomainPolicy
 from aria.core.task_scope import task_runtime_scope
@@ -111,6 +112,7 @@ async def test_real_prepared_text_fill_binds_identity_without_dispatch(skip_if_n
                         request_id = update["resume_directive"]["nonce"]
                         kwargs = {"step_id": "step", "label": "Name", "value": "synthetic input"}
                         assert not await prepared.ready(store, "old", **kwargs)
+                        assert await get_ready_text_fill(store, request_id, **kwargs) is prepared
                         assert await prepared.ready(store, request_id, **kwargs)
                         assert await prepared.ready(store, request_id, **kwargs)
                         assert not await prepared.ready(store, request_id, **{**kwargs, "value": "changed"})
@@ -135,6 +137,42 @@ async def test_real_prepared_text_fill_binds_identity_without_dispatch(skip_if_n
                         assert await page.locator("#name").input_value() == "original"
                     finally:
                         await prepared.close()
+                    # A superseded worker-local target cannot expose a stale preview,
+                    # even when the previous durable HITL record is still pending.
+                    first = await prepare_text_fill(adapter, context=ctx, label="Name", value="first private")
+                    first_challenge = await first.issue()
+                    with pytest.raises(RuntimeError, match="already_issued"):
+                        await first.issue()
+                    record = {"owner_id": "alice", "status": "pending", "decision_state": "waiting",
+                              "expires_at": time.time() + 30,
+                              "request": {"request_id": "first-review", "reason": REVIEW_KIND, "context": first_challenge}}
+                    await store.set_session_state("hitl:target-review", record)
+                    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+                        headers = {"X-API-Key": tokens["alice"]}
+                        path = "/api/hitl/preview/target-review/first-review"
+                        old = await client.get(path, headers=headers)
+                        assert old.status_code == 200 and old.json()["value"] == "first private"
+                        token = old.json()["review_token"]
+                        second = await prepare_text_fill(adapter, context=ctx, label="Name", value="second private")
+                        second_challenge = await second.issue()
+                        assert first._closed and await first.private_preview() is None
+                        assert (await client.get(path, headers=headers)).status_code == 404
+                        assert not await submit_hitl_response("target-review", {"action": "approve", "request_id": "first-review", "review_token": token})
+                        # Closing a superseded target cannot remove the newer generation.
+                        await first.close()
+                        record["request"] = {"request_id": "second-review", "reason": REVIEW_KIND, "context": second_challenge}
+                        await store.set_session_state("hitl:target-review", record)
+                        path = "/api/hitl/preview/target-review/second-review"
+                        assert (await client.get(path, headers=headers)).json()["value"] == "second private"
+                        # Another generic challenge supersedes the exact current binding.
+                        await get_scoped_action_approvals().issue(step_id="other", capability="web.click", observed_url=url, parameters={})
+                        assert (await client.get(path, headers=headers)).status_code == 404
+                        assert await second.private_preview() is None
+                        await second.close()
+                    # Scope cleanup must also drop retained handles and previews without
+                    # requiring every caller to remember to dispose them.
+                    retained = await prepare_text_fill(adapter, context=ctx, label="Name", value="retained private")
+                    await retained.issue()
                     prepared_reload = await prepare_text_fill(adapter, context=ctx, label="Name", value="synthetic input")
                     try:
                         assert await prepared_reload.still_matches(step_id="step", label="Name", value="synthetic input")
@@ -146,5 +184,6 @@ async def test_real_prepared_text_fill_binds_identity_without_dispatch(skip_if_n
                 finally:
                     await context.close()
             assert await prepared.private_preview() is None
+            assert retained._closed and await retained.private_preview() is None
         finally:
             await browser.close()

@@ -8,6 +8,7 @@ script may still mutate DOM or send requests; this is not network isolation.
 """
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import json
 from dataclasses import dataclass, field
@@ -16,10 +17,22 @@ from urllib.parse import urlsplit
 from uuid import uuid4
 
 from aria.core.hand.capability import Capability, ExecutionContext
-from aria.core.hand.guards.scoped_action_approval import get_scoped_action_approvals
-from aria.core.hand.guards.scoped_text_fill_preview import register_text_fill_preview
+from aria.core.hand.guards.scoped_action_approval import (
+    get_scoped_action_approvals,
+    matches_live_scoped_binding,
+    revoke_scoped_binding,
+)
+from aria.core.hand.guards.scoped_text_fill_preview import (
+    register_text_fill_preview,
+    revoke_text_fill_preview,
+)
 from aria.core.hand.guards.ssrf_guard import SSRFGuard
-from aria.core.task_scope import TaskRuntimeScope, active_task_scope, current_task_scope
+from aria.core.task_scope import (
+    PREPARED_TEXT_FILL_SERVICE,
+    TaskRuntimeScope,
+    active_task_scope,
+    current_task_scope,
+)
 
 # Restrict the initial preview to ordinary text/search inputs and textareas.
 # No password, hidden, file, payment, one-time code or contenteditable controls.
@@ -92,9 +105,11 @@ class PreparedTextFill:
     _value: str = field(repr=False)
     _target_id: str = field(repr=False)
     _snapshot_sha256: str = field(repr=False)
+    _challenge_binding: dict[str, str] | None = field(default=None, init=False, repr=False)
+    _closed: bool = field(default=False, init=False, repr=False)
 
     def _active(self) -> bool:
-        return (current_task_scope() is self._scope and active_task_scope(self._scope.session_id) is self._scope
+        return (not self._closed and current_task_scope() is self._scope and active_task_scope(self._scope.session_id) is self._scope
                 and self._adapter.page is self._page)
 
     def _binding_parameters(self) -> dict[str, str]:
@@ -133,36 +148,106 @@ class PreparedTextFill:
                     pass
 
     async def issue(self) -> dict[str, Any]:
-        """Issue only a digest-bound challenge; the value stays in this object."""
-        if not await self.still_matches(step_id=self.step_id, label=self._label, value=self._value):
-            raise RuntimeError("reviewed_target_changed")
-        challenge = await get_scoped_action_approvals().issue(
-            step_id=self.step_id, capability="web.fill", observed_url=self._observed_url,
-            parameters=self._binding_parameters(), review_preview_id=self._target_id,
-        )
-        register_text_fill_preview(self._scope, challenge, {"url": self._observed_url, "field": self._label, "value": self._value})
-        return challenge
+        """Retain exactly one reviewed target in the owning worker."""
+        if not self._active():
+            raise RuntimeError("review_scope_invalid")
+        lock = self._scope.service("scoped_text_fill_lock", asyncio.Lock)
+        async with lock:
+            if not await self.still_matches(step_id=self.step_id, label=self._label, value=self._value):
+                raise RuntimeError("reviewed_target_changed")
+            if self._challenge_binding is not None:
+                raise RuntimeError("review_target_already_issued")
+            previous = self._scope.services.get(PREPARED_TEXT_FILL_SERVICE)
+            if isinstance(previous, PreparedTextFill):
+                await previous._close_locked()
+            if not self._active():
+                raise RuntimeError("review_scope_invalid")
+            challenge = await get_scoped_action_approvals().issue(
+                step_id=self.step_id, capability="web.fill", observed_url=self._observed_url,
+                parameters=self._binding_parameters(), review_preview_id=self._target_id,
+            )
+            object.__setattr__(self, "_challenge_binding", dict(challenge["scoped_action_binding"]))
+            self._scope.services[PREPARED_TEXT_FILL_SERVICE] = self
+            try:
+                register_text_fill_preview(self._scope, challenge, {"url": self._observed_url, "field": self._label, "value": self._value})
+            except BaseException:
+                await self._close_locked()
+                raise
+            return challenge
+
+    def _is_retained(self) -> bool:
+        return bool(self._active() and self._scope.services.get(PREPARED_TEXT_FILL_SERVICE) is self
+                    and self._challenge_binding is not None
+                    and matches_live_scoped_binding(self._scope, self._challenge_binding))
 
     async def ready(self, store: Any, request_id: str, *, step_id: str, label: str, value: str) -> bool:
-        if not await self.still_matches(step_id=step_id, label=label, value=value):
+        if not self._is_retained() or not await self.still_matches(step_id=step_id, label=label, value=value):
             return False
-        return await get_scoped_action_approvals().ready(
+        return (await get_scoped_action_approvals().ready(
             store, request_id=request_id, step_id=self.step_id, capability="web.fill",
             observed_url=self._observed_url, parameters=self._binding_parameters(),
-        )
+        ) and self._is_retained())
 
     async def private_preview(self) -> dict[str, str] | None:
-        """For a future authenticated owner-only UI route, never general events."""
+        """Trusted owner-scope read only; never general events."""
+        if self._challenge_binding is not None and not self._is_retained():
+            return None
         if not await self.still_matches(step_id=self.step_id, label=self._label, value=self._value):
             return None
         return {"url": self._observed_url, "field": self._label, "value": self._value}
 
     async def close(self) -> None:
-        for handle in (self._element, self._document):
+        if self._closed:
+            return
+        if current_task_scope() is not self._scope:
+            raise RuntimeError("review_scope_invalid")
+        lock = self._scope.services.get("scoped_text_fill_lock")
+        if lock is None:
+            await self._close_locked()
+        else:
+            async with lock:
+                await self._close_locked()
+
+    async def _close_locked(self) -> None:
+        if self._closed:
+            return
+        object.__setattr__(self, "_closed", True)
+        if self._scope.services.get(PREPARED_TEXT_FILL_SERVICE) is self:
+            self._scope.services.pop(PREPARED_TEXT_FILL_SERVICE, None)
+        revoke_text_fill_preview(self._scope, self._target_id)
+        # Revocation above happens synchronously. Finish backend generation
+        # invalidation and handle disposal even if the caller is cancelled.
+        async def cleanup() -> None:
             try:
-                await handle.dispose()
-            except Exception:  # noqa: BLE001
-                pass
+                if self._challenge_binding is not None:
+                    await revoke_scoped_binding(self._scope, self._challenge_binding["binding_id"])
+            finally:
+                for handle in (self._element, self._document):
+                    try:
+                        await handle.dispose()
+                    except Exception:  # noqa: BLE001
+                        pass
+                object.__setattr__(self, "_value", "")
+
+        task = asyncio.create_task(cleanup())
+        try:
+            await asyncio.shield(task)
+        except asyncio.CancelledError:
+            await asyncio.shield(task)
+            raise
+
+
+async def get_ready_text_fill(store: Any, request_id: str, *, step_id: str, label: str, value: str) -> PreparedTextFill | None:
+    """Return only the current server-owned exact target; does not consume."""
+    scope = current_task_scope()
+    if scope is None or active_task_scope(scope.session_id) is not scope:
+        return None
+    prepared = scope.services.get(PREPARED_TEXT_FILL_SERVICE)
+    if isinstance(prepared, PreparedTextFill) and await prepared.ready(
+        store, request_id, step_id=step_id, label=label, value=value,
+    ):
+        return prepared
+    return None
 
 
 async def prepare_text_fill(adapter: Any, *, context: ExecutionContext, label: str, value: str) -> PreparedTextFill:

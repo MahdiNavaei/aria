@@ -118,6 +118,24 @@ class ScopedActionApprovals:
                     and context.get("scoped_action_binding") == binding.context()
                     and context.get("step_id") == binding.step_id and context.get("capability") == binding.capability)
 
+    def matches_live_binding(self, context: Any) -> bool:
+        """Check exact current challenge without granting an execution scope.
+
+        The authenticated HTTP preview route does not inherit the task's
+        ContextVar. This read-only check is not execution authorization.
+        """
+        binding = self._pending
+        return bool(active_task_scope(self._scope.session_id) is self._scope
+                    and binding is not None and context == binding.context())
+
+    async def revoke(self, binding_id: str) -> None:
+        """Revoke only the exact pending generation, never a newer review."""
+        async with self._lock:
+            if current_task_scope() is not self._scope:
+                raise RuntimeError("action_approval_scope_invalid")
+            if self._pending is not None and self._pending.binding_id == binding_id:
+                self._pending = None
+
     async def ready(self, store: Any, *, request_id: str, step_id: str, capability: str,
                     observed_url: str, parameters: dict[str, Any]) -> bool:
         """Advisory, non-consuming readiness; never authority for browser dispatch.
@@ -189,3 +207,14 @@ def get_scoped_action_approvals() -> ScopedActionApprovals:
     if scope is None or active_task_scope(scope.session_id) is not scope:
         raise RuntimeError("action_approval_scope_invalid")
     return scope.service(_SERVICE, lambda: ScopedActionApprovals(scope))
+
+
+def matches_live_scoped_binding(scope: TaskRuntimeScope, binding: Any) -> bool:
+    manager = scope.services.get(_SERVICE)
+    return isinstance(manager, ScopedActionApprovals) and manager.matches_live_binding(binding)
+
+
+async def revoke_scoped_binding(scope: TaskRuntimeScope, binding_id: str) -> None:
+    manager = scope.services.get(_SERVICE)
+    if isinstance(manager, ScopedActionApprovals):
+        await manager.revoke(binding_id)

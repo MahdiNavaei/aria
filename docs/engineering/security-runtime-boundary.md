@@ -152,3 +152,14 @@ unit checks only exercise synthetic transformations, never create substitute
 historical measurements. Independent release evidence must use actual current
 model/runtime runs. OpenSSF vendor scorecard data and production signing
 remain independently required gates when not available.
+
+### Worker-local reviewed field lifetime
+
+Exactly one issued text-fill target is retained by its owning live task.
+Replacing or closing it revokes only its own challenge/preview, disposes
+the retained DOM and document handles and drops the private value reference.
+The authenticated preview route also checks the worker's current binding
+against the durable pending request, so a superseded request cannot reveal
+its former preview or yield a valid token. Cross-worker or ended-scope
+reviews fail closed. The typed retrieval helper is readiness only:
+it neither consumes approval nor executes a browser side effect.

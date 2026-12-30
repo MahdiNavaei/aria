@@ -10,7 +10,7 @@ import time
 from dataclasses import dataclass
 from typing import Any
 
-from aria.core.hand.guards.scoped_action_approval import REVIEW_KIND
+from aria.core.hand.guards.scoped_action_approval import REVIEW_KIND, matches_live_scoped_binding
 from aria.core.task_scope import TaskRuntimeScope, active_task_scope, current_task_scope
 
 _SERVICE = "scoped_text_fill_private_preview"
@@ -31,9 +31,18 @@ def register_text_fill_preview(scope: TaskRuntimeScope, challenge: dict[str, Any
     binding = challenge.get("scoped_action_binding")
     if (current_task_scope() is not scope or active_task_scope(scope.session_id) is not scope
             or not isinstance(binding, dict) or not binding.get("review_preview_id")
-            or binding.get("owner_id") != scope.user_id or binding.get("session_id") != scope.session_id):
+            or binding.get("owner_id") != scope.user_id or binding.get("session_id") != scope.session_id
+            or not matches_live_scoped_binding(scope, binding)):
         raise RuntimeError("review_scope_invalid")
     scope.services[_SERVICE] = _PrivatePreview(scope, copy.deepcopy(binding), copy.deepcopy(content), secrets.token_bytes(32))
+
+
+def revoke_text_fill_preview(scope: TaskRuntimeScope, preview_id: str) -> None:
+    if current_task_scope() is not scope:
+        raise RuntimeError("review_scope_invalid")
+    preview = scope.services.get(_SERVICE)
+    if isinstance(preview, _PrivatePreview) and preview.binding.get("review_preview_id") == preview_id:
+        scope.services.pop(_SERVICE, None)
 
 
 async def _verified_pending_preview(store: Any, *, session_id: str, request_id: str, principal_id: str) -> _PrivatePreview | None:
@@ -63,7 +72,8 @@ async def _verified_pending_preview(store: Any, *, session_id: str, request_id: 
                 or context.get("scoped_action_binding") != preview.binding
                 or context.get("step_id") != preview.binding.get("step_id")
                 or context.get("capability") != "web.fill"
-                or active_task_scope(session_id) is not scope or scope.services.get(_SERVICE) is not preview):
+                or active_task_scope(session_id) is not scope or scope.services.get(_SERVICE) is not preview
+                or not matches_live_scoped_binding(scope, preview.binding)):
             return None
         return preview
     except Exception:  # noqa: BLE001

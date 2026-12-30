@@ -18,6 +18,7 @@ from aria.utils.logging import get_logger
 logger = get_logger(__name__)
 T = TypeVar("T")
 PROXY_LEASE_SERVICE = "scoped_connect_proxy_lease"
+PREPARED_TEXT_FILL_SERVICE = "scoped_prepared_text_fill"
 
 
 @dataclass(slots=True)
@@ -72,6 +73,12 @@ async def task_runtime_scope(session_id: str, user_id: str) -> AsyncIterator[Tas
                     await proxy_lease.close()
                 except Exception as exc:
                     logger.warning("Task-local proxy cleanup failed", error_type=type(exc).__name__)
+            prepared = scope.services.get(PREPARED_TEXT_FILL_SERVICE)
+            if prepared is not None:
+                try:
+                    await prepared.close()
+                except Exception as exc:
+                    logger.warning("Task-local review cleanup failed", error_type=type(exc).__name__)
             hand = scope.services.get("hand")
             if hand is not None:
                 try:
