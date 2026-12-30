@@ -1,13 +1,9 @@
-from fastapi.testclient import TestClient
-
-from aria.api.main import app
+from aria.config import get_settings
 
 
-client = TestClient(app)
-
-
-def test_job_apply_workflow_jobs_endpoint() -> None:
-    response = client.get("/api/jobs/?limit=5")
+def test_job_apply_workflow_jobs_endpoint(owner_client, tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(get_settings().job_apply, "jobs_dir", str(tmp_path / "jobs"))
+    response = owner_client.get("/api/jobs/?limit=5")
     assert response.status_code == 200
 
     payload = response.json()
