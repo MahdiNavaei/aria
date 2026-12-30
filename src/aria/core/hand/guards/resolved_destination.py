@@ -23,6 +23,10 @@ from aria.core.hand.guards.url_canonicalizer import UrlCanonicalizer
 _AddressInfo = tuple[int, int, int, str, tuple[Any, ...]]
 _Resolver = Callable[[str, int], Awaitable[Sequence[_AddressInfo]]]
 _MAX_RESOLVER_ANSWERS = 64
+_NAT64_NETWORKS = (
+    ipaddress.ip_network("64:ff9b::/96"),
+    ipaddress.ip_network("64:ff9b:1::/48"),
+)
 _T = TypeVar("_T")
 _Connector = Callable[["NumericEndpoint", str | None], Awaitable[_T]]
 
@@ -37,9 +41,12 @@ class DestinationConnectionError(ConnectionError):
 
 def _is_globally_routable(address: ipaddress.IPv4Address | ipaddress.IPv6Address) -> bool:
     if isinstance(address, ipaddress.IPv6Address):
-        if address.scope_id is not None or address.teredo is not None or address.sixtofour is not None:
-            return False
-        if address in ipaddress.ip_network("64:ff9b::/96") or address in ipaddress.ip_network("64:ff9b:1::/48"):
+        if (
+            address.scope_id is not None
+            or address.teredo is not None
+            or address.sixtofour is not None
+            or any(address in network for network in _NAT64_NETWORKS)
+        ):
             return False
     effective = address.ipv4_mapped if isinstance(address, ipaddress.IPv6Address) else None
     candidate = effective or address
@@ -67,7 +74,11 @@ class NumericEndpoint:
     def __post_init__(self) -> None:
         if self.family not in {socket.AF_INET, socket.AF_INET6}:
             raise ValueError("unsupported_address_family")
-        if isinstance(self.port, bool) or not isinstance(self.port, int) or not 1 <= self.port <= 65535:
+        if (
+            isinstance(self.port, bool)
+            or not isinstance(self.port, int)
+            or not 1 <= self.port <= 65535
+        ):
             raise ValueError("invalid_endpoint_port")
         try:
             parsed = ipaddress.ip_address(self.address)
@@ -79,9 +90,17 @@ class NumericEndpoint:
             raise ValueError("endpoint_family_mismatch")
         if self.address != parsed.compressed.lower() or not _is_globally_routable(parsed):
             raise ValueError("endpoint_not_globally_routable")
-        if isinstance(self.flowinfo, bool) or not isinstance(self.flowinfo, int) or not 0 <= self.flowinfo <= 0xFFFFF:
+        if (
+            isinstance(self.flowinfo, bool)
+            or not isinstance(self.flowinfo, int)
+            or not 0 <= self.flowinfo <= 0xFFFFF
+        ):
             raise ValueError("invalid_ipv6_flowinfo")
-        if isinstance(self.scope_id, bool) or not isinstance(self.scope_id, int) or self.scope_id != 0:
+        if (
+            isinstance(self.scope_id, bool)
+            or not isinstance(self.scope_id, int)
+            or self.scope_id != 0
+        ):
             raise ValueError("invalid_ipv6_scope")
 
     @property
@@ -141,7 +160,12 @@ class ResolvedDestination:
 
 
 def _validate_timeout(timeout: float, operation: str) -> None:
-    if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or not math.isfinite(timeout) or timeout <= 0:
+    if (
+        isinstance(timeout, bool)
+        or not isinstance(timeout, (int, float))
+        or not math.isfinite(timeout)
+        or timeout <= 0
+    ):
         raise DestinationResolutionError(f"invalid_{operation}_timeout")
 
 
@@ -166,7 +190,11 @@ def _parse_addrinfo(record: _AddressInfo, *, expected_port: int) -> NumericEndpo
     if not isinstance(sockaddr, tuple) or len(sockaddr) != expected_length:
         raise DestinationResolutionError("malformed_resolver_answer")
     raw_address, raw_port = sockaddr[0], sockaddr[1]
-    if not isinstance(raw_address, str) or isinstance(raw_port, bool) or not isinstance(raw_port, int):
+    if (
+        not isinstance(raw_address, str)
+        or isinstance(raw_port, bool)
+        or not isinstance(raw_port, int)
+    ):
         raise DestinationResolutionError("malformed_resolver_answer")
     if raw_port != expected_port:
         raise DestinationResolutionError("malformed_resolver_answer")
