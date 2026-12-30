@@ -43,9 +43,7 @@ async def test_explicit_url_is_canonicalized_and_resolved_once() -> None:
     assert destination.scheme == "https"
     assert destination.hostname == "example.com"
     assert destination.port == 8443
-    assert destination.endpoints == (
-        NumericEndpoint(socket.AF_INET, "8.8.8.8", 8443),
-    )
+    assert destination.endpoints == (NumericEndpoint(socket.AF_INET, "8.8.8.8", 8443),)
 
 
 @pytest.mark.asyncio
@@ -135,7 +133,6 @@ async def test_ssrf_denial_and_non_explicit_schemes_skip_resolution() -> None:
         await resolve_destination("ftp://example.com/file", resolver=resolver)
 
     assert calls == []
-
 
 
 @pytest.mark.asyncio
@@ -321,3 +318,26 @@ async def test_connection_cancellation_propagates() -> None:
 
     with pytest.raises(asyncio.CancelledError):
         await task
+
+
+def test_manually_constructed_destination_cannot_change_endpoint_port_or_authority() -> None:
+    from aria.core.hand.guards.resolved_destination import ResolvedDestination
+
+    good = NumericEndpoint(socket.AF_INET, "8.8.8.8", 443)
+    wrong = NumericEndpoint(socket.AF_INET, "8.8.8.8", 80)
+    for hostname, endpoints in [
+        ("other.example", (good,)),
+        ("example.com", (wrong,)),
+        ("example.com", [good]),
+    ]:
+        with pytest.raises(DestinationResolutionError, match="invalid_resolved_destination"):
+            ResolvedDestination("https://example.com/", "https", hostname, 443, endpoints)
+
+
+@pytest.mark.asyncio
+async def test_non_tcp_resolver_answer_fails_closed() -> None:
+    async def resolver(_hostname: str, port: int):
+        return [(socket.AF_INET, socket.SOCK_STREAM, socket.IPPROTO_UDP, "", ("8.8.8.8", port))]
+
+    with pytest.raises(DestinationResolutionError, match="malformed_resolver_answer"):
+        await resolve_destination("https://example.com/", resolver=resolver)

@@ -121,6 +121,36 @@ class ResolvedDestination:
     port: int
     endpoints: tuple[NumericEndpoint, ...]
 
+    def __post_init__(self) -> None:
+        """Reject inconsistent or manually forged endpoint authority."""
+        if self.scheme not in {"http", "https"} or not isinstance(self.endpoints, tuple):
+            raise DestinationResolutionError("invalid_resolved_destination")
+        if (
+            isinstance(self.port, bool)
+            or not isinstance(self.port, int)
+            or not 1 <= self.port <= 65535
+            or not self.endpoints
+            or len(self.endpoints) > _MAX_RESOLVER_ANSWERS
+        ):
+            raise DestinationResolutionError("invalid_resolved_destination")
+        decision = SSRFGuard.evaluate(self.url)
+        if not decision.allowed or decision.canonical_url != self.url:
+            raise DestinationResolutionError("invalid_resolved_destination")
+        parts = urlsplit(self.url)
+        port = parts.port if parts.port is not None else (443 if self.scheme == "https" else 80)
+        if (
+            parts.scheme != self.scheme
+            or decision.canonical_host != self.hostname
+            or parts.hostname != self.hostname
+            or port != self.port
+        ):
+            raise DestinationResolutionError("invalid_resolved_destination")
+        if any(
+            type(endpoint) is not NumericEndpoint or endpoint.port != self.port
+            for endpoint in self.endpoints
+        ):
+            raise DestinationResolutionError("invalid_resolved_destination")
+
     async def connect(
         self,
         *,
@@ -183,8 +213,12 @@ async def _system_getaddrinfo(hostname: str, port: int) -> list[_AddressInfo]:
 def _parse_addrinfo(record: _AddressInfo, *, expected_port: int) -> NumericEndpoint:
     if not isinstance(record, tuple) or len(record) != 5:
         raise DestinationResolutionError("malformed_resolver_answer")
-    family, socktype, _proto, _canonname, sockaddr = record
-    if family not in {socket.AF_INET, socket.AF_INET6} or socktype != socket.SOCK_STREAM:
+    family, socktype, proto, _canonname, sockaddr = record
+    if (
+        family not in {socket.AF_INET, socket.AF_INET6}
+        or socktype != socket.SOCK_STREAM
+        or proto != socket.IPPROTO_TCP
+    ):
         raise DestinationResolutionError("malformed_resolver_answer")
     expected_length = 2 if family == socket.AF_INET else 4
     if not isinstance(sockaddr, tuple) or len(sockaddr) != expected_length:
@@ -288,6 +322,8 @@ async def resolve_destination(
             raise DestinationResolutionError("too_many_resolver_answers")
         answers = records
     except asyncio.CancelledError:
+        raise
+    except DestinationResolutionError:
         raise
     except TimeoutError as exc:
         raise DestinationResolutionError("resolution_timeout") from exc
