@@ -1,35 +1,36 @@
 # ARIA first-preview readiness
 
 **Decision: not ready to release.** This is an evidence ledger, not a release
-certificate. The source under review is
-[`c443288`](https://github.com/MahdiNavaei/aria/commit/c4432885212c3d6a61cc3de6af5a9484019d9351).
-The most recent completed full CI checkpoint below is the same source.
+certificate. The latest fully settled source checkpoint is
+[`a97d40b`](https://github.com/MahdiNavaei/aria/commit/a97d40b1a546807b4744a8e7b5345d0dd10e3ba4).
 The development branch remains an open [draft PR](https://github.com/MahdiNavaei/aria/pull/1).
 The original main revision `4c112fc` has not been merged, tagged, or replaced.
+The follow-up compatibility-lockfile and CI job changes below are separately
+tested locally; their full CI results must be checked on the actual new head.
 
-## Verified CI at c443288 (2026-12-30)
+## Verified CI at a97d40b (2026-12-30)
+
+All 15 PR workflows finished: 12 passed and three failed. The original
+release gate remains skipped, and the production-readiness review is not an
+override of required security checks.
 
 | Gate | Observed result |
 | --- | --- |
-| [Unit tests](https://github.com/MahdiNavaei/aria/actions/runs/52661697972/job/162971361866) | 1,981 passed, 3 skipped, 0 failed |
-| [Integration tests](https://github.com/MahdiNavaei/aria/actions/runs/52661697972/job/162971361940) | 293 passed, 2 skipped, 0 failed |
-| [End-to-end workflow](https://github.com/MahdiNavaei/aria/actions/runs/52661697918) | 17 passed, 8 skipped, 8 deselected; configured test scope only |
-| [Dependency review](https://github.com/MahdiNavaei/aria/actions/runs/52661698104/job/162971361212) | Passed after correcting the two moderate minimatch advisories |
-| [Phase 0](https://github.com/MahdiNavaei/aria/actions/runs/52661697917), [replay](https://github.com/MahdiNavaei/aria/actions/runs/52661697887), [observability](https://github.com/MahdiNavaei/aria/actions/runs/52661697923), [Phase 6.1](https://github.com/MahdiNavaei/aria/actions/runs/52661698093), [Phase 10](https://github.com/MahdiNavaei/aria/actions/runs/52661697960) | Passed configured workflows; not production load/soak or live-model acceptance |
-| [Production readiness review](https://github.com/MahdiNavaei/aria/actions/runs/52661697968) | Workflow passed, but does not override the failed release/security gates |
-| [Phase 4](https://github.com/MahdiNavaei/aria/actions/runs/52661698074), [Phase 5](https://github.com/MahdiNavaei/aria/actions/runs/52661698104), [Phase 6](https://github.com/MahdiNavaei/aria/actions/runs/52661698081), [Phase 9](https://github.com/MahdiNavaei/aria/actions/runs/52661697903) | Required gates failed: signing, upstream Scorecard and propagated parity |
-| [Static analysis and pre-commit](https://github.com/MahdiNavaei/aria/actions/runs/52661697972) | Failed: frozen scenario integrity and unresolved historical pre-commit findings |
+| [Unit tests](https://github.com/MahdiNavaei/aria/actions/runs/52667178784/job/162989479662) | 1,989 passed, 3 skipped, 0 failed |
+| [Integration tests](https://github.com/MahdiNavaei/aria/actions/runs/52667178784/job/162989479581) | 294 passed, 2 skipped, 0 failed |
+| [End-to-end workflow](https://github.com/MahdiNavaei/aria/actions/runs/52667178737) | 17 passed, 8 skipped, 8 deselected; configured test scope only |
+| [Dependency review](https://github.com/MahdiNavaei/aria/actions/runs/52667178717/job/162989480124) | Passed after correcting the two moderate minimatch advisories |
+| [Phase 6 learning](https://github.com/MahdiNavaei/aria/actions/runs/52667178796), [Phase 9 product readiness](https://github.com/MahdiNavaei/aria/actions/runs/52667178762) | Both now pass configured tests and parity; the nested signing check explicitly permits missing signing configuration and is not production-signature acceptance |
+| [Production readiness review](https://github.com/MahdiNavaei/aria/actions/runs/52667178761) | Workflow passed, but does not override the failed release/security gates |
+| [Phase 4](https://github.com/MahdiNavaei/aria/actions/runs/52667178727), [Phase 5](https://github.com/MahdiNavaei/aria/actions/runs/52667178717) | Required gates failed: genuine production signing configuration is missing; Scorecard aggregate checks now pass |
+| [Static analysis and pre-commit](https://github.com/MahdiNavaei/aria/actions/runs/52667178784) | Failed: frozen scenario integrity and unresolved historical pre-commit findings |
 
-The full release gate was skipped because prerequisites failed. On c443288, focused unit tests confirmed API scope blocks physical-desktop and IDE
-adapter access and leaves the configured CLI adapters available. A controlled
-real Chromium test exercised browser/ML adapters with the default adapter list.
-Phase 5's scanner and ARIA dependencies are now resolved in one transaction
-and checked with `pip check`; the previous CI had conflicting OpenTelemetry
-packages from sequential installs. Local resolution and package consistency
-were checked. [CI Phase 5](https://github.com/MahdiNavaei/aria/actions/runs/52661698104/job/162971361663) confirmed no broken Python requirements; security gates still fail for missing signing and vendor scores.
-The exact c443288 source also passed 293 integration tests (2 skipped,
-zero failed, 38.74 seconds) against independent real Redis, Kafka and Qdrant
-instances on loopback with an actual Kafka admin handshake.
+The exact a97d40b source separately passed 294 integration tests (2 skipped,
+zero failed, 41.74 seconds) against independent real Redis, Kafka and Qdrant
+instances on loopback with an actual Kafka admin handshake. Phase 5 CI
+confirmed no broken Python requirements. A real Chromium test exercised
+separate task-owned browser contexts and scope denial for shared physical
+desktop/IDE execution; local non-API adapters remain available.
 
 ## Functional evidence and boundaries
 
@@ -41,10 +42,10 @@ instances on loopback with an actual Kafka admin handshake.
 | Visual perception | Actual local Qwen3-VL 4B Instruct identified four labels in one synthetic scene on 8ce4295; invalid coordinates rejected, some in-range boxes inaccurate; thinking model produced no usable answer and failed safely | Reliable coordinate grounding, quantitative accuracy and real desktop/model hardware acceptance |
 | Memory | Actual pinned Tooka-SBERT-V2-Large CPU embeddings (1,024 dimensions), Mem0 and Qdrant semantic/episodic isolation and owner-checked updates on 499f533c using synthetic inputs and infer=False | Legacy migration, real inference-driven memory admission and broad retrieval quality |
 | Voice | Actual pinned faster-whisper-large-v3 CPU int8 transcribed one public Persian FLEURS 13.32-second, ten-word sample, zero word edits on that sample; exact PyAV compatibility fixed | Independent fine-tuned Persian Transformer model, representative WER/latency and GPU tests |
-| Infrastructure | Full integration suite on c443288 independently passed with real loopback Redis 7.2.4, Kafka 3.9.1, and Qdrant 1.16.2; actual MCP stdio protocol regression and durable SQLite runtime state concurrency on earlier sources | Production HA/remote telemetry, dedicated per-tenant execution and external-integration tests |
+| Infrastructure | Full integration suite on a97d40b independently passed with real loopback Redis 7.2.4, Kafka 3.9.1, and Qdrant 1.16.2; actual MCP stdio protocol regression and durable SQLite runtime state concurrency on earlier sources | Production HA/remote telemetry, dedicated per-tenant execution and external-integration tests |
 | Job preparation | Persisted owner-bound draft preview and fingerprint, expiring exact approve/reject, restart and concurrent-decision tests; responsive review flow with synthetic job/profile | External application submission remains blocked; approval is not submission |
-| Frontend | Real Node 20/npm 10 clean install, 34 Node + 9 Vitest tests, production Next build and zero findings in npm audit (all and production-only) on dc6ab30; prior real Chromium desktop/mobile authenticated fixture, Persian RTL and no horizontal overflow | Final-head re-run, complete live task interaction and usability review |
-| Vendor and learning | Four immutable vendor pins actually materialized; focused Teacher/Judge/quarantine and policy tests, Phase 6.1 CI passed | Real compatible vendor execution, licensing, upstream supply-chain score evidence and live safe learning; no production promotion claim |
+| Frontend | Real Node 20/npm 10, 34 Node + 11 Vitest tests, production Next build and zero findings in the frontend npm audit (all and production-only); real a97d40b Chromium desktop/mobile authenticated fixture, Persian RTL and no horizontal overflow | Complete live task interaction and usability review |
+| Vendor and learning | Four immutable vendor pins actually materialized; focused Teacher/Judge/quarantine and policy tests, Phase 6.1 CI passed | Real compatible vendor execution, licensing, vulnerability remediation and live safe learning; no production promotion claim |
 | Benchmarking | Current scoped CPU model measurements above are genuine; frozen historical benchmark remains separate | Original June benchmark raw evidence unavailable, no substitute scores or synthetic historical data |
 
 See [runtime boundary](../engineering/security-runtime-boundary.md),
@@ -120,3 +121,47 @@ navigation; settings accurately described the external submission block.
 All 34 Node and 11 Vitest tests and the production build passed. This is
 a real application fixture with synthetic task data; it does not establish
 external site interaction, GPU inference or complete multi-tenant isolation.
+
+## Detailed vendor dependency triage
+
+The second [detailed Scorecard workflow](https://github.com/MahdiNavaei/aria/actions/runs/52667178742)
+completed all four jobs. Its four original ZIP digests matched GitHub's
+published artifact digests. The exact upstream pins, scores, and counts match
+the bound evidence above, with 35 total findings across the four scans and
+31 unique advisory IDs when deduplicated. All 31 official OSV records were
+retrieved and mapped to package names and affected version ranges. These are
+advisory references, not 35 distinct vulnerabilities in ARIA or proof of
+exploitability. Some are unmaintained-dependency notices rather than CVEs.
+
+| Vendor | Examples of affected package families in retrieved records |
+| --- | --- |
+| AIHawk | chrono (unmaintained notice) |
+| Skyvern | Axios, MCP remote, PostCSS selector parser, Pillow, Brotli/pyarrow, LiteLLM, Bleach, minimatch, cron parser, semver, parse5 |
+| browser-use | Pillow |
+| OpenAdapt | Docutils, Pillow, Vite, Transformers, orjson, Rust libraries including chrono, glib, tao and zbus |
+
+A comparison against the locally installed ARIA Python QA environment
+found Brotli 1.2.1, pyarrow 26.0.1 and Transformers 5.27.1 at versions
+outside the retrieved relevant affected ranges. Pillow 13.0.0 remains within
+the retrieved [ImageMath advisory](https://osv.dev/GHSA-rr9w-vmjp-9cg9);
+the retrieved record includes no fixed release and PyPI currently reports
+13.0.0 as latest. Direct ImageMath usage was not found in ARIA source/tests;
+transitive reachability and safe mitigation are unverified. Keep this as an
+open dependency risk; do not infer safety from JavaScript audits.
+
+The root compatibility lockfile was separately found to have seven npm
+audit findings (one critical, four high, two moderate), despite the actual
+frontend lockfile passing its audit. The root lock was refreshed within its
+existing version constraints, with no force upgrade and no frontend package
+change. The clean root dependency install on Node 20.20.2/npm 10.9.11
+resolved Next 16.5.3, semver 7.8.6, sharp 0.35.6, React/ReactDOM 19.2.4.
+Both root audits (all and production) reported zero, and actual Next/ReactDOM
+imports and a real sharp PNG generation succeeded. The application still
+uses the separate `frontend/` project, not the root compatibility lockfile.
+A dedicated required CI job now audits both lockfiles, tests all frontend
+tests, and builds the production frontend independently of the frozen
+scenario static check. This validates the configured JavaScript checks only.
+
+No vendor was enabled, rebuilt, redistributed or declared safe based on these
+records. Actual pinned lockfile reachability and license/compatibility
+review remain required for any vendor deployment.

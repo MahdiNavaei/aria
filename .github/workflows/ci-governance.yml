@@ -42,6 +42,30 @@ jobs:
       - name: Run static analysis
         run: bash scripts/ci/static-analysis.sh
 
+  frontend-quality:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "20"
+      - name: Audit root compatibility lockfile
+        run: npm audit --audit-level=low
+      - name: Install frontend dependencies
+        run: npm ci
+        working-directory: frontend
+      - name: Audit all frontend dependencies
+        run: npm audit --audit-level=low
+        working-directory: frontend
+      - name: Test frontend
+        run: npm test
+        working-directory: frontend
+      - name: Build production frontend
+        run: npm run build
+        working-directory: frontend
+
   unit-tests:
     runs-on: ubuntu-latest
     steps:
@@ -130,6 +154,7 @@ jobs:
     needs:
       - pre-commit
       - static-analysis
+      - frontend-quality
       - unit-tests
       - governance-tests
       - integration-tests
