@@ -17,7 +17,6 @@ import re
 import secrets
 import socket
 from typing import Any
-from urllib.parse import urlsplit
 
 from aria.core.hand.guards.resolved_destination import (
     DestinationResolutionError,
