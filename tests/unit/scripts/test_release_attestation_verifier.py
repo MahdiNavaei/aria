@@ -15,10 +15,12 @@ def test_verify_command_uses_fixed_trust_policy(tmp_path: Path) -> None:
         gh_path="/usr/bin/gh",
     )
     assert command[0:4] == ["/usr/bin/gh", "attestation", "verify", str(artifact)]
-    assert "MahdiNavaei/aria" in command
-    assert ".github/workflows/release-attestation.yml" in command
-    assert "refs/tags/v1.2.3" in command
-    assert "https://slsa.dev/provenance/v1" in command
+    pairs = dict(zip(command[4::2], command[5::2], strict=False))
+    assert pairs["--repo"] == "MahdiNavaei/aria"
+    assert pairs["--signer-workflow"] == "MahdiNavaei/aria/.github/workflows/release-attestation.yml"
+    assert pairs["--source-ref"] == "refs/tags/v1.2.3"
+    assert pairs["--source-digest"] == "a" * 40
+    assert pairs["--predicate-type"] == "https://slsa.dev/provenance/v1"
     assert "--deny-self-hosted-runners" in command
 
 
@@ -33,9 +35,12 @@ def test_invalid_sha_or_tag_rejected() -> None:
             raise AssertionError("invalid release identity accepted")
 
 
-def test_verifier_fails_closed_without_cli_or_for_invalid_artifact(monkeypatch, tmp_path: Path) -> None:
+def test_verifier_fails_closed_for_missing_artifact_and_missing_cli(monkeypatch, tmp_path: Path) -> None:
     artifact = tmp_path / "missing.whl"
     monkeypatch.setattr("scripts.ci.verify_release_attestation.shutil.which", lambda _: "/usr/bin/gh")
+    assert verify_release_attestation(artifact, source_sha="a" * 40, tag="v1") is False
+    artifact.write_bytes(b"fixture")
+    monkeypatch.setattr("scripts.ci.verify_release_attestation.shutil.which", lambda _: None)
     assert verify_release_attestation(artifact, source_sha="a" * 40, tag="v1") is False
 
 
@@ -63,5 +68,17 @@ def test_verifier_rejects_timeout_and_nonzero(monkeypatch, tmp_path: Path) -> No
     monkeypatch.setattr(
         "scripts.ci.verify_release_attestation.subprocess.run",
         lambda *args, **kwargs: (_ for _ in ()).throw(subprocess.TimeoutExpired("gh", 30)),
+    )
+    assert verify_release_attestation(artifact, source_sha="a" * 40, tag="v1") is False
+
+
+
+def test_verifier_rejects_nonzero_gh_result(monkeypatch, tmp_path: Path) -> None:
+    artifact = tmp_path / "release.whl"
+    artifact.write_bytes(b"synthetic fixture")
+    monkeypatch.setattr("scripts.ci.verify_release_attestation.shutil.which", lambda _: "/usr/bin/gh")
+    monkeypatch.setattr(
+        "scripts.ci.verify_release_attestation.subprocess.run",
+        lambda command, **kwargs: subprocess.CompletedProcess(command, 1),
     )
     assert verify_release_attestation(artifact, source_sha="a" * 40, tag="v1") is False
