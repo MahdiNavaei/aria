@@ -14,7 +14,7 @@ from aria.api.routes.tasks import submit_hitl as submit_hitl_route
 def test_task_hitl_route_returns_ignored_for_non_pending(
     owner_client, owner_state_store, monkeypatch
 ) -> None:  # noqa: ANN001
-    async def _fake_submit_hitl_response(_task_id: str, _response: dict) -> bool:
+    async def _fake_submit_hitl_response(_task_id: str, _response: dict, *, principal_id: str) -> bool:
         return False
 
     async def _fake_state_store():
@@ -36,7 +36,7 @@ def test_task_hitl_route_returns_ignored_for_non_pending(
 def test_task_hitl_route_returns_accepted_for_pending(
     owner_client, owner_state_store, monkeypatch
 ) -> None:  # noqa: ANN001
-    async def _fake_submit_hitl_response(_task_id: str, _response: dict) -> bool:
+    async def _fake_submit_hitl_response(_task_id: str, _response: dict, *, principal_id: str) -> bool:
         return True
 
     async def _fake_state_store():
@@ -60,7 +60,7 @@ def test_task_hitl_route_returns_accepted_for_pending(
 def test_task_hitl_route_rejects_stale_request_id(
     owner_client, owner_state_store, monkeypatch
 ) -> None:  # noqa: ANN001
-    async def _fake_submit_hitl_response(_task_id: str, _response: dict) -> bool:
+    async def _fake_submit_hitl_response(_task_id: str, _response: dict, *, principal_id: str) -> bool:
         return False
 
     class _FakeStore:
@@ -105,6 +105,7 @@ async def test_task_hitl_route_preserves_request_binding_conflict_status(monkeyp
         await submit_hitl_route(
             "task-mismatch",
             HITLResponse(action="approve", request_id="incoming-999"),
+            None,  # precondition rejects before principal use
         )
     assert rejected.value.status_code == 409
     assert rejected.value.detail == "approval_request_binding_required"
@@ -124,7 +125,8 @@ def test_task_hitl_approval_requires_exact_owner_and_request(
     asyncio.run(seed())
     calls = []
 
-    async def apply(task_id, response):
+    async def apply(task_id, response, *, principal_id):
+        assert principal_id == "integration-user"
         calls.append((task_id, response["request_id"]))
         return True
 
@@ -142,3 +144,41 @@ def test_task_hitl_approval_requires_exact_owner_and_request(
     answer = owner_client.post(path, json=request)
     assert answer.status_code == 200 and answer.json()["status"] == "accepted"
     assert calls == [("task-owned", "pending-fixture")]
+
+
+def test_domain_review_http_cas_uses_authenticated_principal_and_pending_domain(
+    owner_client, owner_state_store, api_principals, monkeypatch, tmp_path
+):
+    from aria.core.policy_wall import domain_override_store as domains
+    from aria.core.task_scope import task_runtime_scope
+
+    shared = domains.PolicyWallDomainOverrideStore(tmp_path / "domain_overrides.json")
+    monkeypatch.setattr(domains, "_STORE", shared)
+    shared.add_domain_to_allowlist("legacy.example")
+    shared.add_domain_to_blocklist("blocked.example")
+    async def seed():
+        await owner_state_store.set_session_state("domain-owned", {"owner_id": "integration-user", "status": "blocked"})
+        await owner_state_store.set_session_state("hitl:domain-owned", {
+            "status": "pending", "decision_state": "waiting",
+            "request": {"request_id": "host-fixture", "context": {
+                "policy_wall_decision_kind": "domain_allowlist_review", "domain": "approved.example",
+                "runtime_url": "https://approved.example/job",
+            }},
+        })
+    asyncio.run(seed())
+    path = "/api/tasks/domain-owned/hitl"
+    payload = {"action": "approve", "request_id": "host-fixture"}
+    other = {"x-api-key": api_principals["integration-other"]}
+    assert owner_client.post(path, json=payload, headers=other).status_code == 404
+    refused = owner_client.post(path, json={**payload, "data": {"domain": "wrong.example"}})
+    assert refused.status_code == 200 and refused.json()["status"] == "ignored"
+    accepted = owner_client.post(path, json={**payload, "data": {"principal_id": "integration-other"}})
+    assert accepted.status_code == 200 and accepted.json()["status"] == "accepted"
+    async def worker_read(principal):
+        async with task_runtime_scope("new-task", principal):
+            return domains.get_policy_wall_domain_override_store().snapshot()
+    owner = asyncio.run(worker_read("integration-user"))
+    outsider = asyncio.run(worker_read("integration-other"))
+    assert owner.allow_domains == ["approved.example"] and outsider.allow_domains == []
+    assert owner.block_domains == outsider.block_domains == ["blocked.example"]
+    assert shared.snapshot().allow_domains == ["legacy.example"]

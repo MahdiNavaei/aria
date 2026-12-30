@@ -257,7 +257,7 @@ async def stop_task(task_id: str) -> dict[str, str]:
 
 
 @router.post("/{task_id}/hitl")
-async def submit_hitl(task_id: str, response: HITLResponse) -> dict[str, Any]:
+async def submit_hitl(task_id: str, response: HITLResponse, request: Request) -> dict[str, Any]:
     """Submit HITL (Human-in-the-Loop) response for a task.
 
     Args:
@@ -311,7 +311,7 @@ async def submit_hitl(task_id: str, response: HITLResponse) -> dict[str, Any]:
             raise HTTPException(status_code=409, detail="approval_request_binding_required")
 
         # Submit to HITL handler only after principal and request binding checks pass.
-        applied = await submit_hitl_response(task_id, hitl_payload)
+        applied = await submit_hitl_response(task_id, hitl_payload, principal_id=request.state.principal.user_id)
         ignored_reason: str | None = None
         expected_request_id: str | None = pending_request_id or None
 

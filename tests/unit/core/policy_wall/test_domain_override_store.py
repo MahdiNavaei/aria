@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from aria.core.policy_wall.domain_override_store import PolicyWallDomainOverrideStore
 
 
@@ -92,3 +94,42 @@ def test_invalid_policy_recovers_only_after_valid_file_repaired(tmp_path: Path) 
         store.snapshot()
     path.write_text('{"allow_domains": [], "block_domains": ["blocked.example"]}', encoding="utf-8")
     assert store.snapshot().block_domains == ["blocked.example"]
+
+
+@pytest.mark.asyncio
+async def test_principal_store_isolated_and_inherits_only_global_denies(monkeypatch, tmp_path: Path):
+    from aria.core.policy_wall import domain_override_store as domains
+    from aria.core.task_scope import task_runtime_scope
+
+    shared = domains.PolicyWallDomainOverrideStore(tmp_path / "domain_overrides.json")
+    monkeypatch.setattr(domains, "_STORE", shared)
+    shared.add_domain_to_allowlist("old.example")
+    shared.add_domain_to_blocklist("blocked.example")
+    alice = domains.get_policy_wall_domain_override_store(principal_id="alice")
+    alice.add_domain_to_allowlist("alice.example")
+    alice.add_domain_to_blocklist("alice-block.example")
+    bob = domains.get_policy_wall_domain_override_store(principal_id="bob")
+    assert alice is not bob and alice.path != bob.path
+    assert alice.snapshot().allow_domains == ["alice.example"]
+    assert set(alice.snapshot().block_domains) == {"alice-block.example", "blocked.example"}
+    assert bob.snapshot().allow_domains == []
+    assert bob.snapshot().block_domains == ["blocked.example"]
+    assert shared.snapshot().allow_domains == ["old.example"]
+    assert not alice.remove_domain_from_blocklist("blocked.example")
+    assert alice.add_domain_to_allowlist("blocked.example")  # local allow cannot remove global deny
+    from aria.core.safety.domain_policy import DomainAction, DomainPolicy
+    allowlist = tmp_path / "allowlist.yaml"
+    denylist = tmp_path / "denylist.yaml"
+    allowlist.write_text("{}\n", encoding="utf-8")
+    denylist.write_text("domains: []\n", encoding="utf-8")
+    policy = DomainPolicy(allowlist_path=str(allowlist), denylist_path=str(denylist))
+    async with task_runtime_scope("task-a", "alice"):
+        assert domains.get_policy_wall_domain_override_store() is alice
+        assert policy.check("https://alice.example").action is DomainAction.ALLOW
+        assert policy.check("https://blocked.example").action is DomainAction.BLOCK
+        assert policy.check("https://old.example").action is DomainAction.BLOCK
+        with pytest.raises(domains.DomainOverrideStoreError, match="mismatch"):
+            domains.get_policy_wall_domain_override_store(principal_id="bob")
+    async with task_runtime_scope("task-b", "bob"):
+        assert policy.check("https://alice.example").action is DomainAction.BLOCK
+        assert policy.check("https://blocked.example").action is DomainAction.BLOCK

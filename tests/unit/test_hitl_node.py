@@ -568,3 +568,36 @@ async def test_submit_hitl_response_policy_domain_defaults_reject_to_block(monke
     assert applied is True
     assert fake_policy_store.blocked == ["example.net"]
     assert fake_policy_store.allowed == []
+
+
+@pytest.mark.asyncio
+async def test_domain_hitl_binds_pending_host_and_owner(monkeypatch, tmp_path):
+    from aria.core.brain.nodes.hitl import submit_hitl_response
+    from aria.core.policy_wall import domain_override_store as domains
+
+    base = domains.PolicyWallDomainOverrideStore(tmp_path / "domain_overrides.json")
+    monkeypatch.setattr(domains, "_STORE", base)
+    store = FakeStateStore()
+    store._data["task-owned"] = {"owner_id": "alice"}
+    store._data["hitl:task-owned"] = {
+        "request": {"request_id": "review-1", "context": {
+            "policy_wall_decision_kind": "domain_allowlist_review", "domain": "approved.example",
+            "runtime_url": "https://approved.example/job",
+        }}, "status": "pending", "decision_state": "waiting",
+    }
+
+    async def factory():
+        return store
+
+    monkeypatch.setattr("aria.core.brain.nodes.hitl.get_state_store", factory)
+    valid = {"action": "approve", "request_id": "review-1"}
+    assert not await submit_hitl_response("task-owned", valid)
+    assert not await submit_hitl_response("task-owned", valid, principal_id="bob")
+    assert not await submit_hitl_response("task-owned", {**valid, "domain": "wrong.example"}, principal_id="alice")
+    assert not await submit_hitl_response("task-owned", {**valid, "policy_wall_domain_action": "block"}, principal_id="alice")
+    assert not await submit_hitl_response("task-owned", {**valid, "request_id": "wrong"}, principal_id="alice")
+    assert store._data["hitl:task-owned"]["status"] == "pending"
+    assert await submit_hitl_response("task-owned", valid, principal_id="alice")
+    assert domains.get_policy_wall_domain_override_store(principal_id="alice").snapshot().allow_domains == ["approved.example"]
+    assert domains.get_policy_wall_domain_override_store(principal_id="bob").snapshot().allow_domains == []
+    assert base.snapshot().allow_domains == []

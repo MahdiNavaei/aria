@@ -18,7 +18,7 @@ async def test_job_extract_stops_before_extractor(monkeypatch, tmp_path: Path, c
     store.add_domain_to_blocklist("blocked.example")
     if corrupt:
         path.write_text("{", encoding="utf-8")
-    monkeypatch.setattr(jobs, "get_policy_wall_domain_override_store", lambda: store)
+    monkeypatch.setattr(jobs, "get_policy_wall_domain_override_store", lambda **kwargs: store)
     settings = jobs.get_settings()
     monkeypatch.setattr(settings.policy_wall.allowlist, "domains", ["blocked.example"])
     monkeypatch.setattr(jobs, "JobExtractor", lambda: pytest.fail("network extractor invoked"))

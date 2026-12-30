@@ -36,6 +36,19 @@ from model output. In this release-preparation branch:
   without initializing desktop libraries. Local CLI retains its configured
   adapters. External MCP bootstrap, shared hardware and external services still
   require dedicated per-user execution environments before multi-tenant use.
+- Authenticated domain-review approvals now bind the decision to the exact
+  persisted request ID and canonical destination, not a response-supplied
+  replacement domain. HTTP and WebSocket entry points pass their authenticated
+  principal, and the task owner is checked before a domain decision changes
+  policy. Worker-side reads use the active task principal. Runtime domain
+  overrides are stored in opaque per-principal directories; legacy global
+  allow decisions are not inherited by authenticated users. Existing global
+  blocks remain restrictive. The local unscoped CLI retains legacy policy.
+  This is application-level isolation, not a cross-worker transaction or
+  physical filesystem security boundary; per-principal JSON state must be
+  protected by deployment permissions. Existing domain rule normalization and
+  subdomain matching still apply. The proxy lease remains opt-in and not wired
+  into the production browser adapter.
 - Plaintext websocket transport is limited to loopback; remote endpoints
   require TLS. Deployments must configure valid HTTPS/WSS termination.
 - The controlled Python-downloads read-only demonstration is a named

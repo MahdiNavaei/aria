@@ -178,12 +178,13 @@ def test_websocket_hitl_response_ack_status(monkeypatch) -> None:  # noqa: ANN00
         )
     )
 
-    async def _apply(_session_id: str, _response: dict[str, Any]) -> bool:
+    async def _apply(_session_id: str, _response: dict[str, Any], *, principal_id: str) -> bool:
+        assert principal_id == "ws-fixture"
         assert _session_id == "owned-task"
         assert _response["request_id"] == "pending-fixture"
         return True
 
-    async def _ignore(_session_id: str, _response: dict[str, Any]) -> bool:
+    async def _ignore(_session_id: str, _response: dict[str, Any], *, principal_id: str) -> bool:
         return False
 
     try:

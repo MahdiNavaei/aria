@@ -14,7 +14,12 @@ from uuid import uuid4
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 
-from aria.api.auth import extract_api_token, hitl_approval_binding_valid, websocket_response_subprotocol
+from aria.adapters.redis import get_state_store
+from aria.api.auth import (
+    extract_api_token,
+    hitl_approval_binding_valid,
+    websocket_response_subprotocol,
+)
 from aria.api.task_history import record_task_history_state
 from aria.api.task_runtime import (
     ensure_task_dependencies,
@@ -24,13 +29,12 @@ from aria.api.task_runtime import (
     resolve_task_domain,
     task_result_state_fields,
 )
-from aria.events.bus import close_event_bus, get_event_bus
-from aria.adapters.redis import get_state_store
 from aria.api.websocket.screenshot_stream import get_screenshot_streamer
 from aria.config import get_settings
 from aria.core.brain import get_brain
 from aria.core.brain.nodes.hitl import submit_hitl_response
 from aria.core.mcp.task_bootstrap import ensure_mcp_ready_for_task
+from aria.events.bus import close_event_bus, get_event_bus
 from aria.models.events import EventEnvelope, EventType
 from aria.utils.logging import get_logger
 
@@ -822,7 +826,7 @@ async def _handle_client_message(
                     {"type": "error", "message": "approval_request_binding_required"},
                 )
                 return
-            applied = await submit_hitl_response(task_id, response)
+            applied = await submit_hitl_response(task_id, response, principal_id=principal_id)
             await websocket.send_json(
                 {
                     "type": "ack",

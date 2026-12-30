@@ -115,7 +115,7 @@ async def search_jobs_endpoint(request: JobSearchRequest) -> dict[str, Any]:
 async def extract_job(request: JobExtractRequest, http_request: Request) -> dict[str, Any]:
     """Extract a job for the authenticated principal."""
     user_id = http_request.state.principal.user_id
-    _validate_extract_url(request.url)
+    _validate_extract_url(request.url, principal_id=user_id)
     if "example.com" in request.url:
         raise HTTPException(status_code=400, detail="Example URL not supported")
 
@@ -419,6 +419,7 @@ async def decide_application_draft(
                 "request_id": request.request_id,
                 "draft_fingerprint": request.fingerprint,
             },
+            principal_id=user_id,
         )
         if not applied:
             latest = await store.get_session_state(f"hitl:{draft_id}") or {}
@@ -587,7 +588,7 @@ async def list_jobs(request: Request, status: str | None = None, limit: int = 50
     return {"jobs": serialized}
 
 
-def _validate_extract_url(url: str) -> None:
+def _validate_extract_url(url: str, *, principal_id: str) -> None:
     """Apply URL syntax, SSRF, and server domain policy before any network fetch."""
     raw_url = str(url or "").strip()
     try:
@@ -603,7 +604,7 @@ def _validate_extract_url(url: str) -> None:
 
     config_domains = list(get_settings().policy_wall.allowlist.domains)
     try:
-        overrides = get_policy_wall_domain_override_store().snapshot()
+        overrides = get_policy_wall_domain_override_store(principal_id=principal_id).snapshot()
     except DomainOverrideStoreError as exc:
         raise HTTPException(status_code=503, detail="Runtime domain policy unavailable") from exc
     if overrides.block_domains and policy_rules.is_domain_allowlisted(raw_url, overrides.block_domains):

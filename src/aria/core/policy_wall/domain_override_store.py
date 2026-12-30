@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -53,8 +54,11 @@ class DomainOverrideStoreError(RuntimeError):
 class PolicyWallDomainOverrideStore:
     """Small JSON-backed store for runtime user-approved domain overrides."""
 
-    def __init__(self, path: Path | None = None) -> None:
+    def __init__(
+        self, path: Path | None = None, *, global_denies: PolicyWallDomainOverrideStore | None = None,
+    ) -> None:
         self._path = path or _default_store_path()
+        self._global_denies = global_denies
         self._lock = Lock()
         self._has_seen_store = False
         self._cache_payload: dict[str, Any] = {
@@ -70,9 +74,14 @@ class PolicyWallDomainOverrideStore:
 
     def snapshot(self) -> DomainOverrideSnapshot:
         payload = self._read_payload()
+        blocked = list(payload.get("block_domains") or [])
+        if self._global_denies is not None:
+            # Prior global user decisions cannot be attributed to an API
+            # principal. Preserve only their restrictive effect.
+            blocked.extend(self._global_denies.snapshot().block_domains)
         return DomainOverrideSnapshot(
             allow_domains=list(payload.get("allow_domains") or []),
-            block_domains=list(payload.get("block_domains") or []),
+            block_domains=_dedupe_domains(blocked),
         )
 
     def add_domain_to_allowlist(
@@ -289,10 +298,42 @@ class PolicyWallDomainOverrideStore:
 
 
 _STORE: PolicyWallDomainOverrideStore | None = None
+_PRINCIPAL_STORES: dict[tuple[Path, str], PolicyWallDomainOverrideStore] = {}
+_STORE_LOCK = Lock()
 
 
-def get_policy_wall_domain_override_store() -> PolicyWallDomainOverrideStore:
+def get_policy_wall_domain_override_store(*, principal_id: str | None = None) -> PolicyWallDomainOverrideStore:
+    """Use authenticated task principal or explicitly server-verified principal.
+
+    Callers outside a task scope must pass a principal verified by their entry
+    point; never pass caller-supplied response metadata. Legacy CLI retains its
+    original local store. Authenticated principals do not inherit global allows.
+    """
+    from aria.core.task_scope import active_task_scope, current_task_scope
+
+    scope = current_task_scope()
+    if scope is not None:
+        if scope.closed or active_task_scope(scope.session_id) is not scope:
+            raise DomainOverrideStoreError("runtime_domain_principal_scope_closed")
+        if principal_id is not None and principal_id != scope.user_id:
+            raise DomainOverrideStoreError("runtime_domain_principal_scope_mismatch")
+        principal_id = scope.user_id
+    if principal_id is not None and (
+        not isinstance(principal_id, str) or not principal_id or principal_id.strip() != principal_id
+    ):
+        raise DomainOverrideStoreError("runtime_domain_principal_invalid")
     global _STORE  # noqa: PLW0603
-    if _STORE is None:
-        _STORE = PolicyWallDomainOverrideStore()
-    return _STORE
+    with _STORE_LOCK:
+        if _STORE is None:
+            _STORE = PolicyWallDomainOverrideStore()
+        if principal_id is None:
+            return _STORE
+        key = hashlib.sha256(principal_id.encode("utf-8")).hexdigest()
+        base = _STORE.path.parent.resolve()
+        path = base / "by-principal" / key / "domain_overrides.json"
+        if path.resolve() != path:
+            raise DomainOverrideStoreError("runtime_domain_principal_path_invalid")
+        cache_key = (base, key)
+        if cache_key not in _PRINCIPAL_STORES:
+            _PRINCIPAL_STORES[cache_key] = PolicyWallDomainOverrideStore(path, global_denies=_STORE)
+        return _PRINCIPAL_STORES[cache_key]

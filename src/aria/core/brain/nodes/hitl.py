@@ -8,7 +8,9 @@ from enum import Enum
 
 from aria.adapters.redis import get_state_store
 from aria.core.brain.state import AgentState, TaskStatus
+from aria.core.policy_wall import rules
 from aria.core.policy_wall.domain_override_store import get_policy_wall_domain_override_store
+from aria.core.task_scope import active_task_scope, current_task_scope
 from aria.models.events import EventType
 from aria.utils.events import EventEmitter
 from aria.utils.logging import get_logger
@@ -286,7 +288,40 @@ class HITLNode:
             logger.debug("HITL event emission skipped", error=str(exc))
 
 
-async def submit_hitl_response(session_id: str, response: dict) -> bool:
+def _domain_review_decision(
+    pending: dict | None, response: dict,
+) -> tuple[str | None, str] | None:
+    """Return the persisted exact host and valid action, never a caller-selected host.
+
+    None means this is not a domain review. An empty action denotes an invalid
+    domain review response, which must not transition the pending request.
+    """
+    record = pending if isinstance(pending, dict) else {}
+    request = record.get("request") or {}
+    context = (request.get("context") or {}) if isinstance(request, dict) else {}
+    if not isinstance(context, dict) or context.get("policy_wall_decision_kind") != "domain_allowlist_review":
+        return None
+    action = str(response.get("action") or "").strip().lower()
+    choice = str(response.get("policy_wall_domain_action") or "").strip().lower()
+    if not choice:
+        choice = {"approve": "add_to_allowlist", "reject": "block", "cancel": "cancel"}.get(action, "")
+    if not request.get("request_id") or str(response.get("request_id") or "").strip() != str(request["request_id"]):
+        return None, ""
+    if choice == "cancel" and action in {"reject", "cancel"}:
+        return None, choice
+    if (action, choice) not in {("approve", "add_to_allowlist"), ("reject", "block")}:
+        return None, ""
+    host = rules.canonical_domain(context.get("domain") or context.get("runtime_url"))
+    if not host:
+        return None, ""
+    if context.get("runtime_url") and rules.canonical_domain(context["runtime_url"]) != host:
+        return None, ""
+    if "domain" in response and rules.canonical_domain(response.get("domain")) != host:
+        return None, ""
+    return host, choice
+
+
+async def submit_hitl_response(session_id: str, response: dict, *, principal_id: str | None = None) -> bool:
     """Submit human response for a HITL request.
 
     Returns True when a pending decision was updated, otherwise False.
@@ -298,7 +333,29 @@ async def submit_hitl_response(session_id: str, response: dict) -> bool:
         raw_pending = await store.get_session_state(hitl_key)
         pending_record = raw_pending if isinstance(raw_pending, dict) else None
     except Exception:  # noqa: BLE001
-        pending_record = None
+        return False
+    if pending_record is None:
+        return False
+    scope = current_task_scope()
+    if scope is not None:
+        if scope.closed or active_task_scope(session_id) is not scope or scope.session_id != session_id:
+            return False
+        if principal_id is not None and principal_id != scope.user_id:
+            return False
+        principal_id = scope.user_id
+    domain_review = _domain_review_decision(pending_record, response)
+    if domain_review is not None:
+        if not domain_review[1]:
+            return False
+        try:
+            task_state = await store.get_session_state(session_id) or {}
+        except Exception:  # noqa: BLE001
+            return False
+        owner = str(task_state.get("owner_id") or task_state.get("user_id") or "")
+        # Unscoped legacy CLI tasks have no authenticated owner. An owned task
+        # must never mutate the legacy store, even via an internal caller.
+        if owner != (principal_id or ""):
+            return False
     incoming_request_id = str(response.get("request_id") or "").strip()
     pending_request = pending_record.get("request") if isinstance(pending_record, dict) else {}
     pending_context = pending_request.get("context") if isinstance(pending_request, dict) else {}
@@ -348,6 +405,7 @@ async def submit_hitl_response(session_id: str, response: dict) -> bool:
                 session_id=session_id,
                 response=response,
                 pending_record=pending_record,
+                principal_id=principal_id,
             )
         return changed
 
@@ -391,6 +449,9 @@ async def submit_hitl_response(session_id: str, response: dict) -> bool:
                 incoming_request_id=incoming_request_id,
             )
             return False
+        locked_review = _domain_review_decision(current, response)
+        if locked_review != domain_review or (locked_review is not None and not locked_review[1]):
+            return False
         current["status"] = "responded"
         current["decision_state"] = decision_state.value
         current["response"] = response
@@ -402,6 +463,7 @@ async def submit_hitl_response(session_id: str, response: dict) -> bool:
             session_id=session_id,
             response=response,
             pending_record=current,
+            principal_id=principal_id,
         )
         return True
     finally:
@@ -417,6 +479,7 @@ async def _apply_policy_wall_domain_mutation(
     session_id: str,
     response: dict,
     pending_record: dict | None,
+    principal_id: str | None = None,
 ) -> None:
     """Apply policy-wall domain allow/block decision derived from a HITL response.
 
@@ -424,34 +487,17 @@ async def _apply_policy_wall_domain_mutation(
     was atomically accepted by the state store.
     """
 
-    record = pending_record if isinstance(pending_record, dict) else {}
-    request_payload = record.get("request") if isinstance(record.get("request"), dict) else {}
-    if not isinstance(request_payload, dict):
+    decision = _domain_review_decision(pending_record, response)
+    if decision is None or not decision[1] or decision[1] == "cancel":
         return
-    context = request_payload.get("context") if isinstance(request_payload.get("context"), dict) else {}
-    if not isinstance(context, dict):
-        return
-    decision_kind = str(context.get("policy_wall_decision_kind") or "").strip().lower()
-    if decision_kind != "domain_allowlist_review":
-        return
-
-    action = str(response.get("action") or "").strip().lower()
-    domain_action = str(response.get("policy_wall_domain_action") or "").strip().lower()
-    if not domain_action:
-        # Frontends may submit generic approve/reject actions without explicit
-        # policy_wall_domain_action for domain review decisions.
-        if action == "approve":
-            domain_action = "add_to_allowlist"
-        elif action == "reject":
-            domain_action = "block"
-        elif action == "cancel":
-            domain_action = "cancel"
-    domain = str(response.get("domain") or context.get("domain") or context.get("runtime_url") or "").strip()
+    domain, domain_action = decision
     if not domain:
         return
-
-    store = get_policy_wall_domain_override_store()
+    action = str(response.get("action") or "").strip().lower()
+    request_payload = (pending_record or {}).get("request") or {}
     request_id = str(request_payload.get("request_id") or "")
+    store = (get_policy_wall_domain_override_store(principal_id=principal_id)
+             if principal_id is not None else get_policy_wall_domain_override_store())
 
     if action == "approve" and domain_action == "add_to_allowlist":
         changed = store.add_domain_to_allowlist(
