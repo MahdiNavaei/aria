@@ -78,3 +78,30 @@ def test_domain_policy_denylist_precedes_runtime_allow_override(
     assert result.action == DomainAction.BLOCK
     assert result.allowed is False
     assert "denylist" in result.reason.lower()
+
+
+@pytest.mark.parametrize("blocks", [[], ["google.com"]])
+def test_runtime_allow_cannot_override_configured_read_only_or_runtime_block(tmp_path, monkeypatch, blocks):
+    allowlist, denylist = _write_policy_files(tmp_path)
+    monkeypatch.setattr("aria.core.safety.domain_policy._get_runtime_domain_overrides", lambda: (["google.com"], blocks))
+    policy = DomainPolicy(allowlist_path=allowlist, denylist_path=denylist)
+    result = policy.check("https://www.google.com/search", "job_apply")
+    assert result.action == (DomainAction.BLOCK if blocks else DomainAction.READ_ONLY)
+
+
+def test_runtime_policy_error_denies_even_configured_allow_and_trusted_scope(tmp_path, monkeypatch):
+    from aria.core.hand.guards.domain_guard import RuntimeDomainGuard
+
+    allowlist, denylist = _write_policy_files(tmp_path)
+    def unavailable():
+        raise OSError("fixture")
+
+    monkeypatch.setattr("aria.core.safety.domain_policy._get_runtime_domain_overrides", unavailable)
+    policy = DomainPolicy(allowlist_path=allowlist, denylist_path=denylist, default_action=DomainAction.ALLOW)
+    result = policy.check("https://jobs.linkedin.com", "job_apply")
+    assert not result.allowed and result.matched_rule == "runtime_policy_unavailable"
+    guard = RuntimeDomainGuard()
+    guard._policy = policy
+    result = guard.evaluate(url="https://jobs.linkedin.com", capability="web.navigate", domain_context="job_apply",
+                            approved_domains=["linkedin.com"], session_id="fixture", step_id="fixture")
+    assert not result.allowed and not result.require_human

@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from datetime import UTC, datetime
-import json
 from pathlib import Path
 from threading import Lock
 from typing import Any
@@ -24,8 +24,8 @@ def _normalize_domain(value: str | None) -> str:
     raw = str(value or "").strip()
     if not raw:
         return ""
-    domain = rules.canonical_domain(raw) or rules.domain_from_url(raw) or raw
-    return str(domain).strip().lower().removeprefix("www.")
+    domain = rules.canonical_domain(raw)
+    return str(domain or "").strip().lower().removeprefix("www.")
 
 
 def _dedupe_domains(values: list[str]) -> list[str]:
@@ -46,13 +46,17 @@ class DomainOverrideSnapshot:
     block_domains: list[str]
 
 
+class DomainOverrideStoreError(RuntimeError):
+    """The persisted domain policy cannot be safely read."""
+
+
 class PolicyWallDomainOverrideStore:
     """Small JSON-backed store for runtime user-approved domain overrides."""
 
     def __init__(self, path: Path | None = None) -> None:
         self._path = path or _default_store_path()
         self._lock = Lock()
-        self._cache_mtime_ns: int | None = None
+        self._has_seen_store = False
         self._cache_payload: dict[str, Any] = {
             "schema_version": 1,
             "allow_domains": [],
@@ -243,27 +247,34 @@ class PolicyWallDomainOverrideStore:
 
     def _read_payload_locked(self) -> dict[str, Any]:
         path = self._path
-        if not path.exists():
-            return dict(self._cache_payload)
         try:
-            mtime_ns = path.stat().st_mtime_ns
-        except OSError:
-            return dict(self._cache_payload)
-        if self._cache_mtime_ns == mtime_ns:
+            path.stat()
+        except FileNotFoundError as exc:
+            # A genuinely uninitialized store is empty. A store that has been
+            # observed in this process must not silently disappear.
+            if self._has_seen_store:
+                raise DomainOverrideStoreError("runtime_domain_policy_unavailable") from exc
             return json.loads(json.dumps(self._cache_payload, ensure_ascii=False))
+        except OSError as exc:
+            raise DomainOverrideStoreError("runtime_domain_policy_unavailable") from exc
+        self._has_seen_store = True
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
-        except Exception:
-            payload = {}
-        if not isinstance(payload, dict):
-            payload = {}
+        except (OSError, UnicodeError, ValueError) as exc:
+            raise DomainOverrideStoreError("runtime_domain_policy_unavailable") from exc
+        if not isinstance(payload, dict) or payload.get("schema_version", 1) != 1:
+            raise DomainOverrideStoreError("runtime_domain_policy_invalid")
+        for name in ("allow_domains", "block_domains"):
+            values = payload.get(name)
+            if not isinstance(values, list) or not all(
+                isinstance(item, str) and rules.canonical_domain(item) for item in values
+            ):
+                raise DomainOverrideStoreError("runtime_domain_policy_invalid")
+            payload[name] = _dedupe_domains(values)
         payload.setdefault("schema_version", 1)
-        payload["allow_domains"] = _dedupe_domains(list(payload.get("allow_domains") or []))
-        payload["block_domains"] = _dedupe_domains(list(payload.get("block_domains") or []))
         if not isinstance(payload.get("audit_log"), list):
             payload["audit_log"] = []
         self._cache_payload = payload
-        self._cache_mtime_ns = mtime_ns
         return json.loads(json.dumps(self._cache_payload, ensure_ascii=False))
 
     def _write_payload_locked(self, payload: dict[str, Any]) -> None:
@@ -273,10 +284,7 @@ class PolicyWallDomainOverrideStore:
         serialized = json.dumps(payload, ensure_ascii=False, indent=2)
         temp_path.write_text(serialized, encoding="utf-8")
         temp_path.replace(path)
-        try:
-            self._cache_mtime_ns = path.stat().st_mtime_ns
-        except OSError:
-            self._cache_mtime_ns = None
+        self._has_seen_store = True
         self._cache_payload = json.loads(json.dumps(payload, ensure_ascii=False))
 
 

@@ -22,3 +22,73 @@ def test_domain_override_store_add_remove_roundtrip(tmp_path: Path) -> None:
     snap2 = store.snapshot()
     assert "digikala.com" not in snap2.allow_domains
     assert "evil.example" not in snap2.block_domains
+
+
+def test_fresh_missing_store_is_empty_but_observed_disappearance_blocks(tmp_path: Path) -> None:
+    import pytest
+
+    from aria.core.policy_wall.domain_override_store import DomainOverrideStoreError
+
+    path = tmp_path / "domains.json"
+    store = PolicyWallDomainOverrideStore(path)
+    assert store.snapshot().block_domains == []
+    assert store.add_domain_to_blocklist("blocked.example")
+    assert store.snapshot().block_domains == ["blocked.example"]
+    path.unlink()
+    with pytest.raises(DomainOverrideStoreError, match="runtime_domain_policy_unavailable"):
+        store.snapshot()
+
+
+def test_invalid_policy_never_disables_blocks_or_gets_overwritten(tmp_path: Path) -> None:
+    import pytest
+
+    from aria.core.policy_wall.domain_override_store import DomainOverrideStoreError
+
+    path = tmp_path / "domains.json"
+    for corrupt in (b'{', b'[]', b'{}', b'{"allow_domains": [], "block_domains": "blocked.example"}',
+                    b'{"allow_domains": [], "block_domains": [42]}', b'\xff'):
+        path.write_bytes(corrupt)
+        store = PolicyWallDomainOverrideStore(path)
+        with pytest.raises(DomainOverrideStoreError):
+            store.snapshot()
+        with pytest.raises(DomainOverrideStoreError):
+            store.add_domain_to_allowlist("allowed.example")
+        assert path.read_bytes() == corrupt
+
+
+def test_unreadable_existing_policy_does_not_use_cached_allow(monkeypatch, tmp_path: Path) -> None:
+    import pytest
+
+    from aria.core.policy_wall.domain_override_store import DomainOverrideStoreError
+
+    path = tmp_path / "domains.json"
+    store = PolicyWallDomainOverrideStore(path)
+    store.add_domain_to_allowlist("allowed.example")
+    assert store.snapshot().allow_domains == ["allowed.example"]
+    original_read = Path.read_text
+
+    def unreadable(self, *args, **kwargs):
+        if self == path:
+            raise PermissionError("fixture")
+        return original_read(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", unreadable)
+    with pytest.raises(DomainOverrideStoreError, match="runtime_domain_policy_unavailable"):
+        store.snapshot()
+
+
+def test_invalid_policy_recovers_only_after_valid_file_repaired(tmp_path: Path) -> None:
+    import pytest
+
+    from aria.core.policy_wall.domain_override_store import DomainOverrideStoreError
+
+    path = tmp_path / "domains.json"
+    path.write_text("{", encoding="utf-8")
+    store = PolicyWallDomainOverrideStore(path)
+    with pytest.raises(DomainOverrideStoreError):
+        store.snapshot()
+    path.unlink()
+    with pytest.raises(DomainOverrideStoreError):
+        store.snapshot()
+    path.write_text('{"allow_domains": [], "block_domains": ["blocked.example"]}', encoding="utf-8")
+    assert store.snapshot().block_domains == ["blocked.example"]

@@ -20,22 +20,25 @@ from aria.api.job_storage import principal_job_path, principal_jobs_dir
 from aria.config import get_settings
 from aria.core.brain.nodes.hitl import submit_hitl_response
 from aria.core.hand.guards import SSRFGuard
-from aria.core.matching import JDExtraction, generate_cover_letter as generate_phase28_cover_letter, match_job
+from aria.core.matching import JDExtraction, match_job
+from aria.core.matching import generate_cover_letter as generate_phase28_cover_letter
 from aria.core.policy_wall import rules as policy_rules
-from aria.core.policy_wall.domain_override_store import get_policy_wall_domain_override_store
-from aria.core.user_context.manager import get_loaded_context
-from aria.core.user_context.schema import (
-    Education as CoreEducation,
-    Experience as CoreExperience,
-    JobPreferences as CoreJobPreferences,
-    Location as CoreLocation,
-    Skill as CoreSkill,
-    UserProfile as CoreUserProfile,
+from aria.core.policy_wall.domain_override_store import (
+    DomainOverrideStoreError,
+    get_policy_wall_domain_override_store,
 )
+from aria.core.user_context.manager import get_loaded_context
+from aria.core.user_context.schema import Education as CoreEducation
+from aria.core.user_context.schema import Experience as CoreExperience
+from aria.core.user_context.schema import JobPreferences as CoreJobPreferences
+from aria.core.user_context.schema import Location as CoreLocation
+from aria.core.user_context.schema import Skill as CoreSkill
+from aria.core.user_context.schema import UserProfile as CoreUserProfile
 from aria.plugins.job_apply import JobApplyService
 from aria.plugins.job_apply.extractor import JobExtractor
 from aria.plugins.job_apply.models.job import ApplicationResult, Job, JobStatus
-from aria.plugins.job_apply.models.profile import ProfileManager, UserProfile as PluginUserProfile
+from aria.plugins.job_apply.models.profile import ProfileManager
+from aria.plugins.job_apply.models.profile import UserProfile as PluginUserProfile
 from aria.plugins.job_apply.search import search_jobs
 from aria.utils.logging import get_logger
 
@@ -599,7 +602,12 @@ def _validate_extract_url(url: str) -> None:
         raise HTTPException(status_code=403, detail="Job URL targets a blocked local or private destination")
 
     config_domains = list(get_settings().policy_wall.allowlist.domains)
-    overrides = get_policy_wall_domain_override_store().snapshot()
+    try:
+        overrides = get_policy_wall_domain_override_store().snapshot()
+    except DomainOverrideStoreError as exc:
+        raise HTTPException(status_code=503, detail="Runtime domain policy unavailable") from exc
+    if overrides.block_domains and policy_rules.is_domain_allowlisted(raw_url, overrides.block_domains):
+        raise HTTPException(status_code=403, detail="Job URL domain is blocked by policy")
     allowed_domains = config_domains + list(overrides.allow_domains)
     if not allowed_domains or not policy_rules.is_domain_allowlisted(raw_url, allowed_domains):
         raise HTTPException(status_code=403, detail="Job URL domain is not allowlisted")

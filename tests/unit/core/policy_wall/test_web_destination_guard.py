@@ -130,3 +130,11 @@ def test_untrusted_session_scope_cannot_widen_global_allowlist(monkeypatch, tmp_
         domain_scope_source="user_goal",
     )
     assert decision.decision == PolicyDecision.ASK_USER
+
+
+def test_corrupt_domain_store_blocks_automation_with_configured_allow(monkeypatch, tmp_path: Path) -> None:
+    path = tmp_path / "domains.json"
+    path.write_text("{", encoding="utf-8")
+    store = PolicyWallDomainOverrideStore(path)
+    monkeypatch.setattr("aria.core.policy_wall.engine.get_policy_wall_domain_override_store", lambda: store)
+    assert _evaluate(_engine(["linkedin.com"]), "https://linkedin.com/").decision == PolicyDecision.QUARANTINE

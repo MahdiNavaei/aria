@@ -24,13 +24,9 @@ def _normalize_runtime_domain(value: str | None) -> str:
 
 def _get_runtime_domain_overrides() -> tuple[list[str], list[str]]:
     """Load persisted runtime domain overrides from policy wall store."""
-    try:
-        from aria.core.policy_wall.domain_override_store import get_policy_wall_domain_override_store
+    from aria.core.policy_wall.domain_override_store import get_policy_wall_domain_override_store
 
-        snapshot = get_policy_wall_domain_override_store().snapshot()
-    except Exception as exc:  # noqa: BLE001
-        logger.debug("Runtime domain overrides unavailable", error=str(exc))
-        return [], []
+    snapshot = get_policy_wall_domain_override_store().snapshot()
 
     allow_domains = [
         _normalize_runtime_domain(item)
@@ -155,7 +151,18 @@ class DomainPolicy:
                 )
 
         # Step 1.5: Check persisted runtime overrides (user decisions via HITL).
-        allow_domains, block_domains = _get_runtime_domain_overrides()
+        try:
+            allow_domains, block_domains = _get_runtime_domain_overrides()
+        except Exception:  # noqa: BLE001
+            # Policy uncertainty is not a new approval. Keep this explicit rule
+            # so a session domain scope cannot widen it.
+            return DomainCheckResult(
+                allowed=False,
+                action=DomainAction.BLOCK,
+                reason="Runtime domain policy is unavailable",
+                domain=host,
+                matched_rule="runtime_policy_unavailable",
+            )
         normalized_host = _normalize_runtime_domain(host)
         if self._matches_runtime_override(normalized_host, block_domains):
             return DomainCheckResult(
@@ -165,15 +172,6 @@ class DomainPolicy:
                 domain=host,
                 matched_rule="runtime_blocklist",
             )
-        if self._matches_runtime_override(normalized_host, allow_domains):
-            return DomainCheckResult(
-                allowed=True,
-                action=DomainAction.ALLOW,
-                reason="Domain allowed by runtime user decision",
-                domain=host,
-                matched_rule="runtime_allowlist",
-            )
-
         # Step 2: Check read-only first (more restrictive)
         read_only_patterns = self._read_only.get(domain_context, [])
         for pattern in read_only_patterns:
@@ -185,6 +183,17 @@ class DomainPolicy:
                     domain=host,
                     matched_rule=pattern,
                 )
+
+        # Runtime approval may widen only the ordinary allowlist, never an
+        # explicit read-only restriction or any deny decision.
+        if self._matches_runtime_override(normalized_host, allow_domains):
+            return DomainCheckResult(
+                allowed=True,
+                action=DomainAction.ALLOW,
+                reason="Domain allowed by runtime user decision",
+                domain=host,
+                matched_rule="runtime_allowlist",
+            )
 
         # Step 3: Allowlist (if configured)
         if self.mode == "allowlist":
