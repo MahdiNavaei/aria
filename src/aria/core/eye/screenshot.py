@@ -146,6 +146,8 @@ class ScreenshotService:
 
     async def capture_desktop(self, region: tuple[int, int, int, int] | None = None) -> Screenshot:
         """Capture a screenshot from the desktop."""
+        if current_task_scope() is not None:
+            raise RuntimeError("Shared desktop capture is unavailable for API tasks")
         pyautogui = _get_pyautogui()
         if region:
             pil_image = await asyncio.to_thread(pyautogui.screenshot, region=region)

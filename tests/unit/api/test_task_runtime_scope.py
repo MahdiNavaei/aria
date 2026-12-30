@@ -111,3 +111,51 @@ async def test_api_executes_brain_in_authenticated_task_scope(monkeypatch) -> No
     )
     assert outcome.status == "completed"
     assert active_task_scope("task-api") is None
+
+
+@pytest.mark.asyncio
+async def test_scoped_hand_never_initializes_shared_host_adapters(monkeypatch, tmp_path) -> None:
+    from aria.config import get_settings
+    from aria.core.eye import screenshot
+    from aria.core.hand import hand as hand_module
+    from aria.core.hand.capability import Capability
+
+    settings = get_settings()
+    monkeypatch.setattr(settings.hand, "adapters", ["desktop", "cursor", "ml"])
+    monkeypatch.setattr(settings.eye.screenshot, "dir", str(tmp_path))
+    initialized = []
+
+    class Adapter:
+        def __init__(self):
+            initialized.append("constructed")
+
+        async def initialize(self):
+            initialized.append("initialized")
+
+        async def cleanup(self):
+            initialized.append("cleaned")
+
+    monkeypatch.setattr(hand_module, "DesktopAdapter", Adapter)
+    monkeypatch.setattr(hand_module, "CursorAdapter", Adapter)
+    monkeypatch.setattr(screenshot, "_get_pyautogui", lambda: pytest.fail("Desktop backend accessed"))
+    async with task_runtime_scope("task-headless", "principal-a"):
+        hand = await hand_module.get_hand()
+        assert hand.get_adapter(Capability.DESKTOP_CLICK) is None
+        assert hand.get_adapter(Capability.CURSOR_OPEN_FILE) is None
+        assert hand.get_adapter(Capability.ML_EXTRACT_JOB_INFO) is not None
+        for capability in (Capability.DESKTOP_CLICK, Capability.CURSOR_RUN_COMMAND):
+            result = await hand.execute(capability, {})
+            assert not result.success
+            assert result.data["error_code"] == "isolated_runtime_required"
+        with pytest.raises(RuntimeError, match="Shared desktop capture"):
+            await screenshot.get_screenshot_service().capture(source="desktop")
+        assert initialized == []
+
+    # No scoped API task: the local CLI keeps configured adapters.
+    local = hand_module.Hand()
+    await local.initialize()
+    assert local.get_adapter(Capability.DESKTOP_CLICK) is not None
+    assert local.get_adapter(Capability.CURSOR_OPEN_FILE) is not None
+    await local.cleanup()
+    assert initialized.count("initialized") == 2
+    assert initialized.count("cleaned") == 2

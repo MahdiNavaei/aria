@@ -66,6 +66,11 @@ class Hand:
             return
 
         enabled = set(get_settings().hand.adapters)
+        # API tasks share the host desktop and IDE/MCP runtime. Do not initialize
+        # those adapters in a scoped task until a dedicated user runtime exists.
+        # CLI callers without a task scope retain their configured adapters.
+        if current_task_scope() is not None:
+            enabled.intersection_update({"browser", "ml"})
         if "browser" in enabled:
             self._adapters[CapabilityCategory.WEB] = BrowserAdapter()
         if "desktop" in enabled:
@@ -141,6 +146,16 @@ class Hand:
                     "error_code": "phase9_kill_switch_disable_hand_execution",
                     "kill_switch": "PHASE9_KILL_SWITCH_DISABLE_HAND_EXECUTION",
                 },
+            )
+
+        if current_task_scope() is not None and capability.category in {
+            CapabilityCategory.DESKTOP,
+            CapabilityCategory.CURSOR,
+        }:
+            return CapabilityResult.fail(
+                "Shared desktop or IDE execution is unavailable for API tasks; "
+                "a dedicated user runtime is required.",
+                data={"safety_decision": "block", "error_code": "isolated_runtime_required"},
             )
 
         adapter = self.get_adapter(capability)

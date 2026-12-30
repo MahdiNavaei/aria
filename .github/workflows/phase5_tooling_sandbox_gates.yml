@@ -52,8 +52,9 @@ jobs:
       - name: Install gate tooling
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e .
-          python -m pip install semgrep
+          # Resolve ARIA and scanner dependencies together (shared OpenTelemetry pins).
+          python -m pip install -e . semgrep
+          python -m pip check
       - name: Run Semgrep custom rules
         run: |
           semgrep --config contracts/security/semgrep-rules.yml --error

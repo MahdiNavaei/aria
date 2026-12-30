@@ -21,7 +21,12 @@ from model output. In this release-preparation branch:
   memory has a distinct authenticated-principal namespace. This separates
   browser cookies, local storage, pages and screenshots in a worker; it is not
   evidence of OS, physical desktop, shared filesystem, external MCP, DNS or
-  multi-worker runtime isolation. Shared hardware and external services still
+  multi-worker runtime isolation. Scoped API Hand initializes only browser
+  and deterministic ML adapters; built-in desktop/IDE adapters and physical
+  desktop capture are unavailable in these scopes, even if configured for CLI.
+  This prevents accidental shared-host access and allows headless browser tasks
+  without initializing desktop libraries. Local CLI retains its configured
+  adapters. External MCP bootstrap, shared hardware and external services still
   require dedicated per-user execution environments before multi-tenant use.
 - Plaintext websocket transport is limited to loopback; remote endpoints
   require TLS. Deployments must configure valid HTTPS/WSS termination.

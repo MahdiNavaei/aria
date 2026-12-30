@@ -23,7 +23,8 @@ async def test_two_task_browser_contexts_and_streams_are_isolated(
     skip_if_not_e2e, monkeypatch, tmp_path
 ):
     settings = get_settings()
-    monkeypatch.setattr(settings.hand, "adapters", ["browser"])
+    # Exercise the default adapter list, not a browser-only test fixture.
+    monkeypatch.setattr(settings.hand, "adapters", ["browser", "desktop", "cursor", "ml"])
     monkeypatch.setattr(settings.hand.browser, "headless", True)
     monkeypatch.setattr(settings.hand.browser, "slow_mo", 0)
     monkeypatch.setattr(settings.eye.screenshot, "dir", str(tmp_path))
@@ -49,6 +50,11 @@ async def test_two_task_browser_contexts_and_streams_are_isolated(
         async with task_runtime_scope(task_id, f"owner-{task_id}"):
             eye = await get_eye()
             hand = await get_hand()
+            assert hand.get_adapter(Capability.DESKTOP_SCREENSHOT) is None
+            assert hand.get_adapter(Capability.CURSOR_OPEN_FILE) is None
+            assert hand.get_adapter(Capability.ML_EXTRACT_JOB_INFO) is not None
+            with pytest.raises(RuntimeError, match="Shared desktop capture"):
+                await eye.screenshot_service.capture_desktop()
             adapter = hand.get_adapter(Capability.WEB_NAVIGATE)
             page = adapter.page
             pages[task_id] = page
