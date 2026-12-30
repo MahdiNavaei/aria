@@ -1650,9 +1650,14 @@ async def test_scoped_context_fails_closed_without_websocket_routing() -> None:
     class _FakeContext:
         def __init__(self) -> None:
             self.closed = False
+            self.page_created = False
 
         async def route(self, _pattern: str, _handler) -> None:  # noqa: ANN001
             return None
+
+        async def new_page(self):
+            self.page_created = True
+            return object()
 
         async def close(self) -> None:
             self.closed = True
@@ -1660,7 +1665,6 @@ async def test_scoped_context_fails_closed_without_websocket_routing() -> None:
     class _FakeBrowser:
         def __init__(self) -> None:
             self.context = _FakeContext()
-            self.page_created = False
 
         async def new_context(self, **_kwargs):
             return self.context
@@ -1673,7 +1677,7 @@ async def test_scoped_context_fails_closed_without_websocket_routing() -> None:
         with pytest.raises(RuntimeError, match="task_browser_network_guard_unavailable"):
             await adapter._new_context(viewport={"width": 800, "height": 600})
     assert browser.context.closed is True
-    assert browser.page_created is False
+    assert browser.context.page_created is False
 
 
 @pytest.mark.asyncio
