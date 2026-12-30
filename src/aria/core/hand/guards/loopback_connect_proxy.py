@@ -39,6 +39,8 @@ _MAX_AUTHORITY_BYTES = 512
 _COPY_CHUNK_BYTES = 64 * 1024
 _HEADER_NAME = re.compile(r"^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$")
 _DNS_LABEL = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
+
+
 def _validate_positive_timeout(value: float, name: str) -> None:
     if (
         isinstance(value, bool)
@@ -69,7 +71,12 @@ class _RequestRejected(Exception):
 
 
 class LoopbackConnectProxy:
-    """Small per-task proxy for explicitly authorized HTTPS CONNECT tunnels."""
+    """Small per-task proxy for explicitly authorized HTTPS CONNECT tunnels.
+
+    Authorization must return exactly True to allow access. Synchronous policy
+    callbacks must be nonblocking; use an async callback for bounded I/O.
+    The bearer protocol is for controlled clients, not native browser proxy auth.
+    """
 
     def __init__(
         self,
@@ -351,7 +358,7 @@ class LoopbackConnectProxy:
             result = self._authorize_host(hostname)
             if inspect.isawaitable(result):
                 result = await asyncio.wait_for(result, timeout=remaining)
-            return bool(result)
+            return result is True
         except asyncio.CancelledError:
             raise
         except Exception:  # noqa: BLE001

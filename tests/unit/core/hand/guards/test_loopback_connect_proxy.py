@@ -241,7 +241,7 @@ async def test_invalid_dns_answers_never_reach_connector(answers) -> None:  # no
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
-    ("request", "expected_status"),
+    ("request_bytes", "expected_status"),
     [
         (_connect_request("token", method="GET"), 405),
         (_connect_request("token", target="allowed.example:80"), 400),
@@ -256,7 +256,7 @@ async def test_invalid_dns_answers_never_reach_connector(answers) -> None:  # no
     ],
 )
 async def test_malformed_or_non_connect_requests_are_rejected(
-    request: bytes,
+    request_bytes: bytes,
     expected_status: int,
 ) -> None:
     async def authorize(_hostname: str) -> bool:
@@ -265,7 +265,7 @@ async def test_malformed_or_non_connect_requests_are_rejected(
     proxy = LoopbackConnectProxy(authorize_host=authorize)
     await proxy.start()
     try:
-        _reader, writer, response = await _open_and_send(proxy, request)
+        _reader, writer, response = await _open_and_send(proxy, request_bytes)
         assert _status(response) == expected_status
         await _close_writer(writer)
     finally:
@@ -431,3 +431,24 @@ async def test_idle_and_total_connection_duration_are_bounded(
         await proxy.stop()
         backend_server.close()
         await backend_server.wait_closed()
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("decision", ["false", 1, None])
+async def test_non_boolean_allow_decision_is_denied(decision) -> None:
+    resolver_calls = []
+
+    async def resolver(hostname: str, port: int):
+        resolver_calls.append((hostname, port))
+        return [_addrinfo("8.8.8.8", port)]
+
+    proxy = LoopbackConnectProxy(
+        authorize_host=lambda _hostname: decision,
+        resolver=resolver,
+    )
+    async with proxy:
+        _reader, writer, response = await _open_and_send(
+            proxy, _connect_request(proxy.auth_token)
+        )
+        assert _status(response) == 403
+        assert resolver_calls == []
+        await _close_writer(writer)
