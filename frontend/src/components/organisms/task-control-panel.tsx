@@ -8,8 +8,6 @@ import type { TaskStatus } from "@/stores/agent-store";
 import { useAgentStore } from "@/stores/agent-store";
 import { useI18n } from "@/lib/i18n/client";
 import { useTranscribeAudio } from "@/hooks/use-stt";
-import { useSystemHealth } from "@/hooks/use-metrics";
-import { isTaskStartBlockedByMcp } from "@/lib/mcp/ui-helpers";
 
 interface TaskControlPanelProps {
   status: TaskStatus;
@@ -39,17 +37,8 @@ export function TaskControlPanel({
   const connectionState = useAgentStore((s) => s.connectionState);
   const taskLastResponse = useAgentStore((s) => s.taskLastResponse);
   const wsConnected = connectionState === "connected";
-  const { data: systemHealth } = useSystemHealth();
   const { t, locale } = useI18n();
 
-  const mcpStatus = systemHealth?.mcp || "unknown";
-  const mcpDetails = systemHealth?.mcp_details;
-  const goalForCheck = goalInput.trim().toLowerCase();
-  const mcpUnavailableForSelection = isTaskStartBlockedByMcp({
-    selectedDomain,
-    goal: goalForCheck,
-    mcpStatus,
-  });
   const startDisabled =
     goalInput.trim().length < 3 ||
     !wsConnected;
@@ -198,8 +187,6 @@ export function TaskControlPanel({
             >
               <option value="auto">{t("task.domain.auto", "Auto")}</option>
               <option value="job_apply">{t("task.domain.job_apply", "Job")}</option>
-              <option value="cursor">{t("task.domain.cursor", "Cursor")}</option>
-              <option value="desktop">{t("task.domain.desktop", "Desktop")}</option>
               <option value="generic">{t("task.domain.generic", "Generic")}</option>
             </select>
             <input
@@ -207,10 +194,7 @@ export function TaskControlPanel({
               value={goalInput}
               onChange={(e) => setGoalInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleStart()}
-              placeholder={t(
-                "task.goal_placeholder",
-                "Enter your goal (e.g., apply to jobs, open Excel, refactor a repo)",
-              )}
+              placeholder={locale === "fa" ? "هدف را وارد کنید؛ مثلاً بررسی یک صفحه وب" : "Describe a browser or job-preparation task"}
               aria-label={t("task.goal", "Task goal")}
               className="col-span-3 row-start-1 min-w-0 w-full lg:flex-1 bg-secondary rounded-md px-3 py-2 text-sm placeholder:text-muted-foreground/50 border border-border focus:border-primary focus:outline-none"
             />
@@ -243,18 +227,7 @@ export function TaskControlPanel({
               {t("task.connect_ws_first", "WebSocket is not connected yet. Connect WS first.")}
             </div>
           )}
-          {mcpUnavailableForSelection && (
-            <div className="mt-2 text-xs text-amber-400">
-              MCP {t("task.mcp_required", "required for this task domain")}:{" "}
-              {t("task.mcp_autoconnect_hint", "task start continues; backend will auto-connect MCP when possible.")}{" "}
-              {mcpDetails?.last_error_code ? `(${mcpDetails.last_error_code})` : ""}
-            </div>
-          )}
-          {mcpStatus !== "connected" && !mcpUnavailableForSelection && (
-            <div className="mt-2 text-xs text-muted-foreground">
-              {t("task.mcp_optional_warning", "MCP is disconnected; desktop automation tasks will be blocked.")}
-            </div>
-          )}
+          <p className="mt-2 text-xs text-muted-foreground">{locale === "fa" ? "دسترسی به دسکتاپ و محیط توسعه مشترک در تسک‌های API غیرفعال است؛ این قابلیت‌ها به محیط محلی اختصاصی نیاز دارند." : "Shared desktop and IDE actions are blocked for API tasks; they require a dedicated local runtime."}</p>
           {actionError && <div className="mt-2 text-xs text-red-400">{actionError}</div>}
         </div>
       )}

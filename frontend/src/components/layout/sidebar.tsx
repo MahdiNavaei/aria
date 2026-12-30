@@ -19,6 +19,8 @@ import {
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n/client";
 import { useAgentStore } from "@/stores/agent-store";
+import { useLocalAuth } from "@/components/auth/api-auth-gate";
+import { canViewWorkspaceRoute } from "@/lib/auth/access-policy";
 
 const navItems = [
   { labelKey: "nav.dashboard", fallback: "Dashboard", href: "/", icon: LayoutDashboard, group: "MAIN" },
@@ -35,6 +37,7 @@ export function Sidebar({ mobileOpen, onClose }: { mobileOpen: boolean; onClose:
   const pathname = usePathname();
   const [collapsed, setCollapsed] = React.useState(false);
   const { locale, t } = useI18n();
+  const isAdmin = useLocalAuth()?.isAdmin === true;
   const hitlCount = useAgentStore((s) => s.hitlRequests.length);
 
   const groups = ["MAIN", "WORKSPACE", "SYSTEM"];
@@ -73,7 +76,7 @@ export function Sidebar({ mobileOpen, onClose }: { mobileOpen: boolean; onClose:
                 {groupLabels[group] || group}
               </div>
             {navItems
-              .filter((item) => item.group === group)
+              .filter((item) => item.group === group && canViewWorkspaceRoute(item.href, isAdmin))
               .map((item) => {
                 const isActive =
                   pathname === item.href ||

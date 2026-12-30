@@ -60,11 +60,10 @@ See [runtime boundary](../engineering/security-runtime-boundary.md),
 2. Resolve historical formatting, type/lint, malformed JSON artifacts and
    secret-scan findings without destroying original evidence or weakening
    pre-commit controls. Original evidence must remain traceable.
-3. Produce trustworthy OpenSSF Scorecard results for all four pinned vendors.
-   Missing scores are not zero, nor passing scores; the gate must fail closed.
-   The separate pinned-CLI Vendor Scorecard Evidence workflow collects raw
-   assessments without publishing or changing the policy. Its actual results
-   must be reviewed before updating the contract.
+3. Review the known upstream vulnerability findings below before vendor
+   activation or distribution. Authentic pinned-commit Scorecard results are
+   now archived and bound to the contract; passing the aggregate threshold
+   is not a vulnerability clearance.
 4. Configure genuine production signing/provenance and verify signatures. Test
    fixtures and missing-secret waivers are not production credentials.
 5. Establish and verify the actual network boundary for redirects, frames,
@@ -75,3 +74,49 @@ See [runtime boundary](../engineering/security-runtime-boundary.md),
    release gates. Re-run exact-head CI and security checks.
 
 The source is a development candidate, not an accepted production product.
+
+## Upstream Scorecard evidence (2026-12-30)
+
+The [Vendor Scorecard Evidence workflow](https://github.com/MahdiNavaei/aria/actions/runs/52665756407)
+ran the official OpenSSF Scorecard v5.7.0 binary, verified against the release
+SHA-256, with a read-only GitHub token. The result identity matched each
+immutable vendor commit and the tool commit. Each scan assessed nine checks
+supported for a pinned commit, not every current-repository governance check.
+The archived reports were extracted from the four workflow artifacts after
+their ZIP digests matched GitHub's published artifact digests.
+
+| Vendor | Aggregate / 10 | Vulnerabilities check | Open findings |
+| --- | ---: | ---: | ---: |
+| [AIHawk](../../evidence/vendor-scorecard/aihawk.json) | 7.6 | 9 | 1 |
+| [Skyvern](../../evidence/vendor-scorecard/skyvern.json) | 5.5 | 0 | 13 |
+| [browser-use](../../evidence/vendor-scorecard/browser-use.json) | 7.2 | 9 | 1 |
+| [OpenAdapt](../../evidence/vendor-scorecard/openadapt.json) | 7.0 | 0 | 20 |
+
+The original aggregate minimum remains 5.0. All four measured aggregates
+meet it. The gate now checks raw report digests, repository/commit identity,
+tool version and supported check coverage. Missing, mismatched and
+inconclusive evidence still fails closed. The vulnerability findings above
+are the upstream tool's reported counts, not a local exploitability or
+severity assessment. Do not treat successful aggregate checks as approval
+to run, redistribute or enable the affected vendor runtimes. Their
+dependency mapping, remediation and isolation remain required.
+
+## Role-aware frontend evidence
+
+The follow-up UI patch exposes only server-verified administrator membership
+through authenticated principal introspection. Ordinary users do not mount
+administrator-only pages or request global metrics/features; instance-wide
+controls are not labeled as personal controls. External job submission remains
+disabled and shared desktop/IDE actions are unavailable in API task scopes.
+
+With a production Next.js build and real Chromium 158, a running local API
+and real Redis, two synthetic authenticated principals (one administrator
+and one ordinary member) each created an independent non-executing task.
+The member's desktop 1440px and Persian RTL 390px/320px views had no page
+errors, horizontal overflow, foreign task display, or global metrics/analytics
+requests. Direct navigation to an administrator-only page returned the
+access notice without mounting the page. The administrator retained system
+navigation; settings accurately described the external submission block.
+All 34 Node and 11 Vitest tests and the production build passed. This is
+a real application fixture with synthetic task data; it does not establish
+external site interaction, GPU inference or complete multi-tenant isolation.

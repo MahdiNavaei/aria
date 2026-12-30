@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { apiGet } from "@/lib/api/client";
+import { useLocalAuth } from "@/components/auth/api-auth-gate";
 
 interface DashboardMetrics {
   tasks_today: number;
@@ -56,7 +57,9 @@ interface RecentTask {
 }
 
 export function useDashboardMetrics() {
+  const isAdmin = useLocalAuth()?.isAdmin === true;
   return useQuery({
+    enabled: isAdmin,
     queryKey: ["metrics"],
     queryFn: () => apiGet<DashboardMetrics>("/api/metrics/"),
     refetchInterval: 10000,
@@ -64,7 +67,9 @@ export function useDashboardMetrics() {
 }
 
 export function useSystemHealth() {
+  const isAdmin = useLocalAuth()?.isAdmin === true;
   return useQuery({
+    enabled: isAdmin,
     queryKey: ["metrics", "health"],
     queryFn: () => apiGet<SystemHealth>("/api/metrics/health"),
     refetchInterval: 15000,
@@ -72,7 +77,9 @@ export function useSystemHealth() {
 }
 
 export function useRecentTasks(limit = 10) {
+  const isAdmin = useLocalAuth()?.isAdmin === true;
   return useQuery({
+    enabled: isAdmin,
     queryKey: ["metrics", "recent-tasks", limit],
     queryFn: () => apiGet<RecentTask[]>(`/api/metrics/recent-tasks?limit=${limit}`),
     refetchInterval: 10000,

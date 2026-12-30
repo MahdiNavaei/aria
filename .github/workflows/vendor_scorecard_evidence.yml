@@ -62,7 +62,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/vendor-scorecard"
           "$RUNNER_TEMP/scorecard/scorecard" \
             --repo="github.com/$TARGET_REPO" --commit="$TARGET_COMMIT" \
-            --format=json --output="$RUNNER_TEMP/vendor-scorecard/$VENDOR.json"
+            --show-details --format=json --output="$RUNNER_TEMP/vendor-scorecard/$VENDOR.json"
       - name: Verify result identity and display bounded summary
         shell: bash
         env:

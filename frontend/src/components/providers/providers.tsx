@@ -10,6 +10,7 @@ import { ShortcutsHelpDialog } from "@/components/organisms/shortcuts-help-dialo
 import { OnboardingProvider } from "@/components/onboarding/onboarding-provider";
 import { useKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts";
 import { ApiAuthGate } from "@/components/auth/api-auth-gate";
+import { WorkspaceAccessGate } from "@/components/auth/workspace-access-gate";
 
 function KeyboardShortcutsInit() {
   useKeyboardShortcuts();
@@ -40,7 +41,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
                 <KeyboardShortcutsInit />
                 <CommandPalette />
                 <ShortcutsHelpDialog />
-                {children}
+                <WorkspaceAccessGate>{children}</WorkspaceAccessGate>
               </OnboardingProvider>
             </WebSocketProvider>
           </ApiAuthGate>

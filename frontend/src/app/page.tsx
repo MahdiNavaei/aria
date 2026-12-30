@@ -11,12 +11,14 @@ import { useAgentStore } from "@/stores/agent-store";
 import { Activity, CheckCircle, ShieldAlert, Briefcase, AlertCircle, RefreshCw, Rocket, History, FileText } from "lucide-react";
 import { useI18n } from "@/lib/i18n/client";
 import Link from "next/link";
+import { useLocalAuth } from "@/components/auth/api-auth-gate";
 
 export default function DashboardPage() {
   const { data: metrics, isLoading, error, refetch } = useDashboardMetrics();
   const historyQuery = useTaskHistory();
   const { taskStatus, taskGoal, events, hitlRequests } = useAgentStore();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const isAdmin = useLocalAuth()?.isAdmin === true;
   const taskHistory = historyQuery.data?.tasks ?? [];
   const recentDemoRuns = taskHistory.slice(0, 3);
 
@@ -26,11 +28,11 @@ export default function DashboardPage() {
         {/* Page Header */}
         <div>
           <h1 className="text-2xl font-semibold">{t("dashboard.title", "Dashboard")}</h1>
-          <p className="text-sm text-muted-foreground">{t("dashboard.subtitle", "System overview at a glance")}</p>
+          <p className="text-sm text-muted-foreground">{isAdmin ? t("dashboard.subtitle", "System overview at a glance") : locale === "fa" ? "مرور فعالیت حساب شما" : "Your account activity at a glance"}</p>
         </div>
 
         {/* Error State */}
-        {error && (
+        {isAdmin && error && (
           <div className="rounded-lg border border-red-500/20 bg-red-500/5 p-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-red-400" />
@@ -46,39 +48,44 @@ export default function DashboardPage() {
         )}
 
         {/* Metrics Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {isAdmin ? <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <MetricCard
             title={t("dashboard.tasks_today", "Tasks Today")}
-            value={metrics?.tasks_today ?? 0}
+            value={metrics?.tasks_today ?? "—"}
             change={metrics?.tasks_delta ? { value: metrics.tasks_delta, direction: metrics.tasks_delta > 0 ? "up" : "down" } : undefined}
             icon={Activity}
             loading={isLoading}
           />
           <MetricCard
             title={t("analytics.success_rate", "Success Rate")}
-            value={`${metrics?.success_rate ?? 0}%`}
+            value={metrics ? `${metrics.success_rate}%` : "—"}
             change={metrics?.success_delta ? { value: metrics.success_delta, direction: metrics.success_delta > 0 ? "up" : "down" } : undefined}
             icon={CheckCircle}
             loading={isLoading}
           />
           <MetricCard
             title={t("dashboard.hitl_interventions", "HITL Interventions")}
-            value={`${metrics?.hitl_rate ?? 0}%`}
+            value={metrics ? `${metrics.hitl_rate}%` : "—"}
             icon={ShieldAlert}
             loading={isLoading}
           />
           <MetricCard
             title={t("dashboard.jobs_applied", "Jobs Applied")}
-            value={metrics?.jobs_applied ?? 0}
+            value={metrics?.jobs_applied ?? "—"}
             change={metrics?.jobs_delta ? { value: metrics.jobs_delta, direction: metrics.jobs_delta > 0 ? "up" : "down" } : undefined}
             icon={Briefcase}
             loading={isLoading}
           />
-        </div>
+        </div> : (
+          <section className="rounded-lg border border-border bg-card p-4">
+            <h2 className="text-sm font-semibold">{locale === "fa" ? "فضای کار شخصی" : "Personal workspace"}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">{locale === "fa" ? "تسک‌ها و درخواست‌های تأیید شما در دسترس هستند. آمار کلی سیستم فقط برای مدیران نمایش داده می‌شود." : "Your tasks and review requests are available here. System-wide metrics are visible to administrators only."}</p>
+          </section>
+        )}
 
         {/* Active Task + System Health */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div className="lg:col-span-2">
+        <div className={isAdmin ? "grid grid-cols-1 lg:grid-cols-3 gap-4" : "grid grid-cols-1 gap-4"}>
+          <div className={isAdmin ? "lg:col-span-2" : ""}>
             <TaskControlPanel
               status={taskStatus}
               goal={taskGoal}
@@ -88,7 +95,7 @@ export default function DashboardPage() {
               onStop={() => useAgentStore.getState().stopTask()}
             />
           </div>
-          <SystemHealth />
+          {isAdmin && <SystemHealth />}
         </div>
 
         {/* Backend Task History */}
@@ -97,14 +104,14 @@ export default function DashboardPage() {
             <div className="flex items-center gap-2">
               <History className="h-4 w-4 text-primary" />
               <div>
-                <h2 className="text-sm font-semibold">{t("dashboard.recent_demo_runs", "Recent Demo Runs")}</h2>
+                <h2 className="text-sm font-semibold">{t("dashboard.recent_demo_runs", "Recent tasks")}</h2>
                 <p className="text-xs text-muted-foreground">
                   {t("dashboard.recent_demo_runs_hint", "Backend task history retained after reload")}
                 </p>
               </div>
             </div>
             <Link href="/tasks" className="text-xs text-primary hover:underline">
-              {t("dashboard.view_all_tasks", "View all tasks")} &rarr;
+              {t("dashboard.view_all_tasks", "View all tasks")} {locale === "fa" ? "←" : "→"}
             </Link>
           </div>
           <div className="divide-y divide-border">
@@ -113,7 +120,10 @@ export default function DashboardPage() {
                 {t("common.loading", "Loading...")}
               </div>
             )}
-            {!historyQuery.isLoading && recentDemoRuns.length === 0 && (
+            {historyQuery.isError && (
+              <div role="alert" className="p-4 text-sm text-muted-foreground">{locale === "fa" ? "دریافت تاریخچه ممکن نشد." : "Task history could not be loaded."}</div>
+            )}
+            {historyQuery.isSuccess && recentDemoRuns.length === 0 && (
               <div className="p-4 text-sm text-muted-foreground">
                 {t("dashboard.no_persisted_tasks", "No persisted backend tasks yet.")}
               </div>
@@ -126,13 +136,13 @@ export default function DashboardPage() {
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-xs text-muted-foreground">{task.task_id}</span>
+                        <bdi className="font-mono text-xs text-muted-foreground">{task.task_id}</bdi>
                         <span className="rounded border border-border px-2 py-0.5 text-xs capitalize text-muted-foreground">
-                          {task.status}
+                          {t(`task.status.${String(task.status).toLowerCase()}`, task.status)}
                         </span>
                         {task.domain && (
                           <span className="rounded border border-border px-2 py-0.5 text-xs text-muted-foreground">
-                            {task.domain}
+                            {t(`task.domain.${task.domain}`, task.domain)}
                           </span>
                         )}
                       </div>

@@ -10,8 +10,8 @@ import { useChatStore } from "@/stores/chat-store";
 import { resetWebSocketIdentity } from "@/lib/websocket/connection-manager";
 import { apiGet, ApiError, setApiToken } from "@/lib/api/client";
 
-type PrincipalResponse = { user_id: string };
-type LocalAuth = { principal: string; signOut: () => void };
+type PrincipalResponse = { user_id: string; is_admin?: boolean };
+type LocalAuth = { principal: string; isAdmin: boolean; signOut: () => void };
 const LocalAuthContext = createContext<LocalAuth | null>(null);
 
 export function useLocalAuth() {
@@ -25,6 +25,7 @@ export function ApiAuthGate({ children }: { children: ReactNode }) {
   const label = (en: string, persian: string) => fa ? persian : en;
   const [token, setToken] = useState("");
   const [principal, setPrincipal] = useState<string | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [error, setError] = useState<"rejected" | "unavailable" | "">("");
   const [checking, setChecking] = useState(false);
 
@@ -36,6 +37,7 @@ export function ApiAuthGate({ children }: { children: ReactNode }) {
     try {
       const response = await apiGet<PrincipalResponse>("/api/auth/me");
       setPrincipal(response.user_id);
+      setIsAdmin(response.is_admin === true);
       setToken("");
     } catch (cause) {
       setApiToken("");
@@ -57,6 +59,7 @@ export function ApiAuthGate({ children }: { children: ReactNode }) {
     useChatStore.getState().clear();
     setApiToken("");
     setPrincipal(null);
+    setIsAdmin(false);
   }
 
   if (!principal) {
@@ -116,7 +119,7 @@ export function ApiAuthGate({ children }: { children: ReactNode }) {
   }
 
   return (
-    <LocalAuthContext.Provider value={{ principal, signOut }}>
+    <LocalAuthContext.Provider value={{ principal, isAdmin, signOut }}>
       {children}
     </LocalAuthContext.Provider>
   );

@@ -16,3 +16,15 @@ Additional users need distinct locally configured keys and IDs. Store the enviro
 The `/health` liveness probe remains public and returns no user/task data. All other HTTP API routes, including metrics and HITL status, require a configured key. If no valid key is configured, private routes fail closed with HTTP 401. WebSocket connections also fail closed.
 
 Task records and history are partitioned by the configured principal. Access to a task ID owned by another principal returns 404. HITL approvals additionally require the request ID of the still-pending request.
+
+The authenticated `GET /api/auth/me` response includes `user_id` and an
+`is_admin` boolean derived from the same configured administrator membership
+enforced by protected routes. The UI uses it to distinguish personal tasks,
+jobs, HITL, and profile preferences from instance-wide diagnostics,
+governance and administrator controls. A missing administrator flag is
+treated as non-admin. Client-side navigation restrictions do not replace
+server-side checks.
+
+Built-in shared physical desktop and IDE adapters are blocked in scoped API
+task runs; local CLI behavior remains configured separately. External
+application submission remains blocked, and no UI setting can enable it.

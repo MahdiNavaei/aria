@@ -170,6 +170,10 @@ async def test_global_admin_permission_is_explicit_and_fail_closed(
     owner = _request()
     owner.state.principal = Principal("owner")
     assert (await require_admin_principal(owner)).user_id == "owner"
+    from aria.api.routes.auth import current_principal
+
+    assert await current_principal(Principal("owner")) == {"user_id": "owner", "is_admin": True}
+    assert await current_principal(Principal("alice")) == {"user_id": "alice", "is_admin": False}
 
     member = _request()
     member.state.principal = Principal("alice")

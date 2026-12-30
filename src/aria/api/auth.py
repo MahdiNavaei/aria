@@ -125,10 +125,15 @@ async def require_principal(request: Request) -> Principal:
     return principal
 
 
-async def require_admin_principal(request: Request) -> Principal:
-    """Require an authenticated principal explicitly configured for global administration."""
+def principal_is_admin(principal: Principal) -> bool:
+    """Return whether the configured principal holds global administrator access."""
     from aria.config import get_settings  # noqa: PLC0415
 
+    return principal.user_id in set(get_settings().api.auth.admin_principals or [])
+
+
+async def require_admin_principal(request: Request) -> Principal:
+    """Require an authenticated principal explicitly configured for global administration."""
     principal = getattr(request.state, "principal", None)
     if not isinstance(principal, Principal):
         raise HTTPException(
@@ -136,8 +141,7 @@ async def require_admin_principal(request: Request) -> Principal:
             detail="authentication_required",
             headers={"WWW-Authenticate": "Bearer"},
         )
-    admins = set(get_settings().api.auth.admin_principals or [])
-    if principal.user_id not in admins:
+    if not principal_is_admin(principal):
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="administrator_permission_required")
     return principal
 

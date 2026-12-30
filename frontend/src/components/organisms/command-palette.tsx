@@ -9,6 +9,8 @@ import {
 import { cn } from "@/lib/utils";
 import { useTheme } from "next-themes";
 import { useI18n } from "@/lib/i18n/client";
+import { useLocalAuth } from "@/components/auth/api-auth-gate";
+import { canViewWorkspaceRoute } from "@/lib/auth/access-policy";
 
 interface CommandItem {
   id: string;
@@ -26,6 +28,7 @@ export function CommandPalette() {
   const router = useRouter();
   const { theme, setTheme } = useTheme();
   const { locale, toggleLocale } = useI18n();
+  const isAdmin = useLocalAuth()?.isAdmin === true;
 
   const items: CommandItem[] = [
     { id: "dashboard", label: "Go to Dashboard", icon: <LayoutDashboard className="w-4 h-4" />, action: () => router.push("/"), group: "Navigation", keywords: "home main" },
@@ -47,12 +50,13 @@ export function CommandPalette() {
     },
   ];
 
+  const accessible = items.filter((item) => canViewWorkspaceRoute(`/${item.id}`, isAdmin));
   const filtered = query
-    ? items.filter((i) => {
+    ? accessible.filter((i) => {
         const q = query.toLowerCase();
         return i.label.toLowerCase().includes(q) || (i.keywords || "").includes(q);
       })
-    : items;
+    : accessible;
 
   const groups = Array.from(new Set(filtered.map((i) => i.group)));
 

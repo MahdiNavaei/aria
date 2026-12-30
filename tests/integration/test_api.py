@@ -15,6 +15,17 @@ def test_health(owner_client) -> None:
     assert response.json().get("status") == "ok"
 
 
+
+def test_authenticated_admin_role_is_server_derived(owner_client, admin_client) -> None:
+    member = owner_client.get("/api/auth/me")
+    administrator = admin_client.get("/api/auth/me")
+    assert member.status_code == administrator.status_code == 200
+    assert member.json() == {"user_id": "integration-user", "is_admin": False}
+    assert administrator.json() == {"user_id": "integration-admin", "is_admin": True}
+    assert owner_client.get("/api/metrics/").status_code == 403
+    assert admin_client.get("/api/metrics/").status_code == 200
+
+
 def test_warmup_status_schema(admin_client) -> None:
     """GET /api/warmup/status returns expected schema."""
     response = admin_client.get("/api/warmup/status")
