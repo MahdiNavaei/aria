@@ -124,7 +124,14 @@ class LocalAdvisoryBudget:
 
 
 class LocalAdvisoryUnavailable(RuntimeError):
-    """No valid local evaluation. Never converted into an approval."""
+    """No valid local evaluation. Never converted into an approval.
+
+    Partial evidence contains only verified, completed role usage; a failed
+    role's usage remains unknown, even when its model may have generated tokens.
+    """
+
+    stage: str | None = None
+    completed: LocalInference | None = None
 
 
 class LocalTeacherJudgeAdvisory:
@@ -209,11 +216,22 @@ class LocalTeacherJudgeAdvisory:
             return output, evidence
         except LocalAdvisoryUnavailable:
             raise
-        except (httpx.HTTPError, TimeoutError, ValueError, ValidationError, AdapterResponseError):
+        except (TimeoutError, httpx.TimeoutException):
+            raise LocalAdvisoryUnavailable("local_model_timeout") from None
+        except (httpx.HTTPError, ValueError, ValidationError, AdapterResponseError):
             raise LocalAdvisoryUnavailable("local_model_inference_unavailable_or_invalid") from None
 
     async def review(self, case: StructuralCase) -> LocalReview:
-        teacher, teacher_evidence = await self._invoke("teacher", case)
-        judge, judge_evidence = await self._invoke("judge", case, teacher)
+        try:
+            teacher, teacher_evidence = await self._invoke("teacher", case)
+        except LocalAdvisoryUnavailable as exc:
+            exc.stage = "teacher"
+            raise
+        try:
+            judge, judge_evidence = await self._invoke("judge", case, teacher)
+        except LocalAdvisoryUnavailable as exc:
+            exc.stage = "judge"
+            exc.completed = teacher_evidence
+            raise
         return LocalReview(str(uuid4()), str(uuid4()), str(uuid4()), teacher, judge,
                            teacher_evidence, judge_evidence)
