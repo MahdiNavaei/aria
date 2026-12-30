@@ -208,7 +208,7 @@ async def test_unauthorized_host_is_rejected_before_resolution() -> None:
         [],
     ],
 )
-async def test_private_mixed_or_empty_dns_answers_never_reach_connector(answers) -> None:  # noqa: ANN001
+async def test_invalid_dns_answers_never_reach_connector(answers) -> None:  # noqa: ANN001
     connector_calls = []
 
     async def resolver(_hostname: str, _port: int):
