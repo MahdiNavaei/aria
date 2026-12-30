@@ -184,6 +184,24 @@ class CapabilitySafetyMatrix:
             two_phase_required=rule.two_phase_required,
         )
 
+    async def evaluate_reviewed_fill(self, proof: Any) -> SafetyDecision:
+        """Scoped advisory check; cannot authorize any other capability."""
+        from aria.core.hand.guards.reviewed_fill_readiness import ReviewedFillReadiness  # noqa: PLC0415
+
+        denied = SafetyDecision(False, True, "Exact reviewed fill is not ready",
+                                "HAND_SIDE_EFFECT_REQUIRES_HITL", "write", True)
+        if type(proof) is not ReviewedFillReadiness or not await proof.validate_current():
+            return denied
+        from aria.core.policy_wall.rules import detect_prompt_injection, detect_tool_smuggling  # noqa: PLC0415
+
+        flags = await proof.observed_risk_flags()
+        source = await proof.inspect_page_source()
+        if (flags is None or source is None or "prompt_injection_suspected" in flags
+                or detect_prompt_injection(source) or detect_tool_smuggling(source)):
+            return SafetyDecision(False, True, "Prompt-injection risk or unavailable observation",
+                                  "HAND_SIDE_EFFECT_REQUIRES_HITL", "write", True)
+        return SafetyDecision(True, side_effect_level="write", two_phase_required=True)
+
     def _is_safe_automation_context(
         self,
         *,

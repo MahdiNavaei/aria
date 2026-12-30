@@ -19,6 +19,7 @@ logger = get_logger(__name__)
 T = TypeVar("T")
 PROXY_LEASE_SERVICE = "scoped_connect_proxy_lease"
 PREPARED_TEXT_FILL_SERVICE = "scoped_prepared_text_fill"
+REVIEWED_FILL_READINESS_SERVICE = "reviewed_fill_readiness"
 
 
 @dataclass(slots=True)

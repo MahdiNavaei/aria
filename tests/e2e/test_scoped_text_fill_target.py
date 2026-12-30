@@ -18,6 +18,7 @@ from aria.core.brain.nodes.hitl import HITLNode, submit_hitl_response
 from aria.core.brain.state import HITLRequest, TaskStatus, create_initial_state
 from aria.core.hand.capability import Capability, ExecutionContext
 from aria.core.hand.guards.domain_guard import RuntimeDomainGuard
+from aria.core.hand.guards.reviewed_fill_readiness import get_reviewed_fill_readiness
 from aria.core.hand.guards.scoped_action_approval import REVIEW_KIND, get_scoped_action_approvals
 from aria.core.hand.guards.scoped_text_fill_target import get_ready_text_fill, prepare_text_fill
 from aria.core.policy_wall import domain_override_store as domains
@@ -114,6 +115,7 @@ async def test_real_prepared_text_fill_binds_identity_without_dispatch(skip_if_n
                         assert not await prepared.ready(store, "old", **kwargs)
                         assert await get_ready_text_fill(store, request_id, **kwargs) is prepared
                         assert await prepared.ready(store, request_id, **kwargs)
+                        assert await get_reviewed_fill_readiness(request_id, step_id="step") is None  # no lease
                         assert await prepared.ready(store, request_id, **kwargs)
                         assert not await prepared.ready(store, request_id, **{**kwargs, "value": "changed"})
                         assert "scoped_action_consumed" not in await store.get_session_state("hitl:target-review")

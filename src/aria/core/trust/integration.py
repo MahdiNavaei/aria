@@ -71,6 +71,23 @@ class TrustGate:
         return True, None
 
     @staticmethod
+    async def check_reviewed_fill(proof: Any) -> tuple[bool, str | None]:
+        """Only exact, current typed review clears the trust confirmation."""
+        from aria.core.hand.guards.reviewed_fill_readiness import ReviewedFillReadiness  # noqa: PLC0415
+
+        if type(proof) is not ReviewedFillReadiness or not await proof.validate_current():
+            return False, "Exact reviewed fill is not ready"
+        envelope = get_trust_envelope()
+        constraints = envelope.get_constraints()
+        if constraints.is_capability_blocked("web.fill") or constraints.dry_run_mode:
+            return False, "Reviewed fill forbidden by current trust constraints"
+        if not constraints.is_allowed(ActionCategory.REVERSIBLE):
+            return False, "Reviewed fill forbidden by current trust category"
+        if not await proof.validate_current():
+            return False, "Exact reviewed fill is no longer ready"
+        return True, None
+
+    @staticmethod
     async def check_learning(
         artifact_type: str,
         source_trace_id: str,

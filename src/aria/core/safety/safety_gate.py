@@ -427,6 +427,53 @@ class SafetyGate:
             hitl_request=None,
         )
 
+    async def check_reviewed_fill(self, proof: Any) -> SafetyCheckResult:
+        """Non-consuming, exact reviewed-fill safety assessment.
+
+        The action still requires independent permission, firewall, sandbox,
+        trust, kill switch, effect/approval CAS and final retained dispatch.
+        No raw input or page source is returned, recorded, or emitted here.
+        """
+        from aria.core.hand.guards.reviewed_fill_readiness import ReviewedFillReadiness  # noqa: PLC0415
+
+        def blocked(reason: str) -> SafetyCheckResult:
+            return SafetyCheckResult(SafetyDecision.BLOCK, reason, None, None, None, None, None)
+
+        if not self._scope_matches() or not self._enabled or type(proof) is not ReviewedFillReadiness:
+            return blocked("Exact review safety check unavailable")
+        try:
+            context = await proof.boundary_context()
+            private_parameters = await proof.inspect_risk_parameters()
+            source = await proof.inspect_page_source()
+            if context is None or private_parameters is None or source is None:
+                return blocked("Exact review observation unavailable")
+            url = context["observed_url"]
+            domain_check = self.domain_policy.check(url, context["domain"])
+            if not domain_check.allowed or domain_check.action != DomainAction.ALLOW:
+                return blocked("Reviewed destination requires independent domain authorization")
+            assessment = self.risk_detector.assess("web.fill", {
+                "parameters": private_parameters, "url": url, "domain": context["domain"],
+                "has_observation": True,
+            })
+            if assessment.action in {RiskAction.BLOCK, RiskAction.REQUIRE_HUMAN}:
+                return blocked("Reviewed fill has independent elevated risk")
+            limit = await self.rate_limiter.check(context["user_id"], self._get_rate_action("web.fill"))
+            if not limit.allowed:
+                return SafetyCheckResult(SafetyDecision.RATE_LIMITED, "Reviewed fill rate limited",
+                                         domain_check, assessment, limit, None, None)
+            detection = await self.captcha_handler.detect_captcha(page_source=source)
+            if detection.detected:
+                return SafetyCheckResult(SafetyDecision.REQUIRE_HUMAN, "Captcha requires separate human intervention",
+                                         domain_check, assessment, limit, None, None)
+            if not await proof.validate_current():
+                return blocked("Exact review is no longer ready")
+            # Advisory only: no rate consumption or risk event/record. The final
+            # executor must account for the actual action exactly once.
+            return SafetyCheckResult(SafetyDecision.ALLOW, "Reviewed fill safety check passed",
+                                     domain_check, assessment, limit, None, None)
+        except Exception:  # noqa: BLE001
+            return blocked("Exact review safety check failed")
+
     async def post_check(
         self,
         capability: str,

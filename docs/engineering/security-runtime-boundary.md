@@ -198,3 +198,22 @@ generic scoped HITL flag for an action requiring confirmation. This is
 additional fail-closed preparation for a typed reviewed dispatch, not
 an enabled write path. Other consumers retaining process-global service
 instances and external tool boundaries still need independent review.
+
+### Typed scoped fill readiness (advisory only)
+
+The worker obtains a non-serializable ReviewedFillReadiness from its own
+authoritative state store and current retained prepared target. The exact
+request, owner, session, step, capability, adapter, document, DOM element,
+value, destination and live opt-in CONNECT lease are revalidated on each
+check. A caller-provided dictionary is never a proof. A leased browser
+with an approved challenge is still not authorized to mutate its page:
+generic Hand/BrowserAdapter writes remain blocked.
+
+Independent advisory matrix, trust and safety checks accept only the
+typed proof. Current page prompt-injection signals, trust dry-run and
+category blocks, domain rejection, elevated risk, rate limits and captcha
+still fail independently. Safety assesses the private proposed value and
+actual page source locally, returning no raw input; it does not consume
+rate allowance or action approval. Final execution must independently
+account for rate/effects and consume the exact durable grant just before
+a single retained-element action. No external write/OS isolation claim.

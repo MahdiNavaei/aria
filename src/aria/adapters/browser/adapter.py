@@ -334,6 +334,13 @@ class BrowserAdapter(CapabilityAdapter):
             )
         return None
 
+    def has_live_review_transport(self, page: Page, observed_url: str) -> bool:
+        """Trusted opt-in transport check, not an OS isolation assertion."""
+        lease = self._proxy_lease
+        return bool(lease is not None and self._scope_matches()
+                    and self._page is page and not page.is_closed()
+                    and page.url == observed_url and lease.permits_browser_url(observed_url))
+
     async def get_current_url(self) -> str | None:
         """Return current browser URL as runtime source-of-truth."""
         if not self._scope_matches() or self._page is None:

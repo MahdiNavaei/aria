@@ -29,6 +29,7 @@ from aria.core.hand.guards.scoped_text_fill_preview import (
 from aria.core.hand.guards.ssrf_guard import SSRFGuard
 from aria.core.task_scope import (
     PREPARED_TEXT_FILL_SERVICE,
+    REVIEWED_FILL_READINESS_SERVICE,
     TaskRuntimeScope,
     active_task_scope,
     current_task_scope,
@@ -214,6 +215,7 @@ class PreparedTextFill:
         object.__setattr__(self, "_closed", True)
         if self._scope.services.get(PREPARED_TEXT_FILL_SERVICE) is self:
             self._scope.services.pop(PREPARED_TEXT_FILL_SERVICE, None)
+            self._scope.services.pop(REVIEWED_FILL_READINESS_SERVICE, None)
         revoke_text_fill_preview(self._scope, self._target_id)
         # Revocation above happens synchronously. Finish backend generation
         # invalidation and handle disposal even if the caller is cancelled.
