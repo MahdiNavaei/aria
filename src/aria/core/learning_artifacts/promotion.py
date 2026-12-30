@@ -3,8 +3,6 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from datetime import UTC, datetime
-import json
 import os
 from pathlib import Path
 from typing import Any
@@ -23,17 +21,19 @@ from aria.core.learning_artifacts.governance import (
     validate_patch_permission_invariants,
 )
 from aria.core.learning_artifacts.models import (
-    ArtifactSignature,
     ArtifactType,
     LearningArtifact,
     PromotionState,
-    RolloutSnapshot,
 )
 from aria.core.learning_artifacts.regression import run_eval_suite
 from aria.core.learning_artifacts.rollout import evaluate_rollback_triggers
 from aria.core.learning_artifacts.sandbox_probe import run_sandbox_enforcement_probe
 from aria.core.learning_artifacts.shadow import evaluate_shadow
-from aria.core.learning_artifacts.signing import resolve_signing_context, sign_file, verify_file
+from aria.core.learning_artifacts.signing import (
+    ARTIFACT_SIGNATURE_ALGORITHM,
+    ensure_persisted_artifact_signature,
+    resolve_signing_context,
+)
 
 
 @dataclass(slots=True)
@@ -226,7 +226,10 @@ class LearningPromotionService:
         if not sandbox_guard.allowed:
             return self._reject(artifact=artifact, reason=sandbox_guard)
 
-        signing_guard = self._verify_or_sign_artifact(artifact=artifact)
+        current = self._registry.get_rollout(artifact_id=artifact.artifact_id, version=artifact.version)
+        signing_guard = self._verify_or_sign_artifact(
+            artifact=artifact, allow_new=current.state == PromotionState.PR_READY,
+        )
         if not signing_guard.allowed:
             return self._reject(artifact=artifact, reason=signing_guard)
 
@@ -296,6 +299,18 @@ class LearningPromotionService:
         if blocked is not None:
             return blocked
 
+        signing_guard = self._verify_or_sign_artifact(artifact=artifact, allow_new=False)
+        if not signing_guard.allowed:
+            current = self._registry.get_rollout(artifact_id=artifact.artifact_id, version=artifact.version)
+            return PromotionResult(
+                ok=False,
+                artifact_id=artifact.artifact_id,
+                version=artifact.version,
+                state=current.state.value,
+                reason_code=signing_guard.reason_code,
+                details={"message": signing_guard.message, **signing_guard.details},
+            )
+
         snapshot = self._registry.transition(
             artifact_id=artifact.artifact_id,
             version=artifact.version,
@@ -337,6 +352,18 @@ class LearningPromotionService:
                     reason_code="canary_or_staged_required_before_promote",
                     details={"current_state": current.state.value},
                 )
+        signing_guard = self._verify_or_sign_artifact(artifact=artifact, allow_new=False)
+        if not signing_guard.allowed:
+            current = self._registry.get_rollout(artifact_id=artifact.artifact_id, version=artifact.version)
+            return PromotionResult(
+                ok=False,
+                artifact_id=artifact.artifact_id,
+                version=artifact.version,
+                state=current.state.value,
+                reason_code=signing_guard.reason_code,
+                details={"message": signing_guard.message, **signing_guard.details},
+            )
+
         snapshot = self._registry.transition(
             artifact_id=artifact.artifact_id,
             version=artifact.version,
@@ -565,7 +592,7 @@ class LearningPromotionService:
                 raise ValueError(msg)
         return payload
 
-    def _verify_or_sign_artifact(self, *, artifact: LearningArtifact) -> GovernanceDecision:
+    def _verify_or_sign_artifact(self, *, artifact: LearningArtifact, allow_new: bool = True) -> GovernanceDecision:
         """Sign and verify artifact before canary/promotion."""
 
         enabled, key_ref, secret = resolve_signing_context()
@@ -627,51 +654,49 @@ class LearningPromotionService:
                 details=break_glass.details,
             )
 
+        if signing_cfg.algorithm != ARTIFACT_SIGNATURE_ALGORITHM:
+            return GovernanceDecision(
+                allowed=False,
+                reason_code="learning_signing_algorithm_unsupported",
+                message="Unsupported signing algorithm.",
+                details={},
+            )
         artifact_path = self._registry.artifact_path(
             artifact_type=artifact.artifact_type,
             artifact_id=artifact.artifact_id,
             version=artifact.version,
         )
-        signature = sign_file(artifact_path, key_ref=key_ref, secret=secret)
-        sig_payload = {
-            "algorithm": signing_cfg.algorithm,
-            "key_ref": key_ref,
-            "signature": signature,
-            "signed_at": datetime.now(UTC).isoformat(),
-        }
         sig_path = artifact_path.with_suffix(".sig.json")
-        sig_path.write_text(json.dumps(sig_payload, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8")
-        verified = verify_file(artifact_path, secret=secret, signature=signature)
-        if not verified:
-            return GovernanceDecision(
-                allowed=False,
-                reason_code="learning_signature_verification_failed",
-                message="Artifact signature verification failed.",
-                details={"artifact_path": str(artifact_path)},
+        rejection = GovernanceDecision(
+            allowed=False,
+            reason_code="learning_signature_verification_failed",
+            message="Artifact or signature verification failed; explicit recovery is required.",
+            details={},
+        )
+        try:
+            registered_digest = self._registry.expected_artifact_digest(
+                artifact_type=artifact.artifact_type,
+                artifact_id=artifact.artifact_id,
+                version=artifact.version,
             )
-        self._attach_signature(artifact=artifact, signature_payload=sig_payload)
+            if not ensure_persisted_artifact_signature(
+                artifact_path,
+                expected=artifact,
+                registered_digest=registered_digest,
+                key_ref=key_ref,
+                secret=secret,
+                allow_new=allow_new,
+            ):
+                return rejection
+        except (OSError, ValueError, TypeError, KeyError, AttributeError):
+            # No exception text or secret material escapes the guard.
+            return rejection
         return GovernanceDecision(
             allowed=True,
             reason_code="learning_signature_verified",
-            message="Artifact signature verified successfully.",
+            message="Persisted artifact signature verified successfully.",
             details={"artifact_path": str(artifact_path), "signature_path": str(sig_path)},
         )
-
-    def _attach_signature(self, *, artifact: LearningArtifact, signature_payload: dict[str, Any]) -> None:
-        path = self._registry.artifact_path(
-            artifact_type=artifact.artifact_type,
-            artifact_id=artifact.artifact_id,
-            version=artifact.version,
-        )
-        loaded = LearningArtifact.model_validate_json(path.read_text(encoding="utf-8"))
-        loaded.signature = ArtifactSignature(
-            algorithm=str(signature_payload.get("algorithm") or "hmac-sha256"),
-            key_ref=str(signature_payload.get("key_ref") or ""),
-            signature=str(signature_payload.get("signature") or ""),
-            verified=True,
-            verification_details={"attached_at": datetime.now(UTC).isoformat()},
-        )
-        path.write_text(loaded.model_dump_json(indent=2), encoding="utf-8")
 
     @staticmethod
     def _reject(*, artifact: LearningArtifact, reason: GovernanceDecision) -> PromotionResult:

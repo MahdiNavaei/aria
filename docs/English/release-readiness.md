@@ -199,3 +199,20 @@ chooses `~/Desktop/ARIAScenarioOutputs` unless `--output-dir` is supplied.
 The historical file and its SHA-256 manifest remain unchanged; its legacy
 `WorkFinderScenarioOutputs` default is retained for provenance. The launcher
 has no verified real Windows runtime result in this preview.
+
+### Learning-artifact signing integrity
+
+The preview now uses a versioned HMAC envelope binding immutable artifact content,
+algorithm, key reference, source attribution and the registered payload digest.
+The self-referential signature metadata is excluded from the signed body, but the
+embedded signature and sidecar must agree. Verification runs on the persisted
+record and again before staged/final promotion. Existing malformed, partial,
+legacy raw-file signatures, wrong keys and tampered artifacts fail closed and
+are not overwritten. For a legacy or interrupted signing pair, keep the original
+evidence; review it out of band and propose a new artifact version through the
+normal approval gates. Do not copy a previous signature or re-sign automatically.
+This is scoped local learning-artifact integrity, not a public release signature
+or a claim that the on-disk registry is tamper-proof against an actor with full
+filesystem access. Production key custody, supply-chain/release attestation,
+Windows runtime and crash/distributed persistence validation remain separate
+open gates. Existing configured break-glass authorization is unchanged.
