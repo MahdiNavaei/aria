@@ -216,3 +216,16 @@ or a claim that the on-disk registry is tamper-proof against an actor with full
 filesystem access. Production key custody, supply-chain/release attestation,
 Windows runtime and crash/distributed persistence validation remain separate
 open gates. Existing configured break-glass authorization is unchanged.
+
+## Historical credential disclosure (2026-12-30)
+
+An independent all-files secret scan found an exposed Together API credential in
+six historical Docker inspection and Compose configuration reports. All exact
+occurrences were redacted in the development working tree; inspection JSON was
+reparsed and the remaining historical bytes verified unchanged. An exact-value
+scan of the tracked development tree found no remaining match. This does not
+remove the exposed value from existing commits, forks, caches, or the unchanged
+main branch, and does not establish whether the credential is active. The owner
+was notified to revoke and replace it. Credential rotation and any coordinated
+history remediation are separate from release acceptance; no live credential was
+used to test activity.

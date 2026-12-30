@@ -206,7 +206,7 @@
             "StdinOnce": false,
             "Env": [
                 "REDIS_DB=0",
-                "TOGETHER_API_KEY=tgp_v1_Pfydr0wmr1d4sNcOCMFq5y1TYRltw7DjOM9KCkYD_tk",
+                "TOGETHER_API_KEY=[REDACTED_EXPOSED_CREDENTIAL]",
                 "QDRANT_PORT=6333",
                 "LLM_PROVIDER=ollama",
                 "UI_HOST=0.0.0.0",
