@@ -295,3 +295,39 @@ security gates.
 These remain synthetic review/dispatch and concurrency tests. They do
 not establish arbitrary live-web execution, OS egress isolation, model
 quality, or a released production capability.
+
+### Real local advisory evaluation is opt-in; synthetic approval is not runtime authority
+
+The Brain previously initialized a synthetic accepting Judge (fixed score)
+and reported an improved outcome without inference. Actual runtime no longer
+constructs that mini-pipeline. Unconfigured, unavailable, invalid, exhausted
+or killed advisory evaluation is explicitly `not_evaluated`, with no
+fabricated critique/verdict identity and no learning admission.
+
+An operator may enable the bounded local advisory path using
+`ARIA_TJ_LOCAL_ADVISORY_ENABLED=1`, `ARIA_TJ_LOCAL_MODEL` (an installed
+local Ollama model tag), and optional `ARIA_TJ_LOCAL_PORT` (default 11434).
+The connector requests only numeric 127.0.0.1 via HTTP, ignores proxy
+environment settings, follows no redirects, pulls no models, and has no
+external endpoint fallback. The operator must independently ensure the
+Ollama instance and model weights are local/offline. A returned cloud
+service cannot be ruled out by loopback alone. An exact model tag must
+match the response; a tag is not an immutable weights digest.
+
+Teacher and Judge each receive a separate structured role prompt and only
+a bounded structural capability/trigger/risk/failure/confidence case;
+Judge additionally receives the constrained Teacher advice. No task goal,
+raw error, action parameters, page source, identity or free-form notes are
+sent. Strict enum/boolean/number schema, actual response token counts,
+time/size limits and conservative per-run role reservations are enforced.
+Teacher/Judge evidence records actual returned model tag, tokens, duration,
+and the structured opinion. A successful response is advisory only,
+not Brain/Hand consumption, human authorization, learning promotion or
+observed improvement. Existing synthetic test harness remains for explicit
+contract tests only. External Judge parsing now rejects string booleans,
+nonfinite/duplicate/extra fields, wrappers, and malformed outcomes; cache
+entries bind exact case and identity, including tenant.
+
+Loopback HTTP fixture tests are transport/schema/control-flow evidence,
+not genuine model inference. Paired off/trigger/always-on evaluation on
+the target model and hardware remains required for quality claims.

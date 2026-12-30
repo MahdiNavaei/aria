@@ -11,8 +11,7 @@ from aria.core.teacher_judge.adapters import (
     build_teacher_request,
 )
 from aria.core.teacher_judge.learning import RunIdentity
-from aria.core.teacher_judge.message_models import RequestedDecision, Severity
-from aria.core.teacher_judge.message_models import JudgeRequestMessage
+from aria.core.teacher_judge.message_models import JudgeRequestMessage, RequestedDecision, Severity
 from aria.core.teacher_judge.redaction import (
     OutboundRedactionPolicy,
     OutboundRedactor,
@@ -170,3 +169,29 @@ def test_teacher_request_builder_redacts_context_and_keeps_contract_safe() -> No
     assert "a@b.com" not in serialized
     assert "'raw_html':" not in serialized
     assert "REDACTED" in serialized
+
+
+@pytest.mark.parametrize("raw", [
+    '{"accept":"false","score":84,"risk":"med","reason_codes":["ok"],"confidence":0.77}',
+    '{"accept":true,"score":"84","risk":"med","reason_codes":["ok"],"confidence":0.77}',
+    '{"accept":true,"score":84,"risk":"med","reason_codes":["ok"],"confidence":NaN}',
+    '{"accept":false,"accept":true,"score":84,"risk":"med","reason_codes":["ok"],"confidence":0.77}',
+    'extra {"accept":true,"score":84,"risk":"med","reason_codes":["ok"],"confidence":0.77}',
+    '{"accept":true,"score":84,"risk":"med","reason_codes":["ok"],"confidence":0.77,"extra":1}',
+])
+async def test_external_judge_rejects_malformed_or_coerced_acceptance(raw):
+    adapter = TogetherJudgeAdapter(client_factory=lambda: _together_client_with_content(raw), max_retries=0)
+    request = JudgeRequestMessage.model_validate(_judge_request_payload())
+    verdict, error = await adapter.verdict_safe(request)
+    assert not verdict.accept
+    assert isinstance(error, AdapterResponseError)
+
+
+async def test_external_judge_cache_binds_exact_tenant_and_content():
+    adapter = TogetherJudgeAdapter(client_factory=lambda: _together_client_with_content(
+        '{"accept":true,"score":84,"risk":"med","reason_codes":["ok"],"confidence":0.77}'), max_retries=0)
+    request = JudgeRequestMessage.model_validate(_judge_request_payload())
+    first = await adapter.verdict(request)
+    other_request = request.model_copy(update={"tenant_id": "other", "decision_context_digest": "Different case"})
+    second = await adapter.verdict(other_request)
+    assert second.event_id != first.event_id and second.tenant_id == "other"

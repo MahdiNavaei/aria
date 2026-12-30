@@ -5,9 +5,10 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import math
 import os
+import re
 from typing import Any, Callable
-from uuid import uuid4
 
 from pydantic import ValidationError
 
@@ -81,6 +82,7 @@ def build_teacher_request(
         step_id=identity.step_id,
         agent_id=identity.agent_id,
         user_id_hash=identity.user_id_hash,
+        tenant_id=identity.tenant_id,
         trigger=str(trigger),
         severity=severity,
         task_summary=str(redacted.get("task_summary") or "No task summary provided."),
@@ -127,6 +129,7 @@ def build_judge_request(
         step_id=identity.step_id,
         agent_id=identity.agent_id,
         user_id_hash=identity.user_id_hash,
+        tenant_id=identity.tenant_id,
         critique_ref=str(critique_ref),
         decision_context_digest=str(
             redacted.get("decision_context_digest") or "No decision context provided."
@@ -166,17 +169,20 @@ class TogetherJudgeAdapter:
         prompt = self._build_prompt(safe_payload)
         raw = await self._call_with_retry(prompt)
         parsed = self._parse_verdict(raw)
+        if any(self._redactor.sanitize_text(code) != code for code in parsed["reason_codes"]):
+            raise AdapterResponseError("judge_response_sensitive_reason")
         verdict = JudgeVerdictMessage(
             trace_id=request.trace_id,
             run_id=request.run_id,
             step_id=request.step_id,
             agent_id=request.agent_id,
             user_id_hash=request.user_id_hash,
+            tenant_id=request.tenant_id,
             accept=bool(parsed["accept"]),
             score=int(parsed["score"]),
             risk=str(parsed["risk"]),
-            reason_codes=[str(item) for item in parsed.get("reason_codes", [])],
-            required_changes=[str(item) for item in parsed.get("required_changes", [])],
+            reason_codes=parsed["reason_codes"],
+            required_changes=[self._redactor.sanitize_text(item) for item in parsed["required_changes"]],
             confidence=float(parsed.get("confidence", 0.0)),
         )
         self._verdict_cache[cache_key] = verdict.model_copy(deep=True)
@@ -197,10 +203,12 @@ class TogetherJudgeAdapter:
                 step_id=request.step_id,
                 agent_id=request.agent_id,
                 user_id_hash=request.user_id_hash,
+            tenant_id=request.tenant_id,
                 accept=False,
                 score=0,
                 risk="high",
-                reason_codes=[f"judge_adapter_failure:{str(exc)[:80]}"],
+                reason_codes=["judge_adapter_unavailable" if isinstance(exc, AdapterUnavailableError)
+                              else "judge_adapter_invalid_response"],
                 required_changes=["retry_or_human_review"],
                 confidence=0.0,
             )
@@ -236,7 +244,7 @@ class TogetherJudgeAdapter:
                 max_tokens=400,
             )
         except Exception as exc:  # noqa: BLE001
-            raise AdapterUnavailableError(str(exc)) from exc
+            raise AdapterUnavailableError("judge_provider_unavailable") from exc
         choices = getattr(response, "choices", None)
         if not choices:
             msg = "judge_response_missing_choices"
@@ -272,42 +280,26 @@ class TogetherJudgeAdapter:
 
     @staticmethod
     def _parse_verdict(raw: str) -> dict[str, Any]:
-        payload = _parse_json_object(raw)
+        payload = parse_strict_json_object(raw)
         required = {"accept", "score", "risk", "reason_codes", "confidence"}
-        missing = sorted(required - set(payload))
-        if missing:
-            msg = f"judge_response_missing_fields:{','.join(missing)}"
-            raise AdapterResponseError(msg)
-        try:
-            score = int(payload["score"])
-            confidence = float(payload["confidence"])
-        except (TypeError, ValueError) as exc:
-            raise AdapterResponseError("judge_response_invalid_numeric_fields") from exc
-        risk = str(payload["risk"]).strip().lower()
-        if risk not in {"low", "med", "high"}:
-            msg = f"judge_response_invalid_risk:{risk}"
-            raise AdapterResponseError(msg)
-        if score < 0 or score > 100:
-            msg = "judge_response_score_out_of_range"
-            raise AdapterResponseError(msg)
-        if confidence < 0.0 or confidence > 1.0:
-            msg = "judge_response_confidence_out_of_range"
-            raise AdapterResponseError(msg)
-        reason_codes = payload.get("reason_codes")
-        if not isinstance(reason_codes, list):
-            msg = "judge_response_reason_codes_must_be_list"
-            raise AdapterResponseError(msg)
-        return {
-            "accept": bool(payload["accept"]),
-            "score": score,
-            "risk": risk,
-            "reason_codes": [str(item) for item in reason_codes],
-            "required_changes": [
-                str(item)
-                for item in payload.get("required_changes", [])
-            ],
-            "confidence": confidence,
-        }
+        if not required <= payload.keys() or payload.keys() - (required | {"required_changes"}):
+            raise AdapterResponseError("judge_response_invalid_fields")
+        accept, score, confidence = payload["accept"], payload["score"], payload["confidence"]
+        if (type(accept) is not bool or type(score) is not int or not 0 <= score <= 100
+                or type(confidence) not in (int, float) or not 0 <= confidence <= 1
+                or not math.isfinite(confidence)):
+            raise AdapterResponseError("judge_response_invalid_numeric_or_boolean")
+        risk = payload["risk"]
+        if risk not in ("low", "med", "high"):
+            raise AdapterResponseError("judge_response_invalid_risk")
+        codes, changes = payload["reason_codes"], payload.get("required_changes", [])
+        if (not isinstance(codes, list) or not 1 <= len(codes) <= 16
+                or any(not isinstance(c, str) or not re.fullmatch(r"[a-zA-Z0-9_:-]{1,80}", c) for c in codes)
+                or not isinstance(changes, list) or len(changes) > 16
+                or any(not isinstance(c, str) or not 1 <= len(c) <= 240 for c in changes)):
+            raise AdapterResponseError("judge_response_invalid_reason_or_change")
+        return {"accept": accept, "score": score, "risk": risk, "reason_codes": codes,
+                "required_changes": changes, "confidence": float(confidence)}
 
 
 class StubTeacherAdapter:
@@ -331,6 +323,7 @@ class StubTeacherAdapter:
             "step_id": request.step_id,
             "agent_id": request.agent_id,
             "user_id_hash": request.user_id_hash,
+            "tenant_id": request.tenant_id,
             "verdict": "incorrect",
             "error_type": "tool-use",
             "evidence_refs": [f"step:{request.step_id}"],
@@ -387,6 +380,7 @@ class StubJudgeAdapter:
             "step_id": request.step_id,
             "agent_id": request.agent_id,
             "user_id_hash": request.user_id_hash,
+            "tenant_id": request.tenant_id,
             "accept": False,
             "score": 0,
             "risk": "high",
@@ -398,6 +392,30 @@ class StubJudgeAdapter:
         verdict = JudgeVerdictMessage.model_validate(verdict_data)
         self._cache[cache_key] = verdict.model_copy(deep=True)
         return verdict, None
+
+
+def parse_strict_json_object(raw: str) -> dict[str, Any]:
+    """Accept precisely one bounded JSON object with no duplicate keys."""
+    def object_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        obj: dict[str, Any] = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError("duplicate_json_key")
+            obj[key] = value
+        return obj
+
+    def reject_constant(_value: str) -> None:
+        raise ValueError("nonfinite_json_number")
+
+    if not isinstance(raw, str) or not 1 <= len(raw) <= 16_384:
+        raise AdapterResponseError("adapter_response_invalid_size")
+    try:
+        payload = json.loads(raw, object_pairs_hook=object_pairs, parse_constant=reject_constant)
+    except (ValueError, RecursionError):
+        raise AdapterResponseError("adapter_response_invalid_json") from None
+    if not isinstance(payload, dict):
+        raise AdapterResponseError("adapter_response_must_be_object")
+    return payload
 
 
 def _parse_json_object(raw: str) -> dict[str, Any]:
@@ -421,14 +439,11 @@ def _parse_json_object(raw: str) -> dict[str, Any]:
 
 
 def _request_dedupe_key(payload: dict[str, Any]) -> str:
-    idempotency_key = str(payload.get("idempotency_key") or "").strip()
-    if idempotency_key:
-        return idempotency_key
-    seed = (
-        f"{payload.get('trace_id','')}|{payload.get('run_id','')}|{payload.get('step_id','')}"
-        f"|{payload.get('operation_id','')}|{payload.get('action_id','')}"
-    )
-    return hashlib.sha256(seed.encode("utf-8")).hexdigest()
+    # An idempotency token on its own is not identity or content authority.
+    # Exclude no semantically relevant request fields.
+    canonical = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"), default=str)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
 
 
 def contains_forbidden_raw_fields(payload: dict[str, Any]) -> bool:

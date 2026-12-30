@@ -14,6 +14,7 @@ from typing import Any
 from uuid import uuid4
 
 from aria.config import get_settings
+from aria.core.config import is_feature_enabled
 from aria.core.brain.executor_core import ExecutorCore
 from aria.core.brain.coordination import (
     ActionProposal,
@@ -92,12 +93,7 @@ from aria.core.schemas.execution import (
     TeacherTriggerSummary,
     UnifiedFailureType,
 )
-from aria.core.teacher_judge.counters import TeacherJudgeCounterRegistry
-from aria.core.teacher_judge.adapters import StubJudgeAdapter
-from aria.core.teacher_judge.kafka_contracts import TeacherJudgeKafkaProducer
-from aria.core.teacher_judge.learning import JudgeGatedLearningPipeline, RunIdentity
-from aria.core.teacher_judge.pipeline import TeacherJudgeMiniPipeline
-from aria.core.teacher_judge.policy_flags import PolicyPatchFlagRegistry
+from aria.core.teacher_judge.local_advisory import LocalTeacherJudgeAdvisory, StructuralCase, LocalAdvisoryBudget
 from aria.core.teacher_judge.runtime_linkage import (
     build_teacher_critique_consumption_record,
     build_teacher_trigger_summary,
@@ -105,7 +101,7 @@ from aria.core.teacher_judge.runtime_linkage import (
 )
 from aria.core.teacher_judge.trigger_policy import TeacherTriggerInputs, evaluate_teacher_trigger
 from aria.core.trust.integration import TrustGate
-from aria.core.task_scope import current_task_scope
+from aria.core.task_scope import active_task_scope, current_task_scope
 from aria.models.events import EventType
 from aria.utils.net import extract_domains
 from aria.utils.events import EventEmitter
@@ -124,7 +120,6 @@ class ExecutorNode:
             supported_capabilities=self._supported_capabilities(),
         )
         self._learning_metadata_index: LearningMetadataIndex | None = None
-        self._teacher_judge_pipeline: TeacherJudgeMiniPipeline | None = None
 
     @staticmethod
     def _supported_capabilities() -> set[str]:
@@ -2325,41 +2320,15 @@ class ExecutorNode:
             and judge_mode not in {"", "off", "disabled"}
         )
 
-    def _get_teacher_judge_pipeline(self) -> TeacherJudgeMiniPipeline | None:
-        if self._teacher_judge_pipeline is not None:
-            return self._teacher_judge_pipeline
+    def _get_teacher_judge_pipeline(self) -> LocalTeacherJudgeAdvisory | None:
+        # Never use the synthetic mini-pipeline or accepting test stub for
+        # actual task runs. Configuration is read in each worker invocation.
         if not self._teacher_judge_runtime_enabled():
             return None
-        try:
-            settings = get_settings()
-            producer = TeacherJudgeKafkaProducer(schema_version="1.0")
-            learning_root = Path(settings.learning.artifacts_dir) / "teacher_judge_runtime"
-            learning_pipeline = JudgeGatedLearningPipeline(
-                base_dir=str(learning_root),
-                producer=producer,
-                apply_mode=str(settings.teacher_judge.learning.apply_mode or "shadow"),
-            )
-            judge_adapter = StubJudgeAdapter(
-                verdict_payload={
-                    "accept": True,
-                    "score": 87,
-                    "risk": "low",
-                    "reason_codes": ["runtime_teacher_judge_auto_accept"],
-                    "required_changes": [],
-                    "confidence": 0.85,
-                },
-            )
-            self._teacher_judge_pipeline = TeacherJudgeMiniPipeline(
-                producer=producer,
-                learning_pipeline=learning_pipeline,
-                flag_registry=PolicyPatchFlagRegistry(producer=producer),
-                metrics=TeacherJudgeCounterRegistry(producer=producer),
-                judge_adapter=judge_adapter,
-            )
-        except Exception as exc:  # noqa: BLE001
-            logger.debug("Failed to initialize teacher/judge runtime pipeline", error=str(exc))
-            return None
-        return self._teacher_judge_pipeline
+        cfg = get_settings().teacher_judge
+        return LocalTeacherJudgeAdvisory.from_environment(
+            timeout_seconds=min(cfg.teacher.timeout_seconds, cfg.judge.timeout_seconds),
+        )
 
     async def _run_teacher_judge_runtime_phase56(
         self,
@@ -2371,119 +2340,83 @@ class ExecutorNode:
         high_risk_action: bool,
         decision_context: Any,  # noqa: ANN401
         current_error_text: str | None,
-    ) -> dict[str, Any] | None:
+    ) -> dict[str, Any]:
+        def unavailable(reason: str) -> dict[str, Any]:
+            return {
+                "consumed_by_brain": False,
+                "consumed_by_executor_policy": False,
+                "judge_required": bool(high_risk_action),
+                "outcome_after_apply": "not_evaluated",
+                "applied_suggestion_ids": [],
+                "runtime_learning_result": {"applied": False, "reason": reason},
+                "runtime_trigger_name": "not_evaluated",
+                "runtime_evaluation": {"source": "not_evaluated", "reason": reason},
+            }
+
+        scope = current_task_scope()
+        if scope is not None and (
+            active_task_scope(scope.session_id) is not scope
+            or state.get("session_id") != scope.session_id or state.get("user_id") != scope.user_id
+        ):
+            return unavailable("local_advisory_scope_invalid")
+        if is_feature_enabled("PHASE9_KILL_SWITCH_DISABLE_TEACHER_JUDGE", subject_id=str(state.get("session_id") or "")):
+            return unavailable("teacher_judge_kill_switch")
         pipeline = self._get_teacher_judge_pipeline()
         if pipeline is None:
-            return None
-
-        user_id = str(state.get("user_id") or "default")
-        user_hash = hashlib.sha256(user_id.encode("utf-8")).hexdigest()[:16]
-        step_id = str(getattr(step, "step_id", "") or "")
-        trace_id = str(state.get("trace_id") or "")
-        run_id = str(state.get("session_id") or "")
-        identity = RunIdentity(
-            user_id_hash=user_hash,
-            trace_id=trace_id,
-            run_id=run_id,
-            step_id=step_id,
-            agent_id="brain_executor",
+            return unavailable("local_advisory_not_configured")
+        cfg = get_settings().teacher_judge
+        if scope is not None:
+            budget = scope.service("local_teacher_judge_budget", LocalAdvisoryBudget)
+        else:
+            # One non-scoped run's private in-memory runtime state. No shared
+            # process-wide identity cache, no model-controlled approval.
+            memory = state.get("memory_context")
+            if not isinstance(memory, dict):
+                memory = {}
+                state["memory_context"] = memory
+            budget_state = memory.setdefault("local_advisory_budget", {})
+            if not isinstance(budget_state, dict):
+                return unavailable("local_advisory_budget_invalid")
+            budget = LocalAdvisoryBudget(budget_state)
+        if not budget.reserve(
+            teacher_calls=cfg.teacher.max_calls_per_run, judge_calls=cfg.judge.max_calls_per_run,
+            teacher_tokens=cfg.teacher.budget_tokens_per_run, judge_tokens=cfg.judge.budget_tokens_per_run,
+        ):
+            return unavailable("local_advisory_budget_exhausted")
+        # No task goal, raw errors, action arguments, page contents, identity
+        # or free-form notes cross the local model boundary.
+        case = StructuralCase.from_runtime(
+            capability=capability, trigger=trigger_reason, high_risk=high_risk_action,
+            error_present=bool(current_error_text),
+            selection_confidence=getattr(decision_context, "selection_confidence", None),
         )
-
-        goal = str(state.get("goal") or "").replace("\n", " ").strip()
-        if not goal:
-            goal = "No goal context."
-        task_summary = f"Goal: {goal[:180]}"
-        current_plan = f"step={step_id or 'unknown'} capability={str(capability or 'unknown')[:80]}"
-        history = state.get("execution_history", []) if isinstance(state, dict) else []
-        recent_steps: list[dict[str, Any]] = []
-        if isinstance(history, list):
-            for item in history[-8:]:
-                if not isinstance(item, dict):
-                    continue
-                rec_step_id = str(item.get("step_id") or "unknown")
-                rec_capability = str(item.get("capability") or "unknown")
-                status = "ok" if bool(item.get("success", False)) else "warn"
-                recent_steps.append(
-                    {
-                        "step_id": rec_step_id,
-                        "summary": f"{rec_step_id}:{rec_capability}",
-                        "status": status,
-                    },
-                )
-        while len(recent_steps) < 5:
-            idx = len(recent_steps) + 1
-            recent_steps.append(
-                {
-                    "step_id": f"runtime_pad_{idx}",
-                    "summary": "Runtime context placeholder.",
-                    "status": "info",
-                },
-            )
-
-        decision_digest_payload = {
-            "decision_id": str(getattr(decision_context, "decision_id", "") or ""),
-            "decision_type": str(getattr(decision_context, "decision_type", "") or ""),
-            "capability": str(capability or ""),
-            "trigger_reason": str(trigger_reason or ""),
-        }
-        decision_context_digest = json.dumps(
-            decision_digest_payload,
-            ensure_ascii=False,
-            sort_keys=True,
-        )
-
-        mistake_payload = {
-            "error_code": str(current_error_text or "runtime_teacher_trigger"),
-            "what_happened": str(current_error_text or "runtime_teacher_trigger"),
-            "what_to_do_instead": "Follow teacher critique and apply safer deterministic action.",
-            "expected_outcome": "Lower repeat failures for the same capability and step context.",
-            "category": "high_impact" if high_risk_action else "teacher_trigger",
-            "trigger_reason": str(trigger_reason or "runtime_teacher_trigger"),
-            "risk_level": "high" if high_risk_action else "medium",
-        }
         try:
-            result = await pipeline.run_high_impact(
-                identity=identity,
-                task_summary=task_summary,
-                current_plan=current_plan,
-                recent_steps=recent_steps,
-                decision_context_digest=decision_context_digest,
-                mistake_payload=mistake_payload,
-            )
-        except Exception as exc:  # noqa: BLE001
-            logger.debug("Teacher/judge runtime pipeline call failed", error=str(exc))
-            return None
-
-        teacher_request_id = str((result.teacher_request or {}).get("event_id") or "").strip()
-        teacher_critique_id = str((result.teacher_critique or {}).get("event_id") or "").strip()
-        judge_verdict_id = str((result.judge_verdict or {}).get("event_id") or "").strip()
-        if not teacher_request_id or not teacher_critique_id:
-            return None
-
-        applied = bool((result.learning_result or {}).get("applied"))
-        outcome_after_apply = (
-            "improved"
-            if applied
-            else str((result.learning_result or {}).get("reason") or "inconclusive")
-        )
-        rule_candidate = (result.teacher_critique or {}).get("policy_rule_candidate")
-        suggestion_ids = []
-        if isinstance(rule_candidate, dict):
-            rid = str(rule_candidate.get("rule_id") or "").strip()
-            if rid:
-                suggestion_ids.append(rid)
-
+            result = await pipeline.review(case)
+        except Exception:  # noqa: BLE001
+            return unavailable("local_advisory_inference_unavailable_or_invalid")
+        if ((scope is not None and active_task_scope(scope.session_id) is not scope)
+                or is_feature_enabled("PHASE9_KILL_SWITCH_DISABLE_TEACHER_JUDGE", subject_id=str(state.get("session_id") or ""))):
+            return unavailable("local_advisory_scope_or_kill_switch_changed")
+        # This is post-action review, not consumption by Brain or Hand.
+        # An agreeing Judge is not authority for human approval or learning.
         return {
-            "teacher_request_id": teacher_request_id,
-            "teacher_critique_id": teacher_critique_id,
-            "judge_verdict_id": judge_verdict_id or None,
-            "consumed_by_brain": True,
-            "consumed_by_executor_policy": bool(applied),
+            "teacher_request_id": result.request_id,
+            "teacher_critique_id": result.critique_id,
+            "judge_verdict_id": result.verdict_id,
+            "consumed_by_brain": False,
+            "consumed_by_executor_policy": False,
             "judge_required": bool(high_risk_action),
-            "outcome_after_apply": outcome_after_apply,
-            "applied_suggestion_ids": suggestion_ids,
-            "runtime_learning_result": dict(result.learning_result or {}),
-            "runtime_trigger_name": str(result.trigger_name or ""),
+            "outcome_after_apply": "advisory_only",
+            "applied_suggestion_ids": [],
+            "runtime_learning_result": {"applied": False, "reason": "advisory_no_promotion"},
+            "runtime_trigger_name": case.trigger,
+            "runtime_evaluation": {
+                "source": "local_model_advisory",
+                "teacher": result.teacher.model_dump(mode="json"),
+                "judge": result.judge.model_dump(mode="json"),
+                "teacher_inference": result.teacher_inference.evidence(),
+                "judge_inference": result.judge_inference.evidence(),
+            },
         }
 
     @classmethod
@@ -2712,6 +2645,7 @@ class ExecutorNode:
                         "teacher_judge_runtime": {
                             "trigger_name": runtime_refs.get("runtime_trigger_name"),
                             "learning_result": runtime_refs.get("runtime_learning_result"),
+                            "evaluation": runtime_refs.get("runtime_evaluation"),
                         },
                     },
                 )
