@@ -10,6 +10,8 @@ from aria.core.brain.graph import Brain
 from aria.core.brain.postconditions import infer_expected_artifacts, verify_expected_artifacts
 from aria.core.brain.state import TaskStatus
 
+pytestmark = pytest.mark.usefixtures("isolated_checkpoint_home")
+
 
 class _CompletedGraph:
     def __init__(self, expected_artifacts: list[str]) -> None:
