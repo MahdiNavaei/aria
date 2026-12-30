@@ -183,3 +183,18 @@ loopback TLS fixture and a single fixture certificate public-key pin.
 No application traffic leaves the machine. This proves the configured
 browser path, not operating-system egress isolation or arbitrary site
 safety. Do not enable external writes based on this evidence alone.
+
+### Scoped risk and trust policy
+
+Authenticated tasks obtain their own risk detector, safety gate and
+trust-envelope instance from the live worker scope. Retained safety/risk
+objects cannot assess or record another task's actions. The scoped burst
+history stores no supplied context; authenticated principal and session,
+not metadata, identify rate-limit checks. Scoped risk confirmation
+cannot be auto-satisfied by preferences, automation or generic approval
+flags, and goal-derived host hints cannot override domain policy.
+TrustGate checks dry-run before any confirmation and does not accept a
+generic scoped HITL flag for an action requiring confirmation. This is
+additional fail-closed preparation for a typed reviewed dispatch, not
+an enabled write path. Other consumers retaining process-global service
+instances and external tool boundaries still need independent review.

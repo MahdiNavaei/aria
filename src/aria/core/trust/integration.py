@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
+from aria.core.task_scope import active_task_scope, current_task_scope
 from aria.core.trust.constraints import ActionCategory, get_learning_constraints_for_level
-from aria.core.trust.envelope import TrustLevel, get_trust_envelope
+from aria.core.trust.envelope import get_trust_envelope
 from aria.utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -21,13 +22,26 @@ class TrustGate:
         context: dict[str, Any],
     ) -> tuple[bool, str | None]:
         """Return ``(allowed, reason_if_blocked)``."""
+        scope = current_task_scope()
+        if scope is not None and active_task_scope(scope.session_id) is not scope:
+            return False, "Task runtime scope is invalid"
         envelope = get_trust_envelope()
         constraints = envelope.get_constraints()
 
         if constraints.is_capability_blocked(capability):
             return False, f"Capability {capability} blocked at trust level {envelope.level.value}"
 
+        # No approval (including a genuine legacy one) overrides dry-run.
+        if constraints.dry_run_mode:
+            read_only_prefixes = ("eye.", "web.navigate", "web.read", "memory.")
+            if not any(capability.startswith(p) for p in read_only_prefixes):
+                return False, f"Dry-run mode active at trust level {envelope.level.value}"
+
         if constraints.should_ask_human(capability):
+            if scope is not None:
+                # The authenticated path needs a trusted, exact, one-use
+                # grant, not generic state or caller-supplied preferences.
+                return False, f"Human confirmation required for {capability} at trust level {envelope.level.value}"
             scoped_approved = bool(context.get("phase2_approved", False))
             approved_capability = str(context.get("approved_capability") or "").strip()
             approved_step_id = str(context.get("approved_step_id") or "").strip()
@@ -53,11 +67,6 @@ class TrustGate:
                 logger.info("Auto-approving trust HITL requirement", capability=capability)
             else:
                 return False, f"Human confirmation required for {capability} at trust level {envelope.level.value}"
-
-        if constraints.dry_run_mode:
-            read_only_prefixes = ("eye.", "web.navigate", "web.read", "memory.")
-            if not any(capability.startswith(p) for p in read_only_prefixes):
-                return False, f"Dry-run mode active at trust level {envelope.level.value}"
 
         return True, None
 
@@ -167,9 +176,9 @@ class RBACGate:
 
         # Step 2: RBAC check
         try:
-            from aria.core.trust.rbac.policy import get_policy_engine  # noqa: PLC0415
-            from aria.core.trust.rbac.context import get_context_manager  # noqa: PLC0415
             from aria.core.trust.rbac.audit import get_audit_log  # noqa: PLC0415
+            from aria.core.trust.rbac.context import get_context_manager  # noqa: PLC0415
+            from aria.core.trust.rbac.policy import get_policy_engine  # noqa: PLC0415
 
             cm = get_context_manager()
             task_ctx = cm.get_context(task_id)

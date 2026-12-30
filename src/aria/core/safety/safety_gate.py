@@ -12,6 +12,7 @@ from aria.core.safety.domain_policy import DomainAction, DomainCheckResult, get_
 from aria.core.safety.pii_handler import get_pii_handler
 from aria.core.safety.rate_limiter import RateLimitResult, get_rate_limiter
 from aria.core.safety.risk_detector import RiskAction, RiskAssessment, get_risk_detector
+from aria.core.task_scope import active_task_scope, current_task_scope
 from aria.utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -51,12 +52,17 @@ class SafetyGate:
 
     def __init__(self) -> None:
         settings = get_settings()
+        self._runtime_scope = current_task_scope()
         self.domain_policy = get_domain_policy()
         self.risk_detector = get_risk_detector()
         self.rate_limiter = get_rate_limiter()
         self.captcha_handler = get_captcha_handler()
         self.pii_handler = get_pii_handler()
         self._enabled = settings.safety.enabled
+
+    def _scope_matches(self) -> bool:
+        scope = current_task_scope()
+        return scope is self._runtime_scope and (scope is None or active_task_scope(scope.session_id) is scope)
 
     @staticmethod
     def _context_user_preferences(context: dict[str, Any]) -> dict[str, Any]:
@@ -91,6 +97,10 @@ class SafetyGate:
         return host
 
     def _is_user_approved_domain(self, url: str, context: dict[str, Any]) -> bool:
+        # Goal-derived host hints cannot override an authenticated task's
+        # explicit domain deny or require-human verdict.
+        if current_task_scope() is not None:
+            return False
         try:
             current_host = self._normalize_host(urlparse(url).netloc)
         except Exception:
@@ -116,6 +126,8 @@ class SafetyGate:
         return False
 
     def _can_auto_confirm(self, context: dict[str, Any]) -> bool:
+        if current_task_scope() is not None:
+            return False
         prefs = self._context_user_preferences(context)
         auto_approve = bool(prefs.get("auto_approve", False))
         if auto_approve:
@@ -145,6 +157,8 @@ class SafetyGate:
         HITL. Blocked and require-human actions are not routable without richer
         ETAC approval context.
         """
+        if not self._scope_matches():
+            return False
         if not self._enabled:
             return True
 
@@ -186,6 +200,12 @@ class SafetyGate:
         context: dict[str, Any],
     ) -> SafetyCheckResult:
         """Perform all pre-execution safety checks."""
+        if not self._scope_matches():
+            return SafetyCheckResult(SafetyDecision.BLOCK, "Invalid runtime scope", None, None, None, None, None)
+        scope = current_task_scope()
+        if scope is not None and ((context.get("session_id") not in (None, scope.session_id))
+                                  or (context.get("user_id") not in (None, scope.user_id))):
+            return SafetyCheckResult(SafetyDecision.BLOCK, "Invalid runtime principal", None, None, None, None, None)
         if not self._enabled:
             return SafetyCheckResult(
                 decision=SafetyDecision.ALLOW,
@@ -197,8 +217,8 @@ class SafetyGate:
                 hitl_request=None,
             )
 
-        user_id = context.get("user_id", "unknown")
-        session_id = context.get("session_id", "unknown")
+        user_id = scope.user_id if scope is not None else context.get("user_id", "unknown")
+        session_id = scope.session_id if scope is not None else context.get("session_id", "unknown")
         url = context.get("url") or parameters.get("url")
         domain_context = context.get("domain", "job_apply")
 
@@ -484,6 +504,11 @@ _safety_gate: SafetyGate | None = None
 def get_safety_gate() -> SafetyGate:
     """Get safety gate singleton."""
     global _safety_gate
+    scope = current_task_scope()
+    if scope is not None:
+        if active_task_scope(scope.session_id) is not scope:
+            raise RuntimeError("task_runtime_scope_invalid")
+        return scope.service("safety_gate", SafetyGate)
     if _safety_gate is None:
         _safety_gate = SafetyGate()
     return _safety_gate

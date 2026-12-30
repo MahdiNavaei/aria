@@ -8,6 +8,7 @@ from typing import Any, Awaitable, Callable
 
 from pydantic import BaseModel, Field
 
+from aria.core.task_scope import active_task_scope, current_task_scope
 from aria.utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -282,8 +283,8 @@ class TrustEnvelope:
 
     async def _emit_level_change(self, old: TrustLevel, new: TrustLevel) -> None:
         try:
-            from aria.utils.events import EventEmitter  # noqa: PLC0415
             from aria.models.events import EventType  # noqa: PLC0415
+            from aria.utils.events import EventEmitter  # noqa: PLC0415
 
             await EventEmitter.emit(
                 EventType.AGENT_COMMAND,
@@ -307,6 +308,11 @@ _trust_envelope: TrustEnvelope | None = None
 
 def get_trust_envelope() -> TrustEnvelope:
     global _trust_envelope  # noqa: PLW0603
+    scope = current_task_scope()
+    if scope is not None:
+        if active_task_scope(scope.session_id) is not scope:
+            raise RuntimeError("task_runtime_scope_invalid")
+        return scope.service("trust_envelope", TrustEnvelope)
     if _trust_envelope is None:
         _trust_envelope = TrustEnvelope()
     return _trust_envelope
