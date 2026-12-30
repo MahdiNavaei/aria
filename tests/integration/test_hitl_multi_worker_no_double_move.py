@@ -92,12 +92,23 @@ async def test_real_redis_scoped_action_grant_consumption_is_atomic(state_store)
         approvals = get_scoped_action_approvals()
         ctx = await approvals.issue(step_id="test", capability="web.click", observed_url="https://example.com", parameters={"selector": "#view"})
         binding = ctx["scoped_action_binding"]
-        await state_store.set_session_state(f"hitl:{sid}", {"owner_id": "alice", "status": "responded",
-            "decision_state": "approved", "expires_at": time() + 30,
-            "request": {"request_id": "request", "reason": REVIEW_KIND, "context": ctx},
-            "response": {"action": "approve", "request_id": "request"}})
+        record = {"owner_id": "alice", "status": "responded", "decision_state": "approved",
+                  "expires_at": time() + 30,
+                  "request": {"request_id": "request", "reason": REVIEW_KIND, "context": ctx},
+                  "response": {"action": "approve", "request_id": "request"}}
+        kwargs = dict(request_id="request", step_id="test", capability="web.click",
+                      observed_url="https://example.com", parameters={"selector": "#view"})
+        for malformed in ("1e99", True):
+            await state_store.set_session_state(f"hitl:{sid}", {**record, "expires_at": malformed})
+            assert not await approvals.ready(state_store, **kwargs)
+            assert not await state_store.consume_scoped_action_approval(sid, "request", "alice", binding)
+        await state_store.set_session_state(f"hitl:{sid}", record)
+        assert await approvals.ready(state_store, **kwargs)
+        assert await approvals.ready(state_store, **kwargs)
+        assert "scoped_action_consumed" not in await state_store.get_session_state(f"hitl:{sid}")
         assert not await state_store.consume_scoped_action_approval(sid, "request", "alice", {**binding, "step_id": "forged"})
         results = await asyncio.gather(*(state_store.consume_scoped_action_approval(sid, "request", "alice", binding) for _ in range(5)))
         assert results.count(True) == 1
+        assert not await approvals.ready(state_store, **kwargs)
         record = await state_store.get_session_state(f"hitl:{sid}")
         assert record["scoped_action_consumed"] == "request"

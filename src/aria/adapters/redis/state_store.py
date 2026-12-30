@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import math
 import random
 import time
 from datetime import datetime
@@ -1363,8 +1364,8 @@ for key, value in pairs(persisted) do if binding[key] ~= value then return 0 end
 if binding['owner_id'] ~= ARGV[2] or binding['session_id'] ~= ARGV[4] or context['step_id'] ~= binding['step_id'] or context['capability'] ~= binding['capability'] then return 0 end
 local now = redis.call('TIME')
 local now_ts = tonumber(now[1]) + tonumber(now[2]) / 1000000
-local expires_at = tonumber(record['expires_at'] or 0)
-if not expires_at or expires_at <= now_ts then return 0 end
+local expires_at = record['expires_at']
+if type(expires_at) ~= 'number' or expires_at ~= expires_at or expires_at == math.huge or expires_at <= now_ts then return 0 end
 record['scoped_action_consumed'] = request['request_id']
 record['scoped_action_consumed_at'] = now_ts
 record['version'] = tonumber(record['version'] or 0) + 1
@@ -2108,10 +2109,8 @@ class InMemoryStateStore:
                     or context.get("step_id") != binding.get("step_id") or context.get("capability") != binding.get("capability")):
                 return False
             now = time.time()
-            try:
-                if not float(record.get("expires_at") or 0) > now:
-                    return False
-            except (TypeError, ValueError):
+            expiry = record.get("expires_at")
+            if type(expiry) not in {int, float} or not math.isfinite(expiry) or expiry <= now:
                 return False
             record["scoped_action_consumed"] = request_id
             record["scoped_action_consumed_at"] = now

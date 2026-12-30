@@ -91,6 +91,19 @@ from model output. In this release-preparation branch:
   unverified post-action destination. This is not an implemented approval-to-
   dispatch flow: exact DOM target binding, one-use reviewed execution and
   transport isolation are still required.
+- An opt-in preparation primitive now resolves one unique, visible, editable
+  exact-label text/search input or textarea, retains its actual element and
+  document handles and binds the live page URL, target-state digest and exact
+  proposed value to a challenge. It rejects ambiguous, hidden, readonly,
+  detached, known sensitive or cross-origin form targets. Revalidation checks
+  the same node/document, current form attributes/value and current destination
+  authorization; navigation or same-label replacement cannot reuse the review.
+  The private value preview is kept in the scoped object, not the generic HITL
+  payload. The non-consuming readiness check is advisory only; invalid or
+  non-finite expiry values fail closed, and only the persisted atomic consume
+  may grant one dispatch. This preparation is not yet a user-visible review or
+  executed fill. Real intercepted Chromium tests exercise target identity and
+  approval readiness, and verify generic dispatch still cannot mutate the DOM.
 - Plaintext websocket transport is limited to loopback; remote endpoints
   require TLS. Deployments must configure valid HTTPS/WSS termination.
 - The controlled Python-downloads read-only demonstration is a named

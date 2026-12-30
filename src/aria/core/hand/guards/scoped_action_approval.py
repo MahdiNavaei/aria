@@ -9,6 +9,8 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import math
+import time
 from dataclasses import dataclass
 from typing import Any
 from uuid import uuid4
@@ -109,6 +111,51 @@ class ScopedActionApprovals:
         return bool(self._active() and binding is not None and isinstance(context, dict)
                     and context.get("scoped_action_binding") == binding.context()
                     and context.get("step_id") == binding.step_id and context.get("capability") == binding.capability)
+
+    async def ready(self, store: Any, *, request_id: str, step_id: str, capability: str,
+                    observed_url: str, parameters: dict[str, Any]) -> bool:
+        """Advisory, non-consuming readiness; never authority for browser dispatch.
+
+        Independent guards may inspect readiness. Only consume()'s backend CAS
+        can authorize one action, and it repeats all owner/binding/expiry checks.
+        """
+        async with self._lock:
+            binding = self._pending
+            if (not self._active() or not request_id or binding is None
+                    or not binding.matches_action(self._scope, step_id, capability, observed_url, parameters)):
+                return False
+            try:
+                task = await store.get_session_state(self._scope.session_id)
+                record = await store.get_session_state(f"hitl:{self._scope.session_id}")
+                if not self._active() or not isinstance(task, dict) or not isinstance(record, dict):
+                    return False
+                request = record.get("request")
+                response = record.get("response")
+                if not isinstance(request, dict) or not isinstance(response, dict):
+                    return False
+                context = request.get("context")
+                if not isinstance(context, dict):
+                    return False
+                expiry_raw = record.get("expires_at")
+                if type(expiry_raw) not in {int, float} or not math.isfinite(expiry_raw):
+                    return False
+                return (
+                    str(task.get("owner_id") or task.get("user_id") or "") == self._scope.user_id
+                    and record.get("owner_id") == self._scope.user_id
+                    and record.get("status") == "responded"
+                    and record.get("decision_state") == "approved"
+                    and "scoped_action_consumed" not in record
+                    and request.get("reason") == REVIEW_KIND
+                    and request.get("request_id") == request_id
+                    and response.get("request_id") == request_id
+                    and response.get("action") == "approve"
+                    and context.get("scoped_action_binding") == binding.context()
+                    and context.get("step_id") == step_id
+                    and context.get("capability") == capability
+                    and expiry_raw > time.time()
+                )
+            except Exception:  # noqa: BLE001
+                return False
 
     async def consume(self, store: Any, *, request_id: str, step_id: str, capability: str,
                       observed_url: str, parameters: dict[str, Any]) -> bool:

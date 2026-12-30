@@ -39,6 +39,12 @@ async def test_real_owned_hitl_approval_is_once_and_exact(monkeypatch):
         request_id = update["resume_directive"]["nonce"]
         kwargs = dict(request_id=request_id, step_id="step-1", capability="web.click",
                       observed_url="https://www.example.com/jobs?id=1", parameters=params)
+        assert await approvals.ready(store, **kwargs)
+        assert await approvals.ready(store, **kwargs)
+        assert not await approvals.ready(store, **{**kwargs, "request_id": "old"})
+        assert not await approvals.ready(store, **{**kwargs, "step_id": "other"})
+        assert not await approvals.ready(store, **{**kwargs, "parameters": {"text": "changed"}})
+        assert "scoped_action_consumed" not in await store.get_session_state("hitl:review-scope")
         assert not await approvals.consume(store, **{**kwargs, "request_id": "old"})
         assert not await approvals.consume(store, **{**kwargs, "step_id": "step-2"})
         assert not await approvals.consume(store, **{**kwargs, "capability": "web.fill"})
@@ -51,6 +57,7 @@ async def test_real_owned_hitl_approval_is_once_and_exact(monkeypatch):
         params["text"] = "Details"
         results = await asyncio.gather(approvals.consume(store, **kwargs), approvals.consume(store, **kwargs))
         assert sorted(results) == [False, True]
+        assert not await approvals.ready(store, **kwargs)
         record = await store.get_session_state("hitl:review-scope")
         assert record["scoped_action_consumed"] == request_id
         assert not await store.consume_scoped_action_approval("review-scope", request_id, "alice", context["scoped_action_binding"])
@@ -90,6 +97,12 @@ async def test_atomic_store_refuses_expiry_and_wrong_owner():
                   "response": {"action": "approve", "request_id": "r"}}
         await store.set_session_state("hitl:grant", record)
         assert not await store.consume_scoped_action_approval("grant", "r", "alice", binding)
+        for invalid_expiry in (float("inf"), float("nan"), "1e99", True):
+            record["expires_at"] = invalid_expiry
+            await store.set_session_state("hitl:grant", record)
+            assert not await approvals.ready(store, request_id="r", step_id="x", capability="web.select",
+                                             observed_url="https://example.com", parameters={"value": "a"})
+            assert not await store.consume_scoped_action_approval("grant", "r", "alice", binding)
         record["expires_at"] = time() + 30
         await store.set_session_state("hitl:grant", record)
         assert not await store.consume_scoped_action_approval("grant", "r", "bob", binding)
