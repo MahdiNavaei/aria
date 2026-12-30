@@ -5,12 +5,14 @@ from __future__ import annotations
 import fnmatch
 from enum import Enum
 from pathlib import Path
-from typing import NamedTuple
-from urllib.parse import urlparse
+from typing import TYPE_CHECKING, NamedTuple
 
 import yaml
 
 from aria.utils.logging import get_logger
+
+if TYPE_CHECKING:
+    from aria.core.policy_wall.domain_override_store import DomainOverrideSnapshot
 
 logger = get_logger(__name__)
 
@@ -22,27 +24,11 @@ def _normalize_runtime_domain(value: str | None) -> str:
     return domain.removeprefix("www.")
 
 
-def _get_runtime_domain_overrides() -> tuple[list[str], list[str]]:
+def _get_runtime_domain_overrides() -> DomainOverrideSnapshot:
     """Load persisted runtime domain overrides from policy wall store."""
-    try:
-        from aria.core.policy_wall.domain_override_store import get_policy_wall_domain_override_store
+    from aria.core.policy_wall.domain_override_store import get_policy_wall_domain_override_store
 
-        snapshot = get_policy_wall_domain_override_store().snapshot()
-    except Exception as exc:  # noqa: BLE001
-        logger.debug("Runtime domain overrides unavailable", error=str(exc))
-        return [], []
-
-    allow_domains = [
-        _normalize_runtime_domain(item)
-        for item in list(getattr(snapshot, "allow_domains", []) or [])
-        if str(item or "").strip()
-    ]
-    block_domains = [
-        _normalize_runtime_domain(item)
-        for item in list(getattr(snapshot, "block_domains", []) or [])
-        if str(item or "").strip()
-    ]
-    return allow_domains, block_domains
+    return get_policy_wall_domain_override_store().snapshot()
 
 
 class DomainAction(str, Enum):
@@ -115,31 +101,18 @@ class DomainPolicy:
 
     def check(self, url: str, domain_context: str = "job_apply") -> DomainCheckResult:
         """Check if URL is allowed."""
-        try:
-            parsed = urlparse(url if "://" in url else f"https://{url}")
-            host = parsed.netloc.lower()
-            if not host and parsed.path:
-                host = parsed.path.lower()
+        # Match denials against the same canonical host used by exact grants.
+        # Raw netloc matching otherwise disagrees for trailing dots, ports or IDNA.
+        from aria.core.policy_wall.rules import canonical_domain
 
-            if ":" in host:
-                host = host.split(":")[0]
-
-        except (ValueError, TypeError) as exc:  # pragma: no cover - defensive
-            return DomainCheckResult(
-                allowed=False,
-                action=DomainAction.BLOCK,
-                reason=f"Invalid URL: {exc}",
-                domain="",
-                matched_rule=None,
-            )
-
+        host = canonical_domain(url)
         if not host:
             return DomainCheckResult(
                 allowed=False,
                 action=DomainAction.BLOCK,
-                reason="Invalid URL: missing host",
+                reason="Invalid URL: missing or malformed host",
                 domain="",
-                matched_rule=None,
+                matched_rule="invalid_destination",
             )
 
         # Step 1: Check global denylist
@@ -155,9 +128,20 @@ class DomainPolicy:
                 )
 
         # Step 1.5: Check persisted runtime overrides (user decisions via HITL).
-        allow_domains, block_domains = _get_runtime_domain_overrides()
+        try:
+            overrides = _get_runtime_domain_overrides()
+        except Exception:  # noqa: BLE001
+            # Policy uncertainty is not a new approval. Keep this explicit rule
+            # so a session domain scope cannot widen it.
+            return DomainCheckResult(
+                allowed=False,
+                action=DomainAction.BLOCK,
+                reason="Runtime domain policy is unavailable",
+                domain=host,
+                matched_rule="runtime_policy_unavailable",
+            )
         normalized_host = _normalize_runtime_domain(host)
-        if self._matches_runtime_override(normalized_host, block_domains):
+        if self._matches_runtime_override(normalized_host, overrides.block_domains):
             return DomainCheckResult(
                 allowed=False,
                 action=DomainAction.BLOCK,
@@ -165,15 +149,6 @@ class DomainPolicy:
                 domain=host,
                 matched_rule="runtime_blocklist",
             )
-        if self._matches_runtime_override(normalized_host, allow_domains):
-            return DomainCheckResult(
-                allowed=True,
-                action=DomainAction.ALLOW,
-                reason="Domain allowed by runtime user decision",
-                domain=host,
-                matched_rule="runtime_allowlist",
-            )
-
         # Step 2: Check read-only first (more restrictive)
         read_only_patterns = self._read_only.get(domain_context, [])
         for pattern in read_only_patterns:
@@ -185,6 +160,21 @@ class DomainPolicy:
                     domain=host,
                     matched_rule=pattern,
                 )
+
+        # Runtime approval may widen only the ordinary allowlist, never an
+        # explicit read-only restriction or any deny decision.
+        if (
+            overrides.allows_runtime_url(url)
+            if overrides.exact_allows
+            else self._matches_runtime_override(normalized_host, overrides.allow_domains)
+        ):
+            return DomainCheckResult(
+                allowed=True,
+                action=DomainAction.ALLOW,
+                reason="Domain allowed by runtime user decision",
+                domain=host,
+                matched_rule="runtime_allowlist",
+            )
 
         # Step 3: Allowlist (if configured)
         if self.mode == "allowlist":

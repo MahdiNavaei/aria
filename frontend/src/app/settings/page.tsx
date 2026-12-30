@@ -14,6 +14,8 @@ import { Switch } from "@/components/ui/switch";
 import { TrustCalibrationPanel } from "@/components/trust/trust-calibration-panel";
 import { useI18n } from "@/lib/i18n/client";
 import { MCPPanel } from "@/components/settings/mcp-panel";
+import { useLocalAuth } from "@/components/auth/api-auth-gate";
+import { canViewSettingsTab } from "@/lib/auth/access-policy";
 
 const TABS = [
   { id: "profile", label: "Profile", labelFa: "پروفایل", icon: User },
@@ -26,7 +28,10 @@ const TABS = [
 
 export default function SettingsPage() {
   const [tab, setTab] = useState("general");
+  const isAdmin = useLocalAuth()?.isAdmin === true;
   const { theme, setTheme } = useTheme();
+  const [themeMounted, setThemeMounted] = useState(false);
+  React.useEffect(() => setThemeMounted(true), []);
   const { locale, setLocale, t } = useI18n();
   const updatePreferences = useUpdatePreferences();
   const { data: health, isLoading: healthLoading, error: healthError } = useHealth();
@@ -43,6 +48,7 @@ export default function SettingsPage() {
     setRollouts(next);
   }, [features]);
 
+  const activeTab = canViewSettingsTab(tab, isAdmin) ? tab : "general";
   const orderedFeatures = React.useMemo(
     () => Object.entries(features || {}).sort(([a], [b]) => a.localeCompare(b)),
     [features]
@@ -64,17 +70,17 @@ export default function SettingsPage() {
               <p className="text-sm text-muted-foreground">{t("settings.subtitle", "Configure ARIA preferences")}</p>
             </div>
 
-            <div className="flex gap-6">
+            <div className="flex flex-col gap-4 lg:flex-row lg:gap-6">
               {/* Settings Nav */}
-              <div className="w-48 shrink-0 space-y-1">
-                {TABS.map((t) => {
+              <div className="grid grid-cols-2 gap-1 sm:grid-cols-3 lg:block lg:w-48 lg:shrink-0 lg:space-y-1">
+                {TABS.filter((t) => canViewSettingsTab(t.id, isAdmin)).map((t) => {
                   const Icon = t.icon;
                   return (
                     <button
                       key={t.id}
                       onClick={() => setTab(t.id)}
-                      className={`w-full flex items-center gap-2 px-3 py-2 rounded-md text-sm transition-colors ${
-                        tab === t.id
+                      className={`min-w-0 w-full flex items-center gap-2 px-2 sm:px-3 py-2 rounded-md text-sm transition-colors ${
+                        activeTab === t.id
                           ? "bg-primary/10 text-primary"
                           : "text-muted-foreground hover:bg-accent hover:text-foreground"
                       }`}
@@ -87,10 +93,10 @@ export default function SettingsPage() {
               </div>
 
               {/* Settings Content */}
-              <div className="flex-1 rounded-lg border border-border bg-card p-6">
-                {tab === "profile" && <ProfileTab />}
+              <div className="min-w-0 flex-1 rounded-lg border border-border bg-card p-4 sm:p-6">
+                {activeTab === "profile" && <ProfileTab />}
 
-                {tab === "general" && (
+                {activeTab === "general" && (
                   <div className="space-y-6">
                     <div>
                       <h3 className="font-semibold mb-1">{locale === "fa" ? "زبان" : "Language"}</h3>
@@ -103,7 +109,7 @@ export default function SettingsPage() {
                           updatePreferences.mutate({ language: next });
                         }}
                       >
-                        <SelectTrigger className="w-48">
+                        <SelectTrigger className="w-full max-w-48">
                           <SelectValue placeholder={locale === "fa" ? "انتخاب زبان" : "Select language"} />
                         </SelectTrigger>
                         <SelectContent>
@@ -116,8 +122,8 @@ export default function SettingsPage() {
                     <div className="border-t border-border pt-6">
                       <h3 className="font-semibold mb-1">{locale === "fa" ? "تم" : "Theme"}</h3>
                       <p className="text-sm text-muted-foreground mb-3">{locale === "fa" ? "ظاهر و رنگ‌بندی" : "Appearance and color scheme"}</p>
-                      <Select value={theme} onValueChange={(v) => setTheme(v)}>
-                        <SelectTrigger className="w-48">
+                      <Select value={themeMounted ? theme : undefined} disabled={!themeMounted} onValueChange={(v) => setTheme(v)}>
+                        <SelectTrigger className="w-full max-w-48">
                           <SelectValue placeholder={locale === "fa" ? "انتخاب تم" : "Select theme"} />
                         </SelectTrigger>
                         <SelectContent>
@@ -128,61 +134,16 @@ export default function SettingsPage() {
                       </Select>
                     </div>
 
-                    <div className="border-t border-border pt-6">
-                      <h3 className="font-semibold mb-1">{locale === "fa" ? "اعلان‌ها" : "Notifications"}</h3>
-                      <p className="text-sm text-muted-foreground mb-3">{locale === "fa" ? "تنظیمات هشدار" : "Alert preferences"}</p>
-                      <div className="space-y-2">
-                        <label className="flex items-center gap-3 cursor-pointer">
-                          <input type="checkbox" defaultChecked className="w-4 h-4 rounded border-border" />
-                          <span className="text-sm">{locale === "fa" ? "هشدار صوتی برای درخواست‌های HITL" : "Sound alerts for HITL requests"}</span>
-                        </label>
-                        <label className="flex items-center gap-3 cursor-pointer">
-                          <input type="checkbox" className="w-4 h-4 rounded border-border" />
-                          <span className="text-sm">{locale === "fa" ? "اعلان دسکتاپ" : "Desktop notifications"}</span>
-                        </label>
-                      </div>
-                    </div>
+                    <p className="text-sm text-muted-foreground">{locale === "fa" ? "درخواست‌های تأیید در مرکز HITL نمایش داده می‌شوند. تنظیم اعلان‌های دسکتاپ هنوز متصل نیست." : "Review requests appear in the HITL Center. Desktop notification preferences are not yet connected."}</p>
                   </div>
                 )}
 
-                {tab === "automation" && (
+                {activeTab === "automation" && (
                   <div className="space-y-6">
-                    <div>
-                      <h3 className="font-semibold mb-1">{locale === "fa" ? "اقدام خودکار" : "Auto-Apply"}</h3>
-                      <p className="text-sm text-muted-foreground mb-3">
-                        {locale === "fa" ? "ارسال خودکار درخواست برای موقعیت‌های با انطباق بالا" : "Automatically submit applications to high-match jobs"}
-                      </p>
-                      <label className="flex items-center gap-3 cursor-pointer">
-                        <input type="checkbox" className="w-4 h-4 rounded border-border" />
-                        <span className="text-sm">{locale === "fa" ? "فعال‌سازی ارسال خودکار" : "Enable auto-apply"}</span>
-                      </label>
+                    <div className="rounded-lg border border-border p-3">
+                      <h3 className="font-semibold">{locale === "fa" ? "ارسال درخواست شغلی" : "Job application submission"}</h3>
+                      <p className="mt-1 text-sm text-muted-foreground">{locale === "fa" ? "در این نسخه فقط پیش‌نویس و بررسی درخواست پشتیبانی می‌شود. ارسال به سایت‌های خارجی مسدود است." : "This preview supports application drafts and review only. Submission to external sites is blocked."}</p>
                     </div>
-                    <div className="border-t border-border pt-6">
-                      <h3 className="font-semibold mb-1">{locale === "fa" ? "آستانه انطباق" : "Match Threshold"}</h3>
-                      <p className="text-sm text-muted-foreground mb-3">{locale === "fa" ? "حداقل امتیاز انطباق برای ارسال خودکار" : "Minimum match score for auto-apply"}</p>
-                      <input type="range" min="50" max="100" defaultValue="80" className="w-full" />
-                      <div className="text-xs text-muted-foreground mt-1">80%</div>
-                    </div>
-                    <div className="border-t border-border pt-6">
-                      <h3 className="font-semibold mb-1">{locale === "fa" ? "منابع شغلی" : "Job Sources"}</h3>
-                      <div className="space-y-2 mt-3">
-                        {["LinkedIn", "Indeed", "Glassdoor", "Company Sites"].map((s) => (
-                          <label key={s} className="flex items-center gap-3 cursor-pointer">
-                            <input type="checkbox" defaultChecked={s !== "Glassdoor"} className="w-4 h-4 rounded border-border" />
-                            <span className="text-sm">{locale === "fa"
-                              ? s === "LinkedIn"
-                                ? "لینکدین"
-                                : s === "Indeed"
-                                  ? "ایندیید"
-                                  : s === "Glassdoor"
-                                    ? "گلس‌دور"
-                                    : "سایت شرکت‌ها"
-                              : s}</span>
-                          </label>
-                        ))}
-                      </div>
-                    </div>
-
                     <div className="border-t border-border pt-6">
                       <h3 className="font-semibold mb-1">{locale === "fa" ? "Feature Flag های runtime" : "Runtime Feature Flags"}</h3>
                       <p className="text-sm text-muted-foreground mb-3">
@@ -246,17 +207,17 @@ export default function SettingsPage() {
                   </div>
                 )}
 
-                {tab === "trust" && (
+                {activeTab === "trust" && (
                   <div className="space-y-4">
                     <TrustCalibrationPanel />
                   </div>
                 )}
 
-                {tab === "data" && (
+                {activeTab === "data" && (
                   <DataTransparencyTab />
                 )}
 
-                {tab === "advanced" && (
+                {activeTab === "advanced" && (
                   <div className="space-y-6">
                     <div>
                       <h3 className="font-semibold mb-1">{locale === "fa" ? "حالت دیباگ" : "Debug Mode"}</h3>
@@ -315,11 +276,10 @@ function DataTransparencyTab() {
   const exportSummary = useExportSummary();
 
   const dataCategories = [
-    { name: locale === "fa" ? "داده‌های آپلودشده" : "Uploaded Data", desc: locale === "fa" ? "رزومه، ترجیحات و تاریخچه شغلی" : "Resumes, preferences, job history", retention: locale === "fa" ? "تا زمان درخواست حذف" : "Until deletion requested", items: "N/A" },
-    { name: locale === "fa" ? "مهارت‌های یادگرفته‌شده" : "Learned Skills", desc: locale === "fa" ? "الگوهای استخراج‌شده از اجرای موفق تسک‌ها" : "Patterns from successful task executions", retention: locale === "fa" ? "۹۰ روز بدون فعالیت" : "90 days of inactivity", items: "N/A" },
-    { name: locale === "fa" ? "سیاست‌های فعال" : "Active Policies", desc: locale === "fa" ? "قواعد مشتق‌شده از جریان‌های کاری موفق" : "Rules derived from successful workflows", retention: locale === "fa" ? "۹۰ روز بدون فعالیت" : "90 days of inactivity", items: "N/A" },
-    { name: locale === "fa" ? "آرتیفکت‌های موقت" : "Temporary Artifacts", desc: locale === "fa" ? "اسکرین‌شات، لاگ اجرا و تریس" : "Screenshots, execution logs, traces", retention: locale === "fa" ? "۷ روز" : "7 days", items: "N/A" },
-    { name: locale === "fa" ? "اعتبارنامه‌ها و اسرار" : "Credentials & Secrets", desc: locale === "fa" ? "توکن‌های ورود و API Key ها (رمزنگاری‌شده)" : "Login tokens, API keys (encrypted)", retention: locale === "fa" ? "تا زمان لغو دسترسی" : "Until revoked", items: "N/A" },
+    { name: locale === "fa" ? "داده‌های کاربران" : "User data", desc: locale === "fa" ? "رزومه، ترجیحات و تاریخچه شغلی محلی" : "Local resumes, preferences and job history" },
+    { name: locale === "fa" ? "مهارت‌ها و سیاست‌ها" : "Skills and policies", desc: locale === "fa" ? "آرتیفکت‌های یادگیری سیستم" : "System learning artifacts" },
+    { name: locale === "fa" ? "آرتیفکت‌های اجرا" : "Execution artifacts", desc: locale === "fa" ? "اسکرین‌شات، لاگ و تریس" : "Screenshots, execution logs and traces" },
+    { name: locale === "fa" ? "اعتبارنامه‌ها" : "Credentials", desc: locale === "fa" ? "کلید دسترسی API در حافظه زبانه است و در مرورگر ذخیره نمی‌شود." : "The API access key stays in tab memory and is not saved in browser storage." },
   ];
 
   const handleAction = (action: string) => {
@@ -343,7 +303,7 @@ function DataTransparencyTab() {
     <div className="space-y-6">
       <h3 className="font-semibold">{locale === "fa" ? "شفافیت داده" : "Data Transparency"}</h3>
       <p className="text-sm text-muted-foreground">
-        {locale === "fa" ? "ببینید ARIA از چه داده‌ای استفاده می‌کند، چه‌قدر نگه می‌دارد و چه کنترل‌هایی دارید." : "Understand what data ARIA uses, how long it is kept, and your controls."}
+        {locale === "fa" ? "این بخش مخصوص مدیر است. عملیات زیر در سطح کل نصب محلی اعمال می‌شوند، نه فقط حساب شما." : "Administrator-only controls apply to the entire local installation, not only your own account."}
       </p>
 
       {/* Data Categories */}
@@ -352,21 +312,21 @@ function DataTransparencyTab() {
           <div key={i} className="rounded-lg border border-border p-3">
             <div className="flex items-center justify-between">
               <h4 className="text-sm font-medium">{cat.name}</h4>
-              <span className="text-[10px] text-muted-foreground/60 font-mono">{cat.items}</span>
+
             </div>
             <p className="text-xs text-muted-foreground mt-0.5">{cat.desc}</p>
-            <p className="text-[11px] text-muted-foreground/50 mt-1">{locale === "fa" ? "مدت نگهداری" : "Retained for"}: {cat.retention}</p>
+
           </div>
         ))}
       </div>
 
-      {/* What Cannot Be Deleted */}
+      {/* Retention and deletion limits */}
       <div className="rounded-lg border border-amber-500/20 bg-amber-500/5 p-3">
-        <h4 className="text-sm font-medium text-amber-400 mb-1">{locale === "fa" ? "چه چیزی قابل حذف نیست" : "What Cannot Be Deleted"}</h4>
+        <h4 className="text-sm font-medium text-amber-400 mb-1">{locale === "fa" ? "محدودیت نگهداری و حذف" : "Retention and deletion limits"}</h4>
         <p className="text-xs text-muted-foreground">
           {locale === "fa"
-            ? "لاگ‌های ممیزی برای انطباق نگه‌داری می‌شوند اما اطلاعات شخصی از آن‌ها حذف می‌شود. حذف کامل ممکن نیست اما داده هویتی ندارند."
-            : "Audit logs are retained for compliance but are redacted (personal data removed). They cannot be fully deleted but contain no identifying information."}
+            ? "مدت نگهداری و پوشش کامل حذف یا پاک‌سازی داده‌های شخصی باید در محیط نصب شما بررسی شود."
+            : "Retention, complete deletion, and redaction coverage depend on the deployment and must be verified; this preview does not certify them."}
         </p>
       </div>
 
@@ -375,7 +335,7 @@ function DataTransparencyTab() {
         <h4 className="text-sm font-semibold">{locale === "fa" ? "کنترل‌های شما" : "Your Controls"}</h4>
         <div className="flex flex-wrap gap-2">
           <button onClick={() => handleAction("delete")} className="px-3 py-1.5 text-sm bg-red-500/10 text-red-400 border border-red-500/20 rounded-md hover:bg-red-500/20 transition-colors">
-            {locale === "fa" ? "حذف داده‌های من" : "Delete My Data"}
+            {locale === "fa" ? "حذف داده‌های محلی همه کاربران" : "Delete all local user data"}
           </button>
           <button onClick={() => handleAction("reset")} className="px-3 py-1.5 text-sm bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-md hover:bg-amber-500/20 transition-colors">
             {locale === "fa" ? "بازنشانی مهارت‌ها" : "Reset Skills"}
@@ -400,10 +360,10 @@ function DataTransparencyTab() {
               {confirmAction === "export" && (locale === "fa" ? "خروجی خلاصه داده‌ها؟" : "Export Data Summary?")}
             </h3>
             <p className="text-sm text-muted-foreground mb-4">
-              {confirmAction === "delete" && (locale === "fa" ? "این کار همه داده‌های آپلودی، مهارت‌های یادگرفته‌شده و آرتیفکت‌ها را دائمی حذف می‌کند." : "This will permanently delete all your uploaded data, learned skills, and artifacts. This action cannot be undone.")}
+              {confirmAction === "delete" && (locale === "fa" ? "این عملیات پوشه‌های داده محلی، تاریخچه شغلی و آرتیفکت‌های یادگیری همه کاربران را پاک می‌کند و بازگشت‌پذیر نیست." : "This deletes the local user-context, job and learning-artifact directories for all users. It cannot be undone.")}
               {confirmAction === "reset" && (locale === "fa" ? "این کار همه مهارت‌ها و سیاست‌های یادگرفته‌شده را حذف می‌کند." : "This will remove all learned skills and policies. ARIA will need to re-learn from scratch.")}
-              {confirmAction === "revoke" && (locale === "fa" ? "این کار تمام اعتبارنامه‌ها و API tokenهای ذخیره‌شده را لغو می‌کند." : "This will revoke all saved credentials and API tokens. You will need to re-authenticate.")}
-              {confirmAction === "export" && (locale === "fa" ? "این کار یک خلاصه از داده‌های شما در ARIA تولید می‌کند." : "This will generate a summary of all data ARIA has about you.")}
+              {confirmAction === "revoke" && (locale === "fa" ? "این کار اعتبارنامه‌های فعال مدیریت‌شده توسط سیستم را لغو می‌کند؛ کلید API تنظیم‌شده توسط مدیر جداگانه مدیریت می‌شود." : "This revokes runtime-managed secrets. Administrator-configured API keys are managed separately.")}
+              {confirmAction === "export" && (locale === "fa" ? "این عملیات خلاصه‌ای از تعداد داده‌های کل نصب محلی تولید می‌کند." : "This returns installation-wide counts, not a personal-data export.")}
             </p>
             <div className="flex gap-2 justify-end">
               <button onClick={() => setConfirmAction(null)} className="px-3 py-1.5 text-sm bg-secondary rounded-md hover:bg-secondary/80 transition-colors">

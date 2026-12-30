@@ -261,7 +261,7 @@
                 "API_HOST=0.0.0.0",
                 "KAFKA_BOOTSTRAP_SERVERS=localhost:9092",
                 "OLLAMA_MODEL_AUDIO=aria-audio",
-                "TOGETHER_API_KEY=tgp_v1_Pfydr0wmr1d4sNcOCMFq5y1TYRltw7DjOM9KCkYD_tk",
+                "TOGETHER_API_KEY=[REDACTED_EXPOSED_CREDENTIAL]",
                 "KAFKA_CONSUMER_GROUP=aria-dev",
                 "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
                 "EDITOR=vi"

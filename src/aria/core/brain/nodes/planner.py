@@ -588,6 +588,8 @@ class PlannerNode:
             temperature=0.3,
             max_tokens=2000,
             reliability_mode=ReliabilityMode.HIGH.value,
+            format="json",
+            think=False,
         )
         if routing:
             latency_ms = int((time.perf_counter() - started) * 1000)
@@ -1011,6 +1013,8 @@ class PlannerNode:
                 role=ModelRole.BRAIN,
                 temperature=0.0,
                 max_tokens=120,
+                format="json",
+                think=False,
             )
             parsed = self._parse_task_class(response.content)
             if parsed is not None:

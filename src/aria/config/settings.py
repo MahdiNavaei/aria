@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 import os
+import re
 import shlex
 from functools import lru_cache
 from pathlib import Path
@@ -564,6 +566,8 @@ def _env_overrides() -> dict[str, Any]:  # noqa: C901, PLR0912, PLR0915
         key in env
         for key in (
             "API_HOST",
+            "ARIA_API_AUTH_TOKENS",
+            "ARIA_API_ADMIN_PRINCIPALS",
             "API_PORT",
             "API_RELOAD",
             "CORS_ORIGINS",
@@ -598,6 +602,37 @@ def _env_overrides() -> dict[str, Any]:  # noqa: C901, PLR0912, PLR0915
             api["port"] = _parse_int(env["API_PORT"], 8000)
         if "API_RELOAD" in env:
             api["reload"] = _parse_bool(env["API_RELOAD"])
+        if "ARIA_API_AUTH_TOKENS" in env:
+            try:
+                token_subjects = json.loads(env["ARIA_API_AUTH_TOKENS"])
+            except (TypeError, json.JSONDecodeError) as exc:
+                raise ValueError("ARIA_API_AUTH_TOKENS must be a JSON object mapping user IDs to API keys") from exc
+            if (
+                not isinstance(token_subjects, dict)
+                or not token_subjects
+                or any(
+                    not isinstance(user_id, str)
+                    or re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.@-]{0,63}", user_id) is None
+                    or not isinstance(token, str)
+                    or len(token) < 32
+                    for user_id, token in token_subjects.items()
+                )
+                or len(set(token_subjects.values())) != len(token_subjects)
+            ):
+                raise ValueError(
+                    "ARIA_API_AUTH_TOKENS must map unique keys of at least 32 characters "
+                    "to safe principal IDs"
+                )
+            api["auth"] = {"tokens": token_subjects}
+        if "ARIA_API_ADMIN_PRINCIPALS" in env:
+            admin_principals = [
+                item.strip()
+                for item in env["ARIA_API_ADMIN_PRINCIPALS"].split(",")
+                if item.strip()
+            ]
+            if any(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.@-]{0,63}", item) is None for item in admin_principals):
+                raise ValueError("ARIA_API_ADMIN_PRINCIPALS must contain safe principal IDs")
+            api.setdefault("auth", {})["admin_principals"] = admin_principals
 
         cors: dict[str, Any] = {}
         if "CORS_ENABLED" in env:

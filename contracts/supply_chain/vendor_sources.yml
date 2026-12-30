@@ -1,31 +1,63 @@
 version: 1
 vendors:
+  - name: aihawk
+    path: vendor/aihawk
+    source_url: https://github.com/feder-cr/Jobs_Applier_AI_Agent
+    pinned_ref: a0ed6e1d30ec79c73b411659baf17ccd4a1dc3c7
+    scorecard_score: 7.6
+    scorecard_evidence:
+      scope: pinned_commit_supported_checks
+      report: evidence/vendor-scorecard/aihawk.json
+      sha256: 2e1eb3095c92463d35ba9b587d2c88f17b84d5df5eeaaaaff4f597f548c7417f
+      workflow_run: 52665756407
+      artifact_id: 18204259327
+      artifact_zip_sha256: dbfff5c2cd8653bd1907ef414fe79676761bd23a8eef99593a78374da81e3d8b
+    pin_type: git_commit_sha1
+    materialization: on_demand
+  - name: skyvern
+    path: vendor/skyvern
+    source_url: https://github.com/Skyvern-AI/skyvern
+    pinned_ref: 0990e348aca02953e1dfda2ff53955d389cd27c3
+    scorecard_score: 5.5
+    scorecard_evidence:
+      scope: pinned_commit_supported_checks
+      report: evidence/vendor-scorecard/skyvern.json
+      sha256: 6a9dec2176a67eba1e1247d955d3ea20aef745f0cdbf4d88359353c767a24af9
+      workflow_run: 52665756407
+      artifact_id: 18206435279
+      artifact_zip_sha256: 1e016f7d1538604f47d308b49692133b9b78ab68994721056bfe8bc632181e21
+    pin_type: git_commit_sha1
+    materialization: on_demand
   - name: browser-use
     path: vendor/browser-use
     source_url: https://github.com/browser-use/browser-use
-    pinned_ref: main
-    checksum: unmanaged
-    scorecard_score: 6.8
-  - name: mcp-playwright
-    path: vendor/mcp-playwright
-    source_url: https://github.com/microsoft/playwright-mcp
-    pinned_ref: main
-    checksum: unmanaged
-    scorecard_score: 7.4
-  - name: playwright-mcp
-    path: vendor/playwright-mcp
-    source_url: https://github.com/microsoft/playwright-mcp
-    pinned_ref: main
-    checksum: unmanaged
-    scorecard_score: 7.4
-  - name: servers
-    path: vendor/servers
-    source_url: https://github.com/modelcontextprotocol/servers
-    pinned_ref: main
-    checksum: unmanaged
-    scorecard_score: 7.9
+    pinned_ref: fb2d8d0d31b2ad1203c291c9f304a53e833d360f
+    scorecard_score: 7.2
+    scorecard_evidence:
+      scope: pinned_commit_supported_checks
+      report: evidence/vendor-scorecard/browser-use.json
+      sha256: 647ab980b48e53bb42ba957077b1c8d0e606d587f2c8d3d5e00126a305952a85
+      workflow_run: 52665756407
+      artifact_id: 18206266429
+      artifact_zip_sha256: f28179b7520bcc7914061cf1571538f9fabd63d1b4c97cb931a0f649e8055e8c
+    pin_type: git_commit_sha1
+    materialization: on_demand
+  - name: openadapt
+    path: vendor/openadapt
+    source_url: https://github.com/OpenAdaptAI/OpenAdapt
+    pinned_ref: 95c0ba7a15e104c825a052d463ea8da2732aa46b
+    scorecard_score: 7.0
+    scorecard_evidence:
+      scope: pinned_commit_supported_checks
+      report: evidence/vendor-scorecard/openadapt.json
+      sha256: b171ce97977870f8a6a01fe7b43353f4a5c77f2fa798e4e9d33b1e846a871aec
+      workflow_run: 52665756407
+      artifact_id: 18205482478
+      artifact_zip_sha256: e963d42cbf28ec62500152546bdd7773107fc320f2e797d0eb1f367fbd0c923c
+    pin_type: git_commit_sha1
+    materialization: on_demand
 policy:
   require_https_source: true
-  require_pinned_ref: true
-  require_checksum_field: true
-  min_scorecard_score: 5.0
+  require_full_commit_pin: true
+  reject_duplicate_source_url: true
+  require_runtime_snapshot: false

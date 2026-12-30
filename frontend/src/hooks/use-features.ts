@@ -1,5 +1,6 @@
 ﻿import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiGet, apiPatch } from "@/lib/api/client";
+import { useLocalAuth } from "@/components/auth/api-auth-gate";
 
 export interface FeatureFlag {
   name: string;
@@ -12,7 +13,9 @@ export interface FeatureFlag {
 export type FeatureFlagMap = Record<string, FeatureFlag>;
 
 export function useFeatureFlags() {
+  const isAdmin = useLocalAuth()?.isAdmin === true;
   return useQuery({
+    enabled: isAdmin,
     queryKey: ["features"],
     queryFn: () => apiGet<FeatureFlagMap>("/api/features"),
     refetchInterval: 30000,

@@ -40,3 +40,12 @@ test("completed task result preserves line breaks for visible evidence", () => {
   assert.match(taskControlSource, /whitespace-pre-wrap text-foreground/);
   assert.match(taskControlSource, /\{taskLastResponse\}/);
 });
+
+test("exact approval never silently retries another request or optimistically closes", () => {
+  assert.doesNotMatch(agentStoreSource, /request_id:\s*expectedRequestId/);
+  assert.doesNotMatch(agentStoreSource, /auto-corrected to active request/);
+  assert.match(agentStoreSource, /exactReview && normalizedAction === "approve" && !reviewToken/);
+  assert.match(agentStoreSource, /payload\.data = \{ review_token: reviewToken \}/);
+  assert.match(decisionCardSource, /cache: "no-store"/);
+  assert.match(decisionCardSource, /approvalBlocked/);
+});

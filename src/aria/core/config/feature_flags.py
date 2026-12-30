@@ -88,6 +88,11 @@ FEATURE_FLAGS: dict[str, FeatureFlag] = {
         enabled=True,
         description="Enable Windows reliability guard for desktop actions.",
     ),
+    "FEATURE_REVIEWED_FILL_INTERNAL_EXPERIMENT": FeatureFlag(
+        name="FEATURE_REVIEWED_FILL_INTERNAL_EXPERIMENT",
+        enabled=False,
+        description="Internal reviewed text-fill experiment only; no API/planner route.",
+    ),
     "PHASE9_GOLDEN_PATH_ENABLED": FeatureFlag(
         name="PHASE9_GOLDEN_PATH_ENABLED",
         enabled=True,

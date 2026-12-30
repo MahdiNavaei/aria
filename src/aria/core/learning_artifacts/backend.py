@@ -9,7 +9,6 @@ from typing import Any, Protocol
 from aria.core.learning_artifacts.models import (
     ArtifactType,
     LearningArtifact,
-    PromotionState,
     RolloutSnapshot,
 )
 from aria.core.learning_artifacts.registry import LearningArtifactRegistry, OptimisticTransitionConflict
@@ -23,6 +22,9 @@ class RegistryBackend(Protocol):
 
     def transition(self, **kwargs: Any) -> RolloutSnapshot:  # noqa: ANN401
         """Apply one lifecycle transition."""
+
+    def expected_artifact_digest(self, *, artifact_type: ArtifactType, artifact_id: str, version: int) -> str:
+        """Return the registered payload digest of an immutable artifact version."""
 
     def get_rollout(self, *, artifact_id: str, version: int) -> RolloutSnapshot:
         """Fetch rollout snapshot for artifact/version."""
@@ -48,6 +50,9 @@ class FilesystemRegistryBackend:
 
     def transition(self, **kwargs: Any) -> RolloutSnapshot:  # noqa: ANN401
         return self.registry.transition(**kwargs)
+
+    def expected_artifact_digest(self, *, artifact_type: ArtifactType, artifact_id: str, version: int) -> str:
+        return self.registry.expected_artifact_digest(artifact_type=artifact_type, artifact_id=artifact_id, version=version)
 
     def get_rollout(self, *, artifact_id: str, version: int) -> RolloutSnapshot:
         return self.registry.get_rollout(artifact_id=artifact_id, version=version)
@@ -88,6 +93,9 @@ class MemoryOptimisticRegistryBackend:
         except OptimisticTransitionConflict as exc:
             msg = f"memory_optimistic_conflict:{exc}"
             raise OptimisticTransitionConflict(msg) from exc
+
+    def expected_artifact_digest(self, *, artifact_type: ArtifactType, artifact_id: str, version: int) -> str:
+        return self._registry.expected_artifact_digest(artifact_type=artifact_type, artifact_id=artifact_id, version=version)
 
     def get_rollout(self, *, artifact_id: str, version: int) -> RolloutSnapshot:
         return self._registry.get_rollout(artifact_id=artifact_id, version=version)

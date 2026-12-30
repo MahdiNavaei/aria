@@ -50,11 +50,11 @@ from aria.core.security.permissions import (
     get_rollback_manager,
     profile_from_metadata,
 )
+from aria.core.task_scope import active_task_scope, current_task_scope
 from aria.core.trust.integration import get_trust_gate
 from aria.failures import get_analyzer
 from aria.inspector import get_inspector
 from aria.models.events import EventType
-from aria.utils.events import EventEmitter
 from aria.utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -64,6 +64,7 @@ class HandExecutor:
     """Execute capabilities through Hand with trust/idempotency/reliability wrappers."""
 
     def __init__(self) -> None:
+        self._runtime_scope = current_task_scope()
         self._trust_gate = get_trust_gate()
         self._failure_analyzer = get_analyzer()
         self._inspector = get_inspector()
@@ -81,8 +82,20 @@ class HandExecutor:
         self._trust_registry = get_tool_trust_registry()
         self._remote_runner_gateway = get_remote_runner_gateway()
 
+    async def execute_reviewed_fill(self, proof: Any) -> ExecutionResult:
+        """Internal default-off fixture experiment. Generic writes stay closed."""
+        from aria.core.hand.reviewed_fill_dispatch import dispatch_reviewed_fill  # noqa: PLC0415
+
+        return await dispatch_reviewed_fill(self, proof)
+
     async def execute(self, call: CapabilityCall) -> ExecutionResult:
         """Execute one CapabilityCall and return normalized ExecutionResult."""
+        if not self._scope_matches(call):
+            return self._invalid_scope_result(call)
+        if self._runtime_scope is not None:
+            # Bind the cache key and execution to the same immutable input snapshot.
+            call = call.model_copy(deep=True)
+
         if self._feature_flag_enabled(
             "PHASE9_KILL_SWITCH_DISABLE_HAND_EXECUTION",
             subject_id=str(call.context.session_id or ""),
@@ -107,7 +120,7 @@ class HandExecutor:
             )
             return self._attach_producer_instrumentation(call, blocked)
 
-        idempotency_key = call.ensure_idempotency_key()
+        idempotency_key = self._execution_idempotency_key(call)
         cached = self._idempotency_cache.get(idempotency_key)
         if cached is not None:
             if not self._is_idempotency_cacheable(cached):
@@ -139,6 +152,10 @@ class HandExecutor:
             wait_timeout_ms=wait_timeout_ms,
         )
         reservation = await self._idempotency_store.reserve(idempotency_key)
+        if not self._scope_matches(call):
+            if reservation.owner_token:
+                await self._idempotency_store.release(idempotency_key, owner_token=reservation.owner_token)
+            return self._invalid_scope_result(call)
         if reservation.status == "cached" and reservation.cached_result is not None:
             cached_copy = reservation.cached_result.model_copy(deep=True)
             if self._is_idempotency_cacheable(cached_copy):
@@ -181,6 +198,10 @@ class HandExecutor:
         owner_token = reservation.owner_token
 
         result = await self._execute_with_retries(call, idempotency_key=idempotency_key)
+        if not self._scope_matches(call):
+            if owner_token:
+                await self._idempotency_store.release(idempotency_key, owner_token=owner_token)
+            return self._invalid_scope_result(call)
         result = self._attach_producer_instrumentation(call, result)
         emit_hand_execution_shadow(call=call, result=result)
         cacheable_result = self._is_idempotency_cacheable(result)
@@ -224,6 +245,41 @@ class HandExecutor:
                         )
         return result
 
+    def _scope_matches(self, call: CapabilityCall) -> bool:
+        scope = current_task_scope()
+        if scope is not self._runtime_scope:
+            return False
+        return scope is None or (
+            active_task_scope(scope.session_id) is scope and call.context.session_id == scope.session_id
+        )
+
+    @staticmethod
+    def _invalid_scope_result(call: CapabilityCall) -> ExecutionResult:
+        result = ExecutionResult(
+            call_id=call.call_id, success=False, status="blocked",
+            error=ExecutionError(code="TASK_SCOPE_INVALID", message="Task runtime scope is invalid",
+                                 recoverable=False, category=ErrorCategory.PERMISSION),
+            result={"safety_decision": "block", "error_code": "task_scope_invalid"},
+        )
+        result.mark_completed(success=False)
+        return result
+
+    def _execution_idempotency_key(self, call: CapabilityCall) -> str:
+        """Never allow caller-selected keys to address another task's result."""
+        raw = call.ensure_idempotency_key()
+        scope = current_task_scope()
+        if scope is None:
+            # Preserve established CLI keys except the reserved authenticated namespace.
+            if raw.startswith(("scope-v1:", "cli-v1:")):
+                return "cli-v1:" + hashlib.sha256(raw.encode()).hexdigest()
+            return raw
+        material = json.dumps(
+            [scope.user_id, scope.session_id, call.context.step_id, call.capability,
+             self._sanitize_execution_parameters(call.parameters), raw],
+            ensure_ascii=False, sort_keys=True, separators=(",", ":"), default=str,
+        )
+        return "scope-v1:" + hashlib.sha256(material.encode()).hexdigest()
+
     @staticmethod
     def _attach_producer_instrumentation(call: CapabilityCall, result: ExecutionResult) -> ExecutionResult:
         """Best-effort producer-side learning-plane instrumentation (Phase C)."""
@@ -260,6 +316,8 @@ class HandExecutor:
             return 1
         rule = self._safety_matrix.rule_for(call.capability)
         is_side_effect = rule.side_effect_level in {"write", "submit"}
+        if current_task_scope() is not None and is_side_effect:
+            return 1
         allow_side_effect_retry = bool((call.context.metadata or {}).get("allow_side_effect_retry", False))
         if is_side_effect and not allow_side_effect_retry:
             return 1
@@ -278,6 +336,8 @@ class HandExecutor:
         idempotency_key: str,
         attempt: int,
     ) -> ExecutionResult:
+        if not self._scope_matches(call):
+            return self._invalid_scope_result(call)
         started_at = datetime.now(UTC)
         result = ExecutionResult(call_id=call.call_id, success=False, started_at=started_at)
         rollback_token = None
@@ -349,6 +409,60 @@ class HandExecutor:
                     category=ErrorCategory.TRUST_BLOCKED,
                 )
 
+            # Emergency confirmation is an additional deny-by-default precondition.
+            # Enforce it before initializing Hand (which can launch a browser or
+            # desktop adapter). Approval only clears this gate; the normal
+            # runtime-aware firewall, sandbox and trust checks still follow.
+            if (
+                self._feature_flag_enabled(
+                    "PHASE9_KILL_SWITCH_FORCE_SAFE_MODE_CONFIRM",
+                    subject_id=str(call.context.session_id or ""),
+                )
+                and (
+                    policy_rules.is_high_impact_capability(call.capability)
+                    or self._safety_matrix.rule_for(call.capability).side_effect_level in {"write", "submit"}
+                )
+                and not self._has_confirmation_signal(call, metadata)
+            ):
+                await HandTelemetry.emit_security(
+                    call=call,
+                    code=HandSecurityCode.HAND_SIDE_EFFECT_REQUIRES_HITL,
+                    reason_code="phase9_kill_switch_force_safe_mode_confirm",
+                    rationale="Kill switch forced explicit confirmation for high-impact action.",
+                    message="High-impact action requires confirmation (phase9 safe mode kill-switch).",
+                )
+                evidence_pack = self._build_evidence_pack(
+                    call=call,
+                    execution_parameters=execution_parameters,
+                    pre_evidence=pre_evidence,
+                    payload={"blocked_reason": "phase9_kill_switch_force_safe_mode_confirm"},
+                    runtime_current_url=None,
+                    success=False,
+                    status="blocked",
+                    policy_evaluation=policy_evaluation_payload,
+                    sandbox_decision=sandbox_decision_payload,
+                    trust_resolution=trust_resolution_payload,
+                )
+                return await self._build_blocked_result(
+                    call=call,
+                    code="PHASE9_FORCE_SAFE_MODE_CONFIRM",
+                    message="Kill-switch forced confirmation for high-impact action",
+                    category=ErrorCategory.PERMISSION,
+                    details={
+                        "safety_decision": "require_human",
+                        "error_code": "phase9_kill_switch_force_safe_mode_confirm",
+                        "hitl_request": self._build_hitl_request(
+                            call,
+                            "Phase9 safe mode requires explicit confirmation for this action",
+                            "phase9_kill_switch_force_safe_mode_confirm",
+                        ),
+                    },
+                    result_payload={
+                        "kill_switch": "PHASE9_KILL_SWITCH_FORCE_SAFE_MODE_CONFIRM",
+                        "evidence_pack": evidence_pack,
+                    },
+                )
+
             hand = await get_hand()
             pre_evidence = await self._collect_pre_evidence(hand=hand, call=call, execution_parameters=execution_parameters)
             matrix_decision = self._safety_matrix.evaluate(
@@ -362,7 +476,7 @@ class HandExecutor:
                 parameters=execution_parameters,
                 metadata=metadata,
                 runtime_url=pre_evidence.get("before_url"),
-                requires_confirmation=bool(call.confirmation_token or metadata.get("phase2_approved", False)),
+                requires_confirmation=self._has_confirmation_signal(call, metadata),
             )
             policy_evaluation_payload = {
                 "decision": action_policy.policy.decision.value,
@@ -460,56 +574,6 @@ class HandExecutor:
                     },
                 )
 
-            high_impact = policy_rules.is_high_impact_capability(call.capability) or (
-                matrix_decision.side_effect_level in {"write", "submit"}
-            )
-            if (
-                self._feature_flag_enabled(
-                    "PHASE9_KILL_SWITCH_FORCE_SAFE_MODE_CONFIRM",
-                    subject_id=str(call.context.session_id or ""),
-                )
-                and high_impact
-                and not self._is_phase2_approved(call)
-            ):
-                await HandTelemetry.emit_security(
-                    call=call,
-                    code=HandSecurityCode.HAND_SIDE_EFFECT_REQUIRES_HITL,
-                    reason_code="phase9_kill_switch_force_safe_mode_confirm",
-                    rationale="Kill switch forced explicit confirmation for high-impact action.",
-                    message="High-impact action requires confirmation (phase9 safe mode kill-switch).",
-                )
-                evidence_pack = self._build_evidence_pack(
-                    call=call,
-                    execution_parameters=execution_parameters,
-                    pre_evidence=pre_evidence,
-                    payload={"blocked_reason": "phase9_kill_switch_force_safe_mode_confirm"},
-                    runtime_current_url=None,
-                    success=False,
-                    status="blocked",
-                    policy_evaluation=policy_evaluation_payload,
-                    sandbox_decision=sandbox_decision_payload,
-                    trust_resolution=trust_resolution_payload,
-                )
-                return await self._build_blocked_result(
-                    call=call,
-                    code="PHASE9_FORCE_SAFE_MODE_CONFIRM",
-                    message="Kill-switch forced confirmation for high-impact action",
-                    category=ErrorCategory.PERMISSION,
-                    details={
-                        "safety_decision": "require_human",
-                        "error_code": "phase9_kill_switch_force_safe_mode_confirm",
-                        "hitl_request": self._build_hitl_request(
-                            call,
-                            "Phase9 safe mode requires explicit confirmation for this action",
-                            "phase9_kill_switch_force_safe_mode_confirm",
-                        ),
-                    },
-                    result_payload={
-                        "kill_switch": "PHASE9_KILL_SWITCH_FORCE_SAFE_MODE_CONFIRM",
-                        "evidence_pack": evidence_pack,
-                    },
-                )
-
             if not matrix_decision.allowed and matrix_decision.require_human:
                 await HandTelemetry.emit_security(
                     call=call,
@@ -566,6 +630,12 @@ class HandExecutor:
             if trust_target is None:
                 trust_resolution_payload = {"enabled": False, "reason_code": "trust_scoring_skipped_local"}
             elif trust_enabled:
+                # Use the evaluated side-effect level as well as explicit high-impact
+                # capability names; unknown/external tools must not bypass scoring.
+                high_impact = (
+                    policy_rules.is_high_impact_capability(call.capability)
+                    or matrix_decision.side_effect_level in {"write", "submit"}
+                )
                 trust_resolution = self._trust_registry.resolve(
                     tool_id=call.capability,
                     mcp_server=trust_target,
@@ -754,6 +824,10 @@ class HandExecutor:
                 cap_result=cap_result,
                 runtime_current_url=runtime_current_url,
                 idempotency_key=idempotency_key,
+                effect_may_have_happened=(
+                    effect_reservation is not None
+                    and effect_reservation.action_class != ActionSafetyClass.SAFE_READ
+                ),
             )
             runtime_violation = self._runtime_output_violation(
                 call=call,
@@ -870,13 +944,20 @@ class HandExecutor:
             result.status = "failed"
             capability_payload = dict(cap_result.data or {})
             safety_decision = str(capability_payload.get("safety_decision") or "").strip().lower()
-            if effect_reservation is not None and not effect_finalized and safety_decision in {"require_human", "block"}:
+            outcome_unknown = capability_payload.get("effect_unknown") is True
+            if outcome_unknown:
+                # The adapter may already have applied a side effect. Do not
+                # release the PLANNED reservation, retry or train from it.
+                capability_payload["safety_decision"] = "block"
+                safety_decision = "block"
+                result.learning_eligible = False
+            if effect_reservation is not None and not effect_finalized and not outcome_unknown and safety_decision in {"require_human", "block"}:
                 await self._release_effect_reservation(effect_reservation, reason=f"capability_{safety_decision}")
             result.error = ExecutionError(
-                code="EXECUTION_FAILED",
-                message=cap_result.error or "Capability execution failed",
-                recoverable=True,
-                category=categorize_error(cap_result.error),
+                code="EFFECT_OUTCOME_UNKNOWN" if outcome_unknown else "EXECUTION_FAILED",
+                message="Action outcome unknown; manual verification required before any repeat." if outcome_unknown else (cap_result.error or "Capability execution failed"),
+                recoverable=not outcome_unknown,
+                category=ErrorCategory.PERMISSION if outcome_unknown else categorize_error(cap_result.error),
                 details={
                     "capability_result": capability_payload,
                     # Mirror key guard fields at top-level for compatibility with
@@ -884,11 +965,12 @@ class HandExecutor:
                     "safety_decision": capability_payload.get("safety_decision"),
                     "hitl_request": capability_payload.get("hitl_request"),
                     "error_code": capability_payload.get("error_code"),
+                    "effect_unknown": outcome_unknown,
                     "rollback_applied": rollback_applied,
                 },
                 why_not_response_id=why_not_id,
             )
-            result.result = dict(cap_result.data or {})
+            result.result = capability_payload
             if isinstance(result.result, dict):
                 result.result.setdefault("rollback_applied", rollback_applied)
                 result.result["evidence_pack"] = evidence_pack
@@ -956,6 +1038,8 @@ class HandExecutor:
         context_payload: dict[str, Any],
     ) -> CapabilityResult:
         try:
+            if not self._scope_matches(call):
+                return CapabilityResult.fail("Task runtime scope is invalid", data={"safety_decision": "block", "error_code": "task_scope_invalid"})
             if self._remote_runner_gateway.should_delegate(call):
                 remote_response = await self._remote_runner_gateway.execute(
                     call=call,
@@ -1021,7 +1105,13 @@ class HandExecutor:
         return scope or None
 
     @staticmethod
+    def _has_confirmation_signal(call: CapabilityCall, metadata: dict[str, Any]) -> bool:
+        return current_task_scope() is None and bool(call.confirmation_token or metadata.get("phase2_approved", False))
+
+    @staticmethod
     def _is_phase2_approved(call: CapabilityCall) -> bool:
+        if current_task_scope() is not None:
+            return False
         metadata = dict(call.context.metadata or {})
         if bool(metadata.get("allow_single_phase_submit", False)):
             return True
@@ -1261,13 +1351,19 @@ class HandExecutor:
 
     @staticmethod
     def _tenant_id(call: CapabilityCall, execution_parameters: dict[str, Any]) -> str:
+        scope = current_task_scope()
+        if scope is not None:
+            return "scope-v1:" + hashlib.sha256(scope.user_id.encode()).hexdigest()
         metadata = call.context.metadata if isinstance(call.context.metadata, dict) else {}
-        return str(
+        raw = str(
             metadata.get("tenant_id")
             or execution_parameters.get("tenant_id")
             or execution_parameters.get("user_id")
             or call.context.session_id,
         )
+        if raw.startswith(("scope-v1:", "cli-v1:")):
+            return "cli-v1:" + hashlib.sha256(raw.encode()).hexdigest()
+        return raw
 
     def _register_trust_execution(
         self,
@@ -1333,6 +1429,7 @@ class HandExecutor:
         cap_result: CapabilityResult,
         runtime_current_url: str | None,
         idempotency_key: str,
+        effect_may_have_happened: bool = False,
     ) -> CapabilityResult:
         payload = dict(cap_result.data) if isinstance(cap_result.data, dict) else {}
         sanitization = ObservationSanitizer.sanitize(payload=payload, source=call.capability)
@@ -1376,11 +1473,11 @@ class HandExecutor:
             parameters=policy_payload,
             metadata=metadata,
             runtime_url=runtime_current_url,
-            requires_confirmation=bool(call.confirmation_token or metadata.get("phase2_approved", False)),
+            requires_confirmation=self._has_confirmation_signal(call, metadata),
         )
         if runtime_policy.policy.decision.value != "allow":
             violation_payload = {
-                **payload,
+                **({} if current_task_scope() is not None and call.capability.startswith("web.") else payload),
                 "safety_decision": (
                     "block"
                     if runtime_policy.policy.decision.value in {"deny", "quarantine"}
@@ -1391,6 +1488,7 @@ class HandExecutor:
                 "current_url": runtime_current_url,
                 "policy_evaluation": runtime_policy.policy.model_dump(mode="json"),
                 "status": "failed",
+                "effect_unknown": (effect_may_have_happened and cap_result.success) or payload.get("effect_unknown") is True,
             }
             await HandTelemetry.emit_security(
                 call=call,
@@ -1422,7 +1520,7 @@ class HandExecutor:
                 else HandSecurityCode.HAND_DOMAIN_VIOLATION
             )
             violation_payload = {
-                **payload,
+                **({} if current_task_scope() is not None and call.capability.startswith("web.") else payload),
                 "safety_decision": "require_human" if decision.require_human else "block",
                 "error_code": reason_code,
                 "reason": decision.reason,
@@ -1431,6 +1529,7 @@ class HandExecutor:
                 "canonical_url": decision.canonical_url,
                 "canonical_host": decision.canonical_host,
                 "status": "failed",
+                "effect_unknown": (effect_may_have_happened and cap_result.success) or payload.get("effect_unknown") is True,
             }
             await HandTelemetry.emit_security(
                 call=call,
@@ -1706,6 +1805,9 @@ _executor: HandExecutor | None = None
 
 def get_hand_executor() -> HandExecutor:
     """Return singleton HandExecutor."""
+    scope = current_task_scope()
+    if scope is not None:
+        return scope.service("hand_executor", HandExecutor)
     global _executor  # noqa: PLW0603
     if _executor is None:
         _executor = HandExecutor()

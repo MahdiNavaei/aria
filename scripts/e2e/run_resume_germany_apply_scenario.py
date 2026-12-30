@@ -27,6 +27,7 @@ from aria.core.user_context.profile_builder import ProfileBuilder
 from aria.plugins.job_apply.models.job import Job, JobStatus
 from aria.plugins.job_apply.search import search_jobs
 from aria.plugins.job_apply.service import JobApplyService
+from aria.utils.qa_report import public_resume_scenario_report
 
 LOGGER = logging.getLogger("resume_germany_apply")
 
@@ -496,16 +497,17 @@ def main() -> int:
 
     resume_path = Path(args.resume_path).resolve()
     if not resume_path.exists():
-        print(json.dumps({"passed": False, "error": f"resume not found: {resume_path}"}, ensure_ascii=False))
+        print(json.dumps({"passed": False, "error": "resume_not_found"}, ensure_ascii=False))
         return 1
 
     report = asyncio.run(run_scenario(resume_path, args.user_id, output_dir))
     report_path = output_dir / "resume_germany_apply_scenario_report.json"
-    report_path.write_text(json.dumps(asdict(report), indent=2, ensure_ascii=False), encoding="utf-8")
+    public_report = public_resume_scenario_report(asdict(report))
+    report_path.write_text(json.dumps(public_report, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    LOGGER.info("Scenario report written to %s", report_path)
+    LOGGER.info("Privacy-safe scenario report written; keep local diagnostic logs private")
     LOGGER.info("Scenario passed: %s", report.passed)
-    print(json.dumps(asdict(report), indent=2, ensure_ascii=True))
+    print(json.dumps(public_report, indent=2, ensure_ascii=True))
     return 0 if report.passed else 1
 
 

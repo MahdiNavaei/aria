@@ -106,6 +106,7 @@ async def test_find_skills_ignores_malformed_mem0_entries(tmp_path: Path, monkey
 def test_semantic_mem0_client_singleton_reused(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setenv("ARIA_ENV", "test")
     created: list[object] = []
+    monkeypatch.setattr(semantic_module, "require_mem0_local_assets", lambda: None)
 
     class _StubClient:
         pass

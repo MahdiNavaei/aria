@@ -10,8 +10,6 @@ import subprocess
 import sys
 from typing import Any
 
-from fastapi.testclient import TestClient
-
 from aria.api.main import app
 from aria.config import get_settings
 from aria.core.config import get_feature_flag_manager
@@ -31,32 +29,43 @@ def _write(path: Path, payload: dict[str, Any]) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def _run_phase9_drill(repo_root: Path) -> dict[str, Any]:
-    cmd = [sys.executable, "scripts/drills/run_kill_switch_drill.py", "--repo-root", "."]
+def _run_phase9_drill(repo_root: Path, out_dir: Path) -> dict[str, Any]:
+    out_path = out_dir / "D8_phase9_kill_switch_drill.json"
+    log_path = out_dir / "D8_phase9_kill_switch_drill.log"
+    out_path.unlink(missing_ok=True)
+    log_path.unlink(missing_ok=True)
+    cmd = [
+        sys.executable,
+        "scripts/drills/run_kill_switch_drill.py",
+        "--repo-root",
+        ".",
+        "--out",
+        str(out_path),
+        "--log",
+        str(log_path),
+    ]
     proc = subprocess.run(cmd, cwd=repo_root, capture_output=True, text=True, check=False)
     payload: dict[str, Any] = {}
-    try:
-        payload = json.loads(proc.stdout.strip().splitlines()[-1]) if proc.stdout.strip() else {}
-    except Exception:  # noqa: BLE001
-        for i in range(len(proc.stdout.splitlines()) - 1, -1, -1):
-            line = proc.stdout.splitlines()[i].strip()
-            if line.startswith("{") and line.endswith("}"):
-                try:
-                    payload = json.loads(line)
-                except Exception:  # noqa: BLE001
-                    payload = {}
-                break
-    if not payload:
-        # fallback: try reading default output file
-        out_path = repo_root / "evidence" / "phase9" / "kill_switch_drill.json"
-        if out_path.exists():
-            payload = json.loads(out_path.read_text(encoding="utf-8"))
+    for line in reversed(proc.stdout.splitlines()):
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            candidate = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(candidate, dict):
+            payload = candidate
+            break
+    if not payload and proc.returncode == 0 and out_path.is_file():
+        payload = json.loads(out_path.read_text(encoding="utf-8"))
     return {
         "command": " ".join(cmd),
         "returncode": proc.returncode,
         "stdout": proc.stdout,
         "stderr": proc.stderr,
         "payload": payload,
+        "evidence_path": str(out_path),
     }
 
 
@@ -75,13 +84,18 @@ def main() -> int:
     args = parser.parse_args()
 
     repo_root = Path(args.repo_root).resolve()
+    sys.path.insert(0, str(repo_root / "scripts" / "phase10"))
+    from internal_test_auth import authenticated_local_client  # noqa: PLC0415
+
     out_dir = (repo_root / args.out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
 
     errors: list[str] = []
 
-    phase9 = _run_phase9_drill(repo_root)
+    phase9 = _run_phase9_drill(repo_root, out_dir)
     base_payload = phase9.get("payload") if isinstance(phase9.get("payload"), dict) else {}
+    if phase9.get("returncode") != 0 or not base_payload.get("pass"):
+        errors.append("phase9_kill_switch_drill_failed")
 
     drill1 = {
         "drill": "disable_tool_execution_mid_run",
@@ -130,10 +144,10 @@ def main() -> int:
     # Drill 4: quarantine + replay procedure
     _set_flag("PHASE9_KILL_SWITCH_QUARANTINE_NEW_RUNS", True)
     try:
-        with TestClient(app) as client:
+        with authenticated_local_client(app, admin=False) as client:
             resp = client.post(
                 "/api/tasks/",
-                json={"goal": "phase10 quarantine drill", "domain": "auto", "auto_execute": True, "user_id": "phase10-drill"},
+                json={"goal": "phase10 quarantine drill", "domain": "auto", "auto_execute": True},
             )
             body = resp.json() if resp.content else {}
             task_id = str(body.get("task_id") or body.get("session_id") or "")

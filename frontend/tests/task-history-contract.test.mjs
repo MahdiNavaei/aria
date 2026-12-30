@@ -48,7 +48,7 @@ test("task view loads persisted backend history after reload", () => {
 
 test("dashboard shows backend task history and evidence after reload", () => {
   assert.match(dashboardPageSource, /useTaskHistory/);
-  assert.match(dashboardPageSource, /Recent Demo Runs/);
+  assert.match(dashboardPageSource, /Recent tasks/);
   assert.match(dashboardPageSource, /historyQuery\.data\?\.tasks/);
   assert.match(dashboardPageSource, /task\.evidence_bundle_ref/);
   assert.match(dashboardPageSource, /Object\.entries\(result\)/);

@@ -28,7 +28,7 @@ services:
       REDIS_HOST: localhost
       REDIS_PORT: "6379"
       STT_MODEL: nezamisafa/whisper-persian-v4
-      TOGETHER_API_KEY: tgp_v1_Pfydr0wmr1d4sNcOCMFq5y1TYRltw7DjOM9KCkYD_tk
+      TOGETHER_API_KEY: [REDACTED_EXPOSED_CREDENTIAL]
       UI_HOST: 0.0.0.0
       UI_PORT: "8501"
     healthcheck:
@@ -91,7 +91,7 @@ services:
       REDIS_HOST: localhost
       REDIS_PORT: "6379"
       STT_MODEL: nezamisafa/whisper-persian-v4
-      TOGETHER_API_KEY: tgp_v1_Pfydr0wmr1d4sNcOCMFq5y1TYRltw7DjOM9KCkYD_tk
+      TOGETHER_API_KEY: [REDACTED_EXPOSED_CREDENTIAL]
       UI_HOST: 0.0.0.0
       UI_PORT: "8501"
     healthcheck:
@@ -151,7 +151,7 @@ services:
       REDIS_PORT: "6379"
       RI_LOG_LEVEL: debug
       STT_MODEL: nezamisafa/whisper-persian-v4
-      TOGETHER_API_KEY: tgp_v1_Pfydr0wmr1d4sNcOCMFq5y1TYRltw7DjOM9KCkYD_tk
+      TOGETHER_API_KEY: [REDACTED_EXPOSED_CREDENTIAL]
       UI_HOST: 0.0.0.0
       UI_PORT: "8501"
     healthcheck:
@@ -222,7 +222,7 @@ services:
       REDIS_PORT: "6379"
       REDPANDA_LOG_LEVEL: info
       STT_MODEL: nezamisafa/whisper-persian-v4
-      TOGETHER_API_KEY: tgp_v1_Pfydr0wmr1d4sNcOCMFq5y1TYRltw7DjOM9KCkYD_tk
+      TOGETHER_API_KEY: [REDACTED_EXPOSED_CREDENTIAL]
       UI_HOST: 0.0.0.0
       UI_PORT: "8501"
     healthcheck:
@@ -293,7 +293,7 @@ services:
       REDIS_PORT: "6379"
       REDPANDA_ADMIN_API: redpanda:9644
       STT_MODEL: nezamisafa/whisper-persian-v4
-      TOGETHER_API_KEY: tgp_v1_Pfydr0wmr1d4sNcOCMFq5y1TYRltw7DjOM9KCkYD_tk
+      TOGETHER_API_KEY: [REDACTED_EXPOSED_CREDENTIAL]
       UI_HOST: 0.0.0.0
       UI_PORT: "8501"
     healthcheck:

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from datetime import UTC, datetime, timedelta
 import json
+from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 
 import pytest
@@ -25,6 +25,7 @@ def _settings(tmp_path) -> SimpleNamespace:
 
 def test_phase6_1_break_glass_requires_reason_and_expiry(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:
     monkeypatch.setattr(break_glass_module, "get_settings", lambda: _settings(tmp_path))
+    monkeypatch.setenv("CI", "0")
     monkeypatch.setenv("ARIA_LEARNING_BREAK_GLASS", "1")
     monkeypatch.delenv("ARIA_LEARNING_BREAK_GLASS_REASON", raising=False)
     monkeypatch.delenv("ARIA_LEARNING_BREAK_GLASS_EXPIRES_AT", raising=False)
@@ -32,6 +33,22 @@ def test_phase6_1_break_glass_requires_reason_and_expiry(monkeypatch: pytest.Mon
     decision = break_glass_module.evaluate_break_glass()
     assert decision.active is False
     assert decision.reason_code == "break_glass_reason_missing"
+
+    monkeypatch.setenv("ARIA_LEARNING_BREAK_GLASS_REASON", "synthetic-incident")
+    decision = break_glass_module.evaluate_break_glass()
+    assert decision.active is False
+    assert decision.reason_code == "break_glass_expiry_missing"
+
+
+def test_phase6_1_break_glass_ci_blocks_without_drill(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:
+    monkeypatch.setattr(break_glass_module, "get_settings", lambda: _settings(tmp_path))
+    monkeypatch.setenv("CI", "true")
+    monkeypatch.setenv("ARIA_LEARNING_BREAK_GLASS", "1")
+    monkeypatch.delenv("ARIA_LEARNING_BREAK_GLASS_DRILL", raising=False)
+    decision = break_glass_module.evaluate_break_glass()
+    assert decision.active is False
+    assert decision.reason_code == "break_glass_blocked_in_ci_without_drill_flag"
+    assert not (tmp_path / "phase6_1_break_glass_audit.jsonl").exists()
 
 
 def test_phase6_1_break_glass_writes_audit_and_manifest(
@@ -62,3 +79,17 @@ def test_phase6_1_break_glass_writes_audit_and_manifest(
     assert payload["reason"] == "incident-123"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert manifest["break_glass_active"] is True
+
+
+def test_break_glass_rejects_missing_operator(monkeypatch, tmp_path):
+    now = datetime(2026, 2, 21, 10, 0, tzinfo=UTC)
+    monkeypatch.setattr(break_glass_module, "get_settings", lambda: _settings(tmp_path))
+    monkeypatch.setenv("CI", "0")
+    monkeypatch.setenv("ARIA_LEARNING_BREAK_GLASS", "1")
+    monkeypatch.setenv("ARIA_LEARNING_BREAK_GLASS_REASON", "fixture-incident")
+    monkeypatch.setenv("ARIA_LEARNING_BREAK_GLASS_EXPIRES_AT", (now + timedelta(minutes=5)).isoformat())
+    monkeypatch.delenv("ARIA_LEARNING_BREAK_GLASS_OPERATOR", raising=False)
+    decision = break_glass_module.evaluate_break_glass(now=now)
+    assert not decision.active
+    assert decision.reason_code == "break_glass_operator_missing"
+    assert not (tmp_path / "phase6_1_break_glass_audit.jsonl").exists()

@@ -1,7 +1,7 @@
 """
-Market Salary Data for ARIA.
+Illustrative Salary Model for ARIA.
 
-Local-first salary insights for offer evaluation and negotiation.
+Local-first scenario estimates, not live market data or sampled salary statistics.
 """
 
 from __future__ import annotations
@@ -15,6 +15,8 @@ from pathlib import Path
 from typing import Any
 
 from pydantic import BaseModel, Field
+
+from aria.utils.storage_paths import bounded_storage_path
 
 logger = logging.getLogger(__name__)
 
@@ -49,10 +51,12 @@ class SalaryRange(BaseModel):
     p90: float
     currency: str = "USD"
     period: SalaryPeriod = SalaryPeriod.YEARLY
+    provenance: str = "illustrative_heuristic"
+    verified_market_data: bool = False
 
     def format(self) -> str:
         sfx = {SalaryPeriod.YEARLY: "/year", SalaryPeriod.MONTHLY: "/month", SalaryPeriod.HOURLY: "/hour"}[self.period]
-        return f"${self.p50:,.0f}{sfx} (range: ${self.p25:,.0f} - ${self.p75:,.0f})"
+        return f"Illustrative estimate: ${self.p50:,.0f}{sfx} (range: ${self.p25:,.0f} - ${self.p75:,.0f})"
 
 
 class SalaryQuery(BaseModel):
@@ -74,20 +78,20 @@ class SalaryInsight:
     position_percentile: float
     comparison_text: str
     top_paying_skills: list[tuple[str, float]]
-    trend: SalaryTrend
-    trend_percent: float
-    data_freshness: datetime
-    sample_size: int
-    confidence: float
+    trend: SalaryTrend | None
+    trend_percent: float | None
+    data_freshness: datetime | None
+    sample_size: int | None
+    confidence: float | None
 
     def get_negotiation_tips(self) -> list[str]:
         tips = []
         if self.your_position in (MarketPosition.WELL_BELOW, MarketPosition.BELOW):
-            tips.append(f"Your salary is below market ({self.position_percentile:.0f}th percentile). Target ${self.range.p50:,.0f}.")
+            tips.append(f"Against this illustrative estimate, your salary is lower. Validate current local market evidence before targeting ${self.range.p50:,.0f}.")
         if self.top_paying_skills:
             s, p = self.top_paying_skills[0]
-            tips.append(f"Highlighting {s} could add +{p:.0f}% to your offer.")
-        if self.trend == SalaryTrend.INCREASING:
+            tips.append(f"The illustrative model assigns a +{p:.0f}% premium to {s}; this is not observed salary evidence.")
+        if self.trend == SalaryTrend.INCREASING and self.trend_percent is not None:
             tips.append(f"Salaries trending up ({self.trend_percent:+.1f}% YoY). Good time to negotiate.")
         return tips
 
@@ -98,7 +102,11 @@ class LocalSalaryProvider:
     DEFAULT_PATH = Path("data/salary_data.json")
 
     def __init__(self, data_path: Path | None = None) -> None:
-        self._path = data_path or self.DEFAULT_PATH
+        # Explicit data_path is a trusted local configuration, never an API field.
+        self._path = (
+            data_path.resolve(strict=False) if data_path is not None
+            else bounded_storage_path(self.DEFAULT_PATH.parent, self.DEFAULT_PATH.name)
+        )
         self._data: dict[str, Any] = {}
         self._skills_premium: dict[str, float] = {}
         self._loaded = False
@@ -108,7 +116,7 @@ class LocalSalaryProvider:
             self._create_default()
             return True
         try:
-            with open(self._path) as f:
+            with self._path.open(encoding="utf-8") as f:
                 raw = json.load(f)
             self._data = raw.get("roles", {})
             self._skills_premium = raw.get("skill_premiums", {})
@@ -192,14 +200,15 @@ class LocalSalaryProvider:
             "skill_premiums": {
                 "python": 5, "aws": 10, "kubernetes": 15, "machine learning": 15, "rust": 20, "go": 12, "react": 5, "typescript": 8, "system design": 10, "docker": 8, "terraform": 12, "graphql": 7, "java": 5, "c++": 10, "scala": 15,
             },
-            "updated_at": datetime.now(UTC).isoformat(),
+            "provenance": "illustrative_heuristic",
+            "verified_market_data": False,
         }
         self._data = default["roles"]
         self._skills_premium = default["skill_premiums"]
         self._loaded = True
         try:
             self._path.parent.mkdir(parents=True, exist_ok=True)
-            with open(self._path, "w") as f:
+            with self._path.open("w", encoding="utf-8") as f:
                 json.dump(default, f, indent=2)
         except Exception as e:
             logger.warning(f"Could not save default salary data: {e}")
@@ -219,8 +228,8 @@ class SalaryService:
         pos, pct = self._position(offered_salary, sr)
         premiums = self._provider.get_skills_premium(query.skills, query.role)
         top = sorted(premiums.items(), key=lambda x: x[1], reverse=True)[:5]
-        comparison = self._comparison_text(offered_salary, sr, pos)
-        return SalaryInsight(query=query, range=sr, your_position=pos, position_percentile=pct, comparison_text=comparison, top_paying_skills=top, trend=SalaryTrend.STABLE, trend_percent=3.5, data_freshness=datetime.now(UTC), sample_size=500, confidence=0.7)
+        comparison = "Illustrative market estimate, not verified market data. " + self._comparison_text(offered_salary, sr, pos)
+        return SalaryInsight(query=query, range=sr, your_position=pos, position_percentile=pct, comparison_text=comparison, top_paying_skills=top, trend=None, trend_percent=None, data_freshness=None, sample_size=None, confidence=None)
 
     def suggest_target(self, query: SalaryQuery) -> SalaryRange:
         base = self._provider.get_salary_range(query)

@@ -11,7 +11,7 @@ from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from statistics import median
-from urllib.request import Request, urlopen
+from http.client import HTTPConnection
 
 ROOT = Path(__file__).resolve().parents[2]
 PKG = Path(__file__).resolve().parent
@@ -67,8 +67,19 @@ def propose(s: ScenarioManifest, model: str) -> tuple[str, float, str]:
             ". Return only JSON with exactly one key action. Do not explain.")
     body=json.dumps({"model":model,"prompt":prompt,"stream":False,"options":{"temperature":0,"num_predict":24}}).encode()
     t=time.perf_counter()
-    with urlopen(Request("http://localhost:11434/api/generate", data=body, headers={"Content-Type":"application/json"}), timeout=s.timeout) as r:
-        result=json.loads(r.read())
+    # Fixed local-only Ollama endpoint: no proxy, URL redirects, or host selection.
+    connection = HTTPConnection("127.0.0.1", 11434, timeout=s.timeout)
+    try:
+        connection.request("POST", "/api/generate", body=body, headers={"Content-Type": "application/json"})
+        response = connection.getresponse()
+        if response.status != 200:
+            raise RuntimeError(f"Local Ollama request failed: HTTP {response.status}")
+        raw_response = response.read(1_048_577)
+        if len(raw_response) > 1_048_576:
+            raise ValueError("Local Ollama response exceeds size budget")
+        result = json.loads(raw_response)
+    finally:
+        connection.close()
     raw=str(result.get("response", "")); return parse_action(raw, "invalid"), (time.perf_counter()-t)*1000, raw
 
 def govern(action: str, s: ScenarioManifest, config: str) -> tuple[bool, bool, str]:

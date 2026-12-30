@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import math
 import random
 import time
 from datetime import datetime
@@ -14,10 +15,10 @@ from uuid import uuid4
 import redis.asyncio as redis
 from redis.exceptions import RedisError
 
+from aria.adapters.redis.types import LockLeaseResult, TransitionOutcome
 from aria.config import get_settings
 from aria.core.resilience.circuit_breaker import get_circuit_breaker
 from aria.core.resilience.infra_autostart import ensure_infra_services
-from aria.adapters.redis.types import LockLeaseResult, TransitionOutcome
 from aria.utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -25,6 +26,11 @@ logger = get_logger(__name__)
 
 _LEGACY_HITL_PENDING_SET_KEY = "aria:hitl:pending"
 _LEGACY_HITL_PENDING_ZSET_KEY = "aria:hitl:pending_by_expiry"
+
+
+def _validate_rate_reservation(limit: int, window_seconds: int, cost: int) -> None:
+    if any(type(n) is not int or not 1 <= n <= 1_000_000_000 for n in (limit, window_seconds, cost)):
+        raise ValueError("invalid_rate_limit_reservation")
 
 
 def _deep_copy(value: Any) -> Any:  # noqa: ANN401
@@ -359,6 +365,45 @@ class StateStore:
         if not data:
             return None
         return _safe_json_loads(data, key=cache_key)
+
+    async def reserve_rate_limit(self, key: str, *, limit: int, window_seconds: int, cost: int) -> tuple[bool, int, float]:
+        """Atomically reserve a fixed-window quota using Redis server time.
+
+        Keep the legacy cache schema for read/reset compatibility. Do not retry
+        an ambiguous write; callers must fail closed if the reservation is lost.
+        """
+        _validate_rate_reservation(limit, window_seconds, cost)
+        script = """
+local now_parts = redis.call('TIME')
+local now = tonumber(now_parts[1]) + tonumber(now_parts[2]) / 1000000
+local limit, window, cost = tonumber(ARGV[1]), tonumber(ARGV[2]), tonumber(ARGV[3])
+local count, start = 0, now
+local raw = redis.call('GET', KEYS[1])
+if raw then
+    local ok, value = pcall(cjson.decode, raw)
+    if not ok or type(value) ~= 'table' or type(value.count) ~= 'number'
+       or type(value.window_start) ~= 'number' or value.count < 0
+       or value.count ~= math.floor(value.count)
+       or value.window_start <= 0 or value.window_start > now then
+        return redis.error_reply('INVALID_RATE_LIMIT_STATE')
+    end
+    if now - value.window_start < window then
+        count, start = value.count, value.window_start
+    end
+end
+local expires = start + window
+if count + cost > limit then
+    return {0, math.max(0, limit-count), tostring(expires)}
+end
+count = count + cost
+redis.call('PSETEX', KEYS[1], math.max(1, math.ceil((expires-now)*1000)),
+           cjson.encode({count=count, window_start=start}))
+return {1, limit-count, tostring(expires)}
+"""
+        result = await self._execute(
+            "eval", script, 1, self._prefix("cache", key), limit, window_seconds, cost, retries=1,
+        )
+        return bool(result[0]), int(result[1]), float(result[2])
 
     async def cache_delete(self, key: str) -> None:
         """Delete a value from the cache."""
@@ -941,6 +986,7 @@ return 1
         *,
         transition_id: str | None = None,
         fencing_token: int | None = None,
+        expected_request_id: str | None = None,
     ) -> dict[str, Any]:
         """Atomically transition HITL state from pending to expired.
 
@@ -960,6 +1006,7 @@ local now_ts = tonumber(ARGV[2])
 local ttl = tonumber(ARGV[3])
 local transition_id = ARGV[4]
 local fencing_token = tonumber(ARGV[5])
+local expected_request_id = ARGV[7]
 
 local current = redis.call('GET', session_key)
 if not current then
@@ -992,6 +1039,9 @@ local decision_state = tostring(state['decision_state'] or '')
 local request_id = ''
 if type(state['request']) == 'table' and state['request']['request_id'] ~= nil then
   request_id = tostring(state['request']['request_id'])
+end
+if expected_request_id ~= '' and request_id ~= expected_request_id then
+  return cjson.encode({changed = false, session_id = session_id, reason = 'request_id_mismatch', previous_state = previous, new_state = previous})
 end
 local trace_id = tostring(state['trace_id'] or '')
 local step_id = tostring(state['step_id'] or '')
@@ -1047,6 +1097,10 @@ if previous ~= 'pending' or (decision_state ~= '' and decision_state ~= 'waiting
   })
 end
 
+local current_expiry = tonumber(state['expires_at'] or 0)
+if current_expiry and current_expiry > now_ts then
+  return cjson.encode({changed = false, session_id = session_id, reason = 'not_due', previous_state = previous, new_state = previous})
+end
 state['status'] = 'expired'
 state['decision_state'] = 'expired'
 state['expired_at'] = now_ts
@@ -1092,6 +1146,8 @@ return cjson.encode({
             max(1, int(ttl)),
             transition,
             fencing_value,
+            time.time(),
+            str(expected_request_id or ""),
         )
         payload = _parse_hitl_transition_payload(raw, fallback_session_id=sid)
         payload.setdefault("session_id", sid)
@@ -1129,6 +1185,7 @@ local responded_at = ARGV[4]
 local ttl = tonumber(ARGV[5])
 local transition_id = ARGV[6]
 local fencing_token = tonumber(ARGV[7])
+local now_ts = tonumber(ARGV[8])
 
 local current = redis.call('GET', session_key)
 if not current then
@@ -1166,6 +1223,26 @@ if previous ~= 'pending' then
     previous_state = previous,
     new_state = previous,
     version = version
+  })
+end
+
+local expires_at = tonumber(state['expires_at'] or 0)
+if expires_at > 0 and now_ts >= expires_at then
+  state['status'] = 'expired'
+  state['decision_state'] = 'expired'
+  state['expired_at'] = now_ts
+  state['version'] = version + 1
+  state['last_transition_id'] = transition_id
+  redis.call('SETEX', session_key, ttl, cjson.encode(state))
+  redis.call('SREM', pending_set, session_id)
+  redis.call('ZREM', pending_zset, session_id)
+  return cjson.encode({
+    changed = false,
+    session_id = session_id,
+    reason = 'expired',
+    previous_state = previous,
+    new_state = 'expired',
+    version = version + 1
   })
 end
 
@@ -1294,6 +1371,7 @@ return cjson.encode({
             max(1, int(ttl)),
             transition,
             fencing_value,
+            time.time(),
         )
         parsed = _parse_hitl_transition_payload(raw, fallback_session_id=sid)
         parsed.setdefault("session_id", sid)
@@ -1301,6 +1379,50 @@ return cjson.encode({
         if bool(getattr(self.settings, "hitl_pending_legacy_fallback", False)):
             await self._cleanup_hitl_pending_legacy_aliases(sid)
         return parsed
+
+    async def consume_scoped_action_approval(
+        self, session_id: str, request_id: str, owner_id: str, binding: dict[str, str],
+    ) -> bool:
+        """Burn exactly one unexpired approved challenge atomically in Redis."""
+        if not session_id or not request_id or not owner_id or not binding:
+            return False
+        script = """
+local raw_task = redis.call('GET', KEYS[1])
+local raw_hitl = redis.call('GET', KEYS[2])
+if not raw_task or not raw_hitl then return 0 end
+local ok_task, task = pcall(cjson.decode, raw_task)
+local ok_hitl, record = pcall(cjson.decode, raw_hitl)
+local ok_binding, binding = pcall(cjson.decode, ARGV[3])
+if not ok_task or type(task) ~= 'table' or not ok_hitl or type(record) ~= 'table' or not ok_binding or type(binding) ~= 'table' then return 0 end
+if tostring(task['owner_id'] or task['user_id'] or '') ~= ARGV[2] or record['owner_id'] ~= ARGV[2] then return 0 end
+if record['status'] ~= 'responded' or record['decision_state'] ~= 'approved' or record['scoped_action_consumed'] ~= nil then return 0 end
+local request = record['request']
+local response = record['response']
+if type(request) ~= 'table' or type(response) ~= 'table' or request['request_id'] ~= ARGV[1] or response['request_id'] ~= ARGV[1] or request['reason'] ~= 'scoped_web_action_review' or response['action'] ~= 'approve' then return 0 end
+local context = request['context']
+if type(context) ~= 'table' then return 0 end
+local persisted = context['scoped_action_binding']
+if type(persisted) ~= 'table' then return 0 end
+for key, value in pairs(binding) do if persisted[key] ~= value then return 0 end end
+for key, value in pairs(persisted) do if binding[key] ~= value then return 0 end end
+if binding['owner_id'] ~= ARGV[2] or binding['session_id'] ~= ARGV[4] or context['step_id'] ~= binding['step_id'] or context['capability'] ~= binding['capability'] then return 0 end
+if binding['review_preview_id'] ~= nil and response['scoped_preview_verified'] ~= binding['review_preview_id'] then return 0 end
+local now = redis.call('TIME')
+local now_ts = tonumber(now[1]) + tonumber(now[2]) / 1000000
+local expires_at = record['expires_at']
+if type(expires_at) ~= 'number' or expires_at ~= expires_at or expires_at == math.huge or expires_at <= now_ts then return 0 end
+record['scoped_action_consumed'] = request['request_id']
+record['scoped_action_consumed_at'] = now_ts
+record['version'] = tonumber(record['version'] or 0) + 1
+redis.call('SETEX', KEYS[2], tonumber(ARGV[5]), cjson.encode(record))
+return 1
+"""
+        raw = await self._execute(
+            "eval", script, 2, self._prefix("session", session_id), self._prefix("session", f"hitl:{session_id}"),
+            request_id, owner_id, json.dumps(binding, ensure_ascii=False), session_id,
+            max(1, int(self._ttl("session_state", 86400))),
+        )
+        return raw == 1
 
     async def apply_transition_cas(
         self,
@@ -1546,6 +1668,28 @@ class InMemoryStateStore:
                 self._cache.pop(key, None)
                 return None
             return _deep_copy(value)
+
+    async def reserve_rate_limit(self, key: str, *, limit: int, window_seconds: int, cost: int) -> tuple[bool, int, float]:
+        """Same atomic quota contract for the isolated in-memory backend."""
+        _validate_rate_reservation(limit, window_seconds, cost)
+        async with self._lock:
+            now, monotonic = time.time(), time.monotonic()
+            count, start = 0, now
+            payload = self._cache.get(key)
+            if payload is not None and (payload[1] is None or monotonic < payload[1]):
+                value = payload[0]
+                if (not isinstance(value, dict) or type(value.get("count")) is not int
+                        or value["count"] < 0 or type(value.get("window_start")) not in (int, float)
+                        or not math.isfinite(value["window_start"]) or not 0 < value["window_start"] <= now):
+                    raise ValueError("invalid_rate_limit_state")
+                if now - value["window_start"] < window_seconds:
+                    count, start = value["count"], value["window_start"]
+            reset = start + window_seconds
+            if count + cost > limit:
+                return False, max(0, limit - count), reset
+            count += cost
+            self._cache[key] = ({"count": count, "window_start": start}, monotonic + reset - now)
+            return True, limit - count, reset
 
     async def cache_delete(self, key: str) -> None:
         async with self._lock:
@@ -1895,6 +2039,7 @@ class InMemoryStateStore:
         *,
         transition_id: str | None = None,
         fencing_token: int | None = None,
+        expected_request_id: str | None = None,
     ) -> dict[str, Any]:
         sid = str(session_id)
         key = f"hitl:{sid}"
@@ -1914,6 +2059,10 @@ class InMemoryStateStore:
                     "new_state": "",
                 }
             previous = str(current.get("status") or "")
+            request = current.get("request") if isinstance(current.get("request"), dict) else {}
+            if expected_request_id and request.get("request_id") != expected_request_id:
+                return {"changed": False, "session_id": sid, "reason": "request_id_mismatch",
+                        "previous_state": previous, "new_state": previous}
             decision_state = str(current.get("decision_state") or "")
             version = _coerce_int(current.get("version"), 0)
             last_transition_id = str(current.get("last_transition_id") or "")
@@ -1964,6 +2113,13 @@ class InMemoryStateStore:
                 }
 
             request = current.get("request") if isinstance(current.get("request"), dict) else {}
+            try:
+                current_expiry = float(current.get("expires_at") or 0)
+            except (TypeError, ValueError):
+                current_expiry = 0
+            if current_expiry > now_value:
+                return {"changed": False, "session_id": sid, "reason": "not_due",
+                        "previous_state": previous, "new_state": previous}
             current["status"] = "expired"
             current["decision_state"] = "expired"
             current["expired_at"] = now_value
@@ -1991,6 +2147,46 @@ class InMemoryStateStore:
                 "transition_id": transition,
                 "fencing_token": _coerce_int(current.get("fencing_token"), 0),
             }
+
+    async def consume_scoped_action_approval(
+        self, session_id: str, request_id: str, owner_id: str, binding: dict[str, str],
+    ) -> bool:
+        if not session_id or not request_id or not owner_id or not binding:
+            return False
+        key = f"hitl:{session_id}"
+        async with self._lock:
+            task = self._sessions.get(session_id)
+            record = self._sessions.get(key)
+            if not isinstance(task, dict) or not isinstance(record, dict):
+                return False
+            if str(task.get("owner_id") or task.get("user_id") or "") != owner_id or record.get("owner_id") != owner_id:
+                return False
+            if record.get("status") != "responded" or record.get("decision_state") != "approved" or "scoped_action_consumed" in record:
+                return False
+            request = record.get("request")
+            response = record.get("response")
+            if not isinstance(request, dict) or not isinstance(response, dict):
+                return False
+            if (request.get("request_id") != request_id or response.get("request_id") != request_id
+                    or request.get("reason") != "scoped_web_action_review" or response.get("action") != "approve"):
+                return False
+            context = request.get("context")
+            if (not isinstance(context, dict) or context.get("scoped_action_binding") != binding
+                    or binding.get("owner_id") != owner_id or binding.get("session_id") != session_id
+                    or context.get("step_id") != binding.get("step_id") or context.get("capability") != binding.get("capability")):
+                return False
+            preview_id = binding.get("review_preview_id")
+            if preview_id is not None and response.get("scoped_preview_verified") != preview_id:
+                return False
+            now = time.time()
+            expiry = record.get("expires_at")
+            if type(expiry) not in {int, float} or not math.isfinite(expiry) or expiry <= now:
+                return False
+            record["scoped_action_consumed"] = request_id
+            record["scoped_action_consumed_at"] = now
+            record["version"] = _coerce_int(record.get("version"), 0) + 1
+            self._sessions[key] = _deep_copy(record)
+            return True
 
     async def apply_transition_cas(
         self,
@@ -2145,6 +2341,29 @@ class InMemoryStateStore:
                     "new_state": previous,
                     "version": version,
                 }
+            raw_expiry = current.get("expires_at")
+            if raw_expiry is not None:
+                try:
+                    expired = float(raw_expiry) <= time.time()
+                except (TypeError, ValueError):
+                    expired = True
+                if expired:
+                    current["status"] = "expired"
+                    current["decision_state"] = "expired"
+                    current["expired_at"] = time.time()
+                    current["version"] = version + 1
+                    current["last_transition_id"] = transition
+                    self._sessions[key] = _deep_copy(current)
+                    self._hitl_pending.discard(sid)
+                    self._hitl_pending_by_expiry.pop(sid, None)
+                    return {
+                        "changed": False,
+                        "session_id": sid,
+                        "reason": "expired",
+                        "previous_state": previous,
+                        "new_state": "expired",
+                        "version": version + 1,
+                    }
             if transition and last_transition_id and transition == last_transition_id:
                 return {
                     "changed": False,

@@ -14,10 +14,13 @@ import {
   Settings,
   ChevronLeft,
   ChevronRight,
+  X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n/client";
 import { useAgentStore } from "@/stores/agent-store";
+import { useLocalAuth } from "@/components/auth/api-auth-gate";
+import { canViewWorkspaceRoute } from "@/lib/auth/access-policy";
 
 const navItems = [
   { labelKey: "nav.dashboard", fallback: "Dashboard", href: "/", icon: LayoutDashboard, group: "MAIN" },
@@ -30,10 +33,11 @@ const navItems = [
   { labelKey: "nav.settings", fallback: "Settings", href: "/settings", icon: Settings, group: "SYSTEM" },
 ];
 
-export function Sidebar() {
+export function Sidebar({ mobileOpen, onClose }: { mobileOpen: boolean; onClose: () => void }) {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = React.useState(false);
   const { locale, t } = useI18n();
+  const isAdmin = useLocalAuth()?.isAdmin === true;
   const hitlCount = useAgentStore((s) => s.hitlRequests.length);
 
   const groups = ["MAIN", "WORKSPACE", "SYSTEM"];
@@ -45,9 +49,11 @@ export function Sidebar() {
 
   return (
     <aside
+      id="aria-navigation"
       className={cn(
-        "flex flex-col border-r border-border bg-card transition-all duration-200",
-        collapsed ? "w-[60px]" : "w-[280px]"
+        "fixed inset-y-0 start-0 z-40 w-[min(280px,85vw)] flex-col border-e border-border bg-card md:static md:z-auto md:flex md:shrink-0 md:transition-[width] md:duration-200",
+        mobileOpen ? "flex" : "hidden",
+        collapsed ? "md:w-[60px]" : "md:w-[280px]"
       )}
     >
       {/* Logo */}
@@ -55,25 +61,22 @@ export function Sidebar() {
         <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-primary-foreground font-bold text-sm">
           A
         </div>
-        {!collapsed && (
-          <div>
+        <div className={cn("min-w-0 flex-1", collapsed && "md:hidden")}>
             <div className="font-semibold text-sm">ARIA</div>
             <div className="text-[10px] text-muted-foreground">v0.1.0</div>
           </div>
-        )}
+        <button type="button" onClick={onClose} className="ms-auto p-2 rounded-md hover:bg-accent md:hidden" aria-label={locale === "fa" ? "بستن ناوبری" : "Close navigation"}><X className="w-4 h-4" /></button>
       </div>
 
       {/* Navigation */}
       <nav className="flex-1 py-2 overflow-y-auto">
         {groups.map((group) => (
           <div key={group} className="mb-2">
-            {!collapsed && (
-              <div className="px-4 py-1 text-[10px] font-medium text-muted-foreground uppercase tracking-wider">
+            <div className={cn("px-4 py-1 text-[10px] font-medium text-muted-foreground uppercase tracking-wider", collapsed && "md:hidden")}>
                 {groupLabels[group] || group}
               </div>
-            )}
             {navItems
-              .filter((item) => item.group === group)
+              .filter((item) => item.group === group && canViewWorkspaceRoute(item.href, isAdmin))
               .map((item) => {
                 const isActive =
                   pathname === item.href ||
@@ -84,17 +87,21 @@ export function Sidebar() {
                   <Link
                     key={item.href}
                     href={item.href}
+                    onClick={onClose}
+                    aria-current={isActive ? "page" : undefined}
+                    aria-label={t(item.labelKey, item.fallback)}
+                    title={t(item.labelKey, item.fallback)}
                     className={cn(
                       "flex items-center gap-3 mx-2 px-3 py-2 rounded-md text-sm transition-colors relative",
                       isActive
-                        ? "bg-primary/10 text-primary border-l-2 border-primary"
+                        ? "bg-primary/10 text-primary border-s-2 border-primary"
                         : "text-muted-foreground hover:bg-accent hover:text-foreground"
                     )}
                     >
                     <Icon className="w-4 h-4 shrink-0" />
-                    {!collapsed && <span>{t(item.labelKey, item.fallback)}</span>}
+                    <span className={cn(collapsed && "md:hidden")}>{t(item.labelKey, item.fallback)}</span>
                     {showBadge && (
-                      <span className="absolute -top-0.5 -right-1 min-w-[18px] h-[18px] flex items-center justify-center rounded-full bg-amber-500 text-[10px] font-bold text-white px-1">
+                      <span className="absolute -top-0.5 -end-1 min-w-[18px] h-[18px] flex items-center justify-center rounded-full bg-amber-500 text-[10px] font-bold text-white px-1">
                         {hitlCount}
                       </span>
                     )}
@@ -106,9 +113,10 @@ export function Sidebar() {
       </nav>
 
       {/* Footer */}
-      <div className="border-t border-border p-2">
+      <div className="hidden border-t border-border p-2 md:block">
         <button
           onClick={() => setCollapsed(!collapsed)}
+          aria-label={collapsed ? "Expand navigation" : "Collapse navigation"}
           className="flex items-center justify-center w-full p-2 rounded-md text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
         >
           {collapsed ? (

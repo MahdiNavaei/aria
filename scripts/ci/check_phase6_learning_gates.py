@@ -5,15 +5,18 @@ from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
+import os
 import subprocess
 import sys
+from pathlib import Path
 from typing import Any
 
 from aria.config import get_settings
 from aria.core.hand.remote_runner import validate_remote_runner_policy
+from aria.core.learning_artifacts.governance import protected_learning_environment
 from aria.core.learning_artifacts.promotion import LearningPromotionService
 from aria.core.learning_artifacts.sandbox_probe import run_sandbox_enforcement_probe
+from aria.core.learning_artifacts.signing import signing_uri_denial
 
 
 def _run(cmd: list[str], repo_root: Path) -> dict[str, Any]:
@@ -95,15 +98,19 @@ def main() -> int:
     if not retention_ok:
         failures.append("retention_policy_runtime_load")
 
-    settings = get_settings().learning_artifacts
-    signing_required = bool(settings.signing.enabled and settings.signing.required_in_production)
+    current_settings = get_settings()
+    settings = current_settings.learning_artifacts
+    protected = protected_learning_environment(current_settings.env)
+    signing_required = protected or bool(settings.signing.enabled and settings.signing.required_in_production)
     key_ref = settings.signing.signing_key_ref_env
     secret_ref = settings.signing.signing_secret_env
     key_present = bool(__import__("os").environ.get(key_ref, "").strip())
     secret_present = bool(__import__("os").environ.get(secret_ref, "").strip())
-    signing_pass = True
+    waiver = bool(args.allow_missing_signing_config) and not protected
+    uri_valid = signing_uri_denial(settings.signing, os.getenv(settings.signing.signing_key_uri_env, "").strip()) is None
+    signing_pass = uri_valid and (not protected or bool(settings.signing.enabled and settings.signing.required_in_production))
     if signing_required and not (key_present and secret_present):
-        signing_pass = bool(args.allow_missing_signing_config)
+        signing_pass = signing_pass and waiver
     checks.append(
         {
             "name": "learning_signing_config",
@@ -114,7 +121,9 @@ def main() -> int:
                 "secret_env": secret_ref,
                 "key_present": key_present,
                 "secret_present": secret_present,
-                "waived": bool(args.allow_missing_signing_config),
+                "protected_environment": protected,
+                "uri_valid": uri_valid,
+                "waived": waiver,
             },
         },
     )

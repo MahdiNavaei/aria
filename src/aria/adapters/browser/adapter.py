@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import asyncio
-from collections import deque
 import hashlib
 import importlib.machinery
 import importlib.util
@@ -14,9 +13,10 @@ import subprocess
 import sys
 import time
 import types
-from urllib.parse import parse_qs, quote_plus, unquote, urlparse
+from collections import deque
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qs, quote_plus, unquote, urljoin, urlparse, urlsplit
 
 from playwright.async_api import Browser, Page, async_playwright
 
@@ -24,8 +24,6 @@ from aria.adapters.browser.form_filler import FormFiller
 from aria.config import get_settings
 from aria.core.events.baggage_policy import sanitize_subprocess_env
 from aria.core.eye import get_eye
-from aria.core.hand.guards import RuntimeDomainGuard, SSRFGuard
-from aria.core.hand.uiref_resolver import get_uiref_resolver
 from aria.core.hand.capability import (
     Capability,
     CapabilityAdapter,
@@ -33,10 +31,15 @@ from aria.core.hand.capability import (
     CapabilityResult,
     ExecutionContext,
 )
+from aria.core.hand.guards import RuntimeDomainGuard, SSRFGuard
+from aria.core.hand.guards.scoped_proxy_lease import TaskScopedProxyLease
+from aria.core.hand.safety_matrix import CapabilitySafetyMatrix
+from aria.core.hand.uiref_resolver import get_uiref_resolver
+from aria.core.task_scope import active_task_scope, current_task_scope
 from aria.models.events import EventType
-from aria.utils.net import extract_domains
 from aria.utils.events import EventEmitter
 from aria.utils.logging import get_logger
+from aria.utils.net import extract_domains
 
 _PROJECT_ROOT = Path(__file__).resolve().parents[4]
 _VENDORED_BROWSER_USE_PACKAGE = _PROJECT_ROOT / "vendor" / "browser-use" / "browser_use"
@@ -244,8 +247,15 @@ _PRODUCT_MODEL_SIGNATURE_HINTS = {
 class BrowserAdapter(CapabilityAdapter):
     """Browser automation adapter using Playwright."""
 
-    def __init__(self) -> None:
-        """Initialize browser adapter with Playwright."""
+    def __init__(self, *, proxy_lease: TaskScopedProxyLease | None = None) -> None:
+        """Initialize browser adapter; lease is a trusted internal opt-in only."""
+        self._runtime_scope = current_task_scope()
+        if proxy_lease is not None and (
+            self._runtime_scope is None or not isinstance(proxy_lease, TaskScopedProxyLease)
+            or not proxy_lease.usable_by_owner()
+        ):
+            raise RuntimeError("task_proxy_lease_unavailable")
+        self._proxy_lease = proxy_lease
         self._playwright = None
         self._browser: Browser | None = None
         self._context = None
@@ -301,9 +311,39 @@ class BrowserAdapter(CapabilityAdapter):
             Capability.WEB_UPLOAD,
         ]
 
+    def _scope_matches(self, context: ExecutionContext | None = None) -> bool:
+        scope = current_task_scope()
+        if scope is not self._runtime_scope:
+            return False
+        return scope is None or (
+            active_task_scope(scope.session_id) is scope
+            and (context is None or context.session_id == scope.session_id)
+            and (self._proxy_lease is None or self._proxy_lease.usable_by_owner())
+        )
+
+    def _scoped_execution_failure(self, capability: Capability, context: ExecutionContext) -> CapabilityResult | None:
+        if not self._scope_matches(context):
+            return CapabilityResult.fail(
+                "Browser task runtime scope is invalid",
+                data={"safety_decision": "block", "error_code": "task_scope_invalid"},
+            )
+        if CapabilitySafetyMatrix.requires_scoped_web_review(capability.value):
+            return CapabilityResult.fail(
+                "Scoped browser side effect requires verified action-bound human approval",
+                data={"safety_decision": "require_human", "error_code": "HAND_SIDE_EFFECT_REQUIRES_HITL"},
+            )
+        return None
+
+    def has_live_review_transport(self, page: Page, observed_url: str) -> bool:
+        """Trusted opt-in transport check, not an OS isolation assertion."""
+        lease = self._proxy_lease
+        return bool(lease is not None and self._scope_matches()
+                    and self._page is page and not page.is_closed()
+                    and page.url == observed_url and lease.permits_browser_url(observed_url))
+
     async def get_current_url(self) -> str | None:
         """Return current browser URL as runtime source-of-truth."""
-        if self._page is None:
+        if not self._scope_matches() or self._page is None:
             return None
         try:
             current = str(self._page.url or "").strip()
@@ -313,6 +353,8 @@ class BrowserAdapter(CapabilityAdapter):
 
     async def initialize(self) -> None:
         """Start browser and connect Eye."""
+        if not self._scope_matches():
+            raise RuntimeError("task_scope_invalid")
         settings = get_settings().hand.browser
         self._playwright = await async_playwright().start()
         self._browser = await self._launch_browser_with_fallback(
@@ -345,12 +387,102 @@ class BrowserAdapter(CapabilityAdapter):
         if self._browser is None:
             msg = "Browser not initialized"
             raise RuntimeError(msg)
+        task_scoped = current_task_scope() is not None
         kwargs: dict[str, Any] = {"viewport": viewport}
         if self._current_user_agent:
             kwargs["user_agent"] = self._current_user_agent
-        return await self._browser.new_context(**kwargs)
+        if task_scoped:
+            kwargs["service_workers"] = "block"
+        lease = self._proxy_lease
+        if lease is not None:
+            if not self._scope_matches():
+                raise RuntimeError("task_proxy_lease_unavailable")
+            # No credentials appear in metadata, logging, events or settings.
+            kwargs["proxy"] = {**lease.browser_proxy_settings(), "bypass": "<-loopback>"}
+        try:
+            context = await self._browser.new_context(**kwargs)
+        except Exception:
+            if lease is not None:
+                raise RuntimeError("task_proxy_context_failed") from None
+            raise
+        if lease is not None and not self._scope_matches():
+            await self._close_unusable_scoped_context(context)
+            raise RuntimeError("task_proxy_lease_unavailable")
+        if not task_scoped:
+            return context
+
+        route = getattr(context, "route", None)
+        route_web_socket = getattr(context, "route_web_socket", None)
+        if not callable(route) or not callable(route_web_socket):
+            await self._close_unusable_scoped_context(context)
+            raise RuntimeError("task_browser_network_guard_unavailable")
+        try:
+            # Register before any caller can create a page in this context.
+            await route("**/*", self._guard_leased_request if lease is not None else self._guard_scoped_request)
+            await route_web_socket("**/*", self._block_scoped_websocket)
+            if lease is not None and not self._scope_matches():
+                raise RuntimeError("task_proxy_lease_unavailable")
+        except Exception:
+            await self._close_unusable_scoped_context(context)
+            raise RuntimeError("task_browser_network_guard_unavailable") from None
+        return context
+
+    @staticmethod
+    async def _close_unusable_scoped_context(context: Any) -> None:  # noqa: ANN401
+        close = getattr(context, "close", None)
+        if callable(close):
+            try:
+                await close()
+            except Exception:  # noqa: BLE001
+                pass
+
+    @staticmethod
+    async def _guard_scoped_request(route: Any, request: Any) -> None:  # noqa: ANN401
+        """Apply the SSRF guard to each routed HTTP request in an API task."""
+        try:
+            request_url = str(getattr(request, "url", "") or "")
+            if urlsplit(request_url).scheme.lower() not in {"http", "https"}:
+                await route.abort("blockedbyclient")
+                return
+            decision = SSRFGuard.evaluate(request_url)
+            if decision.allowed:
+                await route.continue_()
+                return
+        except Exception:  # noqa: BLE001
+            # Any parse or routing failure is denied below.
+            pass
+        try:
+            await route.abort("blockedbyclient")
+        except Exception:  # noqa: BLE001
+            pass
+
+    async def _guard_leased_request(self, route: Any, request: Any) -> None:  # noqa: ANN401
+        """Allow only live lease HTTPS hosts, with no direct HTTP fallback."""
+        lease = self._proxy_lease
+        try:
+            if lease is not None and lease.permits_browser_url(str(getattr(request, "url", "") or "")):
+                await route.continue_()
+                return
+        except Exception:  # noqa: BLE001
+            pass
+        try:
+            await route.abort("blockedbyclient")
+        except Exception:  # noqa: BLE001
+            pass
+
+    @staticmethod
+    async def _block_scoped_websocket(websocket_route: Any) -> None:  # noqa: ANN401
+        """Close scoped WebSocket routes without connecting them upstream."""
+        try:
+            await websocket_route.close(code=1008, reason="task_scope_websocket_blocked")
+        except Exception:  # noqa: BLE001
+            # Never call connect_to_server: an interception failure cannot
+            # turn into an upstream WebSocket connection.
+            pass
 
     async def _ensure_page_ready(self) -> bool:
+        if not self._scope_matches():
+            return False
         if not self._is_page_closed():
             return True
         if self._browser is None:
@@ -515,6 +647,22 @@ class BrowserAdapter(CapabilityAdapter):
         if self._playwright is None:
             msg = "Playwright is not initialized"
             raise RuntimeError(msg)
+
+        if self._proxy_lease is not None:
+            if not self._scope_matches() or prefer_system:
+                raise RuntimeError("task_proxy_lease_unavailable")
+            # Never silently relaunch a leased browser unproxied, install a
+            # browser on demand, or switch to a system browser. Chromium
+            # flags reduce alternative traffic paths but are not an OS sandbox.
+            try:
+                opts = {**self._proxy_lease.browser_proxy_settings(), "bypass": "<-loopback>"}
+                return await self._playwright.chromium.launch(
+                    headless=headless, slow_mo=slow_mo, proxy=opts,
+                    args=["--disable-background-networking", "--disable-quic",
+                          "--force-webrtc-ip-handling-policy=disable_non_proxied_udp"],
+                )
+            except Exception:
+                raise RuntimeError("task_proxy_browser_launch_failed") from None
 
         failures: list[dict[str, Any]] = []
 
@@ -823,11 +971,14 @@ class BrowserAdapter(CapabilityAdapter):
         context: ExecutionContext,
     ) -> CapabilityResult:
         """Execute browser capability."""
+        blocked = self._scoped_execution_failure(capability, context)
+        if blocked is not None:
+            return blocked
         start_time = time.time()
         await self._emit_event(
             EventType.HAND_EXECUTION_STARTED,
             capability,
-            {"parameters": parameters},
+            {"parameters_redacted": True} if self._runtime_scope is not None else {"parameters": parameters},
             context,
         )
 
@@ -846,7 +997,7 @@ class BrowserAdapter(CapabilityAdapter):
                 result=result,
                 context=context,
             )
-            if capability.value.startswith("web."):
+            if capability.value.startswith("web.") and (result.success or self._runtime_scope is None):
                 payload = dict(result.data) if isinstance(result.data, dict) else {}
                 payload["redirect_chain"] = self._recent_redirect_chain()
                 result.data = payload
@@ -863,13 +1014,56 @@ class BrowserAdapter(CapabilityAdapter):
         except Exception as exc:
             self._safe_log_exception("Browser execution failed", capability=capability.value)
             duration_ms = int((time.time() - start_time) * 1000)
+            error_message = type(exc).__name__ if self._runtime_scope is not None else str(exc)
             await self._emit_event(
                 EventType.HAND_EXECUTION_FAILED,
                 capability,
-                {"error": str(exc), "duration_ms": duration_ms},
+                {"error": error_message, "duration_ms": duration_ms},
                 context,
             )
-            return CapabilityResult.fail(str(exc), duration_ms=duration_ms)
+            return CapabilityResult.fail(error_message, duration_ms=duration_ms)
+
+    def _destination_policy_failure(
+        self, url: str, capability: Capability, context: ExecutionContext,
+    ) -> CapabilityResult | None:
+        """Check explicit destinations and observable links before navigation.
+
+        This is a pre-action check, not a network sandbox: redirects, scripts,
+        coordinates and subresources still require independent egress controls.
+        """
+        metadata = dict(context.metadata or {})
+        approved_domains = metadata.get("approved_domains")
+        if "approved_domains" in metadata and (
+            metadata.get("domain_scope_source") != "user_goal"
+            or not isinstance(approved_domains, list)
+            or not approved_domains
+            or not all(isinstance(item, str) and item.strip() for item in approved_domains)
+        ):
+            return CapabilityResult.fail(
+                "Missing trusted session domain scope",
+                data={"safety_decision": "require_human", "error_code": "runtime_domain_requires_human"},
+            )
+        decision = self._runtime_domain_guard.evaluate(
+            url=url,
+            capability=capability.value,
+            domain_context=str(metadata.get("goal_domain") or context.domain or "job_apply"),
+            approved_domains=approved_domains if isinstance(approved_domains, list) else [],
+            session_id=context.session_id,
+            step_id=context.step_id,
+        )
+        if decision.allowed:
+            return None
+        return CapabilityResult.fail(
+            decision.reason or "runtime_domain_violation",
+            data={
+                "status": "blocked",
+                "safety_decision": "require_human" if decision.require_human else "block",
+                "error_code": decision.error_code,
+                "reason": decision.reason,
+                "hitl_request": decision.hitl_request,
+                "current_url": str(getattr(self._page, "url", "") or ""),
+            },
+        )
 
     async def _post_action_runtime_guard(
         self,
@@ -885,7 +1079,8 @@ class BrowserAdapter(CapabilityAdapter):
         payload = dict(result.data) if isinstance(result.data, dict) else {}
         if current_url:
             payload["current_url"] = current_url
-        if capability not in {
+        scoped = self._runtime_scope is not None
+        if not scoped and capability not in {
             Capability.WEB_NAVIGATE,
             Capability.WEB_CLICK,
             Capability.WEB_SELECT,
@@ -894,49 +1089,25 @@ class BrowserAdapter(CapabilityAdapter):
             result.data = payload
             return result
 
-        if not current_url:
+        if not current_url or (scoped and not self._scope_matches(context)):
+            if scoped:
+                return CapabilityResult.fail(
+                    "Browser destination is unverified",
+                    data={"safety_decision": "block", "error_code": "runtime_destination_unverified",
+                          "effect_unknown": bool(result.success and capability in {Capability.WEB_NAVIGATE, Capability.WEB_SCROLL})},
+                )
             result.data = payload
             return result
 
-        ssrf = SSRFGuard.evaluate(current_url)
-        if not ssrf.allowed:
-            return CapabilityResult.fail(
-                ssrf.reason,
-                data={
-                    **payload,
-                    "status": "failed",
-                    "safety_decision": "block",
-                    "error_code": "runtime_destination_blocked",
-                    "reason": ssrf.reason,
-                    "current_url": current_url,
-                },
-            )
-
-        metadata = dict(context.metadata or {})
-        approved_domains = metadata.get("approved_domains")
-        if not isinstance(approved_domains, list):
-            approved_domains = []
-        decision = self._runtime_domain_guard.evaluate(
-            url=current_url,
-            capability=capability.value,
-            domain_context=str(metadata.get("goal_domain") or context.domain or "job_apply"),
-            approved_domains=approved_domains,
-            session_id=context.session_id,
-            step_id=context.step_id,
-        )
-        if not decision.allowed:
-            return CapabilityResult.fail(
-                decision.reason or "runtime_domain_violation",
-                data={
-                    **payload,
-                    "status": "failed",
-                    "safety_decision": "require_human" if decision.require_human else "block",
-                    "error_code": decision.error_code,
-                    "reason": decision.reason,
-                    "current_url": current_url,
-                    "hitl_request": decision.hitl_request,
-                },
-            )
+        blocked = self._destination_policy_failure(current_url, capability, context)
+        if blocked is not None:
+            # Never return a page's extracted content after losing destination
+            # authorization; a read can race a script-triggered navigation.
+            blocked.data = dict(blocked.data or {}) if scoped else {**payload, **(blocked.data or {})}
+            if result.success and (not scoped or capability in {Capability.WEB_NAVIGATE, Capability.WEB_SCROLL}):
+                blocked.data["effect_unknown"] = True
+                blocked.data["safety_decision"] = "block"
+            return blocked
         result.data = payload
         return result
 
@@ -963,16 +1134,38 @@ class BrowserAdapter(CapabilityAdapter):
         context: ExecutionContext,
     ) -> CapabilityResult:
         """Execute a browser capability."""
+        blocked = self._scoped_execution_failure(capability, context)
+        if blocked is not None:
+            return blocked
         if capability == Capability.WEB_AGENT:
             return await self._agent(parameters, context)
 
         if self._page is None:
             return CapabilityResult.fail("Browser page not initialized")
 
+        if self._runtime_scope is not None and capability != Capability.WEB_NAVIGATE:
+            # Direct adapter callers must not read/scroll an unauthorized page
+            # before the post-action policy gets a chance to inspect it.
+            observed_url = await self.get_current_url()
+            if not observed_url or not self._scope_matches(context):
+                return CapabilityResult.fail(
+                    "Browser destination is unverified",
+                    data={"safety_decision": "block", "error_code": "runtime_destination_unverified"},
+                )
+            blocked = self._destination_policy_failure(observed_url, capability, context)
+            if blocked is not None:
+                return blocked
+
         if capability == Capability.WEB_NAVIGATE:
+            target = str(parameters.get("url") or "").strip()
+            if target == "about:blank" or not target:
+                return CapabilityResult.fail("HTTP(S) URL required")
+            blocked = self._destination_policy_failure(target, capability, context)
+            if blocked is not None:
+                return blocked
             return await self._navigate(parameters, context)
         if capability == Capability.WEB_CLICK:
-            return await self._click(parameters)
+            return await self._click(parameters, context)
         if capability == Capability.WEB_FILL:
             return await self._fill(parameters)
         if capability == Capability.WEB_SELECT:
@@ -3156,6 +3349,9 @@ class BrowserAdapter(CapabilityAdapter):
         params: dict[str, Any],
         context: ExecutionContext,
     ) -> CapabilityResult:
+        blocked = self._scoped_execution_failure(Capability.WEB_AGENT, context)
+        if blocked is not None:
+            return blocked
         instruction = str(params.get("instruction") or "").strip()
         if not instruction:
             return CapabilityResult.fail(
@@ -3695,7 +3891,7 @@ class BrowserAdapter(CapabilityAdapter):
                 return CapabilityResult.fail("navigation_failed_page_closed")
             return CapabilityResult.fail(message)
 
-    async def _click(self, params: dict[str, Any]) -> CapabilityResult:
+    async def _click(self, params: dict[str, Any], context: ExecutionContext | None = None) -> CapabilityResult:
         selector = params.get("selector")
         text = params.get("text")
         uiref_id = params.get("uiref_id")
@@ -3710,9 +3906,18 @@ class BrowserAdapter(CapabilityAdapter):
                 )
             element = resolved.data.get("element")
             if isinstance(element, dict) and element.get("type") == "coordinates":
-                await self._page.mouse.click(element["x"], element["y"])
+                try:
+                    await self._page.mouse.click(element["x"], element["y"])
+                except Exception:
+                    return CapabilityResult.fail("Click outcome unknown; manual review required", data={"safety_decision": "block", "error_code": "click_outcome_unknown", "effect_unknown": True})
                 return CapabilityResult.ok({"clicked": uiref_id})
-            await self._click_with_navigation_observation(element, timeout=timeout)
+            blocked = await self._preflight_click_locator(element, context)
+            if blocked is not None:
+                return blocked
+            try:
+                await self._click_with_navigation_observation(element, timeout=timeout)
+            except Exception:
+                return CapabilityResult.fail("Click outcome unknown; manual review required", data={"safety_decision": "block", "error_code": "click_outcome_unknown", "effect_unknown": True})
             return CapabilityResult.ok({"clicked": uiref_id})
 
         # Selector-based operations are intentionally not supported in core runtime.
@@ -3732,36 +3937,56 @@ class BrowserAdapter(CapabilityAdapter):
                 self._page.get_by_role("link", name=target),
                 self._page.get_by_text(target),
             ]
-            last_error = ""
             for locator in locators:
                 try:
                     if await locator.count() <= 0:
                         continue
-                    await self._click_with_navigation_observation(locator.first, timeout=timeout)
-                    return CapabilityResult.ok({"clicked": target})
-                except Exception as exc:  # noqa: BLE001
-                    last_error = str(exc)
+                    element = locator.first
+                except Exception:
+                    # No click has been sent yet; another locator may be tried.
                     continue
-            return CapabilityResult.fail(last_error or f"text not clickable: {target}")
+                try:
+                    blocked = await self._preflight_click_locator(element, context)
+                except Exception:
+                    return CapabilityResult.fail(
+                        "Unable to validate click destination",
+                        data={"safety_decision": "block", "error_code": "runtime_destination_unverified"},
+                    )
+                if blocked is not None:
+                    return blocked
+                try:
+                    await self._click_with_navigation_observation(element, timeout=timeout)
+                except Exception:
+                    # A click can commit before an acknowledgement or timeout.
+                    # Never click another locator or repeat on uncertain effects.
+                    return CapabilityResult.fail(
+                        "Click outcome unknown; manual review required",
+                        data={"safety_decision": "block", "error_code": "click_outcome_unknown", "effect_unknown": True},
+                    )
+                return CapabilityResult.ok({"clicked": target})
+            return CapabilityResult.fail(f"text not clickable: {target}")
         return CapabilityResult.fail("selector or text required")
 
-    async def _click_with_navigation_observation(self, locator: Any, *, timeout: int = 5000) -> None:  # noqa: ANN401
-        """Click while observing potential navigation with Playwright-safe patterns."""
-        if not hasattr(self._page, "expect_navigation"):
-            await locator.click(timeout=timeout)
-            if self._page is not None:
-                self._record_navigation(str(self._page.url or ""))
-            return
-        try:
-            async with self._page.expect_navigation(timeout=timeout, wait_until="domcontentloaded"):
-                await locator.click(timeout=timeout)
-            if self._page is not None:
-                self._record_navigation(str(self._page.url or ""))
-        except Exception:
-            # If no navigation happens, click is still valid. Re-issue plain click once.
-            await locator.click(timeout=timeout)
-            if self._page is not None:
-                self._record_navigation(str(self._page.url or ""))
+    async def _preflight_click_locator(self, locator: Any, context: ExecutionContext | None) -> CapabilityResult | None:
+        if context is None:
+            return None
+        # Static DOM query only; no page-provided code or model-generated script.
+        if hasattr(locator, "evaluate"):
+            href = await locator.evaluate("(element) => element.closest('a[href]')?.href ?? null")
+        elif hasattr(locator, "get_attribute"):
+            href = await locator.get_attribute("href")
+        else:
+            href = None
+        if not href:
+            return None
+        absolute = urljoin(str(getattr(self._page, "url", "") or ""), str(href))
+        return self._destination_policy_failure(absolute, Capability.WEB_CLICK, context)
+
+    async def _click_with_navigation_observation(self, locator: Any, *, timeout: int = 5000) -> None:
+        """Perform exactly one click; a missing navigation event never triggers a retry."""
+        await locator.click(timeout=timeout)
+        if self._page is not None:
+            self._record_navigation(str(self._page.url or ""))
 
     async def _fill(self, params: dict[str, Any]) -> CapabilityResult:
         if self._form_filler and isinstance(params.get("form_data"), dict):
@@ -3859,16 +4084,11 @@ class BrowserAdapter(CapabilityAdapter):
             except Exception as exc:  # noqa: BLE001
                 return CapabilityResult.fail(str(exc))
             return CapabilityResult.ok({"title": str(title or "")})
-        if mode in {
-            "python_downloads_structured",
-            "python_downloads_multi_field",
-            "python_downloads_richer_private",
-        }:
-            return await self._extract_python_downloads_structured(
-                include_multi_field=mode
-                in {"python_downloads_multi_field", "python_downloads_richer_private"},
-                include_richer_private=mode == "python_downloads_richer_private",
-            )
+        from aria.plugins.controlled_read_only import extract_registered_read_only
+
+        registered = await extract_registered_read_only(self._page, mode)
+        if registered is not None:
+            return registered
 
         target = str(params.get("selector") or params.get("text") or "").strip()
         if not target:
@@ -3896,121 +4116,6 @@ class BrowserAdapter(CapabilityAdapter):
                 last_error = str(exc)
                 continue
         return CapabilityResult.fail(last_error or f"extract target not found: {target}")
-
-    async def _extract_python_downloads_structured(
-        self,
-        *,
-        include_multi_field: bool = False,
-        include_richer_private: bool = False,
-    ) -> CapabilityResult:
-        """Extract only the exact visible Python downloads demo fields."""
-        current_url = str(self._page.url or "").strip()
-        try:
-            parsed = urlparse(current_url)
-            port = parsed.port
-        except ValueError:
-            return CapabilityResult.fail("controlled_structured_extraction_wrong_url")
-        if not (
-            parsed.scheme == "https"
-            and str(parsed.hostname or "").casefold() == "www.python.org"
-            and port is None
-            and not parsed.username
-            and not parsed.password
-            and parsed.path == "/downloads/"
-            and not parsed.query
-            and not parsed.fragment
-        ):
-            return CapabilityResult.fail("controlled_structured_extraction_wrong_url")
-
-        try:
-            page_title = str(await self._page.title() or "").strip()
-            visible_fields = await self._page.evaluate(
-                """() => {
-                    const normalize = (value) => String(value || '').replace(/\\s+/g, ' ').trim();
-                    const visible = (element) => {
-                        const style = window.getComputedStyle(element);
-                        return style.display !== 'none' &&
-                            style.visibility !== 'hidden' &&
-                            element.getClientRects().length > 0;
-                    };
-                    const texts = Array.from(document.querySelectorAll(
-                        '.download-for-current-os .button, .download-buttons .button'
-                    )).filter(visible).map((element) => normalize(element.innerText)).filter(Boolean);
-                    const headings = Array.from(document.querySelectorAll('h1, h2'))
-                        .filter(visible)
-                        .map((element) => normalize(element.innerText))
-                        .filter(Boolean);
-                    const primary = texts.find((text) => /^Download Python\\b/i.test(text)) || '';
-                    const bodyText = normalize(document.body ? document.body.innerText : '');
-                    const version = (bodyText.match(/Python 3(?:\\.\\d+){1,2}/i) || [''])[0];
-                    const header = headings.find((text) => /download/i.test(text)) || '';
-                    const visibleTexts = Array.from(document.querySelectorAll('p, li, a, h2, h3'))
-                        .filter(visible)
-                        .map((element) => normalize(element.innerText))
-                        .filter(Boolean);
-                    const findVisibleText = (pattern) => visibleTexts.find((text) => pattern.test(text)) || '';
-                    let releaseDate = '';
-                    let releaseNotesLabel = '';
-                    if (version) {
-                        const rows = Array.from(document.querySelectorAll('ol.list-row-container li'));
-                        const releaseRow = rows.find((row) => {
-                            const number = row.querySelector('.release-number');
-                            return number && normalize(number.innerText).includes(version);
-                        });
-                        const dateElement = releaseRow ? releaseRow.querySelector('.release-date') : null;
-                        releaseDate = dateElement && visible(dateElement)
-                            ? normalize(dateElement.innerText)
-                            : '';
-                        const releaseNotesElement = releaseRow
-                            ? releaseRow.querySelector('.release-enhancements a')
-                            : null;
-                        releaseNotesLabel = releaseNotesElement && visible(releaseNotesElement)
-                            ? normalize(releaseNotesElement.innerText)
-                            : '';
-                    }
-                    const standaloneInstallerText = findVisibleText(/standalone installer/i);
-                    const alternateOsLinksText = findVisibleText(/different OS\\?/i);
-                    const testingReleaseLinksText = findVisibleText(/development versions/i);
-                    return {
-                        page_header: normalize(header),
-                        release_or_version_text: normalize(version),
-                        primary_download_text: normalize(primary),
-                        release_date: normalize(releaseDate),
-                        standalone_installer_text: normalize(standaloneInstallerText),
-                        alternate_os_links_text: normalize(alternateOsLinksText),
-                        testing_release_links_text: normalize(testingReleaseLinksText),
-                        release_notes_label: normalize(releaseNotesLabel),
-                    };
-                }""",
-            )
-        except Exception as exc:  # noqa: BLE001
-            return CapabilityResult.fail(str(exc))
-
-        fields = dict(visible_fields) if isinstance(visible_fields, dict) else {}
-        payload = {
-            "page_title": page_title,
-            "release_or_version_text": str(fields.get("release_or_version_text") or "").strip(),
-            "primary_download_text": str(fields.get("primary_download_text") or "").strip(),
-        }
-        if include_multi_field:
-            payload["page_header"] = str(fields.get("page_header") or "").strip()
-            release_date = str(fields.get("release_date") or "").strip()
-            if release_date:
-                payload["release_date"] = release_date
-        if include_richer_private:
-            for key in (
-                "standalone_installer_text",
-                "alternate_os_links_text",
-                "testing_release_links_text",
-                "release_notes_label",
-            ):
-                payload[key] = str(fields.get(key) or "").strip()
-        if not all(payload.values()):
-            return CapabilityResult.fail(
-                "controlled_structured_extraction_incomplete",
-                data=payload,
-            )
-        return CapabilityResult.ok(payload)
 
     async def _screenshot(self, params: dict[str, Any]) -> CapabilityResult:
         if self._eye is None:
@@ -4200,5 +4305,5 @@ class BrowserAdapter(CapabilityAdapter):
 
     @property
     def page(self) -> Page | None:
-        """Return current Playwright page."""
-        return self._page
+        """Return the owner task's current Playwright page, never a retained foreign page."""
+        return self._page if self._scope_matches() else None

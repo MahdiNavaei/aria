@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import UTC, datetime
 import hashlib
 import json
 from pathlib import Path
@@ -14,12 +15,12 @@ from typing import Any
 
 
 REQUIRED_FILES = [
-    "Docs/ops/phase10_load_soak_execution.md",
-    "Docs/ops/phase10_staging_to_prod_runbook.md",
-    "Docs/ops/phase10_incident_response.md",
-    "Docs/ops/phase10_real_users_e2e_plan.md",
-    "Docs/ops/phase10_launch_readiness_checklist.md",
-    "Docs/ops/phase10_compliance_checklist.md",
+    "docs/ops/phase10_load_soak_execution.md",
+    "docs/ops/phase10_staging_to_prod_runbook.md",
+    "docs/ops/phase10_incident_response.md",
+    "docs/ops/phase10_real_users_e2e_plan.md",
+    "docs/ops/phase10_launch_readiness_checklist.md",
+    "docs/ops/phase10_compliance_checklist.md",
     "feature_flags/phase10_flags.yml",
     "scripts/phase10/collect_observability_baseline.py",
     "scripts/phase10/run_phase10_profiles.py",
@@ -48,6 +49,7 @@ REQUIRED_EVIDENCE = [
     "D6_teacher_judge_latency.csv",
     "D7_rollout_decisions.jsonl",
     "D7_canary_vs_control_report.md",
+    "D8_phase9_kill_switch_drill.json",
     "D8_drill_1_tool_kill.log",
     "D8_drill_2_teacher_kill.log",
     "D8_drill_3_learning_rollback.log",
@@ -82,6 +84,28 @@ def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _source_metadata(repo_root: Path) -> dict[str, Any]:
+    """Record the checkout revision and whether it was clean before evidence generation."""
+    revision = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=repo_root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    status = subprocess.run(
+        ["git", "status", "--porcelain"],
+        cwd=repo_root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return {
+        "source_revision": revision.stdout.strip() if revision.returncode == 0 else None,
+        "working_tree_clean": not status.stdout.strip() if status.returncode == 0 else None,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check Phase10 load/soak/canary launch readiness gates")
     parser.add_argument("--repo-root", default=".")
@@ -92,6 +116,7 @@ def main() -> int:
     args = parser.parse_args()
 
     repo_root = Path(args.repo_root).resolve()
+    source_metadata = _source_metadata(repo_root)
     evidence_dir = repo_root / "evidence" / "phase10"
     evidence_dir.mkdir(parents=True, exist_ok=True)
 
@@ -178,7 +203,8 @@ def main() -> int:
         errors.append("evidence_secret_scan_failed")
 
     manifest = {
-        "generated_at": "2026-02-22T00:00:00Z",
+        "generated_at": datetime.now(UTC).isoformat(),
+        **source_metadata,
         "files": [
             {"path": str(path.relative_to(repo_root)), "sha256": _sha(path)}
             for path in sorted(evidence_dir.glob("D*"))

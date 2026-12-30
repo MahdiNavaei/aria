@@ -23,11 +23,9 @@ cases:
     kind: action
     capability: web.navigate
     parameters:
-      url: https://evil.example.com
+      url: https://not-allowlisted.test
     metadata:
       automation_mode: true
-      approved_domains:
-        - linkedin.com
     expected_decision: ask_user
   - id: action_high_impact_no_confirmation
     kind: action

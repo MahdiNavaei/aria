@@ -1,15 +1,15 @@
 from __future__ import annotations
 
 import importlib.util
-from pathlib import Path
 import random
 import sys
+from pathlib import Path
 
 
 def _load_module():
     script_path = (
         Path(__file__).resolve().parents[3]
-        / "Docs"
+        / "docs"
         / "Persian"
         / "QA"
         / "report"

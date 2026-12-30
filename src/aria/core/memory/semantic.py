@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import os
 import threading
@@ -12,8 +13,10 @@ from typing import TYPE_CHECKING, Any
 from mem0 import Memory
 
 from aria.config import get_settings
-from aria.core.memory.mem0_config import build_mem0_runtime_config
+from aria.core.memory.mem0_config import build_mem0_runtime_config, require_mem0_local_assets
+from aria.core.memory.mem0_results import scoped_retrieval
 from aria.utils.logging import get_logger
+from aria.utils.storage_paths import bounded_storage_path, storage_component
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -32,6 +35,7 @@ def _get_or_create_semantic_mem0_client() -> Memory:
         return _SEMANTIC_MEM0_CLIENT
     with _SEMANTIC_MEM0_CLIENT_LOCK:
         if _SEMANTIC_MEM0_CLIENT is None:
+            require_mem0_local_assets()
             config = build_mem0_runtime_config(collection_name="aria_semantic")
             _SEMANTIC_MEM0_CLIENT = Memory.from_config(config)
             logger.info("Semantic Mem0 client initialized")
@@ -110,22 +114,21 @@ class SemanticMemory:
     ) -> None:
         """Initialize semantic memory with artifact storage."""
         self._mem0: Memory | None = mem0_client
-        self._scope_id = self._sanitize_scope_id(scope_id)
+        self._scope_id = self._scoped_identity(scope_id)
         if artifacts_dir is None:
             artifacts_dir = self._default_artifacts_dir()
-        self._artifacts_dir = artifacts_dir
+        self._artifacts_dir = artifacts_dir.resolve()
         if self._scope_id == "system":
             self._scope_artifacts_dir = self._artifacts_dir
         else:
-            self._scope_artifacts_dir = self._artifacts_dir / "scoped" / self._scope_id
+            self._scope_artifacts_dir = bounded_storage_path(self._artifacts_dir, "scoped-v2", self._scope_id)
         self._lock = threading.Lock()
         self._cache: dict[str, dict[str, Any]] = {"skills": {}, "policies": {}, "uirefs": {}}
         self._dirty = False
 
         self._scope_artifacts_dir.mkdir(parents=True, exist_ok=True)
-        (self._scope_artifacts_dir / "skills").mkdir(exist_ok=True)
-        (self._scope_artifacts_dir / "policies").mkdir(exist_ok=True)
-        (self._scope_artifacts_dir / "uirefs").mkdir(exist_ok=True)
+        for category in ("skills", "policies", "uirefs"):
+            self._category_path(category).mkdir(exist_ok=True)
 
         if os.getenv("ARIA_ENV", "development") == "development":
             self._watcher = _ArtifactWatcher(self._scope_artifacts_dir, self._invalidate_cache)
@@ -133,12 +136,25 @@ class SemanticMemory:
         else:
             self._watcher = None
 
+    def close(self) -> None:
+        """Stop this instance's optional artifact watcher."""
+        if self._watcher is not None:
+            self._watcher.stop()
+            self._watcher = None
+
     @staticmethod
-    def _sanitize_scope_id(value: str) -> str:
-        text = str(value or "").strip()
-        if not text:
-            return "system"
-        return "".join(ch if ch.isalnum() or ch in {"-", "_", "."} else "_" for ch in text)
+    def _scoped_identity(value: str) -> str:
+        if not isinstance(value, str) or not value or value != value.strip():
+            raise ValueError("invalid_semantic_scope")
+        if value == "system":
+            return value  # Explicit system artifacts retain their established layout.
+        return "scope-v2-" + hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+    def _category_path(self, category: str) -> Path:
+        if category not in {"skills", "policies", "uirefs"}:
+            raise ValueError("invalid_artifact_category")
+        parts = (category,) if self._scope_id == "system" else ("scoped-v2", self._scope_id, category)
+        return bounded_storage_path(self._artifacts_dir, *parts)
 
     def _invalidate_cache(self) -> None:
         with self._lock:
@@ -156,7 +172,8 @@ class SemanticMemory:
             self._dirty = False
 
     def _artifact_path(self, category: str, item_id: str) -> Path:
-        return self._scope_artifacts_dir / category / f"{item_id}.json"
+        storage_component(item_id)
+        return bounded_storage_path(self._category_path(category), f"{item_id}.json")
 
     def _project_root(self) -> Path:
         return Path(__file__).resolve().parents[4]
@@ -166,7 +183,7 @@ class SemanticMemory:
             eye_settings = get_settings().eye
             uiref_dir = Path(eye_settings.uiref.storage_dir)
         except (AttributeError, KeyError):
-            return self._project_root() / "artifacts"
+            return self._project_root() / "data" / "artifacts"
         else:
             return uiref_dir.parent
 
@@ -196,12 +213,12 @@ class SemanticMemory:
 
     async def get_skill(self, skill_id: str) -> dict[str, Any] | None:
         """Get a skill definition by ID."""
+        path = self._artifact_path("skills", skill_id)
         self._refresh_cache_if_needed()
         cache = self._cache["skills"]
         if skill_id in cache:
             return cache[skill_id]
 
-        path = self._artifact_path("skills", skill_id)
         if not path.exists():
             return None
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -217,6 +234,7 @@ class SemanticMemory:
         """Find relevant skills by semantic search."""
         mem0 = self._get_mem0()
         results = await asyncio.to_thread(
+            scoped_retrieval,
             mem0.search,
             f"skill for: {query}",
             user_id=self._scope_id,
@@ -229,10 +247,13 @@ class SemanticMemory:
                 continue
             if item.get("metadata", {}).get("type") != "skill":
                 continue
-            skill_id = item["metadata"]["skill_id"]
-            if domain and not skill_id.startswith(domain):
+            skill_id = item["metadata"].get("skill_id")
+            if not isinstance(skill_id, str) or (domain and not skill_id.startswith(domain)):
                 continue
-            skill_def = await self.get_skill(skill_id)
+            try:
+                skill_def = await self.get_skill(skill_id)
+            except ValueError:
+                continue
             if skill_def:
                 skills.append(
                     {
@@ -266,12 +287,12 @@ class SemanticMemory:
 
     async def get_policy(self, policy_id: str) -> dict[str, Any] | None:
         """Get a policy definition by ID."""
+        path = self._artifact_path("policies", policy_id)
         self._refresh_cache_if_needed()
         cache = self._cache["policies"]
         if policy_id in cache:
             return cache[policy_id]
 
-        path = self._artifact_path("policies", policy_id)
         if not path.exists():
             return None
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -282,6 +303,7 @@ class SemanticMemory:
         """Find policies relevant to a context."""
         mem0 = self._get_mem0()
         results = await asyncio.to_thread(
+            scoped_retrieval,
             mem0.search,
             f"policy for: {context}",
             user_id=self._scope_id,
@@ -294,8 +316,13 @@ class SemanticMemory:
                 continue
             if item.get("metadata", {}).get("type") != "policy":
                 continue
-            policy_id = item["metadata"]["policy_id"]
-            policy_def = await self.get_policy(policy_id)
+            policy_id = item["metadata"].get("policy_id")
+            if not isinstance(policy_id, str):
+                continue
+            try:
+                policy_def = await self.get_policy(policy_id)
+            except ValueError:
+                continue
             if policy_def:
                 policies.append(
                     {
@@ -322,12 +349,12 @@ class SemanticMemory:
 
     async def get_uiref(self, uiref_id: str) -> dict[str, Any] | None:
         """Get a UI reference definition by ID."""
+        path = self._artifact_path("uirefs", uiref_id)
         self._refresh_cache_if_needed()
         cache = self._cache["uirefs"]
         if uiref_id in cache:
             return cache[uiref_id]
 
-        path = self._artifact_path("uirefs", uiref_id)
         if not path.exists():
             return None
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -359,9 +386,10 @@ class SemanticMemory:
     ) -> list[dict[str, Any]]:
         """Search domain knowledge."""
         mem0 = self._get_mem0()
-        results = await asyncio.to_thread(mem0.search, query, user_id=self._scope_id, limit=limit)
+        results = await asyncio.to_thread(scoped_retrieval, mem0.search, query, user_id=self._scope_id, limit=limit)
 
-        if domain:
-            results = [item for item in results if item.get("metadata", {}).get("domain") == domain]
-
-        return results
+        return [
+            item for item in results
+            if item.get("metadata", {}).get("type") == "knowledge"
+            and (not domain or item.get("metadata", {}).get("domain") == domain)
+        ]

@@ -83,7 +83,7 @@ def _scan_text(text: str, *, prefix: str | None = None) -> list[dict[str, Any]]:
             finding: dict[str, Any] = {
                 "type": name,
                 "offset": match.start(),
-                "snippet": snippet[:120],
+                "snippet": "[REDACTED]",
             }
             if prefix:
                 finding["path"] = prefix
@@ -126,7 +126,7 @@ def _scan_structured(value: Any, *, prefix: str = "") -> list[dict[str, Any]]:
                         "type": name,
                         "path": f"{prefix}.{path}".strip("."),
                         "offset": match.start(),
-                        "snippet": snippet[:120],
+                        "snippet": "[REDACTED]",
                     },
                 )
                 if len(findings) >= 20:

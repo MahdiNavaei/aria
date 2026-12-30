@@ -40,9 +40,9 @@ def main() -> int:
     checks: list[dict[str, Any]] = []
 
     flags_path = repo_root / "feature_flags/phase9_flags.yml"
-    canary_doc = repo_root / "Docs/ops/phase9_canary_rollout.md"
-    rollback_doc = repo_root / "Docs/ops/phase9_rollback_triggers.md"
-    telemetry_doc = repo_root / "Docs/product/golden_path_telemetry.md"
+    canary_doc = repo_root / "docs/ops/phase9_canary_rollout.md"
+    rollback_doc = repo_root / "docs/ops/phase9_rollback_triggers.md"
+    telemetry_doc = repo_root / "docs/product/golden_path_telemetry.md"
 
     for required in [flags_path, canary_doc, rollback_doc, telemetry_doc]:
         if not required.exists():

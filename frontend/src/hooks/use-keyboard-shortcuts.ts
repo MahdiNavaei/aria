@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAgentStore } from "@/stores/agent-store";
 import { useUIStore } from "@/stores/ui-store";
+import { useLocalAuth } from "@/components/auth/api-auth-gate";
 
 interface ShortcutMap {
   [key: string]: () => void;
@@ -11,6 +12,7 @@ interface ShortcutMap {
 
 export function useKeyboardShortcuts() {
   const router = useRouter();
+  const isAdmin = useLocalAuth()?.isAdmin === true;
 
   useEffect(() => {
     const shortcuts: ShortcutMap = {
@@ -18,9 +20,11 @@ export function useKeyboardShortcuts() {
       "2": () => router.push("/tasks"),
       "3": () => router.push("/hitl"),
       "4": () => router.push("/jobs"),
-      "5": () => router.push("/analytics"),
-      "6": () => router.push("/artifacts"),
-      "7": () => router.push("/inspector"),
+      ...(isAdmin ? {
+        "5": () => router.push("/analytics"),
+        "6": () => router.push("/artifacts"),
+        "7": () => router.push("/inspector"),
+      } : {}),
       "8": () => router.push("/settings"),
     };
 
@@ -126,5 +130,5 @@ export function useKeyboardShortcuts() {
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [router]);
+  }, [router, isAdmin]);
 }

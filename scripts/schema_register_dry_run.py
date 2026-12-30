@@ -9,9 +9,9 @@ import os
 from pathlib import Path
 import time
 from typing import Any
-from urllib.error import HTTPError, URLError
-from urllib.parse import quote
-from urllib.request import Request, urlopen
+from urllib.parse import quote, urlsplit
+
+import httpx
 
 import yaml
 
@@ -31,32 +31,44 @@ def _latest_schema_file(topic_dir: Path) -> Path | None:
 
 
 def _registry_request_once(registry_url: str, subject: str, schema_text: str, timeout_seconds: float) -> tuple[bool, str]:
-    endpoint = f"{registry_url.rstrip('/')}/compatibility/subjects/{quote(subject, safe='')}/versions/latest"
-    payload = json.dumps({"schemaType": "JSON", "schema": schema_text}).encode("utf-8")
-    request = Request(
-        endpoint,
-        data=payload,
-        headers={"Content-Type": "application/vnd.schemaregistry.v1+json"},
-        method="POST",
-    )
     try:
-        with urlopen(request, timeout=timeout_seconds) as response:  # noqa: S310
-            data = json.loads(response.read().decode("utf-8"))
-    except HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")
-        try:
-            parsed = json.loads(body)
-        except json.JSONDecodeError:
-            parsed = {}
-        if exc.code == 404 and parsed.get("error_code") == 40401:
-            return True, "subject_missing_bootstrap"
-        return False, f"http_error:{exc.code}:{body}"
-    except URLError as exc:
-        return False, f"unavailable:{exc.reason}"
-    except TimeoutError as exc:
+        parsed = urlsplit(registry_url)
+        if (
+            parsed.scheme not in {"https", "http"}
+            or not parsed.hostname
+            or parsed.username is not None
+            or parsed.password is not None
+            or parsed.query
+            or parsed.fragment
+            or (parsed.scheme == "http" and parsed.hostname.lower() not in {"localhost", "127.0.0.1", "::1"})
+        ):
+            return False, "invalid_registry_url:TLS required except for loopback; credentials, query and fragment forbidden"
+        endpoint = f"{registry_url.rstrip('/')}/compatibility/subjects/{quote(subject, safe='')}/versions/latest"
+        payload = {"schemaType": "JSON", "schema": schema_text}
+        # Never forward a schema across redirects or inherited proxy settings.
+        with httpx.Client(timeout=timeout_seconds, follow_redirects=False, trust_env=False) as client:
+            response = client.post(
+                endpoint, json=payload,
+                headers={"Content-Type": "application/vnd.schemaregistry.v1+json"},
+            )
+        if 300 <= response.status_code < 400:
+            return False, f"registry_redirect_refused:{response.status_code}"
+        if response.status_code >= 400:
+            if response.status_code == 404:
+                try:
+                    parsed_error = response.json()
+                except ValueError:
+                    parsed_error = {}
+                if isinstance(parsed_error, dict) and parsed_error.get("error_code") == 40401:
+                    return True, "subject_missing_bootstrap"
+            return False, f"http_error:{response.status_code}"
+        data = response.json()
+        if not isinstance(data, dict):
+            return False, "invalid_registry_response"
+    except (httpx.RequestError, TimeoutError) as exc:
         return False, f"unavailable:{exc}"
-    except Exception as exc:  # noqa: BLE001
-        return False, f"unavailable:{exc}"
+    except ValueError:
+        return False, "invalid_registry_url_or_response"
 
     if bool(data.get("is_compatible")):
         return True, "compatible"

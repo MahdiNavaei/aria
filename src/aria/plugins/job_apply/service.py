@@ -163,6 +163,8 @@ class JobApplyService:
             result = await self.apply_to_job(job, session_id)
             if result.success:
                 job.mark_applied(result.method)
+            elif result.method == "approval_required":
+                job.status = JobStatus.QUEUED
             else:
                 job.mark_failed(result.error or "Unknown error")
 
@@ -191,44 +193,20 @@ class JobApplyService:
                 error="Already applied to this job",
             )
 
-        logger.info("Starting application", job_id=job.job_id, url=job.url)
-        job.status = JobStatus.APPLYING
-
-        await _emit_event(
-            EventType.HAND_EXECUTION_STARTED,
-            {"action": "apply", "job_id": job.job_id, "job_title": job.title},
+        # External submissions require a task-scoped, request-bound HITL approval.
+        # The standalone job-apply endpoint currently has no such approval handoff, so
+        # fail closed before navigation, form filling, or any browser side effect.
+        logger.warning(
+            "Job application submission blocked: scoped human approval is unavailable",
+            job_id=job.job_id,
+            owner_id=self.user_id,
         )
-
-        try:
-            result = await self._hand.execute(
-                Capability.WEB_NAVIGATE,
-                {"url": job.url},
-                self._hand_context(session_id, expected_url=job.url),
-            )
-
-            if not result.success:
-                return ApplicationResult(
-                    job_id=job.job_id,
-                    success=False,
-                    method="navigate",
-                    error=result.error,
-                )
-
-            await self._safe_capture_screenshot(session_id)
-
-            if "linkedin.com" in job.url:
-                return await self._apply_linkedin(job, session_id)
-
-            return await self._apply_generic(job, session_id)
-
-        except Exception as exc:
-            logger.exception("Application failed", job_id=job.job_id)
-            return ApplicationResult(
-                job_id=job.job_id,
-                success=False,
-                method="error",
-                error=str(exc),
-            )
+        return ApplicationResult(
+            job_id=job.job_id,
+            success=False,
+            method="approval_required",
+            error="External job submission is disabled until a task-scoped HITL approval is available.",
+        )
 
     async def _apply_linkedin(self, job: Job, session_id: str) -> ApplicationResult:
         if self._aihawk_enabled:

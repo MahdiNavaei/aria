@@ -10,8 +10,8 @@ from typing import Any
 
 
 REQUIRED_FILES = [
-    "Docs/product/permissions_ux.md",
-    "Docs/product/integration_states.md",
+    "docs/product/permissions_ux.md",
+    "docs/product/integration_states.md",
     "contracts/ui_api/permissions_scope_map.json",
     "src/aria/api/routes/integrations.py",
 ]
@@ -40,8 +40,8 @@ def main() -> int:
     if missing:
         errors.extend(f"missing_required_file:{item}" for item in missing)
 
-    permissions_doc = (repo_root / "Docs/product/permissions_ux.md")
-    integration_doc = (repo_root / "Docs/product/integration_states.md")
+    permissions_doc = (repo_root / "docs/product/permissions_ux.md")
+    integration_doc = (repo_root / "docs/product/integration_states.md")
     route_path = (repo_root / "src/aria/api/routes/integrations.py")
     scope_map_path = (repo_root / "contracts/ui_api/permissions_scope_map.json")
 

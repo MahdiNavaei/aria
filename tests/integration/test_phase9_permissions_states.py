@@ -1,15 +1,22 @@
 from __future__ import annotations
 
+import pytest
 from fastapi.testclient import TestClient
 
 from aria.api.main import app
 
 
-def test_phase9_permissions_incremental_partial_and_reauth_flow() -> None:
-    client = TestClient(app)
+@pytest.fixture(autouse=True)
+def _isolated_integration_states(monkeypatch):
+    from aria.api.routes import integrations
+
+    monkeypatch.setattr(integrations, "_INTEGRATION_STATES", {})
+
+
+def test_phase9_permissions_incremental_partial_and_reauth_flow(admin_client) -> None:
     integration_id = "mcp"
 
-    connect_partial = client.post(
+    connect_partial = admin_client.post(
         f"/api/integrations/{integration_id}/connect",
         json={
             "granted_scopes": ["mcp:read"],
@@ -23,12 +30,12 @@ def test_phase9_permissions_incremental_partial_and_reauth_flow() -> None:
     assert "mcp:execute" in partial_payload["missing_scopes"]
     assert partial_payload["reauth_required"] is True
 
-    states = client.get("/api/integrations/states")
+    states = admin_client.get("/api/integrations/states")
     assert states.status_code == 200
     integrations = states.json()["integrations"]
     assert any(item["integration_id"] == integration_id for item in integrations)
 
-    reauth_full = client.post(
+    reauth_full = admin_client.post(
         f"/api/integrations/{integration_id}/reauth",
         json={
             "granted_scopes": ["mcp:read", "mcp:execute"],
@@ -42,14 +49,24 @@ def test_phase9_permissions_incremental_partial_and_reauth_flow() -> None:
     assert full_payload["missing_scopes"] == []
     assert full_payload["reauth_required"] is False
 
-    revoked = client.post(f"/api/integrations/{integration_id}/revoke")
+    revoked = admin_client.post(f"/api/integrations/{integration_id}/revoke")
     assert revoked.status_code == 200
     revoked_payload = revoked.json()
     assert revoked_payload["state"] == "revoked"
     assert revoked_payload["reauth_required"] is True
 
 
-def test_phase9_permissions_expire_requires_existing_integration() -> None:
-    client = TestClient(app)
-    response = client.post("/api/integrations/non-existing/expire")
+def test_phase9_permissions_expire_requires_existing_integration(admin_client) -> None:
+    response = admin_client.post("/api/integrations/non-existing/expire")
     assert response.status_code == 404
+
+
+def test_phase9_permissions_reject_unauthenticated_and_nonadmin(api_principals) -> None:
+    client = TestClient(app)
+    try:
+        assert client.get("/api/integrations/states").status_code == 401
+        headers = {"x-api-key": api_principals["integration-user"]}
+        assert client.get("/api/integrations/states", headers=headers).status_code == 403
+        assert client.post("/api/integrations/mcp/revoke", headers=headers).status_code == 403
+    finally:
+        client.close()

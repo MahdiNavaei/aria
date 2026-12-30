@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+from importlib.util import find_spec
 from typing import Any
 
 from aria.config import get_settings
@@ -50,10 +52,24 @@ def _build_embedder_settings() -> dict[str, Any]:
             resolved_provider=provider,
         )
 
+    if provider == "huggingface" and not allow_mem0_asset_download():
+        config["model_kwargs"] = {"local_files_only": True, "trust_remote_code": False}
+
     return {
         "provider": provider,
         "config": config,
     }
+
+
+def allow_mem0_asset_download() -> bool:
+    """Only explicit operator opt-in permits upstream model provisioning."""
+    return os.getenv("ARIA_MEM0_ALLOW_DOWNLOAD", "").strip().lower() in {"1", "true", "yes"}
+
+
+def require_mem0_local_assets() -> None:
+    """Prevent Mem0 2.2's implicit spaCy pip/download during normal operation."""
+    if not allow_mem0_asset_download() and find_spec("en_core_web_sm") is None:
+        raise RuntimeError("mem0_spacy_model_missing: provision en_core_web_sm before runtime")
 
 
 def build_mem0_runtime_config(*, collection_name: str | None = None) -> dict[str, Any]:
@@ -64,6 +80,13 @@ def build_mem0_runtime_config(*, collection_name: str | None = None) -> dict[str
     vector_store_config = mem0_settings.vector_store.config.model_dump(exclude_none=True)
     if collection_name is not None:
         vector_store_config["collection_name"] = collection_name
+
+    embedder = _build_embedder_settings()
+    if mem0_settings.vector_store.provider == "qdrant":
+        dims = embedder["config"].get("embedding_dims")
+        if not isinstance(dims, int) or isinstance(dims, bool) or dims < 1:
+            raise ValueError("qdrant_embedding_dimensions_required")
+        vector_store_config["embedding_model_dims"] = dims
 
     llm_config = mem0_settings.llm.config.model_dump(exclude_none=True)
     if mem0_settings.llm.provider == "ollama":
@@ -76,7 +99,7 @@ def build_mem0_runtime_config(*, collection_name: str | None = None) -> dict[str
             "provider": mem0_settings.vector_store.provider,
             "config": vector_store_config,
         },
-        "embedder": _build_embedder_settings(),
+        "embedder": embedder,
         "llm": {
             "provider": mem0_settings.llm.provider,
             "config": llm_config,

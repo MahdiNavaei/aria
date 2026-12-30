@@ -3,13 +3,15 @@
 from __future__ import annotations
 
 import asyncio
+import inspect
 import json
 from datetime import UTC, datetime
 from typing import Any
 
 from mem0 import Memory
 
-from aria.core.memory.mem0_config import build_mem0_runtime_config
+from aria.core.memory.mem0_config import build_mem0_runtime_config, require_mem0_local_assets
+from aria.core.memory.mem0_results import scoped_retrieval
 from aria.utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -20,6 +22,8 @@ class EpisodicMemory:
 
     def __init__(self, user_id: str = "default", mem0_client: Memory | None = None) -> None:
         """Initialize episodic memory for a user."""
+        if not isinstance(user_id, str) or not user_id or user_id != user_id.strip():
+            raise ValueError("invalid_memory_user")
         self.user_id = user_id
         self._mem0: Memory | None = mem0_client
 
@@ -28,6 +32,7 @@ class EpisodicMemory:
 
     def _get_mem0(self) -> Memory:
         if self._mem0 is None:
+            require_mem0_local_assets()
             config = self._build_mem0_config()
             try:
                 self._mem0 = Memory.from_config(config)
@@ -72,7 +77,7 @@ class EpisodicMemory:
     ) -> list[dict[str, Any]]:
         """Recall experiences similar to a query."""
         mem0 = self._get_mem0()
-        results = await asyncio.to_thread(mem0.search, query, user_id=self.user_id, limit=limit)
+        results = await asyncio.to_thread(scoped_retrieval, mem0.search, query, user_id=self.user_id, limit=limit)
 
         if filters:
             results = [
@@ -108,9 +113,21 @@ class EpisodicMemory:
     async def update_experience(self, memory_id: str, updates: dict[str, Any]) -> None:
         """Update an existing experience."""
         mem0 = self._get_mem0()
-        await asyncio.to_thread(mem0.update, memory_id, data=updates)
+        existing = await asyncio.to_thread(mem0.get, memory_id)
+        if not isinstance(existing, dict) or existing.get("user_id") != self.user_id:
+            raise PermissionError("memory_not_owned")
+        if {"user_id", "agent_id", "run_id", "actor_id"} & updates.keys():
+            raise ValueError("immutable_memory_owner")
+        payload = json.dumps(updates, ensure_ascii=False, sort_keys=True, default=str)
+        parameters = inspect.signature(mem0.update).parameters
+        if "text" in parameters:
+            await asyncio.to_thread(mem0.update, memory_id, text=payload)
+        elif "data" in parameters:
+            await asyncio.to_thread(mem0.update, memory_id, data=payload)
+        else:
+            raise TypeError("unsupported_mem0_update_contract")
 
     async def get_all(self, limit: int = 100) -> list[dict[str, Any]]:
         """Get all experiences for user."""
         mem0 = self._get_mem0()
-        return await asyncio.to_thread(mem0.get_all, user_id=self.user_id, limit=limit)
+        return await asyncio.to_thread(scoped_retrieval, mem0.get_all, user_id=self.user_id, limit=limit)

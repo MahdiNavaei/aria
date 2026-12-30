@@ -14,7 +14,7 @@ import yaml
 REQUIRED_FILES = [
     "contracts/ui_api/openapi.phase9.yaml",
     "contracts/ui_api/golden_path_consumer_contract.json",
-    "Docs/engineering/ui_api_contract_testing.md",
+    "docs/engineering/ui_api_contract_testing.md",
 ]
 
 REQUIRED_PATHS = {

@@ -9,6 +9,7 @@ from typing import Any, Awaitable, Callable
 
 from aria.core.brain.runtime_preferences import build_runtime_user_preferences
 from aria.core.mcp.task_bootstrap import MCPTaskBootstrapResult, format_mcp_unavailable_message
+from aria.core.task_scope import task_runtime_scope
 from aria.utils.logging import get_logger
 from aria.utils.net import extract_domains
 
@@ -378,13 +379,14 @@ async def execute_prepared_task(
         )
 
     try:
-        final_state = await preparation.brain.run(
-            goal=goal,
-            domain=domain,
-            session_id=session_id,
-            user_id=user_id,
-            user_preferences=preparation.runtime_user_preferences,
-        )
+        async with task_runtime_scope(session_id, user_id):
+            final_state = await preparation.brain.run(
+                goal=goal,
+                domain=domain,
+                session_id=session_id,
+                user_id=user_id,
+                user_preferences=preparation.runtime_user_preferences,
+            )
     except Exception as exc:  # noqa: BLE001
         return TaskRunOutcome(
             status="failed",

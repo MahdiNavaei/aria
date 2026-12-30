@@ -45,3 +45,14 @@ def temp_dir(tmp_path):
 def mock_session_id():
     """Generate unique session ID for tests."""
     return f"test_{uuid.uuid4().hex[:8]}"
+
+
+@pytest.fixture
+def isolated_checkpoint_home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """Keep checkpoint writes and singleton state inside the current test."""
+    home = tmp_path / "home"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.setenv("USERPROFILE", str(home))
+    monkeypatch.setattr("aria.core.resilience.checkpoint._checkpoint_manager", None)
+    return home

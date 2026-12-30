@@ -45,7 +45,11 @@ async def test_phase4_allowlisted_web_flow(skip_if_not_e2e, monkeypatch: pytest.
             trace_id="trace-e2e-allow",
             step_id="step-e2e-allow",
             session_id="sess-e2e-allow",
-            metadata={"approved_domains": ["linkedin.com"], "automation_mode": True},
+            metadata={
+                "approved_domains": ["linkedin.com"],
+                "domain_scope_source": "user_goal",
+                "automation_mode": True,
+            },
         ),
     )
 

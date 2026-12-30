@@ -30,7 +30,9 @@ def test_phase02_consistency_triplets_status_match(tmp_path: Path) -> None:
     repo_root = Path(__file__).resolve().parents[3]
     out_root = tmp_path / "phase02"
     script = repo_root / "scripts/qa_phase2_collect_artifacts.py"
-    phase1_fingerprints = repo_root / "Docs/Persian/QA/report/phase-01/artifacts/phase-01/fingerprints"
+    phase1_fingerprints = (
+        repo_root / "docs/Persian/QA/report/phase-01/artifacts/phase-01/fingerprints"
+    )
 
     _run_script(
         script,
@@ -48,6 +50,8 @@ def test_phase02_consistency_triplets_status_match(tmp_path: Path) -> None:
     assert data["overall_pass"] is True
     assert all(bool(item["status_match"]) for item in data["scenarios"])
 
-    respond_only = next(item for item in data["scenarios"] if item["scenario"] == "respond_only_success")
+    respond_only = next(
+        item for item in data["scenarios"] if item["scenario"] == "respond_only_success"
+    )
     assert respond_only["db_status"] == "completed"
     assert respond_only["ws_status"] == "completed"

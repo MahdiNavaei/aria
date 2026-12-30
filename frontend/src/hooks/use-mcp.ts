@@ -74,7 +74,6 @@ export type MCPConnectPayload = {
   server_name: string;
   command?: string[];
   endpoint?: string;
-  allow_unknown_server?: boolean;
 };
 
 export function resolveMCPConnectionState(status?: MCPStatus): MCPConnectionState {

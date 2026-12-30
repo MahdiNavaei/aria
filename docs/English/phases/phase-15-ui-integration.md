@@ -1255,7 +1255,7 @@ WebSocket endpoint for ARIA API.
 Streams events from Kafka to UI clients.
 
 Endpoints:
-- ws://host:port/ws/session/{session_id}
+- wss://host:port/ws/session/{session_id} (TLS for remote connections; plaintext is restricted to local loopback)
 
 Features:
 - Per-session event filtering

@@ -15,15 +15,7 @@ class LearningSigningConfig(BaseModel):
     signing_key_uri_env: str = "ARIA_LEARNING_SIGNING_KEY_URI"
     algorithm: str = "hmac-sha256"
     accepted_key_uri_prefixes: list[str] = Field(
-        default_factory=lambda: [
-            "env://",
-            "file://",
-            "awskms://",
-            "gcpkms://",
-            "azurekms://",
-            "hashivault://",
-            "k8s://",
-        ],
+        default_factory=lambda: ["env://"],
     )
 
 

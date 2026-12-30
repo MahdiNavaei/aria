@@ -44,7 +44,7 @@ def main() -> int:
         },
         "refs": [
             "observability/evidence/phase8/sample_metrics_snapshot.json",
-            "Docs/product/golden_path_telemetry.md",
+            "docs/product/golden_path_telemetry.md",
         ],
     }
 

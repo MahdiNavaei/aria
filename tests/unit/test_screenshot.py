@@ -1,4 +1,5 @@
 import io
+from types import SimpleNamespace
 
 import pytest
 from PIL import Image
@@ -39,7 +40,10 @@ async def test_capture_desktop(tmp_path, monkeypatch) -> None:
     def fake_screenshot(region=None):
         return Image.new("RGB", (320, 200), color="blue")
 
-    monkeypatch.setattr("aria.core.eye.screenshot.pyautogui.screenshot", fake_screenshot)
+    monkeypatch.setattr(
+        "aria.core.eye.screenshot._get_pyautogui",
+        lambda: SimpleNamespace(screenshot=fake_screenshot),
+    )
 
     service = ScreenshotService(storage_dir=tmp_path)
     screenshot = await service.capture_desktop()
@@ -63,3 +67,17 @@ def test_get_screenshot(tmp_path) -> None:
     assert loaded is not None
     assert loaded.width == 100
     assert loaded.height == 50
+
+
+def test_get_screenshot_rejects_traversal_and_cross_scope_symlink(tmp_path) -> None:
+    own = tmp_path / "own"
+    foreign = tmp_path / "other"
+    foreign.mkdir()
+    service = ScreenshotService(storage_dir=own)
+    Image.new("RGB", (10, 10), color="red").save(foreign / "screenshot_private.png")
+    assert service.get_screenshot("../other/screenshot_private") is None
+    try:
+        (own / "screenshot_link.png").symlink_to(foreign / "screenshot_private.png")
+    except (OSError, NotImplementedError):
+        return  # Symlink creation can be restricted on Windows.
+    assert service.get_screenshot("screenshot_link") is None

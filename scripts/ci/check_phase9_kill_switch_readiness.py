@@ -13,8 +13,8 @@ from typing import Any
 
 
 REQUIRED_FILES = [
-    "Docs/ops/kill_switches.md",
-    "Docs/ops/kill_switch_drills.md",
+    "docs/ops/kill_switches.md",
+    "docs/ops/kill_switch_drills.md",
     "feature_flags/phase9_flags.yml",
     "scripts/drills/run_kill_switch_drill.py",
     "src/aria/api/routes/tasks.py",

@@ -91,6 +91,8 @@ llm:
     # Role-specific overrides
     model_options:
       brain:
+        # Structured planning must reserve its budget for final JSON.
+        think: false
         temperature: 0.35
         num_predict: 1200
         num_ctx: 4096

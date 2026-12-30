@@ -11,6 +11,7 @@ import websockets
 from websockets.exceptions import ConnectionClosed, WebSocketException
 
 from aria.config import get_settings
+from aria.ui.services.websocket_url import validate_websocket_url, websocket_base_url
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -40,7 +41,7 @@ class WebSocketClient:
 
         """
         settings = get_settings()
-        self.url = url or f"ws://{settings.api.host}:{settings.api.port}/ws"
+        self.url = validate_websocket_url(url) if url else websocket_base_url(settings.api.host, settings.api.port)
 
         self.on_message = on_message
         self.on_connect = on_connect

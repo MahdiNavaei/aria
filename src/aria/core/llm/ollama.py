@@ -53,7 +53,7 @@ class OllamaClient(LLMClient):
         self._base_scheme = str(parsed.scheme)
         self._base_host = str(parsed.hostname or "").lower()
         self._base_port = parsed.port
-        self._client = AsyncClient(host=self._base_url)
+        self._client = AsyncClient(host=self._base_url, trust_env=False)
         self._http_client = httpx.AsyncClient(
             base_url=self._base_url.rstrip("/"),
             timeout=httpx.Timeout(self._request_timeout_seconds, connect=15.0),
@@ -132,6 +132,23 @@ class OllamaClient(LLMClient):
         endpoint = self._http_client.base_url
         return endpoint.host == self._base_host and endpoint.scheme == self._base_scheme
 
+    @staticmethod
+    def _chat_options(options: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+        """Move thinking and output grammar controls into chat API fields."""
+        sampling = dict(options)
+        think = sampling.pop("think", None)
+        if think is not None and not (
+            isinstance(think, bool) or isinstance(think, str) and think in {"low", "medium", "high"}
+        ):
+            raise OllamaConfigError("Invalid Ollama thinking control")
+        controls: dict[str, Any] = {"think": think} if think is not None else {}
+        output_format = sampling.pop("format", None)
+        if output_format is not None:
+            if output_format != "json" and not isinstance(output_format, dict):
+                raise OllamaConfigError("Invalid Ollama output format")
+            controls["format"] = output_format
+        return sampling, controls
+
     async def _chat_http(
         self,
         *,
@@ -140,11 +157,13 @@ class OllamaClient(LLMClient):
         options: dict[str, Any],
     ) -> dict[str, Any]:
         """Call Ollama chat endpoint via raw HTTP for runtime stability."""
+        sampling, controls = self._chat_options(options)
         payload = {
             "model": model,
             "messages": ollama_messages,
-            "options": options,
+            "options": sampling,
             "stream": False,
+            **controls,
         }
         if self._request_keep_alive is not None:
             payload["keep_alive"] = self._request_keep_alive
@@ -292,6 +311,8 @@ class OllamaClient(LLMClient):
         except (TypeError, ValueError):
             tokens_used = 0
         finish_reason = str(response.get("done_reason") or "stop")
+        if not content.strip():
+            raise OllamaResponseError(f"Ollama chat returned no final content (finish_reason={finish_reason})")
         return content, tokens_used, finish_reason
 
     def _get_model(self, role: ModelRole) -> str:
@@ -388,10 +409,12 @@ class OllamaClient(LLMClient):
         ollama_messages: list[dict[str, Any]],
         options: dict[str, Any],
     ) -> Any:  # noqa: ANN401
+        sampling, controls = self._chat_options(options)
         kwargs: dict[str, Any] = {
             "model": model,
             "messages": ollama_messages,
-            "options": options,
+            "options": sampling,
+            **controls,
         }
         if self._request_keep_alive is not None:
             kwargs["keep_alive"] = self._request_keep_alive
@@ -446,6 +469,15 @@ class OllamaClient(LLMClient):
                         raise
                 normalized = self._normalize_chat_response(response)
                 content, tokens_used, finish_reason = self._parse_chat_response(normalized)
+                if options.get("format") is not None:
+                    if finish_reason == "length":
+                        raise OllamaResponseError("Ollama structured completion exhausted its token budget")
+                    try:
+                        parsed = json.loads(content)
+                    except (TypeError, ValueError) as exc:
+                        raise OllamaResponseError("Ollama structured completion was not valid JSON") from exc
+                    if not isinstance(parsed, dict):
+                        raise OllamaResponseError("Ollama structured completion was not a JSON object")
                 breaker.record_success()
                 return LLMResponse(
                     content=content,
@@ -491,6 +523,9 @@ class OllamaClient(LLMClient):
             self._get_fallback_models(role, str(model_override) if model_override else None, fallback_models),
         )
         options = self._resolve_options(role, temperature, max_tokens)
+        for control in ("think", "format"):
+            if control in kwargs:
+                options[control] = kwargs[control]
         breaker = get_circuit_breaker(self._breaker_name())
         if not breaker.allow_request():
             msg = "Ollama circuit breaker open"
@@ -558,6 +593,10 @@ class OllamaClient(LLMClient):
         temperature = kwargs.get("temperature", 0.7)
         max_tokens = kwargs.get("max_tokens", 2000)
         options = self._resolve_options(role, temperature, max_tokens)
+        for control in ("think", "format"):
+            if control in kwargs:
+                options[control] = kwargs[control]
+        sampling, controls = self._chat_options(options)
 
         ollama_messages = []
         for msg in messages:
@@ -571,11 +610,14 @@ class OllamaClient(LLMClient):
             payload = {
                 "model": model,
                 "messages": ollama_messages,
-                "options": options,
+                "options": sampling,
                 "stream": True,
+                **controls,
             }
             if self._request_keep_alive is not None:
                 payload["keep_alive"] = self._request_keep_alive
+            visible = False
+            finish_reason = "unknown"
             async with self._http_client.stream("POST", "/api/chat", json=payload) as response:
                 response.raise_for_status()
                 async for line in response.aiter_lines():
@@ -588,9 +630,14 @@ class OllamaClient(LLMClient):
                         continue
                     if not isinstance(data, dict):
                         continue
+                    if data.get("done"):
+                        finish_reason = str(data.get("done_reason") or "stop")
                     content = data.get("message", {}).get("content")
                     if content:
+                        visible = visible or bool(str(content).strip())
                         yield content
+            if not visible:
+                raise OllamaResponseError(f"Ollama stream returned no final content (finish_reason={finish_reason})")
 
     async def embed(self, text: str) -> list[float]:
         """Generate embeddings for text using Ollama or fallback."""

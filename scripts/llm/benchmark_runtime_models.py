@@ -8,6 +8,7 @@ Outputs:
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import re
 import time
@@ -67,32 +68,36 @@ def _coding_score(model: str) -> dict:
         "2) longest_common_prefix(words) -> shared prefix; empty list => ''."
     )
     out = _chat(model, prompt, num_predict=700, temperature=0.0)
+    # Do not execute model output on the host. A subprocess alone is not
+    # a sandbox. Keep the generation observation, but never invent a
+    # functional score until a verified isolated evaluator is available.
+    observation = {
+        "status": "not_scored",
+        "score": None,
+        "passed": None,
+        "total": 8,
+        "latency_ms": out["latency_ms"],
+        "tps": out.get("tps"),
+        "reason": "isolated_code_evaluator_not_available",
+        "syntax_valid": False,
+        "expected_functions_present": False,
+    }
     if not out["ok"]:
-        return {"score": 0.0, "passed": 0, "total": 8, "error": out["error"], "latency_ms": out["latency_ms"], "tps": out.get("tps")}
-
+        observation["error"] = out["error"]
+        return observation
     code = _extract_code(out["text"])
-    scope: dict = {}
+    if len(code.encode("utf-8")) > 32768:
+        observation["error"] = "generated_code_exceeds_static_parse_budget"
+        return observation
     try:
-        exec(code, scope, scope)  # noqa: S102
-        two_sum = scope.get("two_sum")
-        lcp = scope.get("longest_common_prefix")
-        if not callable(two_sum) or not callable(lcp):
-            return {"score": 0.0, "passed": 0, "total": 8, "error": "missing functions", "latency_ms": out["latency_ms"], "tps": out.get("tps")}
-        checks = [
-            two_sum([2, 7, 11, 15], 9) == (0, 1),
-            two_sum([3, 2, 4], 6) == (1, 2),
-            two_sum([3, 3], 6) == (0, 1),
-            two_sum([1, 2, 3], 7) is None,
-            lcp(["flower", "flow", "flight"]) == "fl",
-            lcp(["dog", "racecar", "car"]) == "",
-            lcp([]) == "",
-            lcp(["interstellar", "internet", "internal"]) == "inter",
-        ]
-        passed = sum(1 for item in checks if item)
-        score = passed / len(checks)
-        return {"score": score, "passed": passed, "total": len(checks), "latency_ms": out["latency_ms"], "tps": out.get("tps")}
-    except Exception as exc:  # noqa: BLE001
-        return {"score": 0.0, "passed": 0, "total": 8, "error": str(exc), "latency_ms": out["latency_ms"], "tps": out.get("tps")}
+        tree = ast.parse(code)
+    except (SyntaxError, ValueError, RecursionError):
+        observation["error"] = "invalid_python_syntax"
+        return observation
+    names = {node.name for node in tree.body if isinstance(node, ast.FunctionDef)}
+    observation["syntax_valid"] = True
+    observation["expected_functions_present"] = {"two_sum", "longest_common_prefix"}.issubset(names)
+    return observation
 
 
 def _text_score(model: str, tasks: list[TextTask], *, num_predict: int = 128) -> dict:
@@ -141,7 +146,10 @@ def _default_models() -> list[str]:
     return deduped or ["aria-brain", "aria-coder", "aria-persian-chat", "aria-eye"]
 
 
-def _overall_score(coding: float, english: float, persian: float, avg_latency_ms: int) -> float:
+def _overall_score(coding: float | None, english: float, persian: float, avg_latency_ms: int) -> float | None:
+    # An unmeasured coding component invalidates the combined ranking.
+    if coding is None:
+        return None
     # Balance quality-heavy weighting while still rewarding speed.
     quality = (coding * 0.45) + (english * 0.30) + (persian * 0.25)
     latency_penalty = min(avg_latency_ms / 5000.0, 0.2)  # max 0.2 penalty
@@ -154,15 +162,20 @@ def _to_markdown(report: dict) -> str:
         "",
         f"- Generated at: `{report['generated_at']}`",
         "",
+        "Coding: generation-only inspection; functional evaluation not scored without isolation.",
+        "",
         "| Model | Overall | Coding | English | Persian | Avg Latency (ms) | Avg TPS |",
         "|---|---:|---:|---:|---:|---:|---:|",
     ]
+    def display_score(value: float | None) -> str:
+        return "not scored" if value is None else f"{value:.3f}"
+
     for row in report["results"]:
         lines.append(
-            "| {model} | {overall:.3f} | {coding:.3f} | {english:.3f} | {persian:.3f} | {latency} | {tps} |".format(
+            "| {model} | {overall} | {coding} | {english:.3f} | {persian:.3f} | {latency} | {tps} |".format(
                 model=row["model"],
-                overall=row["overall_score"],
-                coding=row["coding"]["score"],
+                overall=display_score(row["overall_score"]),
+                coding=display_score(row["coding"]["score"]),
                 english=row["english"]["score"],
                 persian=row["persian"]["score"],
                 latency=row["avg_latency_ms"],
@@ -212,7 +225,7 @@ def run(models: list[str]) -> dict:
         results.append(
             {
                 "model": model,
-                "overall_score": round(overall, 4),
+                "overall_score": round(overall, 4) if overall is not None else None,
                 "avg_latency_ms": avg_latency_ms,
                 "avg_tps": avg_tps,
                 "coding": coding,
@@ -221,12 +234,15 @@ def run(models: list[str]) -> dict:
             },
         )
 
-    results.sort(key=lambda item: item["overall_score"], reverse=True)
+    # Rank only genuinely measured complete rows. Generation-only rows
+    # preserve the requested order and cannot become the winner.
+    results.sort(key=lambda item: (item["overall_score"] is not None, item["overall_score"] or 0.0), reverse=True)
     return {
+        "benchmark_schema_version": 2,
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "models": models,
         "results": results,
-        "winner": results[0]["model"] if results else None,
+        "winner": results[0]["model"] if results and results[0]["overall_score"] is not None else None,
     }
 
 

@@ -35,7 +35,9 @@ class _FakeHandWithEvidence:
 
 class _AllowingTrustGate:
     @staticmethod
-    async def check_execution(capability: str, parameters: dict, context: dict) -> tuple[bool, str | None]:
+    async def check_execution(
+        capability: str, parameters: dict, context: dict
+    ) -> tuple[bool, str | None]:
         _ = capability, parameters, context
         return True, None
 
@@ -47,12 +49,20 @@ class _AllowingPreflightChecker:
         return type(
             "Preflight",
             (),
-            {"allowed": True, "code": None, "reason": None, "preview": None, "requires_confirmation": False},
+            {
+                "allowed": True,
+                "code": None,
+                "reason": None,
+                "preview": None,
+                "requires_confirmation": False,
+            },
         )()
 
 
 @pytest.mark.asyncio
-async def test_hand_executor_returns_evidence_pack_for_web_action(monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_hand_executor_returns_evidence_pack_for_web_action(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     fake_hand = _FakeHandWithEvidence()
     store = InMemoryStateStore()
 
@@ -66,6 +76,7 @@ async def test_hand_executor_returns_evidence_pack_for_web_action(monkeypatch: p
         return "evt-id"
 
     monkeypatch.setattr("aria.core.hand.idempotency.redis_store.get_state_store", _fake_store)
+    monkeypatch.setattr("aria.core.reliability.effect_ledger.get_state_store", _fake_store)
     monkeypatch.setattr(hand_executor_module, "get_hand", _fake_get_hand)
     monkeypatch.setattr("aria.utils.events.EventEmitter.emit", _noop_emit)
 
@@ -75,7 +86,7 @@ async def test_hand_executor_returns_evidence_pack_for_web_action(monkeypatch: p
 
     call = CapabilityCall(
         capability="web.click",
-        parameters={"text": "Apply"},
+        parameters={"text": "Details"},
         context=ExecutionContext(
             trace_id=f"trace-{uuid4().hex[:8]}",
             step_id="step-1",
@@ -84,6 +95,8 @@ async def test_hand_executor_returns_evidence_pack_for_web_action(monkeypatch: p
             metadata={
                 "goal_domain": "job_apply",
                 "approved_domains": ["linkedin.com"],
+                "domain_scope_source": "user_goal",
+                "judge_approved": True,
                 "automation_mode": True,
                 "phase2_approved": True,
             },

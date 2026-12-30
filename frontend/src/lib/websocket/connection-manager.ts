@@ -2,6 +2,8 @@ import { useAgentStore } from "@/stores/agent-store";
 import { useChatStore } from "@/stores/chat-store";
 import { buildSessionWebSocketUrl, resolveWebSocketBaseUrl } from "@/lib/websocket/url-resolver";
 import { shouldProcessMessageForSession } from "@/lib/websocket/session-filter";
+import { getApiToken } from "@/lib/api/client";
+import { buildWebSocketAuthProtocols } from "@/lib/websocket/auth-protocol.js";
 
 const HEARTBEAT_INTERVAL = 30000;
 const MAX_RECONNECT = 10;
@@ -10,6 +12,7 @@ const MAX_RECONNECT_DELAY = 60000;
 const RECONNECT_JITTER_RATIO = 0.2;
 
 let ws: WebSocket | null = null;
+let socketGeneration = 0;
 let heartbeatTimer: ReturnType<typeof setInterval> | null = null;
 let reconnectCount = 0;
 let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
@@ -101,39 +104,61 @@ export function connectWebSocket() {
   const store = useAgentStore.getState();
   if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return;
 
+  const apiToken = getApiToken();
+  if (!apiToken) {
+    store.setConnectionState("disconnected");
+    store.setWsLastError("Sign in to connect to ARIA");
+    return;
+  }
+
   manualDisconnect = false;
   store.setConnectionState("connecting");
   store.setWsLastError(null);
   const sessionId = getSessionId();
-  resolvedWsBaseUrl = resolveWebSocketBaseUrl({
-    env: process.env as Record<string, string | undefined>,
-    location: typeof window !== "undefined" ? window.location : undefined,
-  });
-  const url = buildSessionWebSocketUrl({ baseUrl: resolvedWsBaseUrl, sessionId });
-  store.setWsResolvedUrl(resolvedWsBaseUrl);
+  let url: string;
+  try {
+    resolvedWsBaseUrl = resolveWebSocketBaseUrl({
+      env: process.env as Record<string, string | undefined>,
+      location: typeof window !== "undefined" ? window.location : undefined,
+    });
+    url = buildSessionWebSocketUrl({ baseUrl: resolvedWsBaseUrl, sessionId });
+    store.setWsResolvedUrl(resolvedWsBaseUrl);
+  } catch (error) {
+    store.setConnectionState("failed");
+    store.setWsLastError(error instanceof Error ? error.message : "Invalid websocket endpoint");
+    return;
+  }
   if (!hasLoggedResolvedWsUrl) {
     hasLoggedResolvedWsUrl = true;
     console.info(`[ARIA][ws] resolved url: ${resolvedWsBaseUrl}`);
   }
 
+  const generation = socketGeneration;
+  let socket: WebSocket;
   try {
-    ws = new WebSocket(url);
+    socket = new WebSocket(url, buildWebSocketAuthProtocols(apiToken));
+    ws = socket;
   } catch (error) {
     store.setConnectionState("failed");
     store.setWsLastError(error instanceof Error ? error.message : "Failed to construct websocket");
     return;
   }
 
-  ws.onopen = () => {
+  socket.onopen = () => {
+    if (generation !== socketGeneration || ws !== socket) {
+      socket.close();
+      return;
+    }
     reconnectCount = 0;
     store.setWsReconnectAttempts(0);
     store.setWsLastError(null);
     store.setConnectionState("connected");
-    ws?.send(JSON.stringify({ type: "subscribe", topics: ["*"] }));
+    socket.send(JSON.stringify({ type: "subscribe", topics: ["*"] }));
     startHeartbeat();
   };
 
-  ws.onmessage = (event) => {
+  socket.onmessage = (event) => {
+    if (generation !== socketGeneration || ws !== socket) return;
     try {
       const msg = JSON.parse(event.data);
       const eventMarker = extractEventMarker(msg);
@@ -146,7 +171,8 @@ export function connectWebSocket() {
     }
   };
 
-  ws.onclose = () => {
+  socket.onclose = () => {
+    if (generation !== socketGeneration || ws !== socket) return;
     stopHeartbeat();
     const agentStore = useAgentStore.getState();
     if (isActiveTaskStatus(agentStore.taskStatus)) {
@@ -167,7 +193,8 @@ export function connectWebSocket() {
     }
   };
 
-  ws.onerror = () => {
+  socket.onerror = () => {
+    if (generation !== socketGeneration || ws !== socket) return;
     store.setConnectionState("failed");
     store.setWsLastError("WebSocket transport error");
   };
@@ -418,16 +445,25 @@ export function retryWebSocketNow() {
 }
 
 export function disconnectWebSocket() {
+  socketGeneration += 1;
   if (reconnectTimer) clearTimeout(reconnectTimer);
+  reconnectTimer = null;
   stopHeartbeat();
   manualDisconnect = true;
   reconnectCount = MAX_RECONNECT; // prevent reconnect
   useAgentStore.getState().setWsReconnectAttempts(0);
-  if (ws) {
-    ws.close();
-    ws = null;
-  }
+  const socket = ws;
+  ws = null;
+  if (socket) socket.close();
   useAgentStore.getState().setConnectionState("disconnected");
+}
+
+export function resetWebSocketIdentity() {
+  disconnectWebSocket();
+  if (typeof window !== "undefined") {
+    window.sessionStorage.removeItem("aria_session_id");
+  }
+  useAgentStore.getState().setSessionId("");
 }
 
 export function sendWsMessage(type: string, data: Record<string, unknown> = {}) {

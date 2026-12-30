@@ -5,7 +5,7 @@
 
 # Safety & rate limiting
 limits>=3.0.0
-redis-py-cluster>=2.1.0
+# Redis cluster support is provided by the core redis package.
 
 # PII detection
 presidio-analyzer>=2.2.0

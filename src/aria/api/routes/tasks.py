@@ -11,10 +11,11 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel
+from fastapi import APIRouter, HTTPException, Request
+from pydantic import BaseModel, ConfigDict
 
 from aria.adapters.redis import get_state_store
+from aria.api.auth import hitl_approval_binding_valid
 from aria.api.task_history import read_task_history_state, record_task_history_state
 from aria.api.task_runtime import (
     finalize_brain_run_outcome,
@@ -58,12 +59,13 @@ def _spawn_background_task(coro: Any, *, name: str) -> asyncio.Task[None]:  # no
 
 
 class TaskCreate(BaseModel):
-    """Task creation payload."""
+    """Task creation payload; identity comes from the authenticated API key."""
+
+    model_config = ConfigDict(extra="forbid")
 
     goal: str
     domain: str = "auto"
     auto_execute: bool = False
-    user_id: str = "default"
     user_preferences: dict[str, Any] | None = None
     golden_path_journey_id: str | None = None
 
@@ -91,23 +93,57 @@ class HITLResponse(BaseModel):
 
 
 @router.post("/", response_model=TaskResponse)
-async def create_task(task: TaskCreate) -> TaskResponse:
-    """Create and optionally start a new task."""
+async def create_task(task: TaskCreate, request: Request) -> TaskResponse:
+    """Create and optionally start a task owned by the authenticated principal."""
+    user_id = request.state.principal.user_id
     session_id = str(uuid4())
     domain = await _resolve_domain(task.goal, task.domain)
     journey_id = _normalize_journey_id(task.golden_path_journey_id, session_id=session_id)
-    phase9_enabled = is_feature_enabled("PHASE9_GOLDEN_PATH_ENABLED", subject_id=task.user_id)
+    phase9_enabled = is_feature_enabled("PHASE9_GOLDEN_PATH_ENABLED", subject_id=user_id)
     rollout_cohort = "phase9-enabled" if phase9_enabled else "phase9-control"
-    quarantine_new_runs = is_feature_enabled("PHASE9_KILL_SWITCH_QUARANTINE_NEW_RUNS", subject_id=task.user_id)
-    status = "quarantined" if quarantine_new_runs else "created"
+    quarantine_new_runs = is_feature_enabled("PHASE9_KILL_SWITCH_QUARANTINE_NEW_RUNS", subject_id=user_id)
+    status = (
+        "quarantined"
+        if quarantine_new_runs
+        else "running"
+        if task.auto_execute
+        else "created"
+    )
+    if task.auto_execute and quarantine_new_runs:
+        logger.warning(
+            "New run quarantined by kill-switch",
+            session_id=session_id,
+            user_id=user_id,
+        )
 
+    payload = {
+        "status": status,
+        "goal": task.goal,
+        "domain": domain,
+        "user_id": user_id,
+        "owner_id": user_id,
+        "golden_path_journey_id": journey_id,
+        "rollout_cohort": rollout_cohort,
+        "flag_set_version": _PHASE9_FLAG_SET_VERSION,
+    }
+    if quarantine_new_runs:
+        payload["quarantine_reason"] = "phase9_kill_switch_new_runs"
+    await _persist_new_owned_task(session_id, payload)
+    emit_task_submission_shadow(
+        task_id=session_id,
+        goal=task.goal,
+        domain=domain,
+        status=status,
+    )
+
+    # Persist owner identity before the background task can emit events.
     if task.auto_execute and not quarantine_new_runs:
         _spawn_background_task(
             _run_brain_task(
                 goal=task.goal,
                 domain=domain,
                 session_id=session_id,
-                user_id=task.user_id,
+                user_id=user_id,
                 user_preferences=task.user_preferences,
                 golden_path_journey_id=journey_id,
                 rollout_cohort=rollout_cohort,
@@ -115,32 +151,6 @@ async def create_task(task: TaskCreate) -> TaskResponse:
             ),
             name=f"brain_run:{session_id}",
         )
-        status = "running"
-    elif task.auto_execute and quarantine_new_runs:
-        logger.warning(
-            "New run quarantined by kill-switch",
-            session_id=session_id,
-            user_id=task.user_id,
-        )
-
-    payload = {
-        "status": status,
-        "goal": task.goal,
-        "domain": domain,
-        "user_id": task.user_id,
-        "golden_path_journey_id": journey_id,
-        "rollout_cohort": rollout_cohort,
-        "flag_set_version": _PHASE9_FLAG_SET_VERSION,
-    }
-    if quarantine_new_runs:
-        payload["quarantine_reason"] = "phase9_kill_switch_new_runs"
-    await _store_task_state(session_id, payload)
-    emit_task_submission_shadow(
-        task_id=session_id,
-        goal=task.goal,
-        domain=domain,
-        status=status,
-    )
 
     return TaskResponse(
         task_id=session_id,
@@ -155,15 +165,16 @@ async def create_task(task: TaskCreate) -> TaskResponse:
 
 
 @router.get("/")
-async def list_tasks() -> dict[str, Any]:
-    """List bounded persisted task history for dashboard/task-view reloads."""
+async def list_tasks(request: Request) -> dict[str, Any]:
+    """List only the authenticated principal's persisted task history."""
+    owner_id = request.state.principal.user_id
     store = await _safe_state_store()
     try:
-        tasks = await read_task_history_state(store)
+        tasks = await read_task_history_state(store, owner_id=owner_id)
     except Exception as exc:  # noqa: BLE001
         logger.debug("Failed to read task history", error=str(exc))
         if store is not None:
-            tasks = await read_task_history_state(None)
+            tasks = await read_task_history_state(None, owner_id=owner_id)
         else:
             raise HTTPException(status_code=503, detail="Task history unavailable") from exc
     return {"tasks": tasks}
@@ -246,7 +257,7 @@ async def stop_task(task_id: str) -> dict[str, str]:
 
 
 @router.post("/{task_id}/hitl")
-async def submit_hitl(task_id: str, response: HITLResponse) -> dict[str, Any]:
+async def submit_hitl(task_id: str, response: HITLResponse, request: Request) -> dict[str, Any]:
     """Submit HITL (Human-in-the-Loop) response for a task.
 
     Args:
@@ -259,23 +270,53 @@ async def submit_hitl(task_id: str, response: HITLResponse) -> dict[str, Any]:
     """
     try:
         # Build response payload for HITL system
-        hitl_payload = {
-            "action": response.action,
-        }
+        hitl_payload = dict(response.data or {})
+        # Top-level validated fields take precedence over arbitrary supplemental data.
+        hitl_payload["action"] = response.action
         if response.request_id:
             hitl_payload["request_id"] = response.request_id
+        else:
+            hitl_payload.pop("request_id", None)
         if response.reason:
             hitl_payload["reason"] = response.reason
-        if response.data:
-            hitl_payload.update(response.data)
 
-        # Submit to HITL handler
-        applied = await submit_hitl_response(task_id, hitl_payload)
+        # Bind decisions to the exact pending request and enforce its persisted expiry.
+        store = await _safe_state_store()
+        hitl_state = await store.get_session_state(f"hitl:{task_id}") if store else {}
+        request_payload = hitl_state.get("request") if isinstance(hitl_state, dict) else {}
+        pending_request_id = str((request_payload or {}).get("request_id") or "").strip()
+        pending_status = str((hitl_state or {}).get("status") or "").strip().lower()
+        if str((request_payload or {}).get("reason") or "") == "job_application_draft_review":
+            raise HTTPException(status_code=409, detail="job_draft_use_review_endpoint")
+        raw_expiry = (hitl_state or {}).get("expires_at")
+        if pending_status == "pending" and raw_expiry is not None:
+            try:
+                expired = float(raw_expiry) <= datetime.now(UTC).timestamp()
+            except (TypeError, ValueError):
+                expired = True
+            if expired:
+                if store and hasattr(store, "hitl_expire_if_pending"):
+                    await store.hitl_expire_if_pending(
+                        task_id,
+                        datetime.now(UTC).timestamp(),
+                        transition_id=f"api-hitl-expire:{task_id}:{pending_request_id}",
+                        expected_request_id=pending_request_id,
+                    )
+                raise HTTPException(status_code=409, detail="hitl_response_expired")
+        if response.action.strip().lower() == "approve" and not hitl_approval_binding_valid(
+            response.action,
+            response.request_id,
+            pending_request_id,
+            pending_status,
+        ):
+            raise HTTPException(status_code=409, detail="approval_request_binding_required")
+
+        # Submit to HITL handler only after principal and request binding checks pass.
+        applied = await submit_hitl_response(task_id, hitl_payload, principal_id=request.state.principal.user_id)
         ignored_reason: str | None = None
-        expected_request_id: str | None = None
+        expected_request_id: str | None = pending_request_id or None
 
         # Update task state
-        store = await _safe_state_store()
         if store and applied:
             current = await store.get_session_state(task_id) or {}
             current["hitl_pending"] = False
@@ -290,6 +331,8 @@ async def submit_hitl(task_id: str, response: HITLResponse) -> dict[str, Any]:
                 expected_candidate = str((request_payload or {}).get("request_id") or "").strip()
                 expected_request_id = expected_candidate or None
                 incoming_request_id = str(response.request_id or "").strip()
+                if pending_status == "expired":
+                    raise HTTPException(status_code=409, detail="hitl_response_expired")
                 if expected_candidate and incoming_request_id and expected_candidate != incoming_request_id:
                     ignored_reason = "request_id_mismatch"
                 elif pending_status and pending_status != "pending":
@@ -325,12 +368,14 @@ async def submit_hitl(task_id: str, response: HITLResponse) -> dict[str, Any]:
             "expected_request_id": expected_request_id,
         }
 
-    except Exception as exc:
+    except HTTPException:
+        raise
+    except Exception:
         logger.exception("Failed to submit HITL response", task_id=task_id)
         raise HTTPException(
             status_code=500,
-            detail=f"Failed to submit HITL response: {exc}",
-        ) from exc
+            detail="hitl_response_failed",
+        ) from None
 
 
 async def _safe_state_store() -> Any | None:  # noqa: ANN401
@@ -561,6 +606,32 @@ def _format_structured_result_response(result: dict[str, Any]) -> str:
         if value is not None:
             lines.append(f"{labels[key]}: {value}")
     return "\n".join(lines)
+
+
+async def _persist_new_owned_task(session_id: str, state: dict[str, Any]) -> None:
+    """Persist ownership in the same backend used by authentication before scheduling.
+
+    Redis startup/fallback can take longer than the ordinary status-read budget.
+    Never acknowledge or start a new task using only the route-local cache.
+    """
+    try:
+        # The singleton may deliberately choose its in-memory backend on a local
+        # Redis outage. That is still the authoritative store for this process.
+        store = await asyncio.wait_for(get_state_store(), timeout=12.0)
+        await asyncio.wait_for(store.set_session_state(session_id, state), timeout=5.0)
+        persisted = await asyncio.wait_for(store.get_session_state(session_id), timeout=5.0)
+        if not persisted or persisted.get("owner_id") != state.get("owner_id"):
+            raise RuntimeError("initial_owner_state_unverified")
+    except Exception as exc:
+        logger.warning("Initial owned task state unavailable", session_id=session_id)
+        raise HTTPException(status_code=503, detail="task_ownership_store_unavailable") from exc
+
+    _TASK_STATE_FALLBACK[session_id] = dict(persisted)
+    try:
+        await record_task_history_state(store, session_id, persisted)
+    except Exception:
+        logger.warning("Initial task history index unavailable", session_id=session_id)
+        await record_task_history_state(None, session_id, persisted)
 
 
 async def _store_task_state(session_id: str, state: dict[str, Any]) -> None:

@@ -19,13 +19,15 @@ from aria.core.hand.capability import (
     ExecutionContext,
 )
 from aria.core.hand.contracts import build_execution_result_from_capability_result
+from aria.core.hand.safety_matrix import CapabilitySafetyMatrix
 from aria.core.hand.sandbox import get_sandbox_enforcer
 from aria.core.hand.trust_score import get_tool_trust_registry
 from aria.core.policy_wall import get_action_firewall
 from aria.core.policy_wall import rules as policy_rules
-from aria.core.security.permissions import ensure_workspace_root_from_metadata
 from aria.core.safety import SafetyDecision, get_safety_gate
 from aria.core.schemas.execution import CapabilityCall, ExecutionResult
+from aria.core.security.permissions import ensure_workspace_root_from_metadata
+from aria.core.task_scope import active_task_scope, current_task_scope
 from aria.utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -54,17 +56,38 @@ class Hand:
 
     def __init__(self) -> None:
         """Initialize Hand service."""
+        self._runtime_scope = current_task_scope()
         self._adapters: dict[CapabilityCategory, CapabilityAdapter] = {}
         self._initialized = False
         self._sandbox_enforcer = get_sandbox_enforcer()
         self._trust_registry = get_tool_trust_registry()
 
+    def _scope_matches(self, context: dict[str, Any] | ExecutionContext | None = None) -> bool:
+        scope = current_task_scope()
+        if scope is not self._runtime_scope:
+            return False
+        if scope is None:
+            return True
+        if active_task_scope(scope.session_id) is not scope:
+            return False
+        if context is None:
+            return True
+        session_id = context.get("session_id") if isinstance(context, dict) else context.session_id
+        return session_id == scope.session_id
+
     async def initialize(self) -> None:
         """Initialize configured adapters."""
+        if not self._scope_matches():
+            raise RuntimeError("task_scope_invalid")
         if self._initialized:
             return
 
         enabled = set(get_settings().hand.adapters)
+        # API tasks share the host desktop and IDE/MCP runtime. Do not initialize
+        # those adapters in a scoped task until a dedicated user runtime exists.
+        # CLI callers without a task scope retain their configured adapters.
+        if current_task_scope() is not None:
+            enabled.intersection_update({"browser", "ml"})
         if "browser" in enabled:
             self._adapters[CapabilityCategory.WEB] = BrowserAdapter()
         if "desktop" in enabled:
@@ -93,7 +116,7 @@ class Hand:
 
     def get_adapter(self, capability: Capability) -> CapabilityAdapter | None:
         """Get adapter for a capability."""
-        return self._adapters.get(capability.category)
+        return self._adapters.get(capability.category) if self._scope_matches() else None
 
     async def execute(
         self,
@@ -102,14 +125,33 @@ class Hand:
         context: dict[str, Any] | ExecutionContext | None = None,
     ) -> CapabilityResult:
         """Execute a capability via the appropriate adapter."""
-        if not self._initialized:
-            await self.initialize()
-
         if isinstance(capability, str):
             try:
                 capability = Capability(capability)
             except ValueError:
                 return CapabilityResult.fail(f"Unknown capability: {capability}")
+
+        # Direct Hand calls must not bypass the scoped executor's action gate.
+        if CapabilitySafetyMatrix.requires_scoped_web_review(capability.value):
+            return CapabilityResult.fail(
+                "Scoped web side effect requires verified action-bound human approval",
+                data={"safety_decision": "require_human", "error_code": "HAND_SIDE_EFFECT_REQUIRES_HITL"},
+            )
+
+        if current_task_scope() is not None and capability.category in {
+            CapabilityCategory.DESKTOP,
+            CapabilityCategory.CURSOR,
+        }:
+            return CapabilityResult.fail(
+                "Shared desktop or IDE execution is unavailable for API tasks; "
+                "a dedicated user runtime is required.",
+                data={"safety_decision": "block", "error_code": "isolated_runtime_required"},
+            )
+
+        if not self._scope_matches(context) or (self._runtime_scope is not None and context is None):
+            return CapabilityResult.fail("Hand task runtime scope is invalid", data={"safety_decision": "block", "error_code": "task_scope_invalid"})
+        if not self._initialized:
+            await self.initialize()
 
         if context is None:
             context_data: dict[str, Any] = {
@@ -122,10 +164,10 @@ class Hand:
             known_fields = set(ExecutionContext.model_fields.keys())
             extras = {k: v for k, v in context_data.items() if k not in known_fields}
             normalized = {k: v for k, v in context_data.items() if k in known_fields}
-            metadata = dict(normalized.get("metadata") or {})
-            metadata.update(extras)
+            metadata = {**extras, **dict(normalized.get("metadata") or {})}
             normalized["metadata"] = metadata
             context = ExecutionContext(**normalized)
+            context_data = context.model_dump()
         else:
             context_data = context.model_dump()
 
@@ -272,6 +314,8 @@ class Hand:
             adapter=adapter.__class__.__name__,
         )
 
+        if not self._scope_matches(context):
+            return CapabilityResult.fail("Hand task runtime scope is invalid", data={"safety_decision": "block", "error_code": "task_scope_invalid"})
         result = await adapter.execute(capability, parameters, context)
         post_result = await safety_gate.post_check(
             capability.value,
@@ -321,7 +365,7 @@ class Hand:
     @property
     def browser_adapter(self) -> BrowserAdapter | None:
         """Return browser adapter if available."""
-        adapter = self._adapters.get(CapabilityCategory.WEB)
+        adapter = self._adapters.get(CapabilityCategory.WEB) if self._scope_matches() else None
         return adapter if isinstance(adapter, BrowserAdapter) else None
 
     async def get_web_current_url(self) -> str | None:
@@ -342,6 +386,21 @@ _hand: Hand | None = None
 
 async def get_hand() -> Hand:
     """Return singleton Hand instance."""
+    scope = current_task_scope()
+    if scope is not None:
+        async with scope.hand_lock:
+            hand = scope.service("hand", Hand)
+            try:
+                await hand.initialize()
+            except BaseException:
+                # Failed/cancelled initialization must not leave a partially
+                # initialized adapter reachable or overwrite it on retry.
+                try:
+                    await hand.cleanup()
+                finally:
+                    scope.services.pop("hand", None)
+                raise
+            return hand
     global _hand  # noqa: PLW0603
     if _hand is None:
         _hand = Hand()

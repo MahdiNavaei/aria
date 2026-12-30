@@ -1,5 +1,5 @@
 # Build stage
-FROM python:3.11-slim as builder
+FROM python:3.11-slim AS builder
 
 WORKDIR /app
 
@@ -40,14 +40,15 @@ COPY --from=builder /wheels /wheels
 RUN pip install --no-cache-dir /wheels/*.whl && \
     rm -rf /wheels
 
-RUN playwright install chromium
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+RUN playwright install chromium && chmod -R a+rX /ms-playwright
 
 COPY src/ ./src/
 COPY config/ ./config/
 COPY vendor/ ./vendor/
 
-RUN useradd -m aria && chown -R aria:aria /app
-USER aria
+RUN groupadd --gid 10001 aria && useradd --uid 10001 --gid 10001 --create-home aria && chown -R 10001:10001 /app
+USER 10001:10001
 
 ENV PYTHONPATH=/app/src:/app/vendor
 ENV ARIA_ENV=production

@@ -6,6 +6,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
+pytestmark = pytest.mark.usefixtures("isolated_checkpoint_home")
+
 
 def _run_script(script: Path, *args: str) -> subprocess.CompletedProcess[str]:
     repo_root = Path(__file__).resolve().parents[3]

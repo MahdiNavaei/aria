@@ -16,7 +16,7 @@ export function ConnectionBar() {
   return (
     <div
       className={cn(
-        "h-7 flex items-center justify-center gap-4 text-xs border-t border-border px-4",
+        "min-h-7 shrink-0 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-1 text-xs border-t border-border px-2 sm:px-4",
         connectionState === "failed"
           ? "bg-red-500/10 text-red-400"
           : "bg-amber-500/10 text-amber-400"
@@ -24,17 +24,17 @@ export function ConnectionBar() {
     >
       <ConnectionStatus state={connectionState} />
       {sessionId && (
-        <span className="text-muted-foreground font-mono">
+        <span className="hidden sm:inline text-muted-foreground font-mono">
           {locale === "fa" ? "جلسه" : "Session"}: {sessionId.slice(0, 8)}
         </span>
       )}
       {latency > 0 && (
-        <span className="text-muted-foreground font-mono">
+        <span className="hidden sm:inline text-muted-foreground font-mono">
           {locale === "fa" ? "تأخیر" : "Latency"}: {latency}ms
         </span>
       )}
       {wsLastEventId && (
-        <span className="text-muted-foreground font-mono">
+        <span className="hidden sm:inline text-muted-foreground font-mono">
           {locale === "fa" ? "آخرین رویداد" : "Last event"}: {wsLastEventId}
         </span>
       )}
@@ -52,7 +52,7 @@ export function ConnectionBar() {
         {locale === "fa" ? "تلاش مجدد" : "Retry now"}
       </button>
       {wsReconnectAttempts > 0 && (
-        <span className="text-muted-foreground font-mono text-[11px]">
+        <span className="hidden sm:inline text-muted-foreground font-mono text-[11px]">
           {locale === "fa" ? "تلاش" : "Attempt"}: {wsReconnectAttempts}
         </span>
       )}

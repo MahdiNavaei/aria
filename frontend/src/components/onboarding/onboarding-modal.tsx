@@ -50,15 +50,15 @@ function buildSteps(locale: OnboardingLocale): OnboardingStep[] {
         <div className="space-y-4">
           <p className="text-sm text-muted-foreground">
             {isFa
-              ? "ARIA کمک می‌کند شغل‌های مناسب را پیدا کنید و با نظارت انسانی در هر مرحله درخواست بدهید."
-              : "ARIA helps you find and apply to jobs intelligently, with human oversight at every step."}
+              ? "ARIA یک نسخه پیش‌نمایش اتوماسیون محلی است. پیش از اجرا، بک‌اند و مدل را تنظیم کنید و اقدام‌های حساس را بررسی کنید."
+              : "ARIA is a local-first automation preview. Configure your backend and model before running tasks, and review sensitive actions."}
           </p>
           <ul className="space-y-2">
             {[
-              isFa ? "تطبیق هوشمند شغل بر اساس مهارت‌ها" : "Smart job matching based on your skills",
-              isFa ? "تکمیل خودکار فرم‌ها با Vision AI" : "Automated form filling with vision AI",
-              isFa ? "تصمیم نهایی همیشه با شماست (HITL)" : "You always have the final say (HITL)",
-              isFa ? "یادگیری و بهبود بر اساس بازخورد شما" : "Learns and improves from your feedback",
+              isFa ? "تطبیق هوشمند شغل بر اساس مهارت‌ها" : "Job matching with your configured profile",
+              isFa ? "تکمیل خودکار فرم‌ها با Vision AI" : "Vision-assisted form interaction for supported workflows",
+              isFa ? "بررسی اقدام‌های حساس پشتیبانی‌شده از طریق HITL" : "Review supported sensitive actions via HITL",
+              isFa ? "بررسی بازخورد و سوابق یادگیری" : "Review feedback and learning records",
             ].map((bullet, index) => (
               <li key={index} className="flex items-center gap-2 text-sm">
                 <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -88,26 +88,26 @@ function buildSteps(locale: OnboardingLocale): OnboardingStep[] {
               {
                 icon: "🛡️",
                 text: isFa
-                  ? "ARIA در کارهای حساس بدون اجازه شما عمل نمی‌کند"
-                  : "ARIA never acts without your permission on sensitive tasks",
+                  ? "پیش از تأیید اقدام‌های حساس، درخواست‌های مجوز را بررسی کنید."
+                  : "Review approval requests before authorizing sensitive actions.",
               },
               {
                 icon: "👁️",
                 text: isFa
-                  ? "همه اقدامات ثبت می‌شوند و در لاگ فعالیت قابل مشاهده‌اند"
-                  : "All actions are logged and visible in the Activity Log",
+                  ? "سوابق اجرای موجود را در لاگ فعالیت بررسی کنید."
+                  : "Inspect available execution records in the Activity Log.",
               },
               {
                 icon: "⏸️",
                 text: isFa
-                  ? "هر زمان بخواهید می‌توانید تسک را متوقف یا مکث کنید"
-                  : "You can pause or stop any task at any time",
+                  ? "در صورت پشتیبانی، از کنترل‌های مکث و توقف استفاده کنید."
+                  : "Use the pause and stop controls where supported.",
               },
               {
                 icon: "🔒",
                 text: isFa
-                  ? "داده‌های شما رمزگذاری می‌شود و کنترل نگه‌داری آن با شماست"
-                  : "Your data is encrypted and you control what is kept",
+                  ? "داده‌های حساس را محلی نگه دارید و تنظیمات استقرار و نگه‌داری داده را بررسی کنید."
+                  : "Keep sensitive data local; review your deployment and data-retention settings.",
               },
             ].map((item, index) => (
               <li key={index} className="flex items-start gap-3 text-sm">
@@ -139,23 +139,8 @@ function buildSteps(locale: OnboardingLocale): OnboardingStep[] {
               ? "دنبال چه نوع موقعیت‌هایی هستید؟ (بعداً در تنظیمات قابل تغییر است)"
               : "What type of roles are you looking for? (You can change this later in Settings)"}
           </p>
-          <div className="grid grid-cols-2 gap-2">
-            {[
-              { id: "frontend", label: isFa ? "توسعه‌دهنده فرانت‌اند" : "Frontend Dev", icon: "💻" },
-              { id: "backend", label: isFa ? "توسعه‌دهنده بک‌اند" : "Backend Dev", icon: "⚙️" },
-              { id: "fullstack", label: isFa ? "فول‌استک" : "Full Stack", icon: "🔄" },
-              { id: "data", label: isFa ? "داده/یادگیری ماشین" : "Data/ML", icon: "📊" },
-              { id: "devops", label: isFa ? "DevOps/SRE" : "DevOps/SRE", icon: "🚀" },
-              { id: "other", label: isFa ? "سایر" : "Other", icon: "📋" },
-            ].map((option) => (
-              <button
-                key={option.id}
-                className="flex items-center gap-2 p-3 rounded-lg border border-border hover:border-primary/30 hover:bg-primary/5 transition-colors text-sm"
-              >
-                <span>{option.icon}</span>
-                <span>{option.label}</span>
-              </button>
-            ))}
+          <div className="rounded-lg border border-border bg-muted/30 p-4 text-sm">
+            {isFa ? "برای ثبت واقعی ترجیحات و رزومه، بخش تنظیمات ← پروفایل را باز کنید." : "To save your actual preferences and résumé, open Settings → Profile."}
           </div>
         </div>
       ),
@@ -166,7 +151,7 @@ function buildSteps(locale: OnboardingLocale): OnboardingStep[] {
       description: isFa ? "یک دمو سریع با کمک ARIA" : "Let ARIA help you with a quick demo",
       icon: <Briefcase className="w-8 h-8 text-amber-400" />,
       required: false,
-      primaryAction: isFa ? "شروع اولین تسک" : "Start First Task",
+      primaryAction: isFa ? "پایان راهنما" : "Finish tour",
       secondaryAction: isFa ? "خودم بررسی می‌کنم" : "I'll Explore on My Own",
       content: (
         <div className="space-y-4">
@@ -176,7 +161,7 @@ function buildSteps(locale: OnboardingLocale): OnboardingStep[] {
           <div className="space-y-3">
             {[
               { step: "1", text: isFa ? "به داشبورد بروید و یک هدف وارد کنید" : "Go to the Dashboard and type a goal" },
-              { step: "2", text: isFa ? "ARIA برنامه می‌سازد و اجرا را شروع می‌کند" : "ARIA will create a plan and start executing" },
+              { step: "2", text: isFa ? "با اتصال بک‌اند، ARIA می‌تواند تسک‌های پشتیبانی‌شده را برنامه‌ریزی و اجرا کند" : "With the backend connected, ARIA can plan and execute supported tasks" },
               { step: "3", text: isFa ? "نمای مرورگر زنده و لاگ فعالیت را دنبال کنید" : "Watch the live browser view and activity log" },
               { step: "4", text: isFa ? "هنگام نیاز، به درخواست‌های HITL پاسخ دهید" : "Respond to HITL requests when ARIA needs your input" },
             ].map((item) => (
@@ -190,8 +175,8 @@ function buildSteps(locale: OnboardingLocale): OnboardingStep[] {
           </div>
           <div className="rounded-lg border border-blue-500/20 bg-blue-500/5 p-3 text-xs text-blue-400">
             {isFa
-              ? "نکته: هر زمان می‌توانید تسک را متوقف کرده و از ARIA در چت سوال بپرسید."
-              : "Tip: You can always pause and ask ARIA questions via chat."}
+              ? "نکته: پیش از شروع، سلامت سیستم و قابلیت‌های قابل دسترسی را بررسی کنید."
+              : "Tip: Check system health and available capabilities before starting."}
           </div>
         </div>
       ),
@@ -231,7 +216,7 @@ export function OnboardingModal({ onComplete, onDismiss }: OnboardingModalProps)
 
   return (
     <div className="fixed inset-0 z-[900] flex items-center justify-center bg-black/70 backdrop-blur-sm">
-      <div className="relative w-full max-w-lg bg-card border border-border rounded-xl shadow-2xl overflow-hidden mx-4">
+      <div role="dialog" aria-modal="true" aria-label={step.title} className="relative w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto bg-card border border-border rounded-xl shadow-2xl mx-4">
         {/* Progress bar */}
         <div className="h-1 bg-muted">
           <div
@@ -251,7 +236,8 @@ export function OnboardingModal({ onComplete, onDismiss }: OnboardingModalProps)
           </div>
           <button
             onClick={onDismiss}
-            className="p-1 rounded text-muted-foreground hover:text-foreground transition-colors"
+            disabled={currentIndex <= 1}
+            className="p-1 rounded text-muted-foreground hover:text-foreground transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
             aria-label={locale === "fa" ? "بستن راهنمای شروع" : "Dismiss onboarding"}
           >
             <X className="w-4 h-4" />
@@ -279,14 +265,14 @@ export function OnboardingModal({ onComplete, onDismiss }: OnboardingModalProps)
         </div>
 
         {/* Actions */}
-        <div className="flex items-center justify-between p-6 pt-4 border-t border-border">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between p-4 sm:p-6 sm:pt-4 border-t border-border">
           <div className="text-xs text-muted-foreground">
             {locale === "fa"
               ? `مرحله ${currentIndex + 1} از ${steps.length}`
               : `Step ${currentIndex + 1} of ${steps.length}`}
             {step.required && <span className="text-amber-400 ml-2">{locale === "fa" ? "(الزامی)" : "(required)"}</span>}
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap justify-end gap-2">
             {step.secondaryAction && !step.required && (
               <button
                 onClick={handleSecondary}

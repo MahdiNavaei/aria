@@ -103,7 +103,7 @@ class PersianEmbedder:
         import hashlib  # noqa: PLC0415
 
         # Check cache first
-        cache_key = hashlib.md5(text.encode()).hexdigest()
+        cache_key = hashlib.sha256(text.encode()).hexdigest()
         if cache_key in self._cache:
             return self._cache[cache_key]
 

@@ -1,13 +1,14 @@
-"""Bounded task-history persistence helpers for API and WebSocket runs."""
+"""Bounded task history with independent per-principal indexes."""
 
 from __future__ import annotations
 
+import hashlib
 from datetime import UTC, datetime
 from typing import Any
 
-_TASK_HISTORY_INDEX_KEY = "task_history:index:v1"
 _MAX_TASK_HISTORY = 50
-_TASK_HISTORY_FALLBACK: dict[str, dict[str, Any]] = {"tasks": []}
+_UNOWNED_PARTITION = "__unowned__"
+_TASK_HISTORY_FALLBACK: dict[str, list[dict[str, Any]]] = {}
 
 
 def _now_iso() -> str:
@@ -29,7 +30,22 @@ def _normalize_hitl_response(value: Any) -> Any:  # noqa: ANN401
     return text or None
 
 
-def _history_entry(task_id: str, state: dict[str, Any], *, existing: dict[str, Any] | None = None) -> dict[str, Any]:
+def _owner_id(state: dict[str, Any], owner_id: str | None = None) -> str:
+    return _as_string(owner_id) or _as_string(state.get("owner_id")) or _as_string(state.get("user_id")) or _UNOWNED_PARTITION
+
+
+def _history_key(owner_id: str) -> str:
+    owner_hash = hashlib.sha256(owner_id.encode("utf-8")).hexdigest()
+    return f"task_history:{owner_hash}:index:v1"
+
+
+def _history_entry(
+    task_id: str,
+    state: dict[str, Any],
+    *,
+    owner_id: str,
+    existing: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     existing = dict(existing or {})
     now = _now_iso()
     result = _as_dict(state.get("result"))
@@ -40,6 +56,7 @@ def _history_entry(task_id: str, state: dict[str, Any], *, existing: dict[str, A
     entry: dict[str, Any] = {
         "task_id": task_id,
         "session_id": _as_string(state.get("session_id")) or task_id,
+        "owner_id": owner_id,
         "goal": _as_string(state.get("goal")) or _as_string(existing.get("goal")),
         "domain": _as_string(state.get("domain")) or _as_string(existing.get("domain")),
         "status": _as_string(state.get("status")) or _as_string(existing.get("status")) or "unknown",
@@ -69,40 +86,69 @@ def _history_entry(task_id: str, state: dict[str, Any], *, existing: dict[str, A
     return entry
 
 
-def _merge_history(tasks: list[dict[str, Any]], task_id: str, state: dict[str, Any]) -> list[dict[str, Any]]:
+def _merge_history(
+    tasks: list[dict[str, Any]],
+    task_id: str,
+    state: dict[str, Any],
+    *,
+    owner_id: str,
+) -> list[dict[str, Any]]:
     current = [dict(item) for item in tasks if isinstance(item, dict)]
     existing = next((item for item in current if _as_string(item.get("task_id")) == task_id), None)
-    entry = _history_entry(task_id, state, existing=existing)
+    entry = _history_entry(task_id, state, owner_id=owner_id, existing=existing)
     without_current = [item for item in current if _as_string(item.get("task_id")) != task_id]
     return [entry, *without_current][:_MAX_TASK_HISTORY]
 
 
-async def record_task_history_state(store: Any | None, task_id: str, state: dict[str, Any]) -> None:  # noqa: ANN401
-    """Record or update one bounded task-history entry."""
+async def record_task_history_state(
+    store: Any | None,
+    task_id: str,
+    state: dict[str, Any],
+    *,
+    owner_id: str | None = None,
+) -> None:  # noqa: ANN401
+    """Record one task in the authenticated owner's history partition."""
     task_id = _as_string(task_id)
     if not task_id:
         return
+    partition = _owner_id(state, owner_id)
     if store is None:
-        _TASK_HISTORY_FALLBACK["tasks"] = _merge_history(
-            list(_TASK_HISTORY_FALLBACK.get("tasks") or []),
+        _TASK_HISTORY_FALLBACK[partition] = _merge_history(
+            list(_TASK_HISTORY_FALLBACK.get(partition) or []),
             task_id,
             state,
+            owner_id=partition,
         )
         return
 
-    history = await store.get_session_state(_TASK_HISTORY_INDEX_KEY) or {}
+    key = _history_key(partition)
+    history = await store.get_session_state(key) or {}
     tasks = list(_as_dict(history).get("tasks") or [])
-    merged = _merge_history(tasks, task_id, state)
-    await store.set_session_state(_TASK_HISTORY_INDEX_KEY, {"tasks": merged})
-    _TASK_HISTORY_FALLBACK["tasks"] = merged
+    merged = _merge_history(tasks, task_id, state, owner_id=partition)
+    await store.set_session_state(key, {"tasks": merged})
+    _TASK_HISTORY_FALLBACK[partition] = merged
 
 
-async def read_task_history_state(store: Any | None) -> list[dict[str, Any]]:  # noqa: ANN401
-    """Read task-history entries, falling back to in-memory state when needed."""
+async def read_task_history_state(
+    store: Any | None,
+    *,
+    owner_id: str = _UNOWNED_PARTITION,
+) -> list[dict[str, Any]]:
+    """Read only one principal's bounded history partition."""
+    partition = _as_string(owner_id) or _UNOWNED_PARTITION
     if store is not None and callable(getattr(store, "get_session_state", None)):
-        history = await store.get_session_state(_TASK_HISTORY_INDEX_KEY) or {}
+        history = await store.get_session_state(_history_key(partition)) or {}
         tasks = list(_as_dict(history).get("tasks") or [])
         if tasks:
-            _TASK_HISTORY_FALLBACK["tasks"] = [dict(item) for item in tasks if isinstance(item, dict)]
-            return list(_TASK_HISTORY_FALLBACK["tasks"])
-    return [dict(item) for item in list(_TASK_HISTORY_FALLBACK.get("tasks") or []) if isinstance(item, dict)]
+            filtered = [
+                dict(item)
+                for item in tasks
+                if isinstance(item, dict) and _as_string(item.get("owner_id")) == partition
+            ]
+            _TASK_HISTORY_FALLBACK[partition] = filtered
+            return list(filtered)
+    return [
+        dict(item)
+        for item in list(_TASK_HISTORY_FALLBACK.get(partition) or [])
+        if isinstance(item, dict) and _as_string(item.get("owner_id")) == partition
+    ]

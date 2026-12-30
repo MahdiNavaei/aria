@@ -29,3 +29,14 @@ def test_ssrf_guard_blocks_local_metadata_and_private_ranges(url: str, expected_
 def test_ssrf_guard_allows_public_destination() -> None:
     decision = SSRFGuard.evaluate("https://example.com/path")
     assert decision.allowed is True
+
+@pytest.mark.parametrize("url", [
+    "http://127.1/", "http://0177.0.0.1/", "http://0x7f.0.0.1/",
+    "http://localhost./", "http://foo.localhost/", "http://10.1/",
+    "http://100.64.0.1/", "http://[::ffff:127.0.0.1]/",
+    "http://%31%32%37.0.0.1/", "http://public.example:99999/",
+    "http://public.example\\@127.0.0.1/", "javascript:alert(1)",
+    "http://user:pass@public.example/",
+])
+def test_ssrf_guard_blocks_browser_ambiguous_destinations(url):
+    assert not SSRFGuard.evaluate(url).allowed

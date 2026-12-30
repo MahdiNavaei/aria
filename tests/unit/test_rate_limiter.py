@@ -1,6 +1,6 @@
 import pytest
 
-from aria.core.safety.rate_limiter import RateLimiter, RateLimitConfig
+from aria.core.safety.rate_limiter import RateLimitConfig, RateLimiter
 
 
 @pytest.mark.asyncio
@@ -25,9 +25,7 @@ async def test_rate_limiter_local_fallback(monkeypatch: pytest.MonkeyPatch) -> N
 
     # Third consume should be allowed (limit is 3)
     result = await limiter.consume("user-1", "test")
-    # After consuming 3, check will show limit hit
-    # consume() calls check() again after consuming, so remaining might be 0
-    assert result.remaining >= 0
+    assert result.allowed and result.remaining == 0
 
     # Check should show limit hit
     result = await limiter.check("user-1", "test")
@@ -121,12 +119,25 @@ async def test_rate_limiter_retry_after(monkeypatch: pytest.MonkeyPatch) -> None
 
     # First consume allowed
     result = await limiter.consume("user-1", "test")
-    # consume() calls check() again after consuming, so it may show limit hit
-    # But we know we consumed 1, so check separately
-    assert result.limit == 1
+    assert result.allowed and result.limit == 1 and result.remaining == 0
 
     # Check should show blocked (limit is 1, we consumed 1)
     result = await limiter.check("user-1", "test")
     assert result.allowed is False
     assert result.retry_after is not None
     assert result.retry_after >= 0
+
+
+@pytest.mark.asyncio
+async def test_strict_rate_limit_has_no_in_memory_fallback(monkeypatch: pytest.MonkeyPatch) -> None:
+    from aria.adapters.redis.state_store import InMemoryStateStore
+    store = InMemoryStateStore()
+    async def fake_store():
+        return store
+    monkeypatch.setattr("aria.core.safety.rate_limiter.get_state_store", fake_store)
+    limiter = RateLimiter()
+    limiter._strict_mode = True
+    with pytest.raises(RuntimeError, match="distributed_rate_store_required"):
+        await limiter.consume("alice")
+    with pytest.raises(RuntimeError, match="distributed_rate_store_required"):
+        await limiter.check("alice")

@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import UTC, datetime, timedelta
 from typing import Any, NamedTuple
 
-from aria.adapters.redis import get_state_store
+from aria.adapters.redis import StateStore, get_state_store
 from aria.config import get_settings
 from aria.utils.logging import get_logger
 
@@ -26,6 +26,8 @@ class RateLimitConfig:
     """Configuration for a rate limit."""
 
     def __init__(self, limit: int, window_seconds: int, name: str = "default") -> None:
+        if type(limit) is not int or limit <= 0 or type(window_seconds) is not int or window_seconds <= 0:
+            raise ValueError("invalid_rate_limit_config")
         self.limit = limit
         self.window_seconds = window_seconds
         self.name = name
@@ -137,26 +139,34 @@ class RateLimiter:
         cost: int = 1,
     ) -> RateLimitResult:
         """Consume rate limit quota."""
-        result = await self.check(user_id, action)
-        if not result.allowed:
-            return result
-
         config = self._get_config(action)
-        key = self._make_key(user_id, action)
+        now = datetime.now(UTC)
+        if type(cost) is not int or cost <= 0:
+            raise ValueError("invalid_rate_limit_cost")
+        if not self._enabled:
+            return RateLimitResult(True, config.limit, config.limit,
+                                   now + timedelta(seconds=config.window_seconds), None)
 
+        key = self._make_key(user_id, action)
         store = await self._get_store()
         if store is None:
+            # No await between read and mutation: one local event loop only.
+            previous = self._check_local(key, config)
+            if not previous.allowed or cost > previous.remaining:
+                return RateLimitResult(False, config.limit, previous.remaining, previous.reset_at,
+                                       max(0.0, (previous.reset_at - now).total_seconds()))
             self._consume_local(key, cost, config.window_seconds)
-            return await self.check(user_id, action)
+            remaining = previous.remaining - cost
+            return RateLimitResult(True, config.limit, remaining, previous.reset_at, None)
 
-        count, window_start = await self._get_count(store, key, config.window_seconds)
-        count += cost
-        payload = {
-            "count": count,
-            "window_start": window_start.timestamp(),
-        }
-        await store.cache_set(key, payload, ttl=config.window_seconds)
-        return await self.check(user_id, action)
+        # The store owns a single atomic check-and-reserve. No read/modify/write
+        # fallback for shared quotas. A lost response is not an allowed action.
+        allowed, remaining, reset = await store.reserve_rate_limit(
+            key, limit=config.limit, window_seconds=config.window_seconds, cost=cost,
+        )
+        reset_at = datetime.fromtimestamp(reset, UTC)
+        return RateLimitResult(allowed, config.limit, remaining, reset_at,
+                               None if allowed else max(0.0, (reset_at - datetime.now(UTC)).total_seconds()))
 
     async def reset(self, user_id: str, action: str = "default") -> None:
         """Reset rate limit for user/action (admin function)."""
@@ -188,7 +198,10 @@ class RateLimiter:
 
     async def _get_store(self) -> Any | None:  # noqa: ANN401
         try:
-            return await get_state_store()
+            store = await get_state_store()
+            if self._strict_mode and not isinstance(store, StateStore):
+                raise RuntimeError("distributed_rate_store_required")
+            return store
         except Exception as exc:  # pragma: no cover - defensive  # noqa: BLE001
             logger.warning("Rate limiter store unavailable", error=str(exc))
             if self._strict_mode:

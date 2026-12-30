@@ -17,7 +17,10 @@ class FakeMem0:
     def search(self, query: str, user_id: str, limit: int = 5):
         return list(self.search_results[:limit])
 
-    def update(self, memory_id: str, data: dict):
+    def get(self, memory_id: str):
+        return {"id": memory_id, "user_id": "user-1"}
+
+    def update(self, memory_id: str, data: str):
         self.update_calls.append((memory_id, data))
 
     def get_all(self, user_id: str, limit: int = 100):
@@ -62,7 +65,7 @@ async def test_update_and_get_all() -> None:
     memory = EpisodicMemory(user_id="user-1", mem0_client=mem0)
 
     await memory.update_experience("mem-1", {"outcome": "success"})
-    assert mem0.update_calls == [("mem-1", {"outcome": "success"})]
+    assert mem0.update_calls == [("mem-1", json.dumps({"outcome": "success"}))]
 
     all_items = await memory.get_all(limit=5)
     assert all_items == [{"id": "mem-1"}]

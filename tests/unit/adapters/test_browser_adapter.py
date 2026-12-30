@@ -1475,3 +1475,231 @@ async def test_llm_react_fallback_is_disabled() -> None:
     assert result["success"] is False
     assert result["error_code"] == "browser_agent_loop_disabled"
 
+
+
+@pytest.mark.asyncio
+async def test_click_never_retries_when_effect_may_have_happened() -> None:
+    class FakeLocator:
+        def __init__(self):
+            self.first = self
+            self.click_count = 0
+
+        async def count(self):
+            return 1
+
+        async def click(self, **kwargs):
+            self.click_count += 1
+            raise TimeoutError("acknowledgment missing")
+
+    class FakePage:
+        url = "https://example.com/"
+
+        def __init__(self):
+            self.locator = FakeLocator()
+            self.second = FakeLocator()
+
+        def get_by_role(self, role, **kwargs):
+            return self.locator if role == "button" else self.second
+
+        def get_by_text(self, *args, **kwargs):
+            return self.second
+
+    adapter = BrowserAdapter()
+    page = FakePage()
+    adapter._page = page
+    result = await adapter._click({"text": "Submit"})
+    assert not result.success
+    assert result.data["effect_unknown"] is True
+    assert result.data["safety_decision"] == "block"
+    assert page.locator.click_count == 1
+    assert page.second.click_count == 0
+
+
+@pytest.mark.asyncio
+async def test_explicit_out_of_scope_navigation_is_blocked_before_goto() -> None:
+    class FakePage:
+        url = "https://example.com/"
+        async def goto(self, *args, **kwargs):
+            raise AssertionError("out of scope navigation must not reach browser")
+
+    adapter = BrowserAdapter()
+    adapter._page = FakePage()
+    context = ExecutionContext(
+        session_id="scope", domain="test",
+        metadata={"approved_domains": ["example.com"], "domain_scope_source": "user_goal"},
+    )
+    result = await adapter._execute_capability(
+        Capability.WEB_NAVIGATE, {"url": "https://linkedin.com/jobs"}, context,
+    )
+    assert not result.success
+    assert result.data["safety_decision"] in {"block", "require_human"}
+
+
+@pytest.mark.asyncio
+async def test_task_scoped_context_installs_network_guards_before_page_creation() -> None:
+    from aria.core.task_scope import task_runtime_scope
+
+    class _FakeContext:
+        def __init__(self) -> None:
+            self.calls: list[str] = []
+            self.request_handler = None
+            self.websocket_handler = None
+            self.closed = False
+
+        async def route(self, pattern: str, handler) -> None:  # noqa: ANN001
+            assert pattern == "**/*"
+            self.calls.append("request_route")
+            self.request_handler = handler
+
+        async def route_web_socket(self, pattern: str, handler) -> None:  # noqa: ANN001
+            assert pattern == "**/*"
+            self.calls.append("websocket_route")
+            self.websocket_handler = handler
+
+        async def new_page(self):
+            self.calls.append("new_page")
+            return object()
+
+        async def close(self) -> None:
+            self.closed = True
+
+    class _FakeBrowser:
+        def __init__(self) -> None:
+            self.context = _FakeContext()
+            self.options = None
+
+        async def new_context(self, **kwargs):
+            self.options = kwargs
+            return self.context
+
+    adapter = BrowserAdapter()
+    browser = _FakeBrowser()
+    adapter._browser = browser
+
+    async with task_runtime_scope("session-net-guard", "user-net-guard"):
+        context = await adapter._new_context(viewport={"width": 800, "height": 600})
+        assert browser.options["service_workers"] == "block"
+        assert browser.context.calls == ["request_route", "websocket_route"]
+        assert callable(browser.context.request_handler)
+        assert callable(browser.context.websocket_handler)
+        await context.new_page()
+        assert browser.context.calls == ["request_route", "websocket_route", "new_page"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("url", "allowed"),
+    [
+        ("https://example.com/path", True),
+        ("http://127.0.0.1/private", False),
+        ("http://169.254.169.254/latest/meta-data/", False),
+        ("file:///etc/passwd", False),
+        ("https://user:password@example.com/", False),
+        ("https://example.com:bad-port/", False),
+    ],
+)
+async def test_task_scoped_request_route_uses_ssrf_guard(url: str, allowed: bool) -> None:
+    class _FakeRequest:
+        def __init__(self, request_url: str) -> None:
+            self.url = request_url
+
+    class _FakeRoute:
+        def __init__(self) -> None:
+            self.action = None
+
+        async def continue_(self) -> None:
+            self.action = "continue"
+
+        async def abort(self, reason: str) -> None:
+            self.action = ("abort", reason)
+
+    route = _FakeRoute()
+    await BrowserAdapter._guard_scoped_request(route, _FakeRequest(url))
+
+    if allowed:
+        assert route.action == "continue"
+    else:
+        assert route.action == ("abort", "blockedbyclient")
+
+
+@pytest.mark.asyncio
+async def test_task_scoped_websocket_is_closed_without_upstream_connection() -> None:
+    class _FakeWebSocketRoute:
+        def __init__(self) -> None:
+            self.closed = None
+            self.forwarded = False
+
+        async def close(self, *, code: int, reason: str) -> None:
+            self.closed = (code, reason)
+
+        async def connect_to_server(self):
+            self.forwarded = True
+            raise AssertionError("scoped WebSocket must never be forwarded")
+
+    websocket = _FakeWebSocketRoute()
+    await BrowserAdapter._block_scoped_websocket(websocket)
+
+    assert websocket.closed == (1008, "task_scope_websocket_blocked")
+    assert websocket.forwarded is False
+
+
+@pytest.mark.asyncio
+async def test_scoped_context_fails_closed_without_websocket_routing() -> None:
+    from aria.core.task_scope import task_runtime_scope
+
+    class _FakeContext:
+        def __init__(self) -> None:
+            self.closed = False
+            self.page_created = False
+
+        async def route(self, _pattern: str, _handler) -> None:  # noqa: ANN001
+            return None
+
+        async def new_page(self):
+            self.page_created = True
+            return object()
+
+        async def close(self) -> None:
+            self.closed = True
+
+    class _FakeBrowser:
+        def __init__(self) -> None:
+            self.context = _FakeContext()
+
+        async def new_context(self, **_kwargs):
+            return self.context
+
+    adapter = BrowserAdapter()
+    browser = _FakeBrowser()
+    adapter._browser = browser
+
+    async with task_runtime_scope("session-no-ws-route", "user-no-ws-route"):
+        with pytest.raises(RuntimeError, match="task_browser_network_guard_unavailable"):
+            await adapter._new_context(viewport={"width": 800, "height": 600})
+    assert browser.context.closed is True
+    assert browser.context.page_created is False
+
+
+@pytest.mark.asyncio
+async def test_unscoped_context_preserves_cli_network_configuration() -> None:
+    class _FakeContext:
+        async def route(self, *_args, **_kwargs) -> None:
+            raise AssertionError("CLI context should not install task-only guards")
+
+        async def route_web_socket(self, *_args, **_kwargs) -> None:
+            raise AssertionError("CLI context should not install task-only guards")
+
+    class _FakeBrowser:
+        def __init__(self) -> None:
+            self.options = None
+
+        async def new_context(self, **kwargs):
+            self.options = kwargs
+            return _FakeContext()
+
+    adapter = BrowserAdapter()
+    browser = _FakeBrowser()
+    adapter._browser = browser
+
+    await adapter._new_context(viewport={"width": 800, "height": 600})
+    assert "service_workers" not in browser.options

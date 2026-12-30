@@ -75,6 +75,7 @@ def test_embed_single_uses_cache(mock_sentence_transformer):
 
     r1 = embedder.embed_single("hello world")
     call_count_1 = mock_sentence_transformer.encode.call_count
+    assert len(next(iter(embedder._cache))) == 64
 
     r2 = embedder.embed_single("hello world")
     call_count_2 = mock_sentence_transformer.encode.call_count

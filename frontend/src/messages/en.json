@@ -10,6 +10,11 @@
     "settings": "Settings"
   },
   "dashboard": {
+    "recent_demo_runs": "Recent tasks",
+    "recent_demo_runs_hint": "Your task history retained by the local API",
+    "view_all_tasks": "View all tasks",
+    "no_persisted_tasks": "No tasks in your history yet.",
+    "evidence_attached": "Evidence attached",
     "title": "Dashboard",
     "subtitle": "System overview at a glance",
     "no_active_tasks_title": "No active tasks",
@@ -55,6 +60,8 @@
     "stop_confirm_message": "Are you sure you want to stop this task? Progress will be saved.",
     "cancel": "Cancel",
     "status": {
+      "created": "Created",
+      "cancelled": "Cancelled",
       "idle": "Idle",
       "running": "Running",
       "paused": "Paused",
@@ -97,11 +104,7 @@
       "skip": "Skip",
       "abort": "Abort",
       "retry": "Retry"
-    },
-    "what_action": "What will happen",
-    "why_approval": "Why approval is needed",
-    "if_approved": "If approved",
-    "if_rejected": "If rejected"
+    }
   },
   "jobs": {
     "title": "Jobs",

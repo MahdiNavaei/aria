@@ -91,11 +91,11 @@ def _keyword_hits(files: list[str], repo_root: Path) -> dict[str, Any]:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Collect Phase-02 context load evidence.")
     parser.add_argument("--repo-root", default=".", help="Repository root.")
-    parser.add_argument("--docs-root", default="Docs/Persian", help="Docs/Persian root path.")
-    parser.add_argument("--qa-report-root", default="Docs/Persian/QA/report", help="QA report root path.")
+    parser.add_argument("--docs-root", default="docs/Persian", help="docs/Persian root path.")
+    parser.add_argument("--qa-report-root", default="docs/Persian/QA/report", help="QA report root path.")
     parser.add_argument(
         "--out-dir",
-        default="Docs/Persian/QA/report/artifacts/phase-02/logs",
+        default="docs/Persian/QA/report/artifacts/phase-02/logs",
         help="Output directory for context evidence JSON files.",
     )
     return parser.parse_args()

@@ -2,19 +2,10 @@
 
 from __future__ import annotations
 
-from unittest.mock import AsyncMock, patch
 
-import pytest
-from fastapi.testclient import TestClient
-
-from aria.api.main import app
-
-client = TestClient(app)
-
-
-def test_hitl_pending_count() -> None:
+def test_hitl_pending_count(owner_client) -> None:
     """GET /api/hitl/pending_count returns count."""
-    response = client.get("/api/hitl/pending_count")
+    response = owner_client.get("/api/hitl/pending_count")
     assert response.status_code == 200
     body = response.json()
     assert "count" in body
@@ -22,9 +13,9 @@ def test_hitl_pending_count() -> None:
     assert body["count"] >= 0
 
 
-def test_hitl_latest_pending() -> None:
+def test_hitl_latest_pending(owner_client) -> None:
     """GET /api/hitl/latest_pending returns pending or null."""
-    response = client.get("/api/hitl/latest_pending")
+    response = owner_client.get("/api/hitl/latest_pending")
     assert response.status_code == 200
     body = response.json()
     assert "pending" in body

@@ -129,10 +129,21 @@ def context_digest(payload: dict[str, Any], *, max_chars: int = 400) -> str:
 
 
 def canonical_domain(url: str | None) -> str | None:
+    """Return a validated HTTP(S) destination host; reject malformed URLs."""
     raw = str(url or "").strip()
     if not raw:
         return None
-    canonical = UrlCanonicalizer.canonicalize(raw)
+    try:
+        parsed = urlsplit(raw if "://" in raw else f"https://{raw}")
+        if parsed.scheme.lower() not in {"http", "https"}:
+            return None
+        if not parsed.hostname or parsed.username is not None or parsed.password is not None:
+            return None
+        # Accessing .port validates numeric range and rejects malformed ports.
+        _ = parsed.port
+        canonical = UrlCanonicalizer.canonicalize(raw)
+    except (TypeError, ValueError):
+        return None
     return canonical.host_normalized or None
 
 
@@ -177,24 +188,22 @@ def is_high_impact_capability(capability: str) -> bool:
 
 
 def normalize_runtime_destination(parameters: dict[str, Any], runtime_url: str | None) -> str | None:
-    def _usable_destination(value: str | None) -> str | None:
-        raw = str(value or "").strip()
-        if not raw:
-            return None
-        parsed = urlsplit(raw if "://" in raw else raw)
-        scheme = str(parsed.scheme or "").strip().lower()
-        # Non-network schemes (e.g., about:blank) should not shadow the intended target URL.
-        if scheme and scheme not in {"http", "https"}:
-            return None
-        return raw
+    """Select the requested web target before caller-supplied runtime context.
 
-    preferred_runtime = _usable_destination(runtime_url)
-    if preferred_runtime:
-        return preferred_runtime
-    for key in ("runtime_url", "current_url", "page_url", "url"):
-        candidate = _usable_destination(parameters.get(key) if isinstance(parameters, dict) else None)
-        if candidate:
-            return candidate
+    A runtime URL is useful as a fallback for actions on the current page, but
+    must never shadow an explicit navigation/click target in parameters.
+    Invalid explicit targets are returned so the policy layer can fail closed.
+    """
+    params = parameters if isinstance(parameters, dict) else {}
+    for key in ("target_url", "url", "href", "redirect_url", "final_url"):
+        value = params.get(key)
+        raw = str(value or "").strip()
+        if raw:
+            return raw
+    for value in (runtime_url, params.get("runtime_url"), params.get("current_url"), params.get("page_url")):
+        raw = str(value or "").strip()
+        if raw:
+            return raw
     return None
 
 

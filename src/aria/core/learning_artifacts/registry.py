@@ -195,6 +195,16 @@ class LearningArtifactRegistry:
         path = self.artifact_path(artifact_type=artifact_type, artifact_id=artifact_id, version=version)
         return LearningArtifact.model_validate_json(path.read_text(encoding="utf-8"))
 
+    def expected_artifact_digest(self, *, artifact_type: ArtifactType, artifact_id: str, version: int) -> str:
+        """Read the independently stored registry digest for the exact artifact version."""
+        record = self._read_manifest().get("artifacts", {}).get(artifact_id, {})
+        if record.get("artifact_type") != artifact_type.value:
+            raise ValueError("Artifact type absent from registry manifest")
+        digest = record.get("versions", {}).get(str(version), {}).get("digest")
+        if not isinstance(digest, str) or len(digest) != 64:
+            raise ValueError("Artifact digest absent from registry manifest")
+        return digest
+
     def get_rollout(self, *, artifact_id: str, version: int) -> RolloutSnapshot:
         """Load rollout snapshot for artifact."""
 

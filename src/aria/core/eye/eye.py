@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import math
 from typing import Any
 from uuid import uuid4
 
+from aria.core.task_scope import current_task_scope
 from aria.core.eye.models import (
     Blocker,
     BlockerType,
@@ -17,7 +19,7 @@ from aria.core.eye.models import (
 from aria.core.policy_wall import get_input_firewall
 from aria.core.eye.screenshot import Screenshot, get_screenshot_service
 from aria.core.eye.uiref import UIRef, get_uiref_extractor
-from aria.core.eye.vlm import get_vlm_analyzer
+from aria.core.eye.vlm import get_vlm_analyzer, validate_analysis
 from aria.models.events import EventType
 from aria.utils.events import EventEmitter
 from aria.utils.logging import get_logger
@@ -53,6 +55,13 @@ class Eye:
 
         screenshot = await self.screenshot_service.capture(source=source)
         vlm_analysis = await self.vlm.analyze(screenshot, context=ctx)
+        try:
+            vlm_analysis = validate_analysis(vlm_analysis)
+        except (ValueError, TypeError):
+            vlm_analysis = {
+                "page_type": "unknown", "state": "error", "elements": [],
+                "blockers": [{"type": "error", "description": "Unusable VLM analysis"}],
+            }
 
         observation = Observation(
             observation_id=str(uuid4()),
@@ -65,19 +74,21 @@ class Eye:
             vlm_analysis=vlm_analysis,
         )
 
-        observation.elements = self._extract_elements(vlm_analysis)
+        observation.elements = self._extract_elements(
+            vlm_analysis, width=screenshot.width, height=screenshot.height,
+        )
 
         blockers = self._detect_blockers(vlm_analysis)
         observation.blockers = blockers
         observation.has_captcha = any(b.type == BlockerType.CAPTCHA for b in blockers)
         observation.requires_login = any(b.type == BlockerType.LOGIN for b in blockers)
 
-        if observation.is_blocked:
+        if vlm_analysis.get("state") == "error":
+            observation.state = PageState.ERROR
+        elif observation.is_blocked or vlm_analysis.get("state") == "blocked":
             observation.state = PageState.BLOCKED
         elif vlm_analysis.get("state") == "loading":
             observation.state = PageState.LOADING
-        elif vlm_analysis.get("state") == "error":
-            observation.state = PageState.ERROR
         else:
             observation.state = PageState.READY
 
@@ -132,12 +143,16 @@ class Eye:
 
         return observation
 
-    def _extract_elements(self, vlm_analysis: dict) -> list[Element]:
+    def _extract_elements(
+        self, vlm_analysis: dict, *, width: int | None = None, height: int | None = None,
+    ) -> list[Element]:
         elements: list[Element] = []
         for index, elem_data in enumerate(vlm_analysis.get("elements", [])):
+            if not isinstance(elem_data, dict):
+                continue
             elem_type = _parse_element_type(elem_data.get("type"))
 
-            location = _parse_location(elem_data.get("location"))
+            location = _parse_location(elem_data.get("location"), width=width, height=height)
 
             element = Element(
                 element_id=elem_data.get("id") or f"elem_{index}",
@@ -148,7 +163,7 @@ class Eye:
                 is_visible=True,
                 is_enabled=elem_data.get("state") != "disabled",
                 attributes=elem_data.get("attributes", {}),
-                confidence=float(elem_data.get("confidence", 1.0)),
+                confidence=_safe_confidence(elem_data.get("confidence", 1.0)),
             )
             elements.append(element)
         return elements
@@ -201,14 +216,19 @@ class Eye:
         if not element_data:
             return None
 
-        location = _parse_location(element_data.get("location"))
+        location = _parse_location(
+            element_data.get("location"),
+            width=getattr(screenshot, "width", None), height=getattr(screenshot, "height", None),
+        )
+        if location is None:
+            return None
 
         return Element(
             element_id="located",
             type=_parse_element_type(element_data.get("type")),
             text=element_data.get("text"),
             location=location,
-            confidence=float(element_data.get("confidence", 0.8)),
+            confidence=_safe_confidence(element_data.get("confidence", 0.8)),
             is_visible=True,
             is_enabled=True,
         )
@@ -264,23 +284,40 @@ def _parse_blocker_type(value: str | None) -> BlockerType:
         return BlockerType.ERROR
 
 
-def _parse_location(value: Any) -> Location | None:  # noqa: ANN401
+def _safe_confidence(raw: Any) -> float:
+    try:
+        value = float(raw)
+    except (ValueError, TypeError):
+        return 0.0
+    return value if math.isfinite(value) and 0.0 <= value <= 1.0 else 0.0
+
+
+def _parse_location(
+    value: Any, *, width: int | None = None, height: int | None = None,
+) -> Location | None:
+    """An invalid, missing, or out-of-image box must not become a click target."""
     if not isinstance(value, dict):
         return None
-
-    def _coordinate(name: str) -> int:
-        raw = value.get(name, 0)
+    coords: list[int] = []
+    for name in ("x", "y", "width", "height"):
+        raw = value.get(name)
+        if isinstance(raw, bool) or raw is None:
+            return None
         try:
-            return int(raw) if raw is not None else 0
-        except (TypeError, ValueError):
-            return 0
-
-    return Location(
-        x=_coordinate("x"),
-        y=_coordinate("y"),
-        width=_coordinate("width"),
-        height=_coordinate("height"),
-    )
+            number = float(raw)
+            if not math.isfinite(number) or not number.is_integer():
+                return None
+            coords.append(int(number))
+        except (TypeError, ValueError, OverflowError):
+            return None
+    x, y, w, h = coords
+    if x < 0 or y < 0 or w <= 0 or h <= 0:
+        return None
+    if width is not None and x + w > width:
+        return None
+    if height is not None and y + h > height:
+        return None
+    return Location(x=x, y=y, width=w, height=h)
 
 
 _eye: Eye | None = None
@@ -288,6 +325,9 @@ _eye: Eye | None = None
 
 async def get_eye() -> Eye:
     """Return singleton Eye instance."""
+    scope = current_task_scope()
+    if scope is not None:
+        return scope.service("eye", Eye)
     global _eye  # noqa: PLW0603
     if _eye is None:
         _eye = Eye()

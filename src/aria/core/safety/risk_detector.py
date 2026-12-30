@@ -6,6 +6,7 @@ from datetime import UTC, datetime
 from enum import Enum
 from typing import Any, NamedTuple
 
+from aria.core.task_scope import active_task_scope, current_task_scope
 from aria.utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -101,10 +102,15 @@ class RiskDetector:
         medium_risk: set[str] | None = None,
         low_risk: set[str] | None = None,
     ) -> None:
+        self._runtime_scope = current_task_scope()
         self._action_history: list[dict[str, Any]] = []
         self._high_risk = high_risk or set(self.HIGH_RISK_CAPABILITIES)
         self._medium_risk = medium_risk or set(self.MEDIUM_RISK_CAPABILITIES)
         self._low_risk = low_risk or set(self.LOW_RISK_CAPABILITIES)
+
+    def _scope_matches(self) -> bool:
+        scope = current_task_scope()
+        return scope is self._runtime_scope and (scope is None or active_task_scope(scope.session_id) is scope)
 
     def assess(
         self,
@@ -112,6 +118,9 @@ class RiskDetector:
         context: dict[str, Any] | None = None,
     ) -> RiskAssessment:
         """Assess risk level for a capability."""
+        if not self._scope_matches():
+            return RiskAssessment(RiskLevel.CRITICAL, RiskAction.BLOCK, "Invalid runtime scope",
+                                  capability, ["task_scope_invalid"], True)
         context = context or {}
         factors: list[str] = []
 
@@ -200,7 +209,9 @@ class RiskDetector:
         context: dict[str, Any],
     ) -> RiskAction:
         """Determine recommended action based on risk level."""
-        auto_approve = context.get("user_preferences", {}).get("auto_approve", False)
+        prefs = context.get("user_preferences")
+        auto_approve = (current_task_scope() is None and isinstance(prefs, dict)
+                        and bool(prefs.get("auto_approve", False)))
 
         if level == RiskLevel.CRITICAL:
             return RiskAction.BLOCK
@@ -287,10 +298,14 @@ class RiskDetector:
 
     def record_action(self, capability: str, context: dict[str, Any]) -> None:
         """Record action for history tracking."""
+        if not self._scope_matches():
+            return
         self._action_history.append(
             {
                 "capability": capability,
-                "context": context,
+                # Burst detection uses only time. Do not retain user context
+                # (possibly including PII) in a scoped history.
+                "context": context if self._runtime_scope is None else {},
                 "timestamp": datetime.now(UTC).isoformat(),
             },
         )
@@ -301,19 +316,25 @@ class RiskDetector:
 _risk_detector: RiskDetector | None = None
 
 
-def get_risk_detector() -> RiskDetector:
-    """Get risk detector singleton."""
-    global _risk_detector
-    if _risk_detector is None:
-        from aria.config import get_settings
+def _new_risk_detector() -> RiskDetector:
+    from aria.config import get_settings
 
-        settings = get_settings()
-        high_risk = set(settings.safety.risk_levels.high_risk_capabilities)
-        medium_risk = set(settings.safety.risk_levels.medium_risk_capabilities)
-        low_risk = set(settings.safety.risk_levels.low_risk_capabilities)
-        _risk_detector = RiskDetector(
-            high_risk=high_risk or None,
-            medium_risk=medium_risk or None,
-            low_risk=low_risk or None,
-        )
+    settings = get_settings()
+    return RiskDetector(
+        high_risk=set(settings.safety.risk_levels.high_risk_capabilities) or None,
+        medium_risk=set(settings.safety.risk_levels.medium_risk_capabilities) or None,
+        low_risk=set(settings.safety.risk_levels.low_risk_capabilities) or None,
+    )
+
+
+def get_risk_detector() -> RiskDetector:
+    """Get worker-local detector for authenticated runs, CLI singleton otherwise."""
+    global _risk_detector
+    scope = current_task_scope()
+    if scope is not None:
+        if active_task_scope(scope.session_id) is not scope:
+            raise RuntimeError("task_runtime_scope_invalid")
+        return scope.service("risk_detector", _new_risk_detector)
+    if _risk_detector is None:
+        _risk_detector = _new_risk_detector()
     return _risk_detector

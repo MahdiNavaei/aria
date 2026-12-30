@@ -4,12 +4,16 @@ import React, { useState } from "react";
 
 import { AppShell } from "@/components/layout/app-shell";
 import { JobCard } from "@/components/molecules/job-card";
+import { ApplicationDraftReview } from "@/components/jobs/application-draft-review";
 import {
   useExtractJob,
   useGenerateCoverLetter,
   useJobs,
   useMatchJob,
   useSearchJobs,
+  usePrepareApplicationDraft,
+  useDecideApplicationDraft,
+  type ApplicationDraft,
   type Job,
 } from "@/hooks/use-jobs";
 import { Search, Plus, Briefcase, Loader2, MapPin, Globe, FileText, X } from "lucide-react";
@@ -30,12 +34,15 @@ export default function JobsPage() {
   const [searchLocation, setSearchLocation] = useState("");
   const [coverLetterText, setCoverLetterText] = useState<string | null>(null);
   const [coverLetterJob, setCoverLetterJob] = useState<string>("");
+  const [applicationDraft, setApplicationDraft] = useState<ApplicationDraft | null>(null);
 
   const { data: jobs, isLoading, error: jobsError, refetch } = useJobs(statusFilter === "all" ? undefined : statusFilter);
   const searchJobs = useSearchJobs();
   const generateCover = useGenerateCoverLetter();
   const matchJob = useMatchJob();
   const extractJob = useExtractJob();
+  const prepareApplicationDraft = usePrepareApplicationDraft();
+  const decideApplicationDraft = useDecideApplicationDraft();
 
   const allJobs = jobs || [];
 
@@ -74,6 +81,26 @@ export default function JobsPage() {
     }
   };
 
+  const handlePrepareApplicationDraft = (job: Job) => {
+    prepareApplicationDraft.mutate(job.job_id, {
+      onSuccess: (draft) => setApplicationDraft(draft),
+    });
+  };
+
+  const handleDraftDecision = (action: "approve" | "reject") => {
+    if (!applicationDraft) return;
+    decideApplicationDraft.mutate(
+      {
+        job_id: applicationDraft.job_id,
+        task_id: applicationDraft.task_id,
+        request_id: applicationDraft.request_id,
+        fingerprint: applicationDraft.fingerprint,
+        action,
+      },
+      { onSuccess: (draft) => setApplicationDraft(draft) },
+    );
+  };
+
   const handleGenerateCoverLetter = (job: Job) => {
     setCoverLetterJob(job.title);
     generateCover.mutate(
@@ -109,14 +136,14 @@ export default function JobsPage() {
               <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">
                 <Globe className="w-4 h-4" /> {t("jobs.search_platforms", "Search Jobs Across Platforms")}
               </h3>
-              <div className="flex gap-2 mb-2">
+              <div className="flex flex-col gap-2 mb-2 sm:flex-row">
                 <input
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleSearch()}
                   placeholder={t("jobs.search", "Search jobs...")}
-                  className="flex-1 bg-secondary rounded-md px-3 py-2 text-sm border border-border focus:border-primary focus:outline-none"
+                  className="min-w-0 flex-1 bg-secondary rounded-md px-3 py-2 text-sm border border-border focus:border-primary focus:outline-none"
                 />
                 <div className="flex items-center gap-1 bg-secondary rounded-md px-2 border border-border">
                   <MapPin className="w-3.5 h-3.5 text-muted-foreground" />
@@ -125,7 +152,7 @@ export default function JobsPage() {
                     value={searchLocation}
                     onChange={(e) => setSearchLocation(e.target.value)}
                     placeholder={t("jobs.location", "Location")}
-                    className="bg-transparent text-sm w-28 focus:outline-none"
+                    className="min-w-0 flex-1 bg-transparent text-sm sm:w-28 focus:outline-none"
                   />
                 </div>
                 <button
@@ -184,7 +211,7 @@ export default function JobsPage() {
                 onChange={(e) => setJobUrl(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleExtract()}
                 placeholder={t("jobs.add_url", "Paste a job URL to extract details...")}
-                className="flex-1 bg-secondary rounded-md px-3 py-2 text-sm border border-border focus:border-primary focus:outline-none"
+                className="min-w-0 flex-1 bg-secondary rounded-md px-3 py-2 text-sm border border-border focus:border-primary focus:outline-none"
               />
               <button
                 onClick={handleExtract}
@@ -209,8 +236,14 @@ export default function JobsPage() {
               </div>
             )}
 
+            {prepareApplicationDraft.isError && (
+              <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
+                {locale === "fa" ? "آماده‌سازی پیش‌نویس ممکن نبود. اتصال حافظه پایدار و تکمیل پروفایل را بررسی کنید." : "Draft could not be prepared. Check durable storage and your candidate profile, then retry."}
+              </div>
+            )}
+
             {/* Filters */}
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-1 bg-secondary rounded-md px-2.5 py-1.5">
                 <Search className="w-3.5 h-3.5 text-muted-foreground" />
                 <input
@@ -221,7 +254,7 @@ export default function JobsPage() {
                   className="bg-transparent text-sm w-40 focus:outline-none"
                 />
               </div>
-              <div className="flex gap-1">
+              <div className="flex flex-wrap gap-1">
                 {STATUSES.map((s) => (
                   <button
                     key={s}
@@ -248,7 +281,7 @@ export default function JobsPage() {
               </div>
 
               {/* Sort */}
-              <div className="ml-auto flex items-center gap-1.5 text-xs text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground sm:ml-auto">
                 <span>{locale === "fa" ? "مرتب‌سازی" : "Sort"}:</span>
                 {(["date", "match", "company"] as SortKey[]).map((s) => (
                   <button
@@ -271,7 +304,7 @@ export default function JobsPage() {
             </div>
 
             {/* Stats Bar */}
-            <div className="flex items-center gap-6 py-2 px-3 rounded-lg bg-secondary/50 border border-border text-xs">
+            <div className="grid grid-cols-2 gap-3 py-2 px-3 rounded-lg bg-secondary/50 border border-border text-xs sm:flex sm:flex-wrap sm:items-center sm:gap-6">
               <div><span className="text-muted-foreground">{locale === "fa" ? "کل" : "Total"}:</span> <span className="font-mono font-medium">{formatNumber(statsTotal)}</span></div>
               <div><span className="text-muted-foreground">{locale === "fa" ? "ارسال‌شده" : "Applied"}:</span> <span className="font-mono font-medium text-blue-400">{formatNumber(statsApplied)}</span></div>
               <div><span className="text-muted-foreground">{locale === "fa" ? "مصاحبه" : "Interview"}:</span> <span className="font-mono font-medium text-amber-400">{formatNumber(statsInterview)}</span></div>
@@ -298,7 +331,7 @@ export default function JobsPage() {
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {filtered.map((job) => (
-                  <div key={job.id}>
+                  <div key={job.id} className="min-w-0">
                     <JobCard
                       title={job.title}
                       company={job.company}
@@ -312,7 +345,15 @@ export default function JobsPage() {
                     />
                     <div className="mt-1 grid grid-cols-2 gap-1">
                       <button
-                        onClick={() => matchJob.mutate({ job_id: job.id, user_id: "default", use_llm: true })}
+                        onClick={() => handlePrepareApplicationDraft(job)}
+                        disabled={prepareApplicationDraft.isPending}
+                        className="col-span-2 flex items-center justify-center gap-1.5 px-2 py-1.5 text-xs text-primary hover:bg-primary/5 rounded transition-colors disabled:opacity-40"
+                      >
+                        {prepareApplicationDraft.isPending ? <Loader2 className="w-3 h-3 animate-spin" /> : <FileText className="w-3 h-3" />}
+                        {locale === "fa" ? "بازبینی پیش‌نویس درخواست" : "Review or resume application draft"}
+                      </button>
+                      <button
+                        onClick={() => matchJob.mutate({ job_id: job.id, use_llm: true })}
                         disabled={matchJob.isPending}
                         className="flex items-center justify-center gap-1.5 px-2 py-1 text-xs text-primary hover:bg-primary/5 rounded transition-colors disabled:opacity-40"
                       >
@@ -336,6 +377,18 @@ export default function JobsPage() {
                 ))}
               </div>
             )}
+            {applicationDraft && (
+              <ApplicationDraftReview
+                draft={applicationDraft}
+                locale={locale}
+                isPending={decideApplicationDraft.isPending || prepareApplicationDraft.isPending}
+                decisionError={decideApplicationDraft.isError}
+                onDecision={handleDraftDecision}
+                onRefresh={() => prepareApplicationDraft.mutate(applicationDraft.job_id, { onSuccess: setApplicationDraft })}
+                onClose={() => setApplicationDraft(null)}
+              />
+            )}
+
             {/* Cover Letter Modal */}
             {coverLetterText && (
               <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">

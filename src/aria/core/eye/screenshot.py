@@ -4,18 +4,29 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import hashlib
 import io
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
 
-import pyautogui
 from PIL import Image
 
+from aria.core.task_scope import current_task_scope
 from aria.config import get_settings
 from aria.utils.logging import get_logger
 
 logger = get_logger(__name__)
+
+
+def _get_pyautogui() -> Any:
+    """Load the desktop screenshot backend only when needed."""
+    try:
+        import pyautogui  # noqa: PLC0415
+    except Exception as exc:  # noqa: BLE001
+        raise RuntimeError("Desktop screenshot capture is unavailable on this host") from exc
+    return pyautogui
 
 
 class Screenshot:
@@ -100,7 +111,9 @@ class ScreenshotService:
         except Exception as exc:  # noqa: BLE001
             exc_name = type(exc).__name__
             if "TargetClosed" in exc_name or "TargetClosedError" in exc_name:
-                logger.warning("Browser target closed during screenshot (non-fatal)", error=str(exc))
+                logger.warning(
+                    "Browser target closed during screenshot (non-fatal)", error=str(exc),
+                )
                 raise RuntimeError(f"Screenshot failed (target closed): {exc}") from exc
             raise
 
@@ -133,6 +146,9 @@ class ScreenshotService:
 
     async def capture_desktop(self, region: tuple[int, int, int, int] | None = None) -> Screenshot:
         """Capture a screenshot from the desktop."""
+        if current_task_scope() is not None:
+            raise RuntimeError("Shared desktop capture is unavailable for API tasks")
+        pyautogui = _get_pyautogui()
         if region:
             pil_image = await asyncio.to_thread(pyautogui.screenshot, region=region)
         else:
@@ -176,9 +192,11 @@ class ScreenshotService:
 
     def get_screenshot(self, ref: str) -> Screenshot | None:
         """Load screenshot by reference."""
+        if not isinstance(ref, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", ref):
+            return None
         for extension in ("png", "jpg", "jpeg"):
             filepath = self.storage_dir / f"{ref}.{extension}"
-            if filepath.exists():
+            if filepath.is_file() and filepath.resolve().is_relative_to(self.storage_dir.resolve()):
                 image_bytes = filepath.read_bytes()
                 width, height = _resolve_dimensions(image_bytes, None)
                 return Screenshot(
@@ -265,6 +283,10 @@ _screenshot_service: ScreenshotService | None = None
 
 def get_screenshot_service() -> ScreenshotService:
     """Return singleton ScreenshotService instance."""
+    scope = current_task_scope()
+    if scope is not None:
+        key = hashlib.sha256(f"{scope.user_id}\0{scope.session_id}".encode()).hexdigest()
+        return scope.service("screenshot_service", lambda: ScreenshotService(Path(get_settings().eye.screenshot.dir) / "task-scoped" / key))
     global _screenshot_service  # noqa: PLW0603
     if _screenshot_service is None:
         _screenshot_service = ScreenshotService()

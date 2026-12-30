@@ -106,3 +106,38 @@ def test_pii_detection_persian_national_id() -> None:
     matches = handler.detect(text)
     # May or may not detect depending on pattern
     assert isinstance(matches, list)
+
+
+def test_presidio_does_not_replace_baseline_secret_rules(monkeypatch) -> None:
+    handler = PIIHandler()
+    monkeypatch.setattr(handler, "_detect_with_presidio", lambda text: [])
+    text = "token=sk-1234567890abcdefghijklmnopqrstuvwxyz; 09123456789"
+    matches = handler.detect(text)
+    assert {PIIType.API_KEY, PIIType.PASSWORD, PIIType.PERSIAN_PHONE} <= {m.pii_type for m in matches}
+    assert "sk-1234567890abcdefghijklmnopqrstuvwxyz" not in handler.redact(text)
+    assert "09123456789" not in handler.redact(text)
+
+
+def test_missing_local_presidio_model_never_installs(monkeypatch) -> None:
+    import pytest
+    import spacy
+    presidio_analyzer = pytest.importorskip("presidio_analyzer")
+
+    monkeypatch.setattr(spacy.util, "is_package", lambda name: False)
+    monkeypatch.setattr(spacy.cli, "download", lambda *a, **k: (_ for _ in ()).throw(AssertionError("download forbidden")))
+    monkeypatch.setattr(presidio_analyzer, "AnalyzerEngine", lambda *a, **k: (_ for _ in ()).throw(AssertionError("engine must not initialize")))
+    handler = PIIHandler()
+    assert PIIType.EMAIL in {m.pii_type for m in handler.detect("qa@example.com")}
+    assert handler._presidio_analyzer is None
+
+
+def test_actual_locally_provisioned_presidio_never_installs(monkeypatch) -> None:
+    import pytest
+    import spacy
+    pytest.importorskip("presidio_analyzer")
+    if not any(spacy.util.is_package(model) for model in ("en_core_web_lg", "en_core_web_sm")):
+        pytest.skip("explicit local spaCy model required")
+    monkeypatch.setattr(spacy.cli, "download", lambda *a, **k: (_ for _ in ()).throw(AssertionError("download forbidden")))
+    handler = PIIHandler()
+    assert PIIType.API_KEY in {m.pii_type for m in handler.detect("sk-1234567890abcdefghijklmnopqrstuvwxyz")}
+    assert handler._presidio_analyzer is not None

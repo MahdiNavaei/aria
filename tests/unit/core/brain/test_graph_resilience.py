@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -12,7 +13,10 @@ from aria.core.brain.graph import (
     should_continue,
 )
 from aria.core.brain.state import TaskStatus
+from aria.core.resilience.checkpoint import get_checkpoint_manager
 from aria.models.events.envelope import EventType
+
+pytestmark = pytest.mark.usefixtures("isolated_checkpoint_home")
 
 
 class _FailingGraph:
@@ -172,8 +176,7 @@ async def test_respond_only_reaches_session_ended(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Respond-only path must emit SESSION_ENDED and return completed status."""
-    from aria.adapters.redis.state_store import StateStore, get_state_store
-    from aria.core.llm import get_llm_client
+    from aria.adapters.redis.state_store import StateStore
     from aria.core.llm.base import LLMResponse
 
     observed_events: list[str] = []
@@ -234,8 +237,7 @@ async def test_session_ended_includes_last_response(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """SESSION_ENDED payload must include last_response for respond-only flow."""
-    from aria.adapters.redis.state_store import StateStore, get_state_store
-    from aria.core.llm import get_llm_client
+    from aria.adapters.redis.state_store import StateStore
     from aria.core.llm.base import LLMResponse
 
     captured_payload: dict[str, Any] = {}
@@ -324,3 +326,27 @@ async def test_memory_cleanup_happens_after_session_ended(
     assert "event:session.ended" in sequence
     assert "memory:clear_run_memory" in sequence
     assert sequence.index("event:session.ended") < sequence.index("memory:clear_run_memory")
+
+
+def test_terminal_event_response_redacts_pii_and_internal_evidence() -> None:
+    from aria.core.brain.graph import _terminal_event_response
+    from aria.core.events.validator import EventValidator
+
+    path = "/tmp/evidence/run-1798588148/manifest.json"
+    text = f"Title: QA\nEvidence: {path}\nEmail: qa@example.com\nCall 09123456789\nKey sk-1234567890abcdefghijklmnopqrstuvwxyz"
+    state = {"last_response": text, "demo_result": {"evidence": path}}
+    safe = _terminal_event_response(state)  # type: ignore[arg-type]
+    assert "Title: QA" in safe and "evidence available in task result" in safe
+    assert path not in safe and "qa@example.com" not in safe and "09123456789" not in safe
+    assert "sk-1234567890abcdefghijklmnopqrstuvwxyz" not in safe
+    assert EventValidator().check_pii_exclusion({"message": safe})[0]
+    assert state["last_response"] == text
+
+
+def test_checkpoints_are_isolated_from_real_home(isolated_checkpoint_home: Path) -> None:
+    manager = get_checkpoint_manager()
+    checkpoint = manager.save({"fixture": True})
+    actual = isolated_checkpoint_home / ".aria" / "checkpoints" / f"{checkpoint.checkpoint_id}.json"
+    assert Path.home() == isolated_checkpoint_home
+    assert actual.is_file()
+    assert manager.load_latest() == checkpoint

@@ -568,3 +568,117 @@ async def test_submit_hitl_response_policy_domain_defaults_reject_to_block(monke
     assert applied is True
     assert fake_policy_store.blocked == ["example.net"]
     assert fake_policy_store.allowed == []
+
+
+@pytest.mark.asyncio
+async def test_domain_hitl_binds_pending_host_and_owner(monkeypatch, tmp_path):
+    from aria.core.brain.nodes.hitl import submit_hitl_response
+    from aria.core.policy_wall import domain_override_store as domains
+
+    base = domains.PolicyWallDomainOverrideStore(tmp_path / "domain_overrides.json")
+    monkeypatch.setattr(domains, "_STORE", base)
+    store = FakeStateStore()
+    store._data["task-owned"] = {"owner_id": "alice"}
+    store._data["hitl:task-owned"] = {
+        "request": {"request_id": "review-1", "context": {
+            "policy_wall_decision_kind": "domain_allowlist_review", "domain": "approved.example",
+            "runtime_url": "https://approved.example/job",
+        }}, "status": "pending", "decision_state": "waiting",
+    }
+
+    async def factory():
+        return store
+
+    monkeypatch.setattr("aria.core.brain.nodes.hitl.get_state_store", factory)
+    valid = {"action": "approve", "request_id": "review-1"}
+    assert not await submit_hitl_response("task-owned", valid)
+    assert not await submit_hitl_response("task-owned", valid, principal_id="bob")
+    assert not await submit_hitl_response("task-owned", {**valid, "domain": "wrong.example"}, principal_id="alice")
+    assert not await submit_hitl_response("task-owned", {**valid, "policy_wall_domain_action": "block"}, principal_id="alice")
+    assert not await submit_hitl_response("task-owned", {**valid, "request_id": "wrong"}, principal_id="alice")
+    assert store._data["hitl:task-owned"]["status"] == "pending"
+    assert await submit_hitl_response("task-owned", valid, principal_id="alice")
+    assert domains.get_policy_wall_domain_override_store(principal_id="alice").snapshot().allow_domains == ["approved.example"]
+    assert domains.get_policy_wall_domain_override_store(principal_id="bob").snapshot().allow_domains == []
+    assert base.snapshot().allow_domains == []
+
+
+async def test_owned_generic_hitl_rejects_wrong_owner_and_sanitizes_binding(monkeypatch):
+    from unittest.mock import AsyncMock
+
+    from aria.adapters.redis.state_store import InMemoryStateStore
+    from aria.core.brain.nodes.hitl import submit_hitl_response
+
+    store = InMemoryStateStore()
+    await store.set_session_state("owned-generic", {"owner_id": "alice"})
+    await store.set_session_state("hitl:owned-generic", {
+        "owner_id": "alice", "status": "pending", "decision_state": "waiting",
+        "request": {"request_id": "unique-request", "reason": "review", "context": {
+            "step_id": "real-step", "capability": "web.click",
+        }},
+    })
+    monkeypatch.setattr("aria.core.brain.nodes.hitl.get_state_store", AsyncMock(return_value=store))
+    response = {"action": "approve", "request_id": "unique-request", "_hitl_step_id": "forged-step",
+                "_hitl_capability": "web.upload", "_hitl_reason": "forged-reason", "_hitl_nonce": "forged-nonce",
+                "phase2_approved": True, "principal_id": "alice", "step_id": "evil-step", "fencing_token": 9999}
+    assert not await submit_hitl_response("owned-generic", response)
+    assert not await submit_hitl_response("owned-generic", response, principal_id="bob")
+    assert not await submit_hitl_response("owned-generic", {**response, "request_id": "stale"}, principal_id="alice")
+    assert await submit_hitl_response("owned-generic", response, principal_id="alice")
+    persisted = await store.get_session_state("hitl:owned-generic")
+    assert persisted["response"] == {"action": "approve", "request_id": "unique-request", "_hitl_reason": "review",
+                                     "_hitl_step_id": "real-step", "_hitl_capability": "web.click"}
+    assert not await submit_hitl_response("owned-generic", response, principal_id="alice")
+
+
+async def test_scoped_hitl_publishes_unique_persisted_request_before_response(monkeypatch):
+    from unittest.mock import AsyncMock
+
+    from aria.adapters.redis.state_store import InMemoryStateStore
+    from aria.core.brain.nodes.hitl import HITLNode, submit_hitl_response
+    from aria.core.task_scope import task_runtime_scope
+    from aria.models.events import EventType
+
+    store = InMemoryStateStore()
+    await store.set_session_state("live-review", {"owner_id": "alice"})
+    monkeypatch.setattr("aria.core.brain.nodes.hitl.get_state_store", AsyncMock(return_value=store))
+    issued = []
+    node = HITLNode(poll_interval=0.01)
+
+    async def on_event(event_type, payload):
+        if event_type == EventType.HUMAN_ACTION_RECEIVED:
+            record = await store.get_session_state("hitl:live-review")
+            assert record["owner_id"] == "alice" and record["request"] == payload
+            issued.append(payload["request_id"])
+            assert payload["request_id"] != "old-deterministic-id"
+            assert not await submit_hitl_response("live-review", {"action": "approve", "request_id": "old-deterministic-id"})
+            assert await submit_hitl_response("live-review", {"action": "approve", "request_id": payload["request_id"],
+                "_hitl_step_id": "fake", "_hitl_nonce": "fake"})
+
+    monkeypatch.setattr(node, "_emit_event", on_event)
+    async with task_runtime_scope("live-review", "alice"):
+        for _ in range(2):
+            state = create_initial_state(session_id="live-review", user_id="alice", goal="Test", domain="jobs")
+            state["hitl_request"] = HITLRequest(request_id="old-deterministic-id", reason="review",
+                context={"step_id": "actual-step", "capability": "web.click"}, timeout_seconds=3)
+            update = await node(state)
+            assert update["task_status"] == TaskStatus.EXECUTING
+            assert update["hitl_response"]["_hitl_step_id"] == "actual-step"
+            assert update["resume_directive"]["nonce"] == issued[-1]
+        assert len(set(issued)) == 2
+
+
+async def test_scoped_hitl_poll_cannot_resume_replacement_request(monkeypatch):
+    from unittest.mock import AsyncMock
+
+    from aria.adapters.redis.state_store import InMemoryStateStore
+    from aria.core.brain.nodes.hitl import HITLNode
+    from aria.core.task_scope import task_runtime_scope
+
+    store = InMemoryStateStore()
+    await store.set_session_state("hitl:owned-poll", {"owner_id": "alice", "status": "responded",
+        "decision_state": "approved", "request": {"request_id": "new"},
+        "response": {"action": "approve", "request_id": "new"}})
+    monkeypatch.setattr("aria.core.brain.nodes.hitl.get_state_store", AsyncMock(return_value=store))
+    async with task_runtime_scope("owned-poll", "alice"):
+        assert await HITLNode(poll_interval=0.01)._wait_for_response("owned-poll", "old", 1) is None

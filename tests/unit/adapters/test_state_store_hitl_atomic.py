@@ -140,3 +140,20 @@ async def test_owner_lock_acquire_renew_release_semantics() -> None:
     assert await store.renew_lock("leader", "owner-a", ttl=5) is True
     assert await store.release_lock_with_owner("leader", "owner-b") is False
     assert await store.release_lock_with_owner("leader", "owner-a") is True
+
+
+async def test_stale_expiry_cannot_expire_replaced_request():
+    from aria.adapters.redis.state_store import InMemoryStateStore
+
+    store = InMemoryStateStore()
+    await store.set_session_state("hitl:replacement", {"status": "pending", "decision_state": "waiting",
+        "request": {"request_id": "new"}, "expires_at": 10.0})
+    outcome = await store.hitl_expire_if_pending("replacement", 1.0, expected_request_id="old")
+    assert not outcome["changed"] and outcome["reason"] == "request_id_mismatch"
+    assert (await store.get_session_state("hitl:replacement"))["status"] == "pending"
+    outcome = await store.hitl_expire_if_pending("replacement", 1.0, expected_request_id="new")
+    assert not outcome["changed"] and outcome["reason"] == "not_due"
+    outcome = await store.hitl_expire_if_pending("replacement", 1.0)
+    assert not outcome["changed"] and outcome["reason"] == "not_due"
+    outcome = await store.hitl_expire_if_pending("replacement", 10.0, expected_request_id="new")
+    assert outcome["changed"]

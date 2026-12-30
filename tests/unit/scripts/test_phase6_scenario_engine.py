@@ -20,7 +20,14 @@ def _spec() -> ScenarioSpec:
             "artifact": {"required_files": [], "required_json_fields": {}},
             "kafka": {
                 "required_event_types": ["session.started", "session.ended"],
-                "required_envelope_fields": ["event_type", "run_id", "correlation_id", "tenant_id", "idempotency_key", "timestamp"],
+                "required_envelope_fields": [
+                    "event_type",
+                    "run_id",
+                    "correlation_id",
+                    "tenant_id",
+                    "idempotency_key",
+                    "timestamp",
+                ],
                 "ordered": True,
                 "unique_event_types": ["session.ended"],
             },
@@ -30,7 +37,14 @@ def _spec() -> ScenarioSpec:
                 "unique_event_types": ["session.ended"],
             },
             "db": {
-                "required_fields": ["run_id", "tenant_id", "status", "terminal_reason", "artifacts", "updated_at"],
+                "required_fields": [
+                    "run_id",
+                    "tenant_id",
+                    "status",
+                    "terminal_reason",
+                    "artifacts",
+                    "updated_at",
+                ],
                 "allowed_terminal_statuses": ["completed"],
                 "enforce_terminal_alignment": True,
             },
@@ -43,11 +57,18 @@ def _spec() -> ScenarioSpec:
 
 
 def test_phase6_loader_finds_specs() -> None:
-    spec_dir = Path("Docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/engine/specs")
+    spec_dir = Path("docs/Persian/QA/report/Phase-06-Scenario-Engine/artifacts/engine/specs")
     specs = load_specs(spec_dir)
     ids = {item.scenario_id for item in specs}
     assert len(specs) >= 6
-    assert {"scenario-01", "scenario-02", "scenario-03", "scenario-04", "scenario-05", "scenario-06"}.issubset(ids)
+    assert {
+        "scenario-01",
+        "scenario-02",
+        "scenario-03",
+        "scenario-04",
+        "scenario-05",
+        "scenario-06",
+    }.issubset(ids)
 
 
 def test_phase6_trige_maps_kafka_duplicate() -> None:
@@ -146,4 +167,3 @@ def test_phase6_db_tenant_mismatch_detected() -> None:
     db = next(item for item in results if item.name == "db")
     assert db.passed is False
     assert any("tenant mismatch" in failure for failure in db.failures)
-

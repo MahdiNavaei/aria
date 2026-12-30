@@ -142,6 +142,9 @@ def test_quarantine_state_is_not_downgraded_by_reimport(tmp_path) -> None:
     assert second.state == ShadowAdmissionState.SHADOW_QUARANTINED
     assert row is not None
     assert row["state"] == ShadowAdmissionState.SHADOW_QUARANTINED.value
+    assert row["admission_target"] == AdmissionTarget.QUARANTINE.value
+    assert row["allowed_use"] == AllowedUse.AUDIT_ONLY.value
+    assert row["retention_class"] == RetentionClass.QUARANTINE.value
 
 
 def test_synthetic_safe_record_becomes_shadow_review_required(tmp_path) -> None:
@@ -246,3 +249,27 @@ def test_invalid_transitions_fail_and_no_active_state_is_modelled(tmp_path) -> N
 
     with pytest.raises(ValueError, match="active"):
         ShadowAdmissionState("active")
+
+def test_reimport_preserves_explicit_human_disposition(tmp_path) -> None:
+    record = _record()
+    decision = _decision(record)
+    with ShadowAdmissionStore(tmp_path / "shadow.sqlite") as store:
+        first = store.import_candidate(record, decision, imported_at=_now())
+        store.transition_candidate(
+            first.candidate_id,
+            to_state=ShadowAdmissionState.SHADOW_REJECTED,
+            transition_id="review-1",
+            reviewer="synthetic-reviewer",
+            reason="reviewed and rejected",
+            transitioned_at=_now() + timedelta(minutes=1),
+        )
+        store.import_candidate(record, decision, imported_at=_now() + timedelta(minutes=2))
+        row = store.get_candidate(first.candidate_id)
+        assert row is not None
+        assert row["state"] == ShadowAdmissionState.SHADOW_REJECTED.value
+        assert row["reviewer"] == "synthetic-reviewer"
+        assert row["disposition"] == ShadowAdmissionState.SHADOW_REJECTED.value
+        assert row["disposition_reason"] == "reviewed and rejected"
+        assert row["disposed_at"] == (_now() + timedelta(minutes=1)).isoformat()
+        assert row["seen_count"] == 2
+        assert len(store.list_transitions()) == 1

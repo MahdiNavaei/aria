@@ -1,45 +1,60 @@
 from __future__ import annotations
 
-from fastapi.testclient import TestClient
+import asyncio
+from datetime import UTC, datetime, timedelta
 
-from aria.api.main import app
 
+def test_hitl_routes_use_pending_index_and_owner_scope(
+    owner_client, owner_state_store, api_principals
+) -> None:
+    now = datetime.now(UTC)
 
-class _HitlRouteStore:
-    async def hitl_pending_count(self) -> int:
-        return 2
-
-    async def hitl_pending_latest(self, limit: int = 1) -> list[str]:  # noqa: ARG002
-        return ["sess-latest"]
-
-    async def get_session_state(self, key: str):  # noqa: ANN001
-        if key == "hitl:sess-latest":
-            return {
-                "status": "pending",
-                "request": {
-                    "request_id": "req-latest",
-                    "reason": "manual_review",
+    async def seed():
+        # Deliberately make lexical IDs different from chronological order.
+        rows = [
+            (
+                "z-old",
+                "integration-user",
+                "pending",
+                now - timedelta(seconds=20),
+                now + timedelta(minutes=2),
+            ),
+            ("a-new", "integration-user", "pending", now, now + timedelta(minutes=1)),
+            (
+                "foreign",
+                "integration-other",
+                "pending",
+                now + timedelta(seconds=1),
+                now + timedelta(minutes=3),
+            ),
+            ("expired", "integration-user", "pending", now, now - timedelta(seconds=1)),
+            ("closed", "integration-user", "responded", now, now + timedelta(minutes=1)),
+        ]
+        for session_id, owner, status, created, expiry in rows:
+            await owner_state_store.set_session_state(session_id, {"owner_id": owner})
+            await owner_state_store.set_session_state(
+                f"hitl:{session_id}",
+                {
+                    "status": status,
+                    "created_at": created.isoformat(),
+                    "expires_at": expiry.timestamp(),
+                    "request": {"request_id": f"req-{session_id}", "reason": "manual_review"},
                 },
-            }
-        return None
+            )
+            await owner_state_store.hitl_pending_add(session_id, expiry.timestamp())
 
-
-def test_hitl_routes_use_scalable_pending_index(monkeypatch) -> None:  # noqa: ANN001
-    monkeypatch.setattr("aria.api.main.start_hitl_timeout_worker", lambda run_mode="api": None)
-    monkeypatch.setattr("aria.api.main.stop_hitl_timeout_worker", lambda: None)
-
-    async def _fake_get_state_store() -> _HitlRouteStore:
-        return _HitlRouteStore()
-
-    monkeypatch.setattr("aria.api.routes.hitl.get_state_store", _fake_get_state_store)
-
-    with TestClient(app) as client:
-        count_response = client.get("/api/hitl/pending_count")
-        latest_response = client.get("/api/hitl/latest_pending")
-
+    asyncio.run(seed())
+    count_response = owner_client.get("/api/hitl/pending_count")
+    latest_response = owner_client.get("/api/hitl/latest_pending")
     assert count_response.status_code == 200
     assert count_response.json()["count"] == 2
     assert latest_response.status_code == 200
     payload = latest_response.json()["pending"]
-    assert payload["request_id"] == "req-latest"
-    assert payload["task_id"] == "sess-latest"
+    assert payload["request_id"] == "req-a-new"
+    assert payload["task_id"] == "a-new"
+    other = {"x-api-key": api_principals["integration-other"]}
+    assert owner_client.get("/api/hitl/pending_count", headers=other).json()["count"] == 1
+    assert (
+        owner_client.get("/api/hitl/latest_pending", headers=other).json()["pending"]["task_id"]
+        == "foreign"
+    )

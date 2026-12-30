@@ -481,12 +481,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--repo-root", default=".", help="Repository root")
     parser.add_argument(
         "--out-root",
-        default="Docs/Persian/QA/report/artifacts/phase-02",
+        default="docs/Persian/QA/report/artifacts/phase-02",
         help="Output root for phase-02 artifacts",
     )
     parser.add_argument(
         "--phase1-fingerprints-dir",
-        default="Docs/Persian/QA/report/phase-01/artifacts/phase-01/fingerprints",
+        default="docs/Persian/QA/report/phase-01/artifacts/phase-01/fingerprints",
         help="Source fingerprint directory from phase-01 outputs",
     )
     return parser.parse_args()

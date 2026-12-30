@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException
 
+from aria.api.auth import Principal, require_admin_principal
 from aria.teacher import get_teacher_analyzer
 
 router = APIRouter()
@@ -40,35 +41,30 @@ async def pending_reviews() -> dict[str, Any]:
 @router.post("/teacher/batch")
 async def analyze_batch(body: dict[str, Any]) -> dict[str, Any]:
     """Analyze multiple traces in batch."""
-    trace_ids = body.get("trace_ids", [])
-    if not trace_ids:
-        raise HTTPException(status_code=400, detail="trace_ids required")
+    trace_ids = body.get("trace_ids")
+    if (not isinstance(trace_ids, list) or not 1 <= len(trace_ids) <= 20
+            or any(not isinstance(item, str) or not item or len(item) > 128 for item in trace_ids)
+            or len(set(trace_ids)) != len(trace_ids)):
+        raise HTTPException(status_code=400, detail="Provide 1 to 20 unique trace_ids")
     analyzer = get_teacher_analyzer()
-    batch = await analyzer.analyze_batch(trace_ids)
+    results, errors = await analyzer.analyze_selected(trace_ids)
     return {
-        "total": batch.total,
-        "analyzed": batch.analyzed,
-        "errors": batch.errors,
-        "results": {tid: fb.to_display() for tid, fb in batch.results.items()},
+        "total": len(trace_ids), "analyzed": len(results), "errors": errors,
+        "results": {tid: fb.to_display() for tid, fb in results.items()},
     }
 
 
 @router.post("/teacher/human-review/{trace_id}")
-async def submit_human_review(trace_id: str, body: dict[str, Any]) -> dict[str, Any]:
-    """Submit a human review for a trace."""
-    verdict = body.get("verdict", "")
-    notes = body.get("notes", "")
-    if not verdict:
-        raise HTTPException(status_code=400, detail="verdict required")
-    # Store the human review alongside teacher feedback
+async def submit_human_review(trace_id: str, body: dict[str, Any],
+                              principal: Principal = Depends(require_admin_principal)) -> dict[str, Any]:
+    """Record an administrator's review; no automatic learning promotion."""
+    verdict, notes = body.get("verdict"), body.get("notes", "")
+    if verdict not in ("approve", "reject", "needs_review") or not isinstance(notes, str) or len(notes) > 2000:
+        raise HTTPException(status_code=400, detail="Invalid review")
     analyzer = get_teacher_analyzer()
-    feedback = analyzer._feedback_cache.get(trace_id)
-    if not feedback:
-        raise HTTPException(status_code=404, detail="No teacher feedback for this trace")
-    return {
-        "trace_id": trace_id,
-        "human_verdict": verdict,
-        "notes": notes,
-        "teacher_verdict": feedback.verdict.value,
-        "status": "recorded",
-    }
+    try:
+        return analyzer.record_human_review(trace_id, principal_id=principal.user_id, verdict=verdict, notes=notes)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail="Teacher feedback unavailable") from exc
+    except OSError as exc:
+        raise HTTPException(status_code=503, detail="Review could not be recorded") from exc

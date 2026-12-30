@@ -309,7 +309,7 @@ def discover_redis(repo_root: Path) -> dict[str, Any]:
 
 def discover_db_vector_spark(repo_root: Path) -> dict[str, Any]:
     catalog: dict[str, Any] = {'generated_at': now_iso(), 'engines': []}
-    targets = ['src/aria', 'scripts', 'config', 'Docs']
+    targets = ['src/aria', 'scripts', 'config', 'docs']
     patterns = {
         'sqlite': r'\bsqlite\b|sqlite3',
         'postgres': r'\bpostgres\b|psycopg|sqlalchemy',
@@ -343,7 +343,7 @@ def discover_qlora(repo_root: Path) -> dict[str, Any]:
     refs = run_rg(
         repo_root,
         r'(qlora|lora|peft|fine[-_ ]?tune|manage_qlora|qlora_background_worker)',
-        ['src/aria', 'scripts', 'config', 'Docs'],
+        ['src/aria', 'scripts', 'config', 'docs'],
         timeout=180,
         max_results=1200,
     )
@@ -352,7 +352,7 @@ def discover_qlora(repo_root: Path) -> dict[str, Any]:
         'generated_at': now_iso(),
         'status': status,
         'references': sorted(refs, key=lambda x: (x['path'], x['line'])),
-        'searched_paths': ['src/aria', 'scripts', 'config', 'Docs'],
+        'searched_paths': ['src/aria', 'scripts', 'config', 'docs'],
         'search_pattern': '(qlora|lora|peft|fine-tune)',
     }
 
@@ -524,14 +524,14 @@ def build_top20_fixes(findings: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
     backlog_seed = [
         ('P0', 'High', 0.94, 'Formalize Kafka producer/consumer ownership map', ['src/aria/adapters/kafka/event_bus.py', 'src/aria/core/teacher_judge/kafka_contracts.py'], ['tests/integration/test_event_bus.py']),
-        ('P0', 'High', 0.93, 'Enforce Redis key-family documentation and TTL audits', ['src/aria/adapters/redis/state_store.py', 'Docs'], ['tests/integration/test_state_store.py']),
+        ('P0', 'High', 0.93, 'Enforce Redis key-family documentation and TTL audits', ['src/aria/adapters/redis/state_store.py', 'docs'], ['tests/integration/test_state_store.py']),
         ('P0', 'High', 0.92, 'Guard Brain terminal transitions with explicit runtime assertions', ['src/aria/core/brain/graph.py'], ['tests/integration/test_brain_graph.py']),
         ('P1', 'Medium', 0.90, 'Expand Eye sanitizer negative-case corpus', ['src/aria/core/eye/eye.py'], ['tests/integration/test_eye.py']),
         ('P1', 'Medium', 0.89, 'Increase Hand evidence-pack checks in critical actions', ['src/aria/core/hand/executor.py'], ['tests/integration/test_hand_evidence_pack.py']),
         ('P1', 'Medium', 0.88, 'Align HITL route docs with worker lock mode', ['src/aria/api/routes/hitl.py', 'src/aria/hitl/timeout_worker.py'], ['tests/integration/test_hitl_timeout_multi_worker.py']),
         ('P1', 'Medium', 0.87, 'Automate vendor reachability scan in CI', ['scripts/generate_aria_master_pipeline_report.py'], ['tests/unit/scripts/test_generate_aria_master_pipeline_report.py']),
         ('P2', 'Low', 0.86, 'Consolidate optional training toggles in one config schema', ['src/aria/config/settings.py'], ['tests/unit/config']),
-        ('P2', 'Low', 0.85, 'Publish subsystem ownership matrix in Docs', ['Docs'], ['docs lints']),
+        ('P2', 'Low', 0.85, 'Publish subsystem ownership matrix in Docs', ['docs'], ['docs lints']),
     ]
 
     next_idx = len(fixes) + 1
@@ -818,7 +818,7 @@ Status: `{qlora_catalog.get('status', 'UNKNOWN')}`
 # 11) Verification Plan (tests)
 - Claim: Validation requires generator unit tests + subsystem integration slices + HITL e2e-ish check. [EVID-VER-001]
 
-1. `.\\.venv\\Scripts\\python.exe scripts\\generate_aria_master_pipeline_report.py --repo-root . --aria-root src/aria --vendor-root vendor --docs-root Docs --hitl-report HITL_WIRING_HARDENING_REPORT_V2.md --out ARIA_MASTER_PIPELINE_REPORT.md --evidence-dir outputs/master_pipeline_evidence --lang fa`
+1. `.\\.venv\\Scripts\\python.exe scripts\\generate_aria_master_pipeline_report.py --repo-root . --aria-root src/aria --vendor-root vendor --docs-root docs --hitl-report docs/Persian/phases/reports/HITL_WIRING_HARDENING_REPORT_V2.md --out ARIA_MASTER_PIPELINE_REPORT.md --evidence-dir outputs/master_pipeline_evidence --lang fa`
 2. `.\\.venv\\Scripts\\python.exe -m pytest tests/unit/scripts/test_generate_aria_master_pipeline_report.py -q`
 3. `.\\.venv\\Scripts\\python.exe -m pytest tests/integration/test_brain_graph.py tests/integration/test_eye.py tests/integration/test_hand_executor_idempotency_shared.py tests/integration/test_runtime_domain_source_of_truth.py tests/integration/test_hitl_timeout_multi_worker.py tests/integration/test_event_bus.py tests/integration/test_state_store.py tests/integration/test_hitl_timeout_chaos.py -q`
 4. `$env:ARIA_RUN_E2E='1'; .\\.venv\\Scripts\\python.exe -m pytest tests/e2e/test_hitl_timeout_startup_wiring.py -q -m e2e`
@@ -870,8 +870,8 @@ def main() -> int:
     parser.add_argument('--repo-root', default='.')
     parser.add_argument('--aria-root', default='src/aria')
     parser.add_argument('--vendor-root', default='vendor')
-    parser.add_argument('--docs-root', default='Docs')
-    parser.add_argument('--hitl-report', default='HITL_WIRING_HARDENING_REPORT_V2.md')
+    parser.add_argument('--docs-root', default='docs')
+    parser.add_argument('--hitl-report', default='docs/Persian/phases/reports/HITL_WIRING_HARDENING_REPORT_V2.md')
     parser.add_argument('--out', default='ARIA_MASTER_PIPELINE_REPORT.md')
     parser.add_argument('--evidence-dir', default='outputs/master_pipeline_evidence')
     parser.add_argument('--lang', default='fa', choices=['fa'])

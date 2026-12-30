@@ -7,12 +7,11 @@ import argparse
 import asyncio
 import json
 from pathlib import Path
+import sys
 from tempfile import TemporaryDirectory
-from typing import Any
 from types import SimpleNamespace
+from typing import Any
 from uuid import uuid4
-
-from fastapi.testclient import TestClient
 
 from aria.api.main import app
 from aria.core.config import get_feature_flag_manager
@@ -119,16 +118,19 @@ def main() -> int:
     args = parser.parse_args()
 
     repo_root = Path(args.repo_root).resolve()
+    sys.path.insert(0, str(repo_root / "scripts" / "phase10"))
+    from internal_test_auth import authenticated_local_client  # noqa: PLC0415
+
     checks: list[dict[str, Any]] = []
     errors: list[str] = []
 
     # 1) Quarantine new runs
     _set_flag("PHASE9_KILL_SWITCH_QUARANTINE_NEW_RUNS", True)
     try:
-        with TestClient(app) as client:
+        with authenticated_local_client(app, admin=False) as client:
             response = client.post(
                 "/api/tasks/",
-                json={"goal": "phase9 drill", "domain": "auto", "auto_execute": True, "user_id": "phase9-user"},
+                json={"goal": "phase9 drill", "domain": "auto", "auto_execute": True},
             )
             payload = response.json() if response.status_code == 200 else {}
             passed = response.status_code == 200 and payload.get("status") == "quarantined"

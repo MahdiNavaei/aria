@@ -10,6 +10,11 @@
     "settings": "تنظیمات"
   },
   "dashboard": {
+    "recent_demo_runs": "تسک‌های اخیر",
+    "recent_demo_runs_hint": "تاریخچه تسک‌های حساب شما در API محلی",
+    "view_all_tasks": "مشاهده همه تسک‌ها",
+    "no_persisted_tasks": "هنوز تسکی در تاریخچه شما نیست.",
+    "evidence_attached": "شواهد پیوست شده",
     "title": "داشبورد",
     "subtitle": "نمای کلی سیستم در یک نگاه",
     "no_active_tasks_title": "هیچ تسک فعالی وجود ندارد",
@@ -55,6 +60,8 @@
     "stop_confirm_message": "آیا مطمئن هستید؟ پیشرفت ذخیره می‌شود.",
     "cancel": "لغو",
     "status": {
+      "created": "ایجاد شده",
+      "cancelled": "لغو شده",
       "idle": "بیکار",
       "running": "در حال اجرا",
       "paused": "متوقف",

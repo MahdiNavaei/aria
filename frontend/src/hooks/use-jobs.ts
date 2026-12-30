@@ -92,10 +92,9 @@ export function useExtractJob() {
 export function useMatchJob() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (data: { job_id: string; user_id?: string; use_llm?: boolean }) =>
+    mutationFn: (data: { job_id: string; use_llm?: boolean }) =>
       apiPost<JobApiRecord>("/api/jobs/match", {
         job_id: data.job_id,
-        user_id: data.user_id ?? "default",
         use_llm: data.use_llm ?? true,
       }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["jobs"] }),
@@ -108,6 +107,44 @@ export function useApplyToJob() {
     mutationFn: (data: { job_id: string; user_id: string }) =>
       apiPost("/api/jobs/apply", data),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["jobs"] }),
+  });
+}
+
+export interface ApplicationDraft {
+  task_id: string;
+  job_id: string;
+  request_id: string;
+  fingerprint: string;
+  status: "pending" | "approved_preview" | "rejected" | "expired" | "unavailable";
+  submitted: false;
+  target_url: string;
+  title: string;
+  company: string;
+  candidate: Record<string, unknown>;
+  expires_at: number | null;
+  message: string;
+}
+
+export function usePrepareApplicationDraft() {
+  return useMutation({
+    mutationFn: (jobId: string) =>
+      apiPost<ApplicationDraft>(`/api/jobs/${encodeURIComponent(jobId)}/application-draft`),
+  });
+}
+
+export function useDecideApplicationDraft() {
+  return useMutation({
+    mutationFn: (data: {
+      job_id: string;
+      task_id: string;
+      request_id: string;
+      fingerprint: string;
+      action: "approve" | "reject";
+    }) =>
+      apiPost<ApplicationDraft>(
+        `/api/jobs/${encodeURIComponent(data.job_id)}/application-draft/${encodeURIComponent(data.task_id)}/decision`,
+        { request_id: data.request_id, fingerprint: data.fingerprint, action: data.action },
+      ),
   });
 }
 
@@ -145,7 +182,6 @@ export function useGenerateCoverLetter() {
   return useMutation({
     mutationFn: (data: { job_id?: string; job_title: string; company: string; description: string }) =>
       apiPost<{ cover_letter: string }>("/api/jobs/cover-letter", {
-        user_id: "default",
         job_id: data.job_id,
         job: {
           title: data.job_title,

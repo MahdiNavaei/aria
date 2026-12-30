@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from aria.core.eye import get_eye
 from aria.config import get_settings
+from aria.core.eye import get_eye
 from aria.core.hand.capability import CapabilityResult
+from aria.core.task_scope import current_task_scope
 from aria.utils.logging import get_logger
 
 if TYPE_CHECKING:
@@ -30,6 +31,7 @@ class FormFiller:
 
     def __init__(self, browser_adapter: Any) -> None:  # noqa: ANN401
         """Initialize form filler with browser adapter."""
+        self._runtime_scope = current_task_scope()
         self.browser = browser_adapter
         self._eye = None
         settings = get_settings()
@@ -41,12 +43,25 @@ class FormFiller:
         )
         self._skyvern_filler = None
 
+    def _scoped_failure(self) -> CapabilityResult | None:
+        # Batch/vision fallback can click coordinates and disclose profile
+        # values to a model. It has no exact single-action approval contract.
+        if self._runtime_scope is not None or current_task_scope() is not None:
+            return CapabilityResult.fail(
+                "Scoped form filling requires individually reviewed actions",
+                data={"safety_decision": "require_human", "error_code": "HAND_SIDE_EFFECT_REQUIRES_HITL"},
+            )
+        return None
+
     async def fill_form(
         self,
         form_data: dict[str, Any],
         context: dict | None = None,
     ) -> CapabilityResult:
         """Fill form using Eye observations."""
+        blocked = self._scoped_failure()
+        if blocked is not None:
+            return blocked
         if self._eye is None:
             self._eye = await get_eye()
         page = getattr(self.browser, "page", None)
@@ -103,6 +118,9 @@ class FormFiller:
         context: dict | None = None,
     ) -> CapabilityResult:
         """Fill form using a UserProfile or AIHawk-style profile dict."""
+        blocked = self._scoped_failure()
+        if blocked is not None:
+            return blocked
         context = context or {}
         normalized = self._normalize_profile_data(profile)
         return await self.fill_form(normalized, context)
@@ -171,6 +189,9 @@ class FormFiller:
 
     async def fill_with_vision(self, field_description: str, value: str) -> CapabilityResult:
         """Fill form field using vision-based element location."""
+        blocked = self._scoped_failure()
+        if blocked is not None:
+            return blocked
         if self._eye is None:
             self._eye = await get_eye()
 
@@ -265,6 +286,9 @@ class FormFiller:
         profile_data: dict[str, Any],
         context: dict[str, Any],
     ) -> CapabilityResult:
+        blocked = self._scoped_failure()
+        if blocked is not None:
+            return blocked
         if not self._use_skyvern:
             return CapabilityResult.fail("Skyvern integration not enabled")
 

@@ -215,3 +215,29 @@ async def test_rollback_creates_negative_constraint() -> None:
     constraints = guardrails.get_constraints()
     assert len(constraints) == 1
     assert constraints[0].name.startswith("not_")
+
+
+@pytest.mark.asyncio
+async def test_authenticated_scope_cannot_read_or_promote_legacy_global_learning():
+    from aria.core.task_scope import task_runtime_scope
+
+    teacher = _FakeTeacherAnalyzer()
+    guardrails = LearningGuardrails(
+        trust_envelope=_FakeTrustEnvelope(TrustLevel.HIGH),
+        teacher_analyzer=teacher,
+        failure_analyzer=_FakeFailureAnalyzer(),
+        replay_engine=_FakeReplayEngine(),
+    )
+    item = await guardrails.propose_learning(item_type="skill", name="private", content={"private": "legacy"},
+                                             source_trace_id="legacy-trace")
+    assert item is not None
+    async with task_runtime_scope("other-session", "other-owner"):
+        assert guardrails.get_item(item.item_id) is None
+        assert guardrails.get_active_items() == []
+        assert await guardrails.propose_learning(item_type="skill", name="new", content={}, source_trace_id="other") is None
+        assert not await guardrails.validate_learning(item.item_id, "fake", success=True)
+        assert not await guardrails.promote_learning(item.item_id, teacher_approved=True)
+        assert not await guardrails.rollback_learning(item.item_id, "fake")
+        assert teacher.calls == []
+    assert guardrails.get_item(item.item_id) is item
+    assert item.state != LearningState.ACTIVE and not item.validation_traces

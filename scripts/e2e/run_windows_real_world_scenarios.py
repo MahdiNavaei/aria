@@ -103,7 +103,7 @@ class RunReport:
 
 def _default_output_dir() -> Path:
     desktop = Path.home() / "Desktop"
-    return desktop / "ARIAScenarioOutputs"
+    return desktop / "WorkFinderScenarioOutputs"
 
 
 def _configure_logging(log_path: Path) -> None:

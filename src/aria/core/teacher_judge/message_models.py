@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-import re
 import hashlib
+import re
 from datetime import UTC, datetime
 from enum import StrEnum
 from typing import Any, Literal, TypeAlias
@@ -204,8 +204,8 @@ class JudgeRequestMessage(BaseMessage):
 class JudgeVerdictMessage(BaseMessage):
     """Judge verdict schema."""
 
-    accept: bool
-    score: int = Field(ge=0, le=100)
+    accept: bool = Field(strict=True)
+    score: int = Field(ge=0, le=100, strict=True)
     risk: Literal["low", "med", "high"]
     reason_codes: list[str] = Field(default_factory=list)
     required_changes: list[str] = Field(default_factory=list)

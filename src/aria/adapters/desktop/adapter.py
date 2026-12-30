@@ -6,7 +6,6 @@ import platform
 import time
 from typing import Any
 
-import pyautogui
 
 from aria.config import get_settings
 from aria.core.hand.capability import (
@@ -21,6 +20,15 @@ from aria.utils.events import EventEmitter
 from aria.utils.logging import get_logger
 
 logger = get_logger(__name__)
+
+
+def _get_pyautogui() -> Any:
+    """Load PyAutoGUI only when a desktop capability is used."""
+    try:
+        import pyautogui as desktop_backend  # noqa: PLC0415
+    except Exception as exc:  # noqa: BLE001
+        raise RuntimeError("Desktop automation is unavailable on this host") from exc
+    return desktop_backend
 
 if platform.system() == "Windows":
     try:
@@ -81,8 +89,8 @@ class DesktopAdapter(CapabilityAdapter):
     async def initialize(self) -> None:
         """Initialize desktop adapter."""
         settings = get_settings().hand.desktop
-        pyautogui.FAILSAFE = settings.fail_safe
-        pyautogui.PAUSE = settings.pause
+        _get_pyautogui().FAILSAFE = settings.fail_safe
+        _get_pyautogui().PAUSE = settings.pause
         logger.info("Desktop adapter initialized", fail_safe=settings.fail_safe)
 
     async def cleanup(self) -> None:
@@ -169,21 +177,21 @@ class DesktopAdapter(CapabilityAdapter):
         clicks = params.get("clicks", 1)
         if x is None or y is None:
             return CapabilityResult.fail("x and y coordinates required")
-        pyautogui.click(x, y, clicks=clicks, button=button)
+        _get_pyautogui().click(x, y, clicks=clicks, button=button)
         return CapabilityResult.ok({"clicked_at": (x, y)})
 
     async def _type(self, params: dict[str, Any]) -> CapabilityResult:
         text = params.get("text", "")
         interval = params.get("interval", 0.05)
-        # Check if text is ASCII-only (pyautogui.typewrite only handles ASCII)
+        # Check if text is ASCII-only (PyAutoGUI.typewrite only handles ASCII)
         if text.isascii():
-            pyautogui.typewrite(text, interval=interval)
+            _get_pyautogui().typewrite(text, interval=interval)
         else:
             # For Unicode text (Persian, etc.), use clipboard paste
             try:
                 import pyperclip  # noqa: PLC0415
                 pyperclip.copy(text)
-                pyautogui.hotkey("ctrl", "v")
+                _get_pyautogui().hotkey("ctrl", "v")
             except ImportError:
                 return CapabilityResult.fail(
                     "Unicode typing requires 'pyperclip' package for reliable clipboard paste",
@@ -194,7 +202,7 @@ class DesktopAdapter(CapabilityAdapter):
         keys = params.get("keys", [])
         if not keys:
             return CapabilityResult.fail("keys list required")
-        pyautogui.hotkey(*keys)
+        _get_pyautogui().hotkey(*keys)
         return CapabilityResult.ok({"pressed": "+".join(keys)})
 
     async def _screenshot(self, params: dict[str, Any]) -> CapabilityResult:
@@ -213,7 +221,7 @@ class DesktopAdapter(CapabilityAdapter):
         if not title:
             return CapabilityResult.fail("title required")
         try:
-            windows = pyautogui.getWindowsWithTitle(title)
+            windows = _get_pyautogui().getWindowsWithTitle(title)
             if windows:
                 win = windows[0]
                 return CapabilityResult.ok(
@@ -233,7 +241,7 @@ class DesktopAdapter(CapabilityAdapter):
         if not title:
             return CapabilityResult.fail("title required")
         try:
-            windows = pyautogui.getWindowsWithTitle(title)
+            windows = _get_pyautogui().getWindowsWithTitle(title)
             if windows:
                 windows[0].activate()
                 return CapabilityResult.ok({"focused": title})
@@ -247,7 +255,7 @@ class DesktopAdapter(CapabilityAdapter):
         duration = params.get("duration", 0.5)
         if x is None or y is None:
             return CapabilityResult.fail("x and y coordinates required")
-        pyautogui.moveTo(x, y, duration=duration)
+        _get_pyautogui().moveTo(x, y, duration=duration)
         return CapabilityResult.ok({"moved_to": (x, y)})
 
     async def _execute_pywinauto_capability(
@@ -296,7 +304,12 @@ class DesktopAdapter(CapabilityAdapter):
             try:
                 self._active_window.wait("exists enabled visible ready", timeout=timeout)
             except Exception as exc:  # noqa: BLE001
-                logger.debug("Window readiness wait failed", title=title, class_name=class_name, error=str(exc))
+                logger.debug(
+                    "Window readiness wait failed",
+                    title=title,
+                    class_name=class_name,
+                    error=str(exc),
+                )
             return CapabilityResult.ok(
                 {
                     "window_title": self._active_window.window_text(),
@@ -323,7 +336,11 @@ class DesktopAdapter(CapabilityAdapter):
             try:
                 self._active_window.wait("exists enabled visible ready", timeout=timeout)
             except Exception as exc:  # noqa: BLE001
-                logger.debug("Focus readiness wait failed", title=params.get("title"), error=str(exc))
+                logger.debug(
+                    "Focus readiness wait failed",
+                    title=params.get("title"),
+                    error=str(exc),
+                )
             self._active_window.set_focus()
             return CapabilityResult.ok({"focused": self._active_window.window_text()})
         except Exception as exc:  # noqa: BLE001
@@ -451,7 +468,9 @@ class DesktopAdapter(CapabilityAdapter):
         if not self._active_window:
             return CapabilityResult.fail("No active window. Call window.find first.")
 
-        def element_to_dict(element: UIAWrapper, depth: int = 0, max_depth: int = 3) -> dict[str, Any] | None:
+        def element_to_dict(
+            element: UIAWrapper, depth: int = 0, max_depth: int = 3,
+        ) -> dict[str, Any] | None:
             if depth > max_depth:
                 return None
             children = []

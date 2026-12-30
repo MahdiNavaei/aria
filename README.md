@@ -6,11 +6,11 @@
 
 <img src="docs/English/phases/aria-agent-overview.png" alt="ARIA Agent Overview" width="800"/>
 
-*An agentic AI system for autonomous task execution with human-in-the-loop safety*
+*A local-first agent framework with authenticated task controls, review gates, and experimental automation components*
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-80%20passed-success?style=for-the-badge&logo=pytest)](tests/)
+[![Release preview](https://img.shields.io/badge/release-preview%20gates%20pending-orange?style=for-the-badge)](docs/English/release-readiness.md)
 [![Code Style: Ruff](https://img.shields.io/badge/code%20style-ruff-000000?style=for-the-badge)](https://github.com/astral-sh/ruff)
 
 [![LangGraph](https://img.shields.io/badge/LangGraph-Orchestration-blue?style=flat-square)](https://github.com/langchain-ai/langgraph)
@@ -26,15 +26,15 @@
 
 **ARIA** is a modular, event-sourced AI agent framework designed for complex automation tasks that require visual perception, intelligent planning, and safe execution with human oversight. Built with a cognitive architecture inspired by human cognition (Brain/Eye/Hand/Memory), ARIA can observe, reason, plan, and act autonomously while maintaining safety through human-in-the-loop checkpoints.
 
-The first production plugin focuses on **intelligent job application automation**, demonstrating ARIA's capabilities in form filling, web navigation, and adaptive learning from user feedback.
+The job workflow supports search, extraction, matching, and reviewable application drafts. Third-party application submission is currently blocked; approving a draft records review only and does not submit a form.
 
 ### Key Differentiators
 
 - **Cognitive Architecture**: Modular Brain (planning), Eye (perception), Hand (execution), Memory (context) design
-- **Event Sourcing**: Full audit trail and replay capability via Kafka/Redpanda
-- **Human-in-the-Loop**: Safety gates for sensitive actions (CAPTCHA, login, payment)
-- **Continuous Learning**: Extracts skills and policies from successful executions
-- **Vision-First**: VLM-powered UI understanding with multi-locator fallback
+- **Event Sourcing**: Event history and trace replay components via Kafka/Redpanda
+- **Human-in-the-Loop**: Request-bound review gates are available for selected flows; external application submission remains blocked.
+- **Learning**: Skill and policy learning components exist; promotion quality and end-to-end safety gates require current evidence.
+- **Vision**: Screenshot and VLM components are implemented, with limited real CPU model/scene evidence; broad visual grounding and headed desktop behavior remain unverified.
 
 ---
 
@@ -95,25 +95,23 @@ The first production plugin focuses on **intelligent job application automation*
 |-----------|-------------|
 | **Brain** | LangGraph-based orchestration with Planner, Executor, Observer, and HITL nodes |
 | **Eye** | VLM-powered perception with screenshot capture, element detection, and OCR |
-| **Hand** | Multi-adapter execution (Browser via Playwright, Desktop via PyAutoGUI, ML inference) |
+| **Hand** | Browser and deterministic ML execution in authenticated API task scopes; local desktop/IDE adapters require an unscoped CLI runtime until dedicated user isolation is verified |
 | **Memory** | Three-tier memory: Working (Redis), Episodic (Mem0), Semantic (Qdrant vectors) |
 
-### Production Features
+### Additional capabilities (release gates pending)
 
-- **Event Sourcing**: Complete audit trail with replay capability
+- **Event Sourcing**: Kafka/Redis-backed event and replay components; configured fixtures verified, production acceptance pending
 - **Human-in-the-Loop**: Configurable safety gates for sensitive operations
-- **Learning Loop**: Automatic skill extraction and policy learning from feedback
-- **Persian Language Support**: Native Farsi STT (Whisper) and embedding models
+- **Learning Loop**: Skill extraction and policy-learning components with quarantine and review gates; live production promotion remains unverified
+- **Persian Language Support**: Local Persian embeddings and one real CPU speech-transcription fixture verified; representative WER and GPU tests remain pending
 - **Real-time UI**: Next.js dashboard with live activity and HITL workflows
 - **REST API & WebSocket**: Full programmatic control and real-time updates
 
-### Job Apply Plugin
+### Job Preparation
 
-- Multi-platform support (LinkedIn, Indeed, company career pages)
-- Intelligent job matching with skill-based scoring
-- Smart form filling with vision fallback
-- Resume/cover letter customization per job
-- Application tracking and analytics
+- Search, extraction, matching, and cover-letter generation are available subject to configured integrations.
+- Authenticated users can create a persisted draft preview and approve or reject its exact fingerprint.
+- Approval records review only. Third-party submission remains blocked because a safe task-bound executor is not wired.
 
 ---
 
@@ -144,6 +142,10 @@ source .venv/bin/activate
 
 # Install dependencies
 pip install -e ".[dev]"
+# For a headed desktop/RPA workstation only:
+# pip install -e ".[dev,desktop]"
+# Legacy Streamlit interface without development tools (optional):
+# pip install -e ".[legacy-ui]"
 
 # Copy environment configuration
 cp .env.example .env
@@ -151,6 +153,11 @@ cp .env.example .env
 # Download LLM models (required)
 # See MODELS.md for detailed instructions
 python scripts/download_models.py --models core
+
+# Explicitly provision local Mem0 assets before running (network setup step)
+python -m spacy download en_core_web_sm
+hf download PartAI/Tooka-SBERT-V2-Large --revision b59682efa961122cc0e4408296d5852870c82eae
+# Set memory.mem0.embedder.config.model_name in config/memory.yaml to the returned snapshot path.
 
 # Start infrastructure services
 docker compose up -d
@@ -309,11 +316,7 @@ ruff check src/aria/
 ruff check tests/
 ```
 
-**Test Coverage:**
-- Unit Tests: 49 tests covering core logic
-- Integration Tests: 28 tests with real services
-- E2E Tests: 3 full workflow tests
-- **Total: 81 tests, 77 passed, 4 skipped (intentional)**
+**Test status:** Historical counts above are not current verification. See [release readiness](docs/English/release-readiness.md) for checkpoint-specific evidence and open gates.
 
 ---
 
@@ -363,10 +366,10 @@ Comprehensive documentation is available in the `docs/` directory (English in
 - [x] Phase 3: Brain (LangGraph Orchestration)
 - [x] Phase 4: Eye (VLM Perception)
 - [x] Phase 5: Hand (Execution Adapters)
-- [x] Phase 6: Job Apply Plugin
-- [x] Phase 7: Learning Loop
+- [ ] Phase 6: Job application submission (draft review available; external submit blocked)
+- [ ] Phase 7: Learning-loop release evidence
 - [x] Phase 8: UI & Dashboard
-- [x] Phase 9: Testing & Integration
+- [ ] Phase 9: Current-head testing and integration
 - [ ] Phase 10: Production Deployment
 - [ ] Phase 11: Additional Plugins (Email, Calendar)
 

@@ -102,7 +102,7 @@ def _settings_for_tests() -> SimpleNamespace:
 async def test_generate_uses_role_fallback_on_primary_failure(monkeypatch: pytest.MonkeyPatch) -> None:
     fake_client = FakeAsyncClient()
 
-    monkeypatch.setattr("aria.core.llm.ollama.AsyncClient", lambda host: fake_client)
+    monkeypatch.setattr("aria.core.llm.ollama.AsyncClient", lambda host, **kwargs: fake_client)
     monkeypatch.setattr("aria.core.llm.ollama.get_settings", _settings_for_tests)
     monkeypatch.setattr("aria.core.llm.ollama.get_circuit_breaker", lambda _: FakeBreaker())
 
@@ -124,7 +124,7 @@ async def test_generate_uses_role_fallback_on_primary_failure(monkeypatch: pytes
 async def test_generate_applies_extended_model_options(monkeypatch: pytest.MonkeyPatch) -> None:
     fake_client = FakeAsyncClient()
 
-    monkeypatch.setattr("aria.core.llm.ollama.AsyncClient", lambda host: fake_client)
+    monkeypatch.setattr("aria.core.llm.ollama.AsyncClient", lambda host, **kwargs: fake_client)
     monkeypatch.setattr("aria.core.llm.ollama.get_settings", _settings_for_tests)
     monkeypatch.setattr("aria.core.llm.ollama.get_circuit_breaker", lambda _: FakeBreaker())
 
@@ -174,7 +174,7 @@ async def test_generate_retries_on_empty_http_body_then_fails(monkeypatch: pytes
         calls["http"] += 1
         raise OllamaTransientError("Ollama chat returned empty body")
 
-    monkeypatch.setattr("aria.core.llm.ollama.AsyncClient", lambda host: _AlwaysFailAsyncClient())  # noqa: ARG005
+    monkeypatch.setattr("aria.core.llm.ollama.AsyncClient", lambda host, **kwargs: _AlwaysFailAsyncClient())  # noqa: ARG005
     monkeypatch.setattr("aria.core.llm.ollama.get_settings", _settings_for_tests)
     monkeypatch.setattr("aria.core.llm.ollama.get_circuit_breaker", lambda _: FakeBreaker())
     monkeypatch.setattr("aria.core.llm.ollama.asyncio.sleep", _noop_sleep)
@@ -202,7 +202,7 @@ async def test_generate_retries_on_503_then_fails(monkeypatch: pytest.MonkeyPatc
         calls["http"] += 1
         raise OllamaTransientError("Ollama chat HTTP 503")
 
-    monkeypatch.setattr("aria.core.llm.ollama.AsyncClient", lambda host: _AlwaysFailAsyncClient())  # noqa: ARG005
+    monkeypatch.setattr("aria.core.llm.ollama.AsyncClient", lambda host, **kwargs: _AlwaysFailAsyncClient())  # noqa: ARG005
     monkeypatch.setattr("aria.core.llm.ollama.get_settings", _settings_for_tests)
     monkeypatch.setattr("aria.core.llm.ollama.get_circuit_breaker", lambda _: FakeBreaker())
     monkeypatch.setattr("aria.core.llm.ollama.asyncio.sleep", _noop_sleep)
@@ -228,7 +228,7 @@ async def test_generate_uses_endpoint_scoped_breaker(monkeypatch: pytest.MonkeyP
         captured_names.append(name)
         return FakeBreaker()
 
-    monkeypatch.setattr("aria.core.llm.ollama.AsyncClient", lambda host: fake_client)  # noqa: ARG005
+    monkeypatch.setattr("aria.core.llm.ollama.AsyncClient", lambda host, **kwargs: fake_client)  # noqa: ARG005
     monkeypatch.setattr("aria.core.llm.ollama.get_settings", _settings_for_tests)
     monkeypatch.setattr("aria.core.llm.ollama.get_circuit_breaker", _capture_breaker)
 
@@ -245,7 +245,7 @@ async def test_generate_times_out_and_raises_transient(monkeypatch: pytest.Monke
     async def _timeout_http(*_args, **_kwargs):  # noqa: ANN002, ANN003
         raise OllamaTransientError("Ollama chat timeout fallback")
 
-    monkeypatch.setattr("aria.core.llm.ollama.AsyncClient", lambda host: hanging_client)  # noqa: ARG005
+    monkeypatch.setattr("aria.core.llm.ollama.AsyncClient", lambda host, **kwargs: hanging_client)  # noqa: ARG005
     monkeypatch.setattr("aria.core.llm.ollama.get_settings", _settings_for_tests)
     monkeypatch.setattr("aria.core.llm.ollama.get_circuit_breaker", lambda _: FakeBreaker())
 
@@ -293,7 +293,7 @@ async def test_http_fallback_payload_includes_keep_alive(monkeypatch: pytest.Mon
             self.payloads.append(json)
             return _FallbackResponse()
 
-    monkeypatch.setattr("aria.core.llm.ollama.AsyncClient", lambda host: _AlwaysFailAsyncClient())  # noqa: ARG005
+    monkeypatch.setattr("aria.core.llm.ollama.AsyncClient", lambda host, **kwargs: _AlwaysFailAsyncClient())  # noqa: ARG005
     monkeypatch.setattr("aria.core.llm.ollama.get_settings", _settings_for_tests)
     monkeypatch.setattr("aria.core.llm.ollama.get_circuit_breaker", lambda _: FakeBreaker())
 
@@ -310,3 +310,21 @@ async def test_http_fallback_payload_includes_keep_alive(monkeypatch: pytest.Mon
     assert response.content == "ok"
     assert capture_client.payloads
     assert capture_client.payloads[0].get("keep_alive") == "45m"
+
+
+@pytest.mark.asyncio
+async def test_configured_ollama_sdk_does_not_inherit_http_proxy(monkeypatch):
+    captured = {}
+
+    def create_client(**kwargs):
+        captured.update(kwargs)
+        return FakeAsyncClient()
+
+    monkeypatch.setattr("aria.core.llm.ollama.AsyncClient", create_client)
+    monkeypatch.setattr("aria.core.llm.ollama.get_settings", _settings_for_tests)
+    client = OllamaClient()
+    try:
+        assert captured == {"host": "http://localhost:11434", "trust_env": False}
+        assert client._http_client.trust_env is False
+    finally:
+        await client._http_client.aclose()

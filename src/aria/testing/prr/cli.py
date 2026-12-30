@@ -56,6 +56,9 @@ def run_command(
 
         click.echo(f"PRR status: {'PASS' if report.release_allowed else 'FAIL'}")
         click.echo(report.release_recommendation)
+        for item in report.results:
+            if not item.passed and not item.skipped:
+                click.echo(f"Failed check: {item.item_id} ({item.severity.value})")
         click.echo(f"Markdown report: {output_path}")
         click.echo(f"JSON report: {json_path}")
 

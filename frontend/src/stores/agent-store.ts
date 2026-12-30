@@ -132,7 +132,7 @@ interface AgentState {
   pauseTask: () => { success: boolean; reason?: string };
   resumeTask: () => { success: boolean; reason?: string };
   stopTask: () => { success: boolean; reason?: string };
-  respondToHitl: (id: string, action: string, reason?: string) => Promise<{ success: boolean; reason?: string }>;
+  respondToHitl: (id: string, action: string, reason?: string, reviewToken?: string) => Promise<{ success: boolean; reason?: string }>;
   sendChat: (content: string) => { success: boolean; reason?: string };
 
   reset: () => void;
@@ -400,8 +400,10 @@ export const useAgentStore = create<AgentState>((set, get) => {
       return { success: sent, reason: sent ? undefined : "WebSocket not connected" };
     },
 
-    respondToHitl: async (id: string, action: string, reason?: string) => {
+    respondToHitl: async (id: string, action: string, reason?: string, reviewToken?: string) => {
       const state = get();
+      const request = state.hitlRequests.find((item) => item.id === id);
+      if (!request) return { success: false, reason: "Review is no longer pending" };
       const result = validateAction("hitl_respond", {
         hitlActive: state.hitlRequests.length > 0,
         hitlAction: action,
@@ -410,66 +412,34 @@ export const useAgentStore = create<AgentState>((set, get) => {
         appendSystemEvent(result.reason || "HITL response blocked by UI contract", "validation");
         return { success: false, reason: result.reason };
       }
-
-      const request = state.hitlRequests.find((item) => item.id === id);
       const normalizedAction = normalizeHitlAction(action);
-      const targetTaskId = resolveHitlTaskId(request) || state.taskId || state.sessionId;
-      // Optimistic UI close: request should disappear immediately after action.
-      get().removeHitlRequest(id);
-
-      const payload: Record<string, unknown> = {
-        request_id: id,
-        action: normalizedAction,
-      };
-      if (reason) {
-        payload.reason = reason;
+      const exactReview = request.reason === "scoped_web_action_review";
+      const targetTaskId = resolveHitlTaskId(request) || (exactReview ? undefined : state.taskId || state.sessionId);
+      if (!targetTaskId) return { success: false, reason: "Review has no verified task" };
+      if (exactReview && normalizedAction === "approve" && !reviewToken) {
+        return { success: false, reason: "Open the private exact preview first" };
       }
-
-      if (targetTaskId) {
-        try {
-          const response = await apiPost<{ status?: string; action?: string; reason?: string; expected_request_id?: string }>(
-            `/api/tasks/${encodeURIComponent(targetTaskId)}/hitl`,
-            payload,
-          );
-          if (response?.status === "accepted") {
-            appendSystemEvent(`HITL response accepted via API: ${normalizedAction}`, "command");
-            return { success: true };
-          }
-          const ignoredReason = String(response?.reason || "ignored");
-          const expectedRequestId = String(response?.expected_request_id || "").trim();
-          if (ignoredReason === "request_id_mismatch" && expectedRequestId) {
-            const retried = await apiPost<{ status?: string; action?: string }>(
-              `/api/tasks/${encodeURIComponent(targetTaskId)}/hitl`,
-              { ...payload, request_id: expectedRequestId },
-            );
-            if (retried?.status === "accepted") {
-              get().removeHitlRequest(expectedRequestId);
-              appendSystemEvent(
-                `HITL response auto-corrected to active request and accepted: ${normalizedAction}`,
-                "command",
-              );
-              return { success: true };
-            }
-          }
-          appendSystemEvent(`HITL API response ignored: ${ignoredReason}`, "warning");
-          return { success: false, reason: ignoredReason };
-        } catch (error) {
-          const message = error instanceof Error ? error.message : "unknown error";
-          appendSystemEvent(`HITL API submit failed (falling back to websocket): ${message}`, "warning");
+      const payload: Record<string, unknown> = { request_id: id, action: normalizedAction };
+      if (reason) payload.reason = reason;
+      if (exactReview && normalizedAction === "approve") payload.data = { review_token: reviewToken };
+      try {
+        const response = await apiPost<{ status?: string; reason?: string }>(
+          `/api/tasks/${encodeURIComponent(targetTaskId)}/hitl`, payload,
+        );
+        if (response?.status === "accepted") {
+          get().removeHitlRequest(id);
+          appendSystemEvent(`HITL response accepted via API: ${normalizedAction}`, "command");
+          return { success: true };
         }
+        // Never reinterpret one approval as permission for a newer request.
+        appendSystemEvent("HITL decision not accepted; review the current request", "warning");
+        return { success: false, reason: "Decision not accepted; review the current request" };
+      } catch {
+        // An uncertain transport outcome is not permission to resend, switch
+        // request IDs, or close the review optimistically.
+        appendSystemEvent("HITL response could not be verified", "warning");
+        return { success: false, reason: "Decision could not be verified; review current status" };
       }
-
-      const sent = sendWsMessage("hitl_response", payload);
-      if (!sent) {
-        // Restore request when no transport is available.
-        if (request) {
-          get().addHitlRequest(request);
-        }
-        appendSystemEvent("HITL response failed: transport unavailable", "error");
-        return { success: false, reason: "HITL transport unavailable" };
-      }
-      appendSystemEvent(`HITL response sent via websocket: ${normalizedAction}`, "command");
-      return { success: true };
     },
 
     sendChat: (content: string) => {

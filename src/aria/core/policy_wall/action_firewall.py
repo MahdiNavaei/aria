@@ -40,6 +40,27 @@ class ActionFirewall:
         return ActionFirewallResult(policy=policy, runtime_destination=request.runtime_url)
 
 
+    async def check_reviewed_fill(self, proof: Any) -> bool:
+        """Evaluate the exact target privately, never return raw evidence."""
+        from aria.core.hand.guards.reviewed_fill_readiness import ReviewedFillReadiness  # noqa: PLC0415
+
+        if type(proof) is not ReviewedFillReadiness:
+            return False
+        try:
+            boundary = await proof.boundary_context()
+            params = await proof.inspect_risk_parameters()
+            captured = await proof.inspect_restrictive_metadata()
+            if boundary is None or params is None or captured is None:
+                return False
+            if captured.get("irreversible_action") or captured.get("ambiguous_action"):
+                return False
+            result = self.evaluate(capability="web.fill", parameters=params, metadata=captured,
+                                   runtime_url=boundary["observed_url"], requires_confirmation=True)
+            return result.policy.decision.value == "allow" and await proof.validate_current()
+        except Exception:  # noqa: BLE001
+            return False
+
+
 _ACTION_FIREWALL: ActionFirewall | None = None
 
 

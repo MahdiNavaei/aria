@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -15,8 +16,9 @@ from aria.config import get_settings
 from aria.core.learning_artifacts import ArtifactType
 from aria.core.learning_artifacts.backend import build_registry_backend
 from aria.core.learning_artifacts.break_glass import evaluate_break_glass
+from aria.core.learning_artifacts.governance import protected_learning_environment
 from aria.core.learning_artifacts.sandbox_probe import run_sandbox_enforcement_probe
-from aria.core.learning_artifacts.signing import resolve_signing_context
+from aria.core.learning_artifacts.signing import resolve_signing_context, signing_uri_denial
 
 
 def _run(cmd: list[str], repo_root: Path) -> dict[str, Any]:
@@ -148,16 +150,24 @@ def main() -> int:
 
     enabled, key_ref, secret = resolve_signing_context()
     env_name = str(settings.env or "").strip().lower()
-    signing_ok = True
-    if enabled and settings.learning_artifacts.signing.required_in_production and env_name in {"prod", "production"}:
-        signing_ok = bool(key_ref and secret)
+    protected = protected_learning_environment(settings.env)
+    signing_cfg = settings.learning_artifacts.signing
+    uri_denial = signing_uri_denial(signing_cfg, os.getenv(signing_cfg.signing_key_uri_env, "").strip())
+    signing_ok = uri_denial is None
+    if protected:
+        signing_ok = signing_ok and bool(
+            enabled and signing_cfg.enabled and signing_cfg.required_in_production
+            and key_ref and secret and not settings.learning_artifacts.auto_apply_in_production
+        )
     checks.append(
         {
             "name": "strict_signing_keyref_guard",
             "pass": signing_ok,
             "payload": {
                 "enabled": enabled,
-                "env": env_name,
+                "protected_environment": protected,
+                "required_in_production": bool(signing_cfg.required_in_production),
+                "uri_valid": uri_denial is None,
                 "key_ref_present": bool(key_ref),
                 "secret_present": bool(secret),
             },

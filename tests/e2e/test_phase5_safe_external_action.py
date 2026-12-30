@@ -56,6 +56,7 @@ async def test_phase5_safe_external_action(skip_if_not_e2e, monkeypatch: pytest.
                 "phase2_approved": True,
                 "judge_approved": True,
                 "approved_domains": ["linkedin.com"],
+                "domain_scope_source": "user_goal",
             },
         ),
     )

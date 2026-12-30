@@ -71,7 +71,11 @@ async def test_browser_adapter_tracks_redirect_chain_from_page_state(
     context = ExecutionContext(
         session_id="sess-redirect-chain",
         domain="job_apply",
-        metadata={"goal_domain": "job_apply", "approved_domains": ["example.com"]},
+        metadata={
+            "goal_domain": "job_apply",
+            "approved_domains": ["example.com"],
+            "domain_scope_source": "user_goal",
+        },
     )
     result = await adapter.execute(Capability.WEB_CLICK, {"text": "Next"}, context)
 
@@ -82,4 +86,3 @@ async def test_browser_adapter_tracks_redirect_chain_from_page_state(
         "https://example.com/start",
         "https://example.com/next",
     ]
-
