@@ -609,8 +609,8 @@ def _validate_extract_url(url: str, *, principal_id: str) -> None:
         raise HTTPException(status_code=503, detail="Runtime domain policy unavailable") from exc
     if overrides.block_domains and policy_rules.is_domain_allowlisted(raw_url, overrides.block_domains):
         raise HTTPException(status_code=403, detail="Job URL domain is blocked by policy")
-    allowed_domains = config_domains + list(overrides.allow_domains)
-    if not allowed_domains or not policy_rules.is_domain_allowlisted(raw_url, allowed_domains):
+    configured_allowed = bool(config_domains) and policy_rules.is_domain_allowlisted(raw_url, config_domains)
+    if not (configured_allowed or overrides.allows_runtime_url(raw_url)):
         raise HTTPException(status_code=403, detail="Job URL domain is not allowlisted")
 
 

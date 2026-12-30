@@ -8,8 +8,8 @@ from fastapi import HTTPException
 from starlette.requests import Request
 
 import aria.api.routes.jobs as jobs_routes
-import aria.core.brain.nodes.hitl as hitl_module
 import aria.api.routes.tasks as tasks_routes
+import aria.core.brain.nodes.hitl as hitl_module
 from aria.api.routes.jobs import ApplicationDraftDecisionRequest
 from aria.api.routes.tasks import HITLResponse
 
@@ -191,6 +191,7 @@ async def test_application_draft_is_owner_bound_durable_and_one_time(monkeypatch
         await tasks_routes.submit_hitl(
             first["task_id"],
             HITLResponse(action="approve", request_id=first["request_id"]),
+            _request("alice"),
         )
     assert generic_bypass.value.status_code == 409
     assert store.sessions[f"hitl:{first['task_id']}"]["status"] == "pending"

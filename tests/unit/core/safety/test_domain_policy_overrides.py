@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from aria.core.policy_wall.domain_override_store import DomainOverrideSnapshot
 from aria.core.safety.domain_policy import DomainAction, DomainPolicy
 
 
@@ -44,7 +45,7 @@ def test_domain_policy_honors_runtime_overrides(
     allowlist_path, denylist_path = _write_policy_files(tmp_path)
     monkeypatch.setattr(
         "aria.core.safety.domain_policy._get_runtime_domain_overrides",
-        lambda: (allow_domains, block_domains),
+        lambda: DomainOverrideSnapshot(allow_domains, block_domains),
     )
     policy = DomainPolicy(
         allowlist_path=allowlist_path,
@@ -65,7 +66,7 @@ def test_domain_policy_denylist_precedes_runtime_allow_override(
     allowlist_path, denylist_path = _write_policy_files(tmp_path)
     monkeypatch.setattr(
         "aria.core.safety.domain_policy._get_runtime_domain_overrides",
-        lambda: (["secure.bank.example"], []),
+        lambda: DomainOverrideSnapshot(["secure.bank.example"], []),
     )
     policy = DomainPolicy(
         allowlist_path=allowlist_path,
@@ -83,7 +84,7 @@ def test_domain_policy_denylist_precedes_runtime_allow_override(
 @pytest.mark.parametrize("blocks", [[], ["google.com"]])
 def test_runtime_allow_cannot_override_configured_read_only_or_runtime_block(tmp_path, monkeypatch, blocks):
     allowlist, denylist = _write_policy_files(tmp_path)
-    monkeypatch.setattr("aria.core.safety.domain_policy._get_runtime_domain_overrides", lambda: (["google.com"], blocks))
+    monkeypatch.setattr("aria.core.safety.domain_policy._get_runtime_domain_overrides", lambda: DomainOverrideSnapshot(["google.com"], blocks))
     policy = DomainPolicy(allowlist_path=allowlist, denylist_path=denylist)
     result = policy.check("https://www.google.com/search", "job_apply")
     assert result.action == (DomainAction.BLOCK if blocks else DomainAction.READ_ONLY)

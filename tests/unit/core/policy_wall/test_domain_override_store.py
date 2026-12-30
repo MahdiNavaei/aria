@@ -133,3 +133,36 @@ async def test_principal_store_isolated_and_inherits_only_global_denies(monkeypa
     async with task_runtime_scope("task-b", "bob"):
         assert policy.check("https://alice.example").action is DomainAction.BLOCK
         assert policy.check("https://blocked.example").action is DomainAction.BLOCK
+
+
+def test_old_principal_grants_require_new_exact_review(monkeypatch, tmp_path: Path):
+    import json
+
+    from aria.core.policy_wall import domain_override_store as domains
+
+    legacy = domains.PolicyWallDomainOverrideStore(tmp_path / "domains.json")
+    monkeypatch.setattr(domains, "_STORE", legacy)
+    store = domains.get_policy_wall_domain_override_store(principal_id="alice")
+    store.path.parent.mkdir(parents=True)
+    old = {
+        "schema_version": 1,
+        "allow_domains": ["old.example"],
+        "block_domains": ["blocked.example"],
+        "audit_log": [],
+    }
+    store.path.write_text(json.dumps(old), encoding="utf-8")
+    assert store.snapshot().allow_domains == []
+    assert store.snapshot().block_domains == ["blocked.example"]
+    assert json.loads(store.path.read_text()) == old
+    assert store.add_domain_to_allowlist("https://WWW.new.example./path")
+    assert store.snapshot().allow_domains == ["www.new.example"]
+    assert store.snapshot().block_domains == ["blocked.example"]
+    assert json.loads(store.path.read_text())["schema_version"] == 2
+    reopened = domains.PolicyWallDomainOverrideStore(store.path, global_denies=legacy)
+    assert reopened.snapshot().allow_domains == ["www.new.example"]
+    assert not reopened.snapshot().allows_runtime_url("https://new.example")
+    assert not reopened.snapshot().allows_runtime_url("https://sub.www.new.example")
+    assert reopened.snapshot().allows_runtime_url("https://WWW.NEW.EXAMPLE./")
+    assert not reopened.remove_domain_from_allowlist("new.example")
+    assert reopened.remove_domain_from_allowlist("www.new.example")
+    assert reopened.snapshot().allow_domains == []

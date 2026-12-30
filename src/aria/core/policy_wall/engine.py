@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 
 from aria.config import get_settings
 from aria.config.policy_wall import PolicyWallConfig
+from aria.core.policy_wall import rules
+from aria.core.policy_wall.domain_override_store import get_policy_wall_domain_override_store
 from aria.core.policy_wall.models import (
     ActionPolicyRequest,
     InputPolicyRequest,
@@ -14,8 +15,6 @@ from aria.core.policy_wall.models import (
     PolicyEvaluation,
 )
 from aria.core.policy_wall.reason_codes import PolicyReasonCode
-from aria.core.policy_wall import rules
-from aria.core.policy_wall.domain_override_store import get_policy_wall_domain_override_store
 
 
 @dataclass(slots=True)
@@ -144,7 +143,7 @@ class PolicyWallEngine:
             override_store = get_policy_wall_domain_override_store()
             override_snapshot = override_store.snapshot()
             if capability.startswith("web.") and enforce_domain_guard:
-                effective_domains = list(cfg.allowlist.domains) + list(override_snapshot.allow_domains)
+                configured_domains = list(cfg.allowlist.domains)
                 blocked_domains = list(override_snapshot.block_domains)
                 explicit_destinations = [
                     params.get(key)
@@ -181,11 +180,11 @@ class PolicyWallEngine:
                                 details={"capability": capability, "hitl_decision_kind": "domain_allowlist_review"},
                             )
                         session_domains.append(item)
-                if not destinations or not effective_domains:
+                if not destinations:
                     return PolicyEvaluation(
                         decision=PolicyDecision.ASK_USER,
                         reason_code=PolicyReasonCode.ACTION_DOMAIN_NOT_ALLOWLISTED,
-                        remediation_hint="No validated destination or configured domain allowlist. Require explicit user review.",
+                        remediation_hint="No validated destination. Require explicit user review.",
                         evidence_refs=["destination:missing_or_unconfigured"],
                         details={"capability": capability, "hitl_decision_kind": "domain_allowlist_review"},
                     )
@@ -212,7 +211,10 @@ class PolicyWallEngine:
                                 "source": "runtime_domain_override",
                             },
                         )
-                    if not rules.is_domain_allowlisted(destination, effective_domains) or (
+                    configured_allowed = bool(configured_domains) and rules.is_domain_allowlisted(
+                        destination, configured_domains,
+                    )
+                    if not (configured_allowed or override_snapshot.allows_runtime_url(destination)) or (
                         scope_present and not rules.is_domain_allowlisted(destination, session_domains)
                     ):
                         return PolicyEvaluation(

@@ -46,9 +46,12 @@ from model output. In this release-preparation branch:
   blocks remain restrictive. The local unscoped CLI retains legacy policy.
   This is application-level isolation, not a cross-worker transaction or
   physical filesystem security boundary; per-principal JSON state must be
-  protected by deployment permissions. Existing domain rule normalization and
-  subdomain matching still apply. The proxy lease remains opt-in and not wired
-  into the production browser adapter.
+  protected by deployment permissions. Authenticated runtime grants match the
+  exact reviewed canonical host, including any `www` label. Older principal
+  grants (schema 1) cannot establish that host and require a new review; blocks
+  are retained. The static server allowlist, legacy CLI and conservative block
+  rules retain their configured matching. The proxy lease remains opt-in and
+  not wired into the production browser adapter.
 - Plaintext websocket transport is limited to loopback; remote endpoints
   require TLS. Deployments must configure valid HTTPS/WSS termination.
 - The controlled Python-downloads read-only demonstration is a named

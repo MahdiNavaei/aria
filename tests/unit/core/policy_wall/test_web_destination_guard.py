@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from aria.config.policy_wall import PolicyWallAllowlistConfig, PolicyWallConfig
 from aria.core.policy_wall.domain_override_store import PolicyWallDomainOverrideStore
 from aria.core.policy_wall.engine import PolicyWallEngine
@@ -138,3 +140,68 @@ def test_corrupt_domain_store_blocks_automation_with_configured_allow(monkeypatc
     store = PolicyWallDomainOverrideStore(path)
     monkeypatch.setattr("aria.core.policy_wall.engine.get_policy_wall_domain_override_store", lambda: store)
     assert _evaluate(_engine(["linkedin.com"]), "https://linkedin.com/").decision == PolicyDecision.QUARANTINE
+
+
+@pytest.mark.asyncio
+async def test_exact_scoped_grants_consistent_across_pre_post_and_job_route(monkeypatch, tmp_path: Path):
+    from fastapi import HTTPException
+
+    from aria.api.routes import jobs
+    from aria.core.hand.guards.domain_guard import RuntimeDomainGuard
+    from aria.core.policy_wall import domain_override_store as domains
+    from aria.core.safety.domain_policy import DomainAction, DomainPolicy
+    from aria.core.task_scope import task_runtime_scope
+
+    legacy = domains.PolicyWallDomainOverrideStore(tmp_path / "domains.json")
+    monkeypatch.setattr(domains, "_STORE", legacy)
+    legacy.add_domain_to_allowlist("legacy.example")
+    legacy.add_domain_to_blocklist("blocked.example")
+    store = domains.get_policy_wall_domain_override_store(principal_id="alice")
+    store.add_domain_to_allowlist("root.example")
+    store.add_domain_to_allowlist("www.sibling.example")
+    store.add_domain_to_allowlist("www.blocked.example")
+    store.add_domain_to_allowlist("readonly.example")
+    store.add_domain_to_blocklist("local-block.example")
+    store.add_domain_to_allowlist("local-block.example")
+    allowlist, denylist = tmp_path / "allowlist.yaml", tmp_path / "denylist.yaml"
+    allowlist.write_text("job_apply:\n  allowed: [static.example]\n  read_only: [readonly.example]\n")
+    denylist.write_text("domains: []\n")
+    policy = DomainPolicy(allowlist_path=str(allowlist), denylist_path=str(denylist))
+    guard = RuntimeDomainGuard()
+    guard._policy = policy
+    monkeypatch.setattr(jobs.get_settings().policy_wall.allowlist, "domains", ["static.example"])
+    engine = _engine(["static.example"])
+    async with task_runtime_scope("task-exact", "alice"):
+        for host in ("root.example", "www.sibling.example", "static.example"):
+            url = f"https://{host}/"
+            assert _evaluate(engine, url).decision is PolicyDecision.ALLOW
+            assert policy.check(url).action is DomainAction.ALLOW
+            assert guard.evaluate(url=url, capability="web.navigate", domain_context="job_apply",
+                                  approved_domains=[], session_id="task-exact", step_id="fixture").allowed
+            jobs._validate_extract_url(url, principal_id="alice")
+        for host in ("www.root.example", "sub.root.example", "sibling.example", "sub.www.sibling.example",
+                     "legacy.example"):
+            url = f"https://{host}/"
+            assert _evaluate(engine, url).decision is PolicyDecision.ASK_USER
+            assert policy.check(url).action is DomainAction.BLOCK
+            # A broad task scope does not turn an exact review into an inherited grant.
+            assert not guard.evaluate(url=url, capability="web.navigate", domain_context="job_apply",
+                                      approved_domains=["root.example", "sibling.example"],
+                                      session_id="task-exact", step_id="fixture").allowed
+            with pytest.raises(HTTPException) as exc:
+                jobs._validate_extract_url(url, principal_id="alice")
+            assert exc.value.status_code == 403
+        for host in ("www.blocked.example", "WWW.BLOCKED.EXAMPLE.", "sub.blocked.example", "local-block.example"):
+            url = f"https://{host}/"
+            assert _evaluate(engine, url).decision is PolicyDecision.DENY
+            assert policy.check(url).action is DomainAction.BLOCK
+            with pytest.raises(HTTPException) as exc:
+                jobs._validate_extract_url(url, principal_id="alice")
+            assert exc.value.status_code == 403
+        assert policy.check("https://readonly.example").action is DomainAction.READ_ONLY
+        assert policy.check("https://READONLY.EXAMPLE./").action is DomainAction.READ_ONLY
+    async with task_runtime_scope("task-other", "bob"):
+        assert _evaluate(engine, "https://root.example").decision is PolicyDecision.ASK_USER
+        assert _evaluate(_engine([]), "https://sub.blocked.example").decision is PolicyDecision.DENY
+        assert policy.check("https://root.example").action is DomainAction.BLOCK
+    assert policy.check("https://sub.legacy.example").action is DomainAction.ALLOW

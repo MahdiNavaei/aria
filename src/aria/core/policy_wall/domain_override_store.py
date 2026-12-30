@@ -21,19 +21,20 @@ def _default_store_path() -> Path:
     return _project_root() / "data" / "policy_wall" / "domain_overrides.json"
 
 
-def _normalize_domain(value: str | None) -> str:
+def _normalize_domain(value: str | None, *, exact: bool = False) -> str:
     raw = str(value or "").strip()
     if not raw:
         return ""
     domain = rules.canonical_domain(raw)
-    return str(domain or "").strip().lower().removeprefix("www.")
+    host = str(domain or "").strip().lower()
+    return host if exact else host.removeprefix("www.")
 
 
-def _dedupe_domains(values: list[str]) -> list[str]:
+def _dedupe_domains(values: list[str], *, exact: bool = False) -> list[str]:
     seen: set[str] = set()
     output: list[str] = []
     for item in values:
-        domain = _normalize_domain(item)
+        domain = _normalize_domain(item, exact=exact)
         if not domain or domain in seen:
             continue
         seen.add(domain)
@@ -45,6 +46,16 @@ def _dedupe_domains(values: list[str]) -> list[str]:
 class DomainOverrideSnapshot:
     allow_domains: list[str]
     block_domains: list[str]
+    exact_allows: bool = False
+
+    def allows_runtime_url(self, url: str) -> bool:
+        """An authenticated review grants exactly one canonical host."""
+        if not self.allow_domains:
+            return False
+        if self.exact_allows:
+            host = rules.canonical_domain(url)
+            return bool(host and host in self.allow_domains)
+        return rules.is_domain_allowlisted(url, self.allow_domains)
 
 
 class DomainOverrideStoreError(RuntimeError):
@@ -59,10 +70,12 @@ class PolicyWallDomainOverrideStore:
     ) -> None:
         self._path = path or _default_store_path()
         self._global_denies = global_denies
+        self._exact_allows = global_denies is not None
+        self._schema_version = 2 if self._exact_allows else 1
         self._lock = Lock()
         self._has_seen_store = False
         self._cache_payload: dict[str, Any] = {
-            "schema_version": 1,
+            "schema_version": self._schema_version,
             "allow_domains": [],
             "block_domains": [],
             "audit_log": [],
@@ -82,6 +95,7 @@ class PolicyWallDomainOverrideStore:
         return DomainOverrideSnapshot(
             allow_domains=list(payload.get("allow_domains") or []),
             block_domains=_dedupe_domains(blocked),
+            exact_allows=self._exact_allows,
         )
 
     def add_domain_to_allowlist(
@@ -157,19 +171,19 @@ class PolicyWallDomainOverrideStore:
         session_id: str | None,
         request_id: str | None,
     ) -> bool:
-        domain = _normalize_domain(domain_or_url)
+        domain = _normalize_domain(domain_or_url, exact=self._exact_allows and decision == "allow")
         if not domain:
             return False
         with self._lock:
             payload = self._read_payload_locked()
-            allow_domains = _dedupe_domains(list(payload.get("allow_domains") or []))
+            allow_domains = _dedupe_domains(list(payload.get("allow_domains") or []), exact=self._exact_allows)
             block_domains = _dedupe_domains(list(payload.get("block_domains") or []))
             changed = False
             if decision == "allow":
                 if domain not in allow_domains:
                     allow_domains.append(domain)
                     changed = True
-                if domain in block_domains:
+                if not self._exact_allows and domain in block_domains:
                     block_domains = [item for item in block_domains if item != domain]
                     changed = True
             elif decision == "block":
@@ -182,7 +196,7 @@ class PolicyWallDomainOverrideStore:
             else:
                 return False
 
-            payload["schema_version"] = 1
+            payload["schema_version"] = self._schema_version
             payload["updated_at"] = datetime.now(UTC).isoformat()
             payload["allow_domains"] = allow_domains
             payload["block_domains"] = block_domains
@@ -211,12 +225,12 @@ class PolicyWallDomainOverrideStore:
         session_id: str | None,
         request_id: str | None,
     ) -> bool:
-        domain = _normalize_domain(domain_or_url)
+        domain = _normalize_domain(domain_or_url, exact=self._exact_allows and list_name == "allow")
         if not domain:
             return False
         with self._lock:
             payload = self._read_payload_locked()
-            allow_domains = _dedupe_domains(list(payload.get("allow_domains") or []))
+            allow_domains = _dedupe_domains(list(payload.get("allow_domains") or []), exact=self._exact_allows)
             block_domains = _dedupe_domains(list(payload.get("block_domains") or []))
             changed = False
             if list_name == "allow":
@@ -230,7 +244,7 @@ class PolicyWallDomainOverrideStore:
             else:
                 return False
 
-            payload["schema_version"] = 1
+            payload["schema_version"] = self._schema_version
             payload["updated_at"] = datetime.now(UTC).isoformat()
             payload["allow_domains"] = allow_domains
             payload["block_domains"] = block_domains
@@ -271,7 +285,10 @@ class PolicyWallDomainOverrideStore:
             payload = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, UnicodeError, ValueError) as exc:
             raise DomainOverrideStoreError("runtime_domain_policy_unavailable") from exc
-        if not isinstance(payload, dict) or payload.get("schema_version", 1) != 1:
+        if not isinstance(payload, dict):
+            raise DomainOverrideStoreError("runtime_domain_policy_invalid")
+        version = payload.get("schema_version", 1)
+        if type(version) is not int or version not in {1, self._schema_version}:
             raise DomainOverrideStoreError("runtime_domain_policy_invalid")
         for name in ("allow_domains", "block_domains"):
             values = payload.get(name)
@@ -279,8 +296,13 @@ class PolicyWallDomainOverrideStore:
                 isinstance(item, str) and rules.canonical_domain(item) for item in values
             ):
                 raise DomainOverrideStoreError("runtime_domain_policy_invalid")
-            payload[name] = _dedupe_domains(values)
-        payload.setdefault("schema_version", 1)
+            if name == "allow_domains" and self._exact_allows:
+                # Version 1 irreversibly removed the www prefix and allowed
+                # suffix matches. No old allow can prove which host was reviewed.
+                payload[name] = _dedupe_domains(values, exact=True) if version == 2 else []
+            else:
+                payload[name] = _dedupe_domains(values)
+        payload["schema_version"] = self._schema_version
         if not isinstance(payload.get("audit_log"), list):
             payload["audit_log"] = []
         self._cache_payload = payload
