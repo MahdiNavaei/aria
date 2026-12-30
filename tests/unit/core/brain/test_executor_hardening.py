@@ -1637,3 +1637,19 @@ async def test_brain_verify_learning_pipeline_raises_for_non_kafka_failure(
 
     with pytest.raises(RuntimeError, match="redis_learning_storage_failed"):
         await node._brain_verify_learning_pipeline(state, step_id="step_6")  # noqa: SLF001
+
+
+async def test_scoped_executor_never_mints_phase2_from_auto_or_generic_response():
+    from aria.core.brain.nodes.executor import ExecutorNode
+    from aria.core.task_scope import task_runtime_scope
+
+    state = {"session_id": "owner-phase2", "automation_mode": True,
+             "user_preferences": {"auto_approve": True}, "hitl_response": {
+                 "action": "approve", "_hitl_step_id": "step-1", "_hitl_capability": "web.click",
+                 "_hitl_reason": "side_effect_requires_human", "request_id": "prior-generic-review",
+             }}
+    assert ExecutorNode._derive_human_approval_metadata(state, step_id="step-1", capability="web.click")["phase2_approved"]
+    async with task_runtime_scope("owner-phase2", "alice"):
+        assert ExecutorNode._derive_human_approval_metadata(state, step_id="step-1", capability="web.click") == {}
+        state["hitl_response"] = None
+        assert ExecutorNode._derive_human_approval_metadata(state, step_id="step-1", capability="web.click") == {}

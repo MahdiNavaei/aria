@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 from datetime import UTC, datetime
 from enum import Enum
+from uuid import uuid4
 
 from aria.adapters.redis import get_state_store
 from aria.core.brain.state import AgentState, TaskStatus
@@ -52,6 +53,21 @@ class HITLNode:
         if not hitl_request:
             return {}
 
+        store = await get_state_store()
+        session_id = str(state["session_id"])
+        scope = current_task_scope()
+        scoped_owner: str | None = None
+        if scope is not None:
+            task_state = await store.get_session_state(session_id) or {}
+            owner = str(task_state.get("owner_id") or task_state.get("user_id") or "")
+            if (active_task_scope(session_id) is not scope or scope.session_id != session_id
+                    or owner != scope.user_id or str(state.get("user_id") or "") != scope.user_id):
+                return {"hitl_request": None, "task_status": TaskStatus.FAILED, "error": "Invalid HITL task scope"}
+            scoped_owner = scope.user_id
+            # A request generation is a server-generated unique ID, not a
+            # reusable deterministic step label. The store CAS verifies it.
+            hitl_request = hitl_request.model_copy(update={"request_id": str(uuid4())})
+
         logger.info(
             "HITL request initiated",
             request_id=hitl_request.request_id,
@@ -59,9 +75,6 @@ class HITLNode:
         )
 
         payload = hitl_request.model_dump(mode="json")
-        await self._emit_event(EventType.HUMAN_ACTION_RECEIVED, payload)
-
-        store = await get_state_store()
         hitl_key = f"hitl:{state['session_id']}"
         created_at = datetime.now(UTC)
         timeout_seconds = hitl_request.timeout_seconds
@@ -87,6 +100,7 @@ class HITLNode:
                 "trace_id": trace_id,
                 "step_id": step_id,
                 "call_id": call_id,
+                **({"owner_id": scoped_owner} if scoped_owner else {}),
             },
         )
         if hasattr(store, "hitl_pending_add"):
@@ -95,6 +109,8 @@ class HITLNode:
             except TypeError:
                 await store.hitl_pending_add(state["session_id"])
 
+        # Do not publish a challenge before its authoritative record exists.
+        await self._emit_event(EventType.HUMAN_ACTION_RECEIVED, payload)
         response = await self._wait_for_response(
             state["session_id"],
             hitl_request.request_id,
@@ -113,6 +129,7 @@ class HITLNode:
                         state["session_id"],
                         datetime.now(UTC).timestamp(),
                         transition_id=timeout_transition_id,
+                        **({"expected_request_id": hitl_request.request_id} if scoped_owner else {}),
                     )
                 except Exception as exc:  # noqa: BLE001
                     logger.debug(
@@ -120,6 +137,9 @@ class HITLNode:
                         session_id=state.get("session_id"),
                         error=str(exc),
                     )
+            if expiration_outcome is None and scoped_owner:
+                # No non-atomic fallback for an authenticated request.
+                return {"hitl_request": None, "task_status": TaskStatus.FAILED, "error": "HITL expiry unavailable"}
             if expiration_outcome is None:
                 try:
                     current = await store.get_session_state(hitl_key) or {}
@@ -159,9 +179,11 @@ class HITLNode:
 
             latest = await store.get_session_state(hitl_key) or {}
             latest_status = str(latest.get("status") or "").strip().lower()
-            if latest_status == "responded":
+            latest_request = latest.get("request") if isinstance(latest, dict) else None
+            latest_matches = isinstance(latest_request, dict) and latest_request.get("request_id") == hitl_request.request_id
+            if latest_status == "responded" and (not scoped_owner or (latest_matches and latest.get("owner_id") == scoped_owner)):
                 latest_response = latest.get("response") if isinstance(latest.get("response"), dict) else None
-                if latest_response:
+                if latest_response and (not scoped_owner or latest_response.get("request_id") == hitl_request.request_id):
                     response = latest_response
             if response is None:
                 return {
@@ -184,12 +206,15 @@ class HITLNode:
 
         action = response.get("action")
         enriched_response = dict(response)
-        enriched_response.setdefault("_hitl_reason", hitl_request.reason)
-        if isinstance(hitl_request.context, dict):
-            if "step_id" in hitl_request.context:
-                enriched_response.setdefault("_hitl_step_id", hitl_request.context.get("step_id"))
-            if "capability" in hitl_request.context:
-                enriched_response.setdefault("_hitl_capability", hitl_request.context.get("capability"))
+        if scoped_owner:
+            enriched_response = _owned_response(response, payload)
+        else:
+            enriched_response.setdefault("_hitl_reason", hitl_request.reason)
+            if isinstance(hitl_request.context, dict):
+                if "step_id" in hitl_request.context:
+                    enriched_response.setdefault("_hitl_step_id", hitl_request.context.get("step_id"))
+                if "capability" in hitl_request.context:
+                    enriched_response.setdefault("_hitl_capability", hitl_request.context.get("capability"))
         step_id = str(
             enriched_response.get("_hitl_step_id")
             or enriched_response.get("step_id")
@@ -245,7 +270,7 @@ class HITLNode:
     async def _wait_for_response(
         self,
         session_id: str,
-        request_id: str,  # noqa: ARG002
+        request_id: str,
         timeout_seconds: int,
     ) -> dict | None:
         """Wait for human response with timeout using polling."""
@@ -257,6 +282,16 @@ class HITLNode:
             current = await store.get_session_state(key)
             decision_state = str((current or {}).get("decision_state") or "").strip().lower()
             if current and current.get("status") == "responded":
+                stored_request = current.get("request")
+                if isinstance(stored_request, dict) and str(stored_request.get("request_id") or "") != request_id:
+                    return None
+                scope = current_task_scope()
+                if scope is not None and (
+                    active_task_scope(session_id) is not scope or current.get("owner_id") != scope.user_id
+                    or not isinstance(stored_request, dict) or stored_request.get("request_id") != request_id
+                    or not isinstance(current.get("response"), dict) or current["response"].get("request_id") != request_id
+                ):
+                    return None
                 if decision_state in {
                     HITLDecisionState.APPROVED.value,
                     HITLDecisionState.REJECTED.value,
@@ -321,6 +356,28 @@ def _domain_review_decision(
     return host, choice
 
 
+_RESPONSE_BINDING_FIELDS = {
+    "step_id", "capability", "hitl_reason", "reason_type", "owner_id", "user_id", "principal_id",
+    "phase2_approved", "judge_approved", "approval_source", "approval_nonce", "recent_human_approval",
+    "approved_step_id", "approved_capability", "transition_id", "fencing_token",
+}
+
+
+def _owned_response(response: dict, request: dict) -> dict:
+    """Use only the persisted challenge for identity/step metadata, not client hints."""
+    sanitized = {key: value for key, value in response.items()
+                 if not str(key).startswith("_hitl_") and key not in _RESPONSE_BINDING_FIELDS}
+    sanitized["request_id"] = request.get("request_id")
+    sanitized["action"] = str(response.get("action") or "").strip().lower()
+    sanitized["_hitl_reason"] = request.get("reason")
+    context = request.get("context")
+    if isinstance(context, dict):
+        for field in ("step_id", "capability"):
+            if isinstance(context.get(field), str) and context[field]:
+                sanitized[f"_hitl_{field}"] = context[field]
+    return sanitized
+
+
 async def submit_hitl_response(session_id: str, response: dict, *, principal_id: str | None = None) -> bool:
     """Submit human response for a HITL request.
 
@@ -344,21 +401,29 @@ async def submit_hitl_response(session_id: str, response: dict, *, principal_id:
             return False
         principal_id = scope.user_id
     domain_review = _domain_review_decision(pending_record, response)
-    if domain_review is not None:
-        if not domain_review[1]:
-            return False
-        try:
-            task_state = await store.get_session_state(session_id) or {}
-        except Exception:  # noqa: BLE001
-            return False
-        owner = str(task_state.get("owner_id") or task_state.get("user_id") or "")
-        # Unscoped legacy CLI tasks have no authenticated owner. An owned task
-        # must never mutate the legacy store, even via an internal caller.
-        if owner != (principal_id or ""):
-            return False
+    if domain_review is not None and not domain_review[1]:
+        return False
+    try:
+        task_state = await store.get_session_state(session_id) or {}
+    except Exception:  # noqa: BLE001
+        return False
+    pending_owner = str(pending_record.get("owner_id") or "")
+    owner = str(task_state.get("owner_id") or "")
+    if not owner and (principal_id or pending_owner or domain_review is not None):
+        owner = str(task_state.get("user_id") or "")
+    owned = bool(owner or pending_owner or principal_id)
+    if owned and (not principal_id or not owner or owner != principal_id or (pending_owner and pending_owner != principal_id)):
+        return False
     incoming_request_id = str(response.get("request_id") or "").strip()
     pending_request = pending_record.get("request") if isinstance(pending_record, dict) else {}
     pending_context = pending_request.get("context") if isinstance(pending_request, dict) else {}
+    if owned:
+        if not isinstance(pending_request, dict) or not incoming_request_id or incoming_request_id != pending_request.get("request_id"):
+            return False
+        response = _owned_response(response, pending_request)
+        # Scoped requests issued by this worker must be atomically transitioned.
+        if pending_owner and not hasattr(store, "hitl_respond_if_waiting"):
+            return False
     application_draft = pending_context.get("application_draft") if isinstance(pending_context, dict) else {}
     if isinstance(application_draft, dict) and application_draft:
         expected_fingerprint = str(application_draft.get("fingerprint") or "")
@@ -449,6 +514,16 @@ async def submit_hitl_response(session_id: str, response: dict, *, principal_id:
                 incoming_request_id=incoming_request_id,
             )
             return False
+        if owned:
+            if current.get("owner_id") != pending_record.get("owner_id") or current.get("request") != pending_request:
+                return False
+            expiry = current.get("expires_at")
+            if expiry is not None:
+                try:
+                    if float(expiry) <= datetime.now(UTC).timestamp():
+                        return False
+                except (TypeError, ValueError):
+                    return False
         locked_review = _domain_review_decision(current, response)
         if locked_review != domain_review or (locked_review is not None and not locked_review[1]):
             return False

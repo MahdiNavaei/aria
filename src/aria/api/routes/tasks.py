@@ -300,6 +300,7 @@ async def submit_hitl(task_id: str, response: HITLResponse, request: Request) ->
                         task_id,
                         datetime.now(UTC).timestamp(),
                         transition_id=f"api-hitl-expire:{task_id}:{pending_request_id}",
+                        expected_request_id=pending_request_id,
                     )
                 raise HTTPException(status_code=409, detail="hitl_response_expired")
         if response.action.strip().lower() == "approve" and not hitl_approval_binding_valid(

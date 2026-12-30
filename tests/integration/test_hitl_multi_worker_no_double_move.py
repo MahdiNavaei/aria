@@ -55,3 +55,21 @@ async def test_hitl_multi_worker_no_double_terminal_move(monkeypatch: pytest.Mon
     assert state is not None
     assert state.get("status") == "expired"
     assert len(events) == 1
+
+
+@pytest.mark.integration
+async def test_real_redis_expiry_is_generation_bound_and_due(state_store):
+    from uuid import uuid4
+
+    sid = f"hitl-generation-{uuid4()}"
+    now = datetime.now(UTC).timestamp()
+    await state_store.set_session_state(f"hitl:{sid}", {"status": "pending", "decision_state": "waiting",
+        "request": {"request_id": "current"}, "expires_at": now + 30})
+    await state_store.hitl_pending_add(sid, expires_at=now + 30)
+    stale = await state_store.hitl_expire_if_pending(sid, now + 60, expected_request_id="stale")
+    assert not stale["changed"] and stale["reason"] == "request_id_mismatch"
+    early = await state_store.hitl_expire_if_pending(sid, now)
+    assert not early["changed"] and early["reason"] == "not_due"
+    assert (await state_store.get_session_state(f"hitl:{sid}"))["status"] == "pending"
+    expired = await state_store.hitl_expire_if_pending(sid, now + 60, expected_request_id="current")
+    assert expired["changed"] and expired["reason"] == "expired"

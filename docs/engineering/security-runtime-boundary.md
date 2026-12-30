@@ -65,6 +65,13 @@ from model output. In this release-preparation branch:
   malformed/local destinations and denies absent or disabled web network
   policy. Named MCP endpoints are not browser-domain grants. Legacy local
   CLI policy is unchanged. This is a preflight, not transport isolation.
+- Owned HITL requests validate the persisted principal, use a unique server
+  request generation, and publish only after persistence. HTTP/WebSocket
+  response fields cannot supply the trusted step/capability identity; request
+  polling and timeout CAS reject stale generations, and expiry cannot move a
+  still-live request. Generic owned responses and automation flags do not mint
+  phase-2 authorization. The complete one-time action/parameter/destination
+  grant and authenticated browser transport isolation are still pending.
 - Plaintext websocket transport is limited to loopback; remote endpoints
   require TLS. Deployments must configure valid HTTPS/WSS termination.
 - The controlled Python-downloads read-only demonstration is a named

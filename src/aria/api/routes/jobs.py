@@ -402,6 +402,7 @@ async def decide_application_draft(
                     draft_id,
                     datetime.now(UTC).timestamp(),
                     transition_id=f"job-draft-expire:{request.request_id}",
+                    expected_request_id=expected_request_id,
                 )
             raise HTTPException(status_code=409, detail="draft_approval_expired")
 

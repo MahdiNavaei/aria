@@ -47,8 +47,11 @@ class _DraftStore:
         now_ts: float,
         *,
         transition_id: str | None = None,  # noqa: ARG002
+        expected_request_id: str | None = None,
     ) -> dict:
         state = self.sessions.get(f"hitl:{session_id}") or {}
+        if expected_request_id and (state.get("request") or {}).get("request_id") != expected_request_id:
+            return {"changed": False}
         if state.get("status") != "pending" or float(state.get("expires_at") or 0) > now_ts:
             return {"changed": False}
         state["status"] = "expired"

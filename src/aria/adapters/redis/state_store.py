@@ -14,10 +14,10 @@ from uuid import uuid4
 import redis.asyncio as redis
 from redis.exceptions import RedisError
 
+from aria.adapters.redis.types import LockLeaseResult, TransitionOutcome
 from aria.config import get_settings
 from aria.core.resilience.circuit_breaker import get_circuit_breaker
 from aria.core.resilience.infra_autostart import ensure_infra_services
-from aria.adapters.redis.types import LockLeaseResult, TransitionOutcome
 from aria.utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -941,6 +941,7 @@ return 1
         *,
         transition_id: str | None = None,
         fencing_token: int | None = None,
+        expected_request_id: str | None = None,
     ) -> dict[str, Any]:
         """Atomically transition HITL state from pending to expired.
 
@@ -960,6 +961,7 @@ local now_ts = tonumber(ARGV[2])
 local ttl = tonumber(ARGV[3])
 local transition_id = ARGV[4]
 local fencing_token = tonumber(ARGV[5])
+local expected_request_id = ARGV[7]
 
 local current = redis.call('GET', session_key)
 if not current then
@@ -992,6 +994,9 @@ local decision_state = tostring(state['decision_state'] or '')
 local request_id = ''
 if type(state['request']) == 'table' and state['request']['request_id'] ~= nil then
   request_id = tostring(state['request']['request_id'])
+end
+if expected_request_id ~= '' and request_id ~= expected_request_id then
+  return cjson.encode({changed = false, session_id = session_id, reason = 'request_id_mismatch', previous_state = previous, new_state = previous})
 end
 local trace_id = tostring(state['trace_id'] or '')
 local step_id = tostring(state['step_id'] or '')
@@ -1047,6 +1052,10 @@ if previous ~= 'pending' or (decision_state ~= '' and decision_state ~= 'waiting
   })
 end
 
+local current_expiry = tonumber(state['expires_at'] or 0)
+if current_expiry and current_expiry > now_ts then
+  return cjson.encode({changed = false, session_id = session_id, reason = 'not_due', previous_state = previous, new_state = previous})
+end
 state['status'] = 'expired'
 state['decision_state'] = 'expired'
 state['expired_at'] = now_ts
@@ -1093,6 +1102,7 @@ return cjson.encode({
             transition,
             fencing_value,
             time.time(),
+            str(expected_request_id or ""),
         )
         payload = _parse_hitl_transition_payload(raw, fallback_session_id=sid)
         payload.setdefault("session_id", sid)
@@ -1918,6 +1928,7 @@ class InMemoryStateStore:
         *,
         transition_id: str | None = None,
         fencing_token: int | None = None,
+        expected_request_id: str | None = None,
     ) -> dict[str, Any]:
         sid = str(session_id)
         key = f"hitl:{sid}"
@@ -1937,6 +1948,10 @@ class InMemoryStateStore:
                     "new_state": "",
                 }
             previous = str(current.get("status") or "")
+            request = current.get("request") if isinstance(current.get("request"), dict) else {}
+            if expected_request_id and request.get("request_id") != expected_request_id:
+                return {"changed": False, "session_id": sid, "reason": "request_id_mismatch",
+                        "previous_state": previous, "new_state": previous}
             decision_state = str(current.get("decision_state") or "")
             version = _coerce_int(current.get("version"), 0)
             last_transition_id = str(current.get("last_transition_id") or "")
@@ -1987,6 +2002,13 @@ class InMemoryStateStore:
                 }
 
             request = current.get("request") if isinstance(current.get("request"), dict) else {}
+            try:
+                current_expiry = float(current.get("expires_at") or 0)
+            except (TypeError, ValueError):
+                current_expiry = 0
+            if current_expiry > now_value:
+                return {"changed": False, "session_id": sid, "reason": "not_due",
+                        "previous_state": previous, "new_state": previous}
             current["status"] = "expired"
             current["decision_state"] = "expired"
             current["expired_at"] = now_value

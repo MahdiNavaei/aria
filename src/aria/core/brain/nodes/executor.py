@@ -105,6 +105,7 @@ from aria.core.teacher_judge.runtime_linkage import (
 )
 from aria.core.teacher_judge.trigger_policy import TeacherTriggerInputs, evaluate_teacher_trigger
 from aria.core.trust.integration import TrustGate
+from aria.core.task_scope import current_task_scope
 from aria.models.events import EventType
 from aria.utils.net import extract_domains
 from aria.utils.events import EventEmitter
@@ -3777,6 +3778,11 @@ class ExecutorNode:
         step_id: str,
         capability: str,
     ) -> dict[str, Any]:
+        # Authenticated scope approvals cannot be manufactured from automation
+        # mode, caller preferences or generic HITL response metadata. A verified
+        # one-time action-bound grant remains required before enabling effects.
+        if current_task_scope() is not None:
+            return {}
         approval = cls._extract_step_scoped_human_approval(
             state,
             step_id=step_id,
