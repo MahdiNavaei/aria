@@ -245,3 +245,23 @@ async def test_connection_timeout_fails_closed() -> None:
 
     with pytest.raises(DestinationConnectionError, match="validated_endpoints_unavailable"):
         await destination.connect(connector=slow_connector, timeout=0.01)
+
+
+@pytest.mark.asyncio
+async def test_connection_cancellation_propagates() -> None:
+    async def resolver(_hostname: str, port: int):
+        return [_addrinfo("8.8.8.8", port)]
+
+    destination = await resolve_destination("https://example.com/", resolver=resolver)
+    started = asyncio.Event()
+
+    async def blocking_connector(_endpoint: NumericEndpoint, _tls_server_name: str | None):
+        started.set()
+        await asyncio.Event().wait()
+
+    task = asyncio.create_task(destination.connect(connector=blocking_connector, timeout=5))
+    await started.wait()
+    task.cancel()
+
+    with pytest.raises(asyncio.CancelledError):
+        await task
