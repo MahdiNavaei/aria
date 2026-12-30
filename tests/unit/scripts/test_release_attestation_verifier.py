@@ -72,7 +72,6 @@ def test_verifier_rejects_timeout_and_nonzero(monkeypatch, tmp_path: Path) -> No
     assert verify_release_attestation(artifact, source_sha="a" * 40, tag="v1") is False
 
 
-
 def test_verifier_rejects_nonzero_gh_result(monkeypatch, tmp_path: Path) -> None:
     artifact = tmp_path / "release.whl"
     artifact.write_bytes(b"synthetic fixture")
@@ -82,3 +81,15 @@ def test_verifier_rejects_nonzero_gh_result(monkeypatch, tmp_path: Path) -> None
         lambda command, **kwargs: subprocess.CompletedProcess(command, 1),
     )
     assert verify_release_attestation(artifact, source_sha="a" * 40, tag="v1") is False
+
+
+def test_tag_build_workflow_cannot_publish_or_use_registry_credentials() -> None:
+    repo_root = Path(__file__).resolve().parents[3]
+    workflow = (repo_root / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
+
+    assert "pull_request:" in workflow
+    assert '      - "v*"' in workflow
+    assert "docker/login-action@" not in workflow
+    assert "secrets.DOCKER_" not in workflow
+    assert "push: true" not in workflow
+    assert "push: false" in workflow
