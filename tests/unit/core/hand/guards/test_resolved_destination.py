@@ -53,7 +53,7 @@ async def test_mixed_public_and_private_answers_fail_as_a_whole() -> None:
     async def resolver(_hostname: str, port: int):
         return [_addrinfo("8.8.8.8", port), _addrinfo("10.1.2.3", port)]
 
-    with pytest.raises(DestinationResolutionError, match="endpoint_not_globally_routable"):
+    with pytest.raises(DestinationResolutionError, match="unusable_resolver_answer"):
         await resolve_destination("https://example.com/", resolver=resolver)
 
 
