@@ -25,6 +25,7 @@ from aria.config import get_settings
 from aria.core.events.baggage_policy import sanitize_subprocess_env
 from aria.core.eye import get_eye
 from aria.core.hand.guards import RuntimeDomainGuard, SSRFGuard
+from aria.core.task_scope import current_task_scope
 from aria.core.hand.uiref_resolver import get_uiref_resolver
 from aria.core.hand.capability import (
     Capability,
@@ -345,10 +346,68 @@ class BrowserAdapter(CapabilityAdapter):
         if self._browser is None:
             msg = "Browser not initialized"
             raise RuntimeError(msg)
+        task_scoped = current_task_scope() is not None
         kwargs: dict[str, Any] = {"viewport": viewport}
         if self._current_user_agent:
             kwargs["user_agent"] = self._current_user_agent
-        return await self._browser.new_context(**kwargs)
+        if task_scoped:
+            kwargs["service_workers"] = "block"
+        context = await self._browser.new_context(**kwargs)
+        if not task_scoped:
+            return context
+
+        route = getattr(context, "route", None)
+        route_web_socket = getattr(context, "route_web_socket", None)
+        if not callable(route) or not callable(route_web_socket):
+            await self._close_unusable_scoped_context(context)
+            raise RuntimeError("task_browser_network_guard_unavailable")
+        try:
+            # Register before any caller can create a page in this context.
+            await route("**/*", self._guard_scoped_request)
+            await route_web_socket("**/*", self._block_scoped_websocket)
+        except Exception:
+            await self._close_unusable_scoped_context(context)
+            raise RuntimeError("task_browser_network_guard_unavailable") from None
+        return context
+
+    @staticmethod
+    async def _close_unusable_scoped_context(context: Any) -> None:  # noqa: ANN401
+        close = getattr(context, "close", None)
+        if callable(close):
+            try:
+                await close()
+            except Exception:  # noqa: BLE001
+                pass
+
+    @staticmethod
+    async def _guard_scoped_request(route: Any, request: Any) -> None:  # noqa: ANN401
+        """Apply the SSRF guard to each routed HTTP request in an API task."""
+        try:
+            request_url = str(getattr(request, "url", "") or "")
+            if urlsplit(request_url).scheme.lower() not in {"http", "https"}:
+                await route.abort("blockedbyclient")
+                return
+            decision = SSRFGuard.evaluate(request_url)
+            if decision.allowed:
+                await route.continue_()
+                return
+        except Exception:  # noqa: BLE001
+            # Any parse or routing failure is denied below.
+            pass
+        try:
+            await route.abort("blockedbyclient")
+        except Exception:  # noqa: BLE001
+            pass
+
+    @staticmethod
+    async def _block_scoped_websocket(websocket_route: Any) -> None:  # noqa: ANN401
+        """Close scoped WebSocket routes without connecting them upstream."""
+        try:
+            await websocket_route.close(code=1008, reason="task_scope_websocket_blocked")
+        except Exception:  # noqa: BLE001
+            # Never call connect_to_server: an interception failure cannot
+            # turn into an upstream WebSocket connection.
+            pass
 
     async def _ensure_page_ready(self) -> bool:
         if not self._is_page_closed():
