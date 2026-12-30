@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import asyncio
-from collections import deque
 import hashlib
 import importlib.machinery
 import importlib.util
@@ -14,9 +13,10 @@ import subprocess
 import sys
 import time
 import types
-from urllib.parse import parse_qs, quote_plus, unquote, urljoin, urlparse, urlsplit
+from collections import deque
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qs, quote_plus, unquote, urljoin, urlparse, urlsplit
 
 from playwright.async_api import Browser, Page, async_playwright
 
@@ -24,9 +24,6 @@ from aria.adapters.browser.form_filler import FormFiller
 from aria.config import get_settings
 from aria.core.events.baggage_policy import sanitize_subprocess_env
 from aria.core.eye import get_eye
-from aria.core.hand.guards import RuntimeDomainGuard, SSRFGuard
-from aria.core.task_scope import current_task_scope
-from aria.core.hand.uiref_resolver import get_uiref_resolver
 from aria.core.hand.capability import (
     Capability,
     CapabilityAdapter,
@@ -34,10 +31,14 @@ from aria.core.hand.capability import (
     CapabilityResult,
     ExecutionContext,
 )
+from aria.core.hand.guards import RuntimeDomainGuard, SSRFGuard
+from aria.core.hand.safety_matrix import CapabilitySafetyMatrix
+from aria.core.hand.uiref_resolver import get_uiref_resolver
+from aria.core.task_scope import active_task_scope, current_task_scope
 from aria.models.events import EventType
-from aria.utils.net import extract_domains
 from aria.utils.events import EventEmitter
 from aria.utils.logging import get_logger
+from aria.utils.net import extract_domains
 
 _PROJECT_ROOT = Path(__file__).resolve().parents[4]
 _VENDORED_BROWSER_USE_PACKAGE = _PROJECT_ROOT / "vendor" / "browser-use" / "browser_use"
@@ -247,6 +248,7 @@ class BrowserAdapter(CapabilityAdapter):
 
     def __init__(self) -> None:
         """Initialize browser adapter with Playwright."""
+        self._runtime_scope = current_task_scope()
         self._playwright = None
         self._browser: Browser | None = None
         self._context = None
@@ -302,9 +304,31 @@ class BrowserAdapter(CapabilityAdapter):
             Capability.WEB_UPLOAD,
         ]
 
+    def _scope_matches(self, context: ExecutionContext | None = None) -> bool:
+        scope = current_task_scope()
+        if scope is not self._runtime_scope:
+            return False
+        return scope is None or (
+            active_task_scope(scope.session_id) is scope
+            and (context is None or context.session_id == scope.session_id)
+        )
+
+    def _scoped_execution_failure(self, capability: Capability, context: ExecutionContext) -> CapabilityResult | None:
+        if not self._scope_matches(context):
+            return CapabilityResult.fail(
+                "Browser task runtime scope is invalid",
+                data={"safety_decision": "block", "error_code": "task_scope_invalid"},
+            )
+        if CapabilitySafetyMatrix.requires_scoped_web_review(capability.value):
+            return CapabilityResult.fail(
+                "Scoped browser side effect requires verified action-bound human approval",
+                data={"safety_decision": "require_human", "error_code": "HAND_SIDE_EFFECT_REQUIRES_HITL"},
+            )
+        return None
+
     async def get_current_url(self) -> str | None:
         """Return current browser URL as runtime source-of-truth."""
-        if self._page is None:
+        if not self._scope_matches() or self._page is None:
             return None
         try:
             current = str(self._page.url or "").strip()
@@ -314,6 +338,8 @@ class BrowserAdapter(CapabilityAdapter):
 
     async def initialize(self) -> None:
         """Start browser and connect Eye."""
+        if not self._scope_matches():
+            raise RuntimeError("task_scope_invalid")
         settings = get_settings().hand.browser
         self._playwright = await async_playwright().start()
         self._browser = await self._launch_browser_with_fallback(
@@ -410,6 +436,8 @@ class BrowserAdapter(CapabilityAdapter):
             pass
 
     async def _ensure_page_ready(self) -> bool:
+        if not self._scope_matches():
+            return False
         if not self._is_page_closed():
             return True
         if self._browser is None:
@@ -882,11 +910,14 @@ class BrowserAdapter(CapabilityAdapter):
         context: ExecutionContext,
     ) -> CapabilityResult:
         """Execute browser capability."""
+        blocked = self._scoped_execution_failure(capability, context)
+        if blocked is not None:
+            return blocked
         start_time = time.time()
         await self._emit_event(
             EventType.HAND_EXECUTION_STARTED,
             capability,
-            {"parameters": parameters},
+            {"parameters_redacted": True} if self._runtime_scope is not None else {"parameters": parameters},
             context,
         )
 
@@ -905,7 +936,7 @@ class BrowserAdapter(CapabilityAdapter):
                 result=result,
                 context=context,
             )
-            if capability.value.startswith("web."):
+            if capability.value.startswith("web.") and (result.success or self._runtime_scope is None):
                 payload = dict(result.data) if isinstance(result.data, dict) else {}
                 payload["redirect_chain"] = self._recent_redirect_chain()
                 result.data = payload
@@ -922,13 +953,14 @@ class BrowserAdapter(CapabilityAdapter):
         except Exception as exc:
             self._safe_log_exception("Browser execution failed", capability=capability.value)
             duration_ms = int((time.time() - start_time) * 1000)
+            error_message = type(exc).__name__ if self._runtime_scope is not None else str(exc)
             await self._emit_event(
                 EventType.HAND_EXECUTION_FAILED,
                 capability,
-                {"error": str(exc), "duration_ms": duration_ms},
+                {"error": error_message, "duration_ms": duration_ms},
                 context,
             )
-            return CapabilityResult.fail(str(exc), duration_ms=duration_ms)
+            return CapabilityResult.fail(error_message, duration_ms=duration_ms)
 
     def _destination_policy_failure(
         self, url: str, capability: Capability, context: ExecutionContext,
@@ -986,7 +1018,8 @@ class BrowserAdapter(CapabilityAdapter):
         payload = dict(result.data) if isinstance(result.data, dict) else {}
         if current_url:
             payload["current_url"] = current_url
-        if capability not in {
+        scoped = self._runtime_scope is not None
+        if not scoped and capability not in {
             Capability.WEB_NAVIGATE,
             Capability.WEB_CLICK,
             Capability.WEB_SELECT,
@@ -995,14 +1028,22 @@ class BrowserAdapter(CapabilityAdapter):
             result.data = payload
             return result
 
-        if not current_url:
+        if not current_url or (scoped and not self._scope_matches(context)):
+            if scoped:
+                return CapabilityResult.fail(
+                    "Browser destination is unverified",
+                    data={"safety_decision": "block", "error_code": "runtime_destination_unverified",
+                          "effect_unknown": bool(result.success and capability in {Capability.WEB_NAVIGATE, Capability.WEB_SCROLL})},
+                )
             result.data = payload
             return result
 
         blocked = self._destination_policy_failure(current_url, capability, context)
         if blocked is not None:
-            blocked.data = {**payload, **(blocked.data or {})}
-            if result.success:
+            # Never return a page's extracted content after losing destination
+            # authorization; a read can race a script-triggered navigation.
+            blocked.data = dict(blocked.data or {}) if scoped else {**payload, **(blocked.data or {})}
+            if result.success and (not scoped or capability in {Capability.WEB_NAVIGATE, Capability.WEB_SCROLL}):
                 blocked.data["effect_unknown"] = True
                 blocked.data["safety_decision"] = "block"
             return blocked
@@ -1032,11 +1073,27 @@ class BrowserAdapter(CapabilityAdapter):
         context: ExecutionContext,
     ) -> CapabilityResult:
         """Execute a browser capability."""
+        blocked = self._scoped_execution_failure(capability, context)
+        if blocked is not None:
+            return blocked
         if capability == Capability.WEB_AGENT:
             return await self._agent(parameters, context)
 
         if self._page is None:
             return CapabilityResult.fail("Browser page not initialized")
+
+        if self._runtime_scope is not None and capability != Capability.WEB_NAVIGATE:
+            # Direct adapter callers must not read/scroll an unauthorized page
+            # before the post-action policy gets a chance to inspect it.
+            observed_url = await self.get_current_url()
+            if not observed_url or not self._scope_matches(context):
+                return CapabilityResult.fail(
+                    "Browser destination is unverified",
+                    data={"safety_decision": "block", "error_code": "runtime_destination_unverified"},
+                )
+            blocked = self._destination_policy_failure(observed_url, capability, context)
+            if blocked is not None:
+                return blocked
 
         if capability == Capability.WEB_NAVIGATE:
             target = str(parameters.get("url") or "").strip()
@@ -3231,6 +3288,9 @@ class BrowserAdapter(CapabilityAdapter):
         params: dict[str, Any],
         context: ExecutionContext,
     ) -> CapabilityResult:
+        blocked = self._scoped_execution_failure(Capability.WEB_AGENT, context)
+        if blocked is not None:
+            return blocked
         instruction = str(params.get("instruction") or "").strip()
         if not instruction:
             return CapabilityResult.fail(
@@ -4184,5 +4244,5 @@ class BrowserAdapter(CapabilityAdapter):
 
     @property
     def page(self) -> Page | None:
-        """Return current Playwright page."""
-        return self._page
+        """Return the owner task's current Playwright page, never a retained foreign page."""
+        return self._page if self._scope_matches() else None

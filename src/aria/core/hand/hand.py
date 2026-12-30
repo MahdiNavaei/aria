@@ -27,7 +27,7 @@ from aria.core.policy_wall import rules as policy_rules
 from aria.core.safety import SafetyDecision, get_safety_gate
 from aria.core.schemas.execution import CapabilityCall, ExecutionResult
 from aria.core.security.permissions import ensure_workspace_root_from_metadata
-from aria.core.task_scope import current_task_scope
+from aria.core.task_scope import active_task_scope, current_task_scope
 from aria.utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -56,13 +56,29 @@ class Hand:
 
     def __init__(self) -> None:
         """Initialize Hand service."""
+        self._runtime_scope = current_task_scope()
         self._adapters: dict[CapabilityCategory, CapabilityAdapter] = {}
         self._initialized = False
         self._sandbox_enforcer = get_sandbox_enforcer()
         self._trust_registry = get_tool_trust_registry()
 
+    def _scope_matches(self, context: dict[str, Any] | ExecutionContext | None = None) -> bool:
+        scope = current_task_scope()
+        if scope is not self._runtime_scope:
+            return False
+        if scope is None:
+            return True
+        if active_task_scope(scope.session_id) is not scope:
+            return False
+        if context is None:
+            return True
+        session_id = context.get("session_id") if isinstance(context, dict) else context.session_id
+        return session_id == scope.session_id
+
     async def initialize(self) -> None:
         """Initialize configured adapters."""
+        if not self._scope_matches():
+            raise RuntimeError("task_scope_invalid")
         if self._initialized:
             return
 
@@ -100,7 +116,7 @@ class Hand:
 
     def get_adapter(self, capability: Capability) -> CapabilityAdapter | None:
         """Get adapter for a capability."""
-        return self._adapters.get(capability.category)
+        return self._adapters.get(capability.category) if self._scope_matches() else None
 
     async def execute(
         self,
@@ -122,6 +138,18 @@ class Hand:
                 data={"safety_decision": "require_human", "error_code": "HAND_SIDE_EFFECT_REQUIRES_HITL"},
             )
 
+        if current_task_scope() is not None and capability.category in {
+            CapabilityCategory.DESKTOP,
+            CapabilityCategory.CURSOR,
+        }:
+            return CapabilityResult.fail(
+                "Shared desktop or IDE execution is unavailable for API tasks; "
+                "a dedicated user runtime is required.",
+                data={"safety_decision": "block", "error_code": "isolated_runtime_required"},
+            )
+
+        if not self._scope_matches(context) or (self._runtime_scope is not None and context is None):
+            return CapabilityResult.fail("Hand task runtime scope is invalid", data={"safety_decision": "block", "error_code": "task_scope_invalid"})
         if not self._initialized:
             await self.initialize()
 
@@ -154,16 +182,6 @@ class Hand:
                     "error_code": "phase9_kill_switch_disable_hand_execution",
                     "kill_switch": "PHASE9_KILL_SWITCH_DISABLE_HAND_EXECUTION",
                 },
-            )
-
-        if current_task_scope() is not None and capability.category in {
-            CapabilityCategory.DESKTOP,
-            CapabilityCategory.CURSOR,
-        }:
-            return CapabilityResult.fail(
-                "Shared desktop or IDE execution is unavailable for API tasks; "
-                "a dedicated user runtime is required.",
-                data={"safety_decision": "block", "error_code": "isolated_runtime_required"},
             )
 
         adapter = self.get_adapter(capability)
@@ -296,6 +314,8 @@ class Hand:
             adapter=adapter.__class__.__name__,
         )
 
+        if not self._scope_matches(context):
+            return CapabilityResult.fail("Hand task runtime scope is invalid", data={"safety_decision": "block", "error_code": "task_scope_invalid"})
         result = await adapter.execute(capability, parameters, context)
         post_result = await safety_gate.post_check(
             capability.value,
@@ -345,7 +365,7 @@ class Hand:
     @property
     def browser_adapter(self) -> BrowserAdapter | None:
         """Return browser adapter if available."""
-        adapter = self._adapters.get(CapabilityCategory.WEB)
+        adapter = self._adapters.get(CapabilityCategory.WEB) if self._scope_matches() else None
         return adapter if isinstance(adapter, BrowserAdapter) else None
 
     async def get_web_current_url(self) -> str | None:

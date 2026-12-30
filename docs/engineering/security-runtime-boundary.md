@@ -77,6 +77,20 @@ from model output. In this release-preparation branch:
   the explicit, unexpired owned approval atomically. Upload and autonomous
   delegation are deliberately unsupported; authenticated browser transport
   isolation and full guarded browser integration are still pending.
+- The actual Hand, HandExecutor and BrowserAdapter entry points now enforce
+  live task-instance/session ownership before initialization, cache lookup or
+  browser dispatch. Retained adapters cannot expose another task's page or URL.
+  Shared execution idempotency is namespaced by authenticated principal,
+  session, step, capability, normalized parameters and caller key, with the
+  effect tenant derived from the authenticated principal instead of metadata.
+  Scoped write retries and legacy confirmation signals remain disabled.
+  Direct and nested browser click/fill/select/upload/agent calls, and batch
+  vision/Skyvern form filling, fail closed before observations, browser events
+  or external model calls. Scoped browser reads check the observed destination
+  before and after execution, discarding extracted content on a denied or
+  unverified post-action destination. This is not an implemented approval-to-
+  dispatch flow: exact DOM target binding, one-use reviewed execution and
+  transport isolation are still required.
 - Plaintext websocket transport is limited to loopback; remote endpoints
   require TLS. Deployments must configure valid HTTPS/WSS termination.
 - The controlled Python-downloads read-only demonstration is a named

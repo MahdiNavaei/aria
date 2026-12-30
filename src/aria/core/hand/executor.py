@@ -9,7 +9,6 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from aria.core.task_scope import current_task_scope
 from aria.config import get_settings
 from aria.core.config import is_feature_enabled
 from aria.core.events.baggage_policy import apply_boundary_policy_to_payload
@@ -51,11 +50,11 @@ from aria.core.security.permissions import (
     get_rollback_manager,
     profile_from_metadata,
 )
+from aria.core.task_scope import active_task_scope, current_task_scope
 from aria.core.trust.integration import get_trust_gate
 from aria.failures import get_analyzer
 from aria.inspector import get_inspector
 from aria.models.events import EventType
-from aria.utils.events import EventEmitter
 from aria.utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -65,6 +64,7 @@ class HandExecutor:
     """Execute capabilities through Hand with trust/idempotency/reliability wrappers."""
 
     def __init__(self) -> None:
+        self._runtime_scope = current_task_scope()
         self._trust_gate = get_trust_gate()
         self._failure_analyzer = get_analyzer()
         self._inspector = get_inspector()
@@ -84,6 +84,12 @@ class HandExecutor:
 
     async def execute(self, call: CapabilityCall) -> ExecutionResult:
         """Execute one CapabilityCall and return normalized ExecutionResult."""
+        if not self._scope_matches(call):
+            return self._invalid_scope_result(call)
+        if self._runtime_scope is not None:
+            # Bind the cache key and execution to the same immutable input snapshot.
+            call = call.model_copy(deep=True)
+
         if self._feature_flag_enabled(
             "PHASE9_KILL_SWITCH_DISABLE_HAND_EXECUTION",
             subject_id=str(call.context.session_id or ""),
@@ -108,7 +114,7 @@ class HandExecutor:
             )
             return self._attach_producer_instrumentation(call, blocked)
 
-        idempotency_key = call.ensure_idempotency_key()
+        idempotency_key = self._execution_idempotency_key(call)
         cached = self._idempotency_cache.get(idempotency_key)
         if cached is not None:
             if not self._is_idempotency_cacheable(cached):
@@ -140,6 +146,10 @@ class HandExecutor:
             wait_timeout_ms=wait_timeout_ms,
         )
         reservation = await self._idempotency_store.reserve(idempotency_key)
+        if not self._scope_matches(call):
+            if reservation.owner_token:
+                await self._idempotency_store.release(idempotency_key, owner_token=reservation.owner_token)
+            return self._invalid_scope_result(call)
         if reservation.status == "cached" and reservation.cached_result is not None:
             cached_copy = reservation.cached_result.model_copy(deep=True)
             if self._is_idempotency_cacheable(cached_copy):
@@ -182,6 +192,10 @@ class HandExecutor:
         owner_token = reservation.owner_token
 
         result = await self._execute_with_retries(call, idempotency_key=idempotency_key)
+        if not self._scope_matches(call):
+            if owner_token:
+                await self._idempotency_store.release(idempotency_key, owner_token=owner_token)
+            return self._invalid_scope_result(call)
         result = self._attach_producer_instrumentation(call, result)
         emit_hand_execution_shadow(call=call, result=result)
         cacheable_result = self._is_idempotency_cacheable(result)
@@ -225,6 +239,41 @@ class HandExecutor:
                         )
         return result
 
+    def _scope_matches(self, call: CapabilityCall) -> bool:
+        scope = current_task_scope()
+        if scope is not self._runtime_scope:
+            return False
+        return scope is None or (
+            active_task_scope(scope.session_id) is scope and call.context.session_id == scope.session_id
+        )
+
+    @staticmethod
+    def _invalid_scope_result(call: CapabilityCall) -> ExecutionResult:
+        result = ExecutionResult(
+            call_id=call.call_id, success=False, status="blocked",
+            error=ExecutionError(code="TASK_SCOPE_INVALID", message="Task runtime scope is invalid",
+                                 recoverable=False, category=ErrorCategory.PERMISSION),
+            result={"safety_decision": "block", "error_code": "task_scope_invalid"},
+        )
+        result.mark_completed(success=False)
+        return result
+
+    def _execution_idempotency_key(self, call: CapabilityCall) -> str:
+        """Never allow caller-selected keys to address another task's result."""
+        raw = call.ensure_idempotency_key()
+        scope = current_task_scope()
+        if scope is None:
+            # Preserve established CLI keys except the reserved authenticated namespace.
+            if raw.startswith(("scope-v1:", "cli-v1:")):
+                return "cli-v1:" + hashlib.sha256(raw.encode()).hexdigest()
+            return raw
+        material = json.dumps(
+            [scope.user_id, scope.session_id, call.context.step_id, call.capability,
+             self._sanitize_execution_parameters(call.parameters), raw],
+            ensure_ascii=False, sort_keys=True, separators=(",", ":"), default=str,
+        )
+        return "scope-v1:" + hashlib.sha256(material.encode()).hexdigest()
+
     @staticmethod
     def _attach_producer_instrumentation(call: CapabilityCall, result: ExecutionResult) -> ExecutionResult:
         """Best-effort producer-side learning-plane instrumentation (Phase C)."""
@@ -261,6 +310,8 @@ class HandExecutor:
             return 1
         rule = self._safety_matrix.rule_for(call.capability)
         is_side_effect = rule.side_effect_level in {"write", "submit"}
+        if current_task_scope() is not None and is_side_effect:
+            return 1
         allow_side_effect_retry = bool((call.context.metadata or {}).get("allow_side_effect_retry", False))
         if is_side_effect and not allow_side_effect_retry:
             return 1
@@ -279,6 +330,8 @@ class HandExecutor:
         idempotency_key: str,
         attempt: int,
     ) -> ExecutionResult:
+        if not self._scope_matches(call):
+            return self._invalid_scope_result(call)
         started_at = datetime.now(UTC)
         result = ExecutionResult(call_id=call.call_id, success=False, started_at=started_at)
         rollback_token = None
@@ -363,7 +416,7 @@ class HandExecutor:
                     policy_rules.is_high_impact_capability(call.capability)
                     or self._safety_matrix.rule_for(call.capability).side_effect_level in {"write", "submit"}
                 )
-                and not bool(call.confirmation_token or metadata.get("phase2_approved", False))
+                and not self._has_confirmation_signal(call, metadata)
             ):
                 await HandTelemetry.emit_security(
                     call=call,
@@ -417,7 +470,7 @@ class HandExecutor:
                 parameters=execution_parameters,
                 metadata=metadata,
                 runtime_url=pre_evidence.get("before_url"),
-                requires_confirmation=bool(call.confirmation_token or metadata.get("phase2_approved", False)),
+                requires_confirmation=self._has_confirmation_signal(call, metadata),
             )
             policy_evaluation_payload = {
                 "decision": action_policy.policy.decision.value,
@@ -979,6 +1032,8 @@ class HandExecutor:
         context_payload: dict[str, Any],
     ) -> CapabilityResult:
         try:
+            if not self._scope_matches(call):
+                return CapabilityResult.fail("Task runtime scope is invalid", data={"safety_decision": "block", "error_code": "task_scope_invalid"})
             if self._remote_runner_gateway.should_delegate(call):
                 remote_response = await self._remote_runner_gateway.execute(
                     call=call,
@@ -1044,7 +1099,13 @@ class HandExecutor:
         return scope or None
 
     @staticmethod
+    def _has_confirmation_signal(call: CapabilityCall, metadata: dict[str, Any]) -> bool:
+        return current_task_scope() is None and bool(call.confirmation_token or metadata.get("phase2_approved", False))
+
+    @staticmethod
     def _is_phase2_approved(call: CapabilityCall) -> bool:
+        if current_task_scope() is not None:
+            return False
         metadata = dict(call.context.metadata or {})
         if bool(metadata.get("allow_single_phase_submit", False)):
             return True
@@ -1284,13 +1345,19 @@ class HandExecutor:
 
     @staticmethod
     def _tenant_id(call: CapabilityCall, execution_parameters: dict[str, Any]) -> str:
+        scope = current_task_scope()
+        if scope is not None:
+            return "scope-v1:" + hashlib.sha256(scope.user_id.encode()).hexdigest()
         metadata = call.context.metadata if isinstance(call.context.metadata, dict) else {}
-        return str(
+        raw = str(
             metadata.get("tenant_id")
             or execution_parameters.get("tenant_id")
             or execution_parameters.get("user_id")
             or call.context.session_id,
         )
+        if raw.startswith(("scope-v1:", "cli-v1:")):
+            return "cli-v1:" + hashlib.sha256(raw.encode()).hexdigest()
+        return raw
 
     def _register_trust_execution(
         self,
@@ -1400,11 +1467,11 @@ class HandExecutor:
             parameters=policy_payload,
             metadata=metadata,
             runtime_url=runtime_current_url,
-            requires_confirmation=bool(call.confirmation_token or metadata.get("phase2_approved", False)),
+            requires_confirmation=self._has_confirmation_signal(call, metadata),
         )
         if runtime_policy.policy.decision.value != "allow":
             violation_payload = {
-                **payload,
+                **({} if current_task_scope() is not None and call.capability.startswith("web.") else payload),
                 "safety_decision": (
                     "block"
                     if runtime_policy.policy.decision.value in {"deny", "quarantine"}
@@ -1447,7 +1514,7 @@ class HandExecutor:
                 else HandSecurityCode.HAND_DOMAIN_VIOLATION
             )
             violation_payload = {
-                **payload,
+                **({} if current_task_scope() is not None and call.capability.startswith("web.") else payload),
                 "safety_decision": "require_human" if decision.require_human else "block",
                 "error_code": reason_code,
                 "reason": decision.reason,
