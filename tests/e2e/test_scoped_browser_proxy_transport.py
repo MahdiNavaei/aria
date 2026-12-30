@@ -372,4 +372,102 @@ async def _assert_exact_readiness(adapter, page, monkeypatch, tmp_path, store):
     assert await page.evaluate("window.inputs") == 1
     assert (await store.get_session_state("hitl:lease-browser"))["scoped_action_consumed"] == rid2
     assert not await second_proof.validate_current()
+
+    # Real Brain coordinator uses the existing leased browser, exact HITL
+    # state, then dedicated Hand path. Private values stay outside AgentState.
+    from aria.core.brain.reviewed_fill import run_reviewed_fill_experiment
+    from aria.core.task_scope import PREPARED_TEXT_FILL_SERVICE, current_task_scope
+    monkeypatch.setattr(approvals, "consume", original_consume)
+    monkeypatch.setattr("aria.core.brain.reviewed_fill.get_state_store", AsyncMock(return_value=store))
+    await second.close()
+    await page.locator("#name").evaluate("e => e.removeAttribute('name')")
+    private = "coordinator private fixture"
+    from aria.core.safety.rate_limiter import RateLimiter
+    monkeypatch.setattr("aria.core.safety.rate_limiter.get_state_store", AsyncMock(return_value=store))
+    gate.rate_limiter = RateLimiter()
+    gate.rate_limiter.configure("default", "1/minute")
+    await gate.rate_limiter.reset("alice", "default")
+    ctx3 = ExecutionContext(session_id="lease-browser", step_id="coordinator-step", domain="job_apply")
+    assert not (await run_reviewed_fill_experiment(BrowserAdapter(), context=ctx3, label="Name", value=private)).success
+    seen = []
+    decision = "approve"
+    async def coordinator_event(_node, event_type, payload):
+        seen.append(payload)
+        assert private not in repr(payload)
+        if event_type == EventType.HUMAN_ACTION_RECEIVED:
+            rid3 = payload["request_id"]
+            assert not (await run_reviewed_fill_experiment(adapter, context=ctx3, label="Name", value=private)).success
+            assert not await get_pending_text_fill_preview(store, session_id="lease-browser", request_id=rid3, principal_id="bob")
+            raw = await get_pending_text_fill_preview(store, session_id="lease-browser", request_id=rid3, principal_id="alice")
+            assert raw and raw["value"] == private
+            assert not await submit_hitl_response("lease-browser", {"action": "approve", "request_id": rid3}, principal_id="alice")
+            assert await submit_hitl_response("lease-browser", {"action": decision, "request_id": rid3,
+                "review_token": raw["review_token"], "reason": private, "value": private}, principal_id="alice")
+    monkeypatch.setattr(HITLNode, "_emit_event", coordinator_event)
+    coordinated = await run_reviewed_fill_experiment(adapter, context=ctx3, label="Name", value=private)
+    assert coordinated.success and not coordinated.learning_eligible, coordinated.result
+    assert private not in coordinated.model_dump_json()
+    assert await page.locator("#name").input_value() == private
+    assert await page.evaluate("window.inputs") == 2
+    assert private not in repr(await store.get_session_state("hitl:lease-browser"))
+    assert private not in repr(seen)
+    assert PREPARED_TEXT_FILL_SERVICE not in current_task_scope().services
+    # The final available quota is valid for this effect, but no second effect
+    # can use the exhausted quota (same real store, not a rate-limit mock).
+    quota = await gate.rate_limiter.check("alice", "default")
+    assert not quota.allowed and quota.remaining == 0
+    denied = await run_reviewed_fill_experiment(adapter, context=ctx3, label="Name", value=private)
+    assert not denied.success and await page.evaluate("window.inputs") == 2
+    decision = "reject"
+    rejected = await run_reviewed_fill_experiment(adapter, context=ctx3, label="Name", value=private)
+    assert not rejected.success and rejected.result["code"] == "REVIEW_COORDINATOR_NOT_APPROVED"
+    assert await page.evaluate("window.inputs") == 2
+    assert PREPARED_TEXT_FILL_SERVICE not in current_task_scope().services
+
+    # Cancel a genuinely pending coordinator: no lingering private preview,
+    # no generic resumption, no mutation and exact pending record cancelled.
+    pending = asyncio.Event()
+    pending_rid = None
+    async def wait_event(_node, event_type, payload):
+        nonlocal pending_rid
+        if event_type == EventType.HUMAN_ACTION_RECEIVED:
+            pending_rid = payload["request_id"]
+            pending.set()
+    monkeypatch.setattr(HITLNode, "_emit_event", wait_event)
+    task = asyncio.create_task(run_reviewed_fill_experiment(adapter, context=ctx3, label="Name", value=private))
+    await asyncio.wait_for(pending.wait(), 10)
+    task.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await task
+    assert (await store.get_session_state("hitl:lease-browser"))["decision_state"] == "cancelled"
+    assert not await get_pending_text_fill_preview(store, session_id="lease-browser", request_id=pending_rid, principal_id="alice")
+    assert PREPARED_TEXT_FILL_SERVICE not in current_task_scope().services
+    assert await page.evaluate("window.inputs") == 2
     return second_proof
+
+
+@pytest.mark.e2e
+async def test_atomic_shared_rate_reservation(reviewed_state_store, monkeypatch):
+    """Two independent limiters and many parallel reservations, no overshoot."""
+    from aria.core.safety.rate_limiter import RateLimiter
+    store = reviewed_state_store
+    monkeypatch.setattr("aria.core.safety.rate_limiter.get_state_store", AsyncMock(return_value=store))
+    first, second = RateLimiter(), RateLimiter()
+    for limiter in (first, second):
+        limiter.configure("parallel", "5/minute")
+    decisions = await asyncio.gather(*[
+        (first if i % 2 else second).consume("quota-alice", "parallel") for i in range(40)
+    ])
+    granted = [d for d in decisions if d.allowed]
+    assert len(granted) == 5
+    assert sorted(d.remaining for d in granted) == list(range(5))
+    assert not (await first.check("quota-alice", "parallel")).allowed
+    assert (await second.consume("quota-bob", "parallel", cost=5)).allowed
+    assert not (await first.consume("quota-bob", "parallel")).allowed
+    assert not (await first.consume("quota-charlie", "parallel", cost=6)).allowed
+    assert (await second.check("quota-charlie", "parallel")).remaining == 5
+    await store.cache_set("ratelimit:corrupt:parallel", {"count": -1, "window_start": 100.0})
+    with pytest.raises(Exception):  # corrupt quota must never be treated as empty
+        await first.consume("corrupt", "parallel")
+    await first.reset("quota-alice", "parallel")
+    assert (await second.consume("quota-alice", "parallel", cost=5)).allowed

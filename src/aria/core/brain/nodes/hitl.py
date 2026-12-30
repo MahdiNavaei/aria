@@ -428,6 +428,10 @@ async def submit_hitl_response(session_id: str, response: dict, *, principal_id:
         if not isinstance(pending_request, dict) or not incoming_request_id or incoming_request_id != pending_request.get("request_id"):
             return False
         raw_review_token = response.get("review_token")
+        if pending_request.get("reason") == REVIEW_KIND:
+            # Exact action review accepts a choice, not arbitrary notes or
+            # private field content that could leak into events or storage.
+            response = {"action": response.get("action"), "request_id": incoming_request_id}
         response = _owned_response(response, pending_request)
         binding = pending_context.get("scoped_action_binding") if isinstance(pending_context, dict) else None
         preview_id = binding.get("review_preview_id") if isinstance(binding, dict) else None

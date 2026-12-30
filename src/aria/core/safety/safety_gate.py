@@ -305,7 +305,11 @@ class SafetyGate:
         )
 
         rate_action = self._get_rate_action(capability)
-        rate_limit = await self.rate_limiter.check(user_id, rate_action)
+        try:
+            rate_limit = await self.rate_limiter.check(user_id, rate_action)
+        except Exception:  # noqa: BLE001
+            return SafetyCheckResult(SafetyDecision.BLOCK, "Rate quota check unavailable",
+                                     domain_check, risk_assessment, None, None, None)
 
         if not rate_limit.allowed:
             logger.warning("Rate limit exceeded", user_id=user_id, action=rate_action)
@@ -414,7 +418,14 @@ class SafetyGate:
                 auto_approve=bool(self._context_user_preferences(context).get("auto_approve", False)),
             )
 
-        await self.rate_limiter.consume(user_id, rate_action)
+        try:
+            rate_limit = await self.rate_limiter.consume(user_id, rate_action)
+        except Exception:  # noqa: BLE001
+            return SafetyCheckResult(SafetyDecision.BLOCK, "Rate quota reservation unavailable",
+                                     domain_check, risk_assessment, None, captcha_detection, None)
+        if not rate_limit.allowed:
+            return SafetyCheckResult(SafetyDecision.RATE_LIMITED, "Rate quota exhausted",
+                                     domain_check, risk_assessment, rate_limit, captcha_detection, None)
         self.risk_detector.record_action(capability, context)
 
         return SafetyCheckResult(

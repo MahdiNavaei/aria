@@ -261,3 +261,37 @@ local audit file, without claiming or applying promotion or action
 authorization. Runtime Teacher/Judge independent validation remains
 separate. Real model quality and on/off ablation require a genuine model
 run; synthetic integration tests do not establish benchmark superiority.
+
+### Private Brain review/resume coordinator and atomic quota
+
+The server-only `run_reviewed_fill_experiment` in
+`aria.core.brain.reviewed_fill` coordinates preparation, actual owner HITL,
+and dispatch through the dedicated Hand path in one active worker. It
+requires the existing live injected fixture lease and default-off flag.
+It does not run the generic planning graph, create a browser, recover a
+checkpoint, or register an HTTP/WS route. Private field/value remain in
+the retained worker target and owner-only preview, never AgentState.
+The coordinator rejects an existing pending review, concurrent invocation,
+missing owner, or wrong transport. Only the exact returned owner decision
+and current retained target may reach typed readiness. On rejection,
+timeout, cancellation or completion, the target and preview are revoked;
+a cancelled worker resolves only its exact still-pending record.
+Scoped review responses discard unneeded free-form content before
+persistence and event emission.
+
+Shared rate quota uses one Redis server-time Lua check-and-reserve
+operation against the existing fixed-window cache key; the in-memory
+fixture uses an atomic lock for the same contract. No split shared
+read/modify/write or retry of an ambiguous reservation is allowed.
+The last available slot is usable; subsequent reservations are denied.
+Generic safety checks honor the reservation result, and the reviewed
+dispatcher reserves quota after final advisory checks and before exact
+approval consumption. Rate reservations may be conservatively spent
+if later approval/DOM checks fail. The process-local fallback is not a
+distributed guarantee; strict-mode quota checks reject fallback stores.
+Production still requires the configured strict infrastructure and
+security gates.
+
+These remain synthetic review/dispatch and concurrency tests. They do
+not establish arbitrary live-web execution, OS egress isolation, model
+quality, or a released production capability.

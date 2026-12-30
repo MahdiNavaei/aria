@@ -98,3 +98,12 @@ async def test_scoped_safety_domain_confirmation_and_principal(monkeypatch):
         read = await gate.pre_check("web.extract", {}, ctx)
         assert read.decision == SafetyDecision.ALLOW
         consume.assert_awaited_once_with("principal-alice", "default")
+        # Advisory check can pass and another worker claim the last slot.
+        consume.return_value = RateLimitResult(False, 10, 0, datetime.now(UTC), 1.0)
+        raced = await gate.pre_check("web.extract", {}, ctx)
+        assert raced.decision == SafetyDecision.RATE_LIMITED
+        consume.side_effect = RuntimeError("reservation unavailable")
+        unavailable = await gate.pre_check("web.extract", {}, ctx)
+        assert unavailable.decision == SafetyDecision.BLOCK
+        check.side_effect = RuntimeError("check unavailable")
+        assert (await gate.pre_check("web.extract", {}, ctx)).decision == SafetyDecision.BLOCK

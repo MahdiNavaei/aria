@@ -133,9 +133,6 @@ async def _dispatch_locked(executor: Any, proof: ReviewedFillReadiness) -> Execu
         if not reservation.allowed or reservation.already_applied:
             reservation = None
             return _result("REVIEW_EFFECT_ALREADY_RESERVED")
-        rate = await safety.rate_limiter.consume(scope.user_id, safety._get_rate_action("web.fill"))
-        if not rate.allowed:
-            return _result("REVIEW_RATE_DENIED")
         # Re-read guards before CAS; nothing in caller metadata establishes
         # authority, including a confirmation flag or Teacher/Judge output.
         if (not _enabled(scope.session_id) or not _test_transport(proof)
@@ -147,6 +144,9 @@ async def _dispatch_locked(executor: Any, proof: ReviewedFillReadiness) -> Execu
                 or (await safety.check_reviewed_fill(proof)).decision != SafetyDecision.ALLOW
                 or not await proof.validate_current()):
             return _result("REVIEW_GUARD_CHANGED")
+        rate = await safety.rate_limiter.consume(scope.user_id, safety._get_rate_action("web.fill"))
+        if not rate.allowed:
+            return _result("REVIEW_RATE_DENIED")
         # Snapshot exact prior field. Never export the value or raw DOM.
         before = await _snapshot(target._element, target._observed_url)
         if before is None or _hash(before) != target._snapshot_sha256:

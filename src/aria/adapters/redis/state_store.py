@@ -28,6 +28,11 @@ _LEGACY_HITL_PENDING_SET_KEY = "aria:hitl:pending"
 _LEGACY_HITL_PENDING_ZSET_KEY = "aria:hitl:pending_by_expiry"
 
 
+def _validate_rate_reservation(limit: int, window_seconds: int, cost: int) -> None:
+    if any(type(n) is not int or not 1 <= n <= 1_000_000_000 for n in (limit, window_seconds, cost)):
+        raise ValueError("invalid_rate_limit_reservation")
+
+
 def _deep_copy(value: Any) -> Any:  # noqa: ANN401
     """Return a JSON-safe deep copy for in-memory fallback values."""
     return json.loads(json.dumps(value, ensure_ascii=False))
@@ -360,6 +365,45 @@ class StateStore:
         if not data:
             return None
         return _safe_json_loads(data, key=cache_key)
+
+    async def reserve_rate_limit(self, key: str, *, limit: int, window_seconds: int, cost: int) -> tuple[bool, int, float]:
+        """Atomically reserve a fixed-window quota using Redis server time.
+
+        Keep the legacy cache schema for read/reset compatibility. Do not retry
+        an ambiguous write; callers must fail closed if the reservation is lost.
+        """
+        _validate_rate_reservation(limit, window_seconds, cost)
+        script = """
+local now_parts = redis.call('TIME')
+local now = tonumber(now_parts[1]) + tonumber(now_parts[2]) / 1000000
+local limit, window, cost = tonumber(ARGV[1]), tonumber(ARGV[2]), tonumber(ARGV[3])
+local count, start = 0, now
+local raw = redis.call('GET', KEYS[1])
+if raw then
+    local ok, value = pcall(cjson.decode, raw)
+    if not ok or type(value) ~= 'table' or type(value.count) ~= 'number'
+       or type(value.window_start) ~= 'number' or value.count < 0
+       or value.count ~= math.floor(value.count)
+       or value.window_start <= 0 or value.window_start > now then
+        return redis.error_reply('INVALID_RATE_LIMIT_STATE')
+    end
+    if now - value.window_start < window then
+        count, start = value.count, value.window_start
+    end
+end
+local expires = start + window
+if count + cost > limit then
+    return {0, math.max(0, limit-count), tostring(expires)}
+end
+count = count + cost
+redis.call('PSETEX', KEYS[1], math.max(1, math.ceil((expires-now)*1000)),
+           cjson.encode({count=count, window_start=start}))
+return {1, limit-count, tostring(expires)}
+"""
+        result = await self._execute(
+            "eval", script, 1, self._prefix("cache", key), limit, window_seconds, cost, retries=1,
+        )
+        return bool(result[0]), int(result[1]), float(result[2])
 
     async def cache_delete(self, key: str) -> None:
         """Delete a value from the cache."""
@@ -1624,6 +1668,28 @@ class InMemoryStateStore:
                 self._cache.pop(key, None)
                 return None
             return _deep_copy(value)
+
+    async def reserve_rate_limit(self, key: str, *, limit: int, window_seconds: int, cost: int) -> tuple[bool, int, float]:
+        """Same atomic quota contract for the isolated in-memory backend."""
+        _validate_rate_reservation(limit, window_seconds, cost)
+        async with self._lock:
+            now, monotonic = time.time(), time.monotonic()
+            count, start = 0, now
+            payload = self._cache.get(key)
+            if payload is not None and (payload[1] is None or monotonic < payload[1]):
+                value = payload[0]
+                if (not isinstance(value, dict) or type(value.get("count")) is not int
+                        or value["count"] < 0 or type(value.get("window_start")) not in (int, float)
+                        or not math.isfinite(value["window_start"]) or not 0 < value["window_start"] <= now):
+                    raise ValueError("invalid_rate_limit_state")
+                if now - value["window_start"] < window_seconds:
+                    count, start = value["count"], value["window_start"]
+            reset = start + window_seconds
+            if count + cost > limit:
+                return False, max(0, limit - count), reset
+            count += cost
+            self._cache[key] = ({"count": count, "window_start": start}, monotonic + reset - now)
+            return True, limit - count, reset
 
     async def cache_delete(self, key: str) -> None:
         async with self._lock:
