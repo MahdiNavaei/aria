@@ -163,3 +163,23 @@ against the durable pending request, so a superseded request cannot reveal
 its former preview or yield a valid token. Cross-worker or ended-scope
 reviews fail closed. The typed retrieval helper is readiness only:
 it neither consumes approval nor executes a browser side effect.
+
+### Explicit leased Chromium transport (opt-in)
+
+A trusted worker may construct a BrowserAdapter with its active
+TaskScopedProxyLease. Both Chromium launch and the browser context use
+that lease's private proxy settings. No model parameters or generic
+metadata can select the lease; default API tasks remain unchanged.
+Leased mode chooses only the bundled Chromium path and never tries a
+system browser or an unproxied fallback. Its request route rejects
+non-HTTPS URLs, non-default HTTPS ports and hosts outside the exact
+lease allowlist, and WebSockets and service workers remain blocked.
+Revoked leases deny new contexts, retained adapter operations and
+requests on existing pages. The CONNECT proxy independently validates
+resolved public destinations and tunnels only authorized hosts.
+
+The test uses actual Chromium, an injected resolver/connector to a
+loopback TLS fixture and a single fixture certificate public-key pin.
+No application traffic leaves the machine. This proves the configured
+browser path, not operating-system egress isolation or arbitrary site
+safety. Do not enable external writes based on this evidence alone.

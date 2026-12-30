@@ -1,7 +1,8 @@
 """Opt-in CONNECT proxy lease owned by a live task runtime scope.
 
 This binds credential retrieval and listener lifetime to the task's Python
-scope. It is not a browser integration or OS/network sandbox. A party that
+scope. An explicitly constructed leased BrowserAdapter can opt in; this is
+not an OS/network sandbox. A party that
 obtains the credentials could use them while the lease is open; callers must
 keep them private and configure an independent network boundary in production.
 """
@@ -13,6 +14,7 @@ import re
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from typing import Any
+from urllib.parse import urlsplit
 
 from aria.core.hand.guards.loopback_connect_proxy import LoopbackConnectProxy
 from aria.core.hand.guards.resolved_destination import NumericEndpoint
@@ -92,12 +94,36 @@ class TaskScopedProxyLease:
             and scope.services.get(PROXY_LEASE_SERVICE) is self
         )
 
+    def _live(self) -> bool:
+        scope = self._scope
+        return bool(self._open and not scope.closed and self._proxy.is_running
+                    and scope.session_id == self._session_id and scope.user_id == self._user_id
+                    and active_task_scope(self._session_id) is scope
+                    and scope.services.get(PROXY_LEASE_SERVICE) is self)
+
+    def usable_by_owner(self) -> bool:
+        return self._live() and self._owns_current_scope()
+
+    def permits_browser_url(self, url: str) -> bool:
+        """Read-only check for the bound browser routing callback.
+
+        Playwright callbacks need not inherit the owner's ContextVar. This
+        grants no credential or browser access to the caller.
+        """
+        try:
+            verdict = SSRFGuard.evaluate(url)
+            parsed = urlsplit(url)
+            return bool(self._live() and verdict.allowed and parsed.scheme == "https"
+                        and parsed.port in {None, 443} and verdict.canonical_host in self._allowed_hosts)
+        except (ValueError, TypeError):
+            return False
+
     def _authorize_host(self, hostname: str) -> bool:
         return self._open and self._owns_current_scope() and hostname in self._allowed_hosts
 
     def browser_proxy_settings(self) -> dict[str, str]:
         """Return local Playwright-style proxy settings to the active owning task only."""
-        if not self._open or not self._owns_current_scope() or not self._proxy.is_running:
+        if not self.usable_by_owner():
             raise RuntimeError("task_proxy_lease_unavailable")
         host, port = self._proxy.listen_address
         username, password = self._proxy.basic_credentials
@@ -149,9 +175,9 @@ async def task_scoped_connect_proxy(
 ) -> AsyncIterator[TaskScopedProxyLease]:
     """Open one lease in the exact current scope, using trusted explicit host rules.
 
-    No production caller is wired to this opt-in helper yet. Use a lexical
-    async-with block; the task scope also tears down an accidentally retained
-    lease. An injected resolver/connector is for controlled test fixtures.
+    Use a lexical async-with block and an explicitly lease-bound browser.
+    Default API tasks do not opt in. The task scope also tears down an
+    accidentally retained lease. Injected resolver/connector are test-only.
     """
     scope = current_task_scope()
     if scope is None or scope.closed or active_task_scope(scope.session_id) is not scope:

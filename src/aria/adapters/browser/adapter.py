@@ -32,6 +32,7 @@ from aria.core.hand.capability import (
     ExecutionContext,
 )
 from aria.core.hand.guards import RuntimeDomainGuard, SSRFGuard
+from aria.core.hand.guards.scoped_proxy_lease import TaskScopedProxyLease
 from aria.core.hand.safety_matrix import CapabilitySafetyMatrix
 from aria.core.hand.uiref_resolver import get_uiref_resolver
 from aria.core.task_scope import active_task_scope, current_task_scope
@@ -246,9 +247,15 @@ _PRODUCT_MODEL_SIGNATURE_HINTS = {
 class BrowserAdapter(CapabilityAdapter):
     """Browser automation adapter using Playwright."""
 
-    def __init__(self) -> None:
-        """Initialize browser adapter with Playwright."""
+    def __init__(self, *, proxy_lease: TaskScopedProxyLease | None = None) -> None:
+        """Initialize browser adapter; lease is a trusted internal opt-in only."""
         self._runtime_scope = current_task_scope()
+        if proxy_lease is not None and (
+            self._runtime_scope is None or not isinstance(proxy_lease, TaskScopedProxyLease)
+            or not proxy_lease.usable_by_owner()
+        ):
+            raise RuntimeError("task_proxy_lease_unavailable")
+        self._proxy_lease = proxy_lease
         self._playwright = None
         self._browser: Browser | None = None
         self._context = None
@@ -311,6 +318,7 @@ class BrowserAdapter(CapabilityAdapter):
         return scope is None or (
             active_task_scope(scope.session_id) is scope
             and (context is None or context.session_id == scope.session_id)
+            and (self._proxy_lease is None or self._proxy_lease.usable_by_owner())
         )
 
     def _scoped_execution_failure(self, capability: Capability, context: ExecutionContext) -> CapabilityResult | None:
@@ -378,7 +386,21 @@ class BrowserAdapter(CapabilityAdapter):
             kwargs["user_agent"] = self._current_user_agent
         if task_scoped:
             kwargs["service_workers"] = "block"
-        context = await self._browser.new_context(**kwargs)
+        lease = self._proxy_lease
+        if lease is not None:
+            if not self._scope_matches():
+                raise RuntimeError("task_proxy_lease_unavailable")
+            # No credentials appear in metadata, logging, events or settings.
+            kwargs["proxy"] = {**lease.browser_proxy_settings(), "bypass": "<-loopback>"}
+        try:
+            context = await self._browser.new_context(**kwargs)
+        except Exception:
+            if lease is not None:
+                raise RuntimeError("task_proxy_context_failed") from None
+            raise
+        if lease is not None and not self._scope_matches():
+            await self._close_unusable_scoped_context(context)
+            raise RuntimeError("task_proxy_lease_unavailable")
         if not task_scoped:
             return context
 
@@ -389,8 +411,10 @@ class BrowserAdapter(CapabilityAdapter):
             raise RuntimeError("task_browser_network_guard_unavailable")
         try:
             # Register before any caller can create a page in this context.
-            await route("**/*", self._guard_scoped_request)
+            await route("**/*", self._guard_leased_request if lease is not None else self._guard_scoped_request)
             await route_web_socket("**/*", self._block_scoped_websocket)
+            if lease is not None and not self._scope_matches():
+                raise RuntimeError("task_proxy_lease_unavailable")
         except Exception:
             await self._close_unusable_scoped_context(context)
             raise RuntimeError("task_browser_network_guard_unavailable") from None
@@ -419,6 +443,20 @@ class BrowserAdapter(CapabilityAdapter):
                 return
         except Exception:  # noqa: BLE001
             # Any parse or routing failure is denied below.
+            pass
+        try:
+            await route.abort("blockedbyclient")
+        except Exception:  # noqa: BLE001
+            pass
+
+    async def _guard_leased_request(self, route: Any, request: Any) -> None:  # noqa: ANN401
+        """Allow only live lease HTTPS hosts, with no direct HTTP fallback."""
+        lease = self._proxy_lease
+        try:
+            if lease is not None and lease.permits_browser_url(str(getattr(request, "url", "") or "")):
+                await route.continue_()
+                return
+        except Exception:  # noqa: BLE001
             pass
         try:
             await route.abort("blockedbyclient")
@@ -602,6 +640,22 @@ class BrowserAdapter(CapabilityAdapter):
         if self._playwright is None:
             msg = "Playwright is not initialized"
             raise RuntimeError(msg)
+
+        if self._proxy_lease is not None:
+            if not self._scope_matches() or prefer_system:
+                raise RuntimeError("task_proxy_lease_unavailable")
+            # Never silently relaunch a leased browser unproxied, install a
+            # browser on demand, or switch to a system browser. Chromium
+            # flags reduce alternative traffic paths but are not an OS sandbox.
+            try:
+                opts = {**self._proxy_lease.browser_proxy_settings(), "bypass": "<-loopback>"}
+                return await self._playwright.chromium.launch(
+                    headless=headless, slow_mo=slow_mo, proxy=opts,
+                    args=["--disable-background-networking", "--disable-quic",
+                          "--force-webrtc-ip-handling-policy=disable_non_proxied_udp"],
+                )
+            except Exception:
+                raise RuntimeError("task_proxy_browser_launch_failed") from None
 
         failures: list[dict[str, Any]] = []
 
