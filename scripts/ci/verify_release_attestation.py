@@ -35,7 +35,7 @@ def build_verify_command(
         REPOSITORY,
         "--signer-workflow",
         SIGNER_WORKFLOW,
-        "--signer-workflow-ref",
+        "--source-ref",
         f"refs/tags/{tag}",
         "--source-digest",
         source_sha,
@@ -53,6 +53,7 @@ def verify_release_attestation(artifact: Path, *, source_sha: str, tag: str, tim
         gh_path = shutil.which("gh")
         if not gh_path:
             return False
+        artifact = artifact.resolve(strict=True)
         command = build_verify_command(artifact, source_sha=source_sha, tag=tag, gh_path=gh_path)
         result = subprocess.run(command, capture_output=True, timeout=timeout, check=False)
         return result.returncode == 0
