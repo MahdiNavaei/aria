@@ -501,6 +501,6 @@ async def _open_numeric_tcp(
         sock.setblocking(False)
         await asyncio.get_running_loop().sock_connect(sock, endpoint.sockaddr)
         return await asyncio.open_connection(sock=sock)
-    except BaseException:
+    except BaseException:  # noqa: BLE001
         sock.close()
         raise
