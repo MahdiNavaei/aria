@@ -12,6 +12,7 @@ from collections.abc import Awaitable, Callable
 import hmac
 import inspect
 import ipaddress
+import math
 import re
 import secrets
 import socket
@@ -22,7 +23,6 @@ from aria.core.hand.guards.resolved_destination import (
     DestinationResolutionError,
     NumericEndpoint,
     ResolvedDestination,
-    _validate_timeout,
     resolve_destination,
 )
 from aria.core.hand.guards.url_canonicalizer import UrlCanonicalizer
@@ -40,6 +40,16 @@ _MAX_AUTHORITY_BYTES = 512
 _COPY_CHUNK_BYTES = 64 * 1024
 _HEADER_NAME = re.compile(r"^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$")
 _DNS_LABEL = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
+def _validate_positive_timeout(value: float, name: str) -> None:
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, (int, float))
+        or not math.isfinite(value)
+        or value <= 0
+    ):
+        raise ValueError(f"invalid_{name}_timeout")
+
+
 _STATUS_TEXT = {
     200: "Connection Established",
     400: "Bad Request",
@@ -84,7 +94,7 @@ class LoopbackConnectProxy:
             ("idle", idle_timeout),
             ("maximum_duration", max_connection_duration),
         ):
-            _validate_timeout(value, name)
+            _validate_positive_timeout(value, name)
         if (
             isinstance(max_connections, bool)
             or not isinstance(max_connections, int)
