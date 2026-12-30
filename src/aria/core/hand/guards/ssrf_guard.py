@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import ipaddress
+import re
+from urllib.parse import urlsplit
 
 from aria.core.hand.guards.url_canonicalizer import CanonicalUrl, UrlCanonicalizer
 
@@ -22,7 +24,7 @@ class SSRFDecision:
 class SSRFGuard:
     """Block local, metadata, and private network destinations."""
 
-    _BLOCKED_SCHEMES = {"file"}
+    _NETWORK_SCHEMES = {"http", "https"}
     _BLOCKED_HOSTS = {
         "localhost",
         "127.0.0.1",
@@ -35,13 +37,23 @@ class SSRFGuard:
     @classmethod
     def evaluate(cls, url: str) -> SSRFDecision:
         """Evaluate one destination URL against SSRF rules."""
-        canonical = UrlCanonicalizer.canonicalize(str(url or ""))
-        if not canonical.canonical_url:
-            return SSRFDecision(allowed=True)
+        raw = str(url or "").strip()
+        if raw == "about:blank":
+            return SSRFDecision(allowed=True, canonical_url=raw)
+        if not raw or any(ord(char) < 32 or ord(char) == 127 for char in raw) or "\\" in raw:
+            return SSRFDecision(allowed=False, reason="Invalid or ambiguous URL")
+        try:
+            canonical = UrlCanonicalizer.canonicalize(raw)
+            candidate = raw if re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", raw) else "https://" + raw
+            parsed = urlsplit(candidate)
+            # A malformed port must never be silently discarded by normalization.
+            _ = parsed.port
+        except (ValueError, UnicodeError):
+            return SSRFDecision(allowed=False, reason="Invalid or ambiguous URL")
         scheme = canonical.scheme
         host = canonical.host_normalized
 
-        if scheme in cls._BLOCKED_SCHEMES:
+        if scheme not in cls._NETWORK_SCHEMES:
             return SSRFDecision(
                 allowed=False,
                 reason=f"Blocked scheme: {scheme}",
@@ -50,7 +62,7 @@ class SSRFGuard:
                 canonical_host=canonical.host_normalized,
             )
 
-        if host in cls._BLOCKED_HOSTS:
+        if host in cls._BLOCKED_HOSTS or host.endswith((".localhost", ".local", ".internal")):
             return SSRFDecision(
                 allowed=False,
                 reason=f"Blocked local/metadata host: {host}",
@@ -59,7 +71,15 @@ class SSRFGuard:
                 canonical_host=canonical.host_normalized,
             )
 
+        if not host or "%" in host:
+            return SSRFDecision(allowed=False, reason="Invalid or encoded destination host")
+        if parsed.username is not None or parsed.password is not None:
+            return SSRFDecision(allowed=False, reason="Credential-bearing URL is forbidden")
         ip = cls._ip_from_canonical(canonical)
+        # Browsers interpret numeric final labels as IPv4, including legacy forms.
+        # Fail closed if our canonicalizer cannot validate a numeric-looking host.
+        if ip is None and (re.fullmatch(r"[0-9]+", host.rsplit(".", 1)[-1]) or re.fullmatch(r"0x[0-9a-f]*", host.rsplit(".", 1)[-1])):
+            return SSRFDecision(allowed=False, reason="Invalid numeric destination host")
 
         if ip is not None and (
             ip.is_private
@@ -67,6 +87,7 @@ class SSRFGuard:
             or ip.is_link_local
             or ip.is_reserved
             or ip.is_multicast
+            or not ip.is_global
         ):
             return SSRFDecision(
                 allowed=False,

@@ -1461,6 +1461,9 @@ class ExecutorNode:
                     await asyncio.sleep(self._exponential_backoff_seconds(step.retries + 1))
 
                 safety_decision = result.data.get("safety_decision")
+                if result.data.get("effect_unknown") is True:
+                    # Never re-plan or automatically repeat an ambiguous effect.
+                    safety_decision = "block"
 
                 if safety_decision == "require_human":
                     hitl_payload = result.data.get("hitl_request") or {}
@@ -5919,6 +5922,7 @@ class ExecutorNode:
             "safety_decision",
             "hitl_request",
             "error_code",
+            "effect_unknown",
             "trust_resolution",
             "policy_evaluation",
             "sandbox_decision",

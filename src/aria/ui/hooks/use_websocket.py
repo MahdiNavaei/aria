@@ -12,10 +12,12 @@ import queue
 import threading
 import time
 from typing import Any
+from urllib.parse import urlencode
 
 import streamlit as st
 
 from aria.config import get_settings
+from aria.ui.services.websocket_url import websocket_base_url
 
 logger = logging.getLogger(__name__)
 
@@ -43,9 +45,9 @@ def get_ws_url(session_id: str | None = None) -> str:
     host = settings.api.host
     port = settings.api.port
 
-    url = f"ws://{host}:{port}/ws"
+    url = websocket_base_url(host, port)
     if session_id:
-        url = f"{url}?session_id={session_id}"
+        url += "?" + urlencode({"session_id": session_id})
 
     return url
 

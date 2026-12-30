@@ -8,7 +8,6 @@ import re
 from urllib.parse import SplitResult, urlsplit, urlunsplit
 
 
-_HEX_IP_RE = re.compile(r"^0x[0-9a-fA-F]+$")
 _DEC_IP_RE = re.compile(r"^[0-9]+$")
 
 
@@ -89,7 +88,7 @@ class UrlCanonicalizer:
 
     @classmethod
     def _normalize_host(cls, host_ascii: str) -> tuple[str, str | None]:
-        candidate = str(host_ascii or "").strip().lower()
+        candidate = str(host_ascii or "").strip().lower().rstrip(".")
         if not candidate:
             return "", None
 
@@ -106,16 +105,32 @@ class UrlCanonicalizer:
 
     @staticmethod
     def _parse_legacy_ipv4(host_ascii: str) -> str | None:
-        value = str(host_ascii or "").strip().lower()
-        try:
-            if _HEX_IP_RE.match(value):
-                as_int = int(value, 16)
-                return str(ipaddress.IPv4Address(as_int))
-            if _DEC_IP_RE.match(value):
-                as_int = int(value, 10)
-                if 0 <= as_int <= 0xFFFFFFFF:
-                    return str(ipaddress.IPv4Address(as_int))
-        except Exception:  # noqa: BLE001
+        """Normalize WHATWG-style decimal, hex, octal and shortened IPv4."""
+        parts = str(host_ascii or "").strip().lower().rstrip(".").split(".")
+        if not 1 <= len(parts) <= 4 or any(not part for part in parts):
             return None
-        return None
-
+        numbers = []
+        for part in parts:
+            try:
+                if part.startswith("0x"):
+                    digits = part[2:] or "0"
+                    if not re.fullmatch(r"[0-9a-f]+", digits):
+                        return None
+                    number = int(digits, 16)
+                elif len(part) > 1 and part.startswith("0"):
+                    if not re.fullmatch(r"[0-7]+", part):
+                        return None
+                    number = int(part, 8)
+                elif _DEC_IP_RE.fullmatch(part):
+                    number = int(part, 10)
+                else:
+                    return None
+            except ValueError:
+                return None
+            numbers.append(number)
+        if any(number > 255 for number in numbers[:-1]):
+            return None
+        if numbers[-1] >= 256 ** (5 - len(parts)):
+            return None
+        value = numbers[-1] + sum(number << (8 * (3 - index)) for index, number in enumerate(numbers[:-1]))
+        return str(ipaddress.IPv4Address(value))

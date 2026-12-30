@@ -132,6 +132,15 @@ class ShadowAdmissionStore:
         )
         updates = dict(payload)
         updates["state"] = preserved_state.value
+        if preserved_state != incoming_state:
+            # A later permissive recommendation must not silently overwrite
+            # the more restrictive admission decision already in effect.
+            for field in (
+                "retention_class", "admission_target", "allowed_use",
+                "human_review_required", "pii_class", "redaction_status",
+                "score", "reason_codes_json", "evidence_requirements_json",
+            ):
+                updates[field] = existing[field]
         updates["created_at"] = str(existing["created_at"])
         updates["seen_count"] = int(existing["seen_count"]) + 1
         updates["last_seen_at"] = now
@@ -355,21 +364,59 @@ class ShadowAdmissionStore:
             )
 
     def _insert_candidate(self, payload: dict[str, Any]) -> None:
-        columns = sorted(payload)
-        placeholders = ", ".join("?" for _ in columns)
         with self._conn:
             self._conn.execute(
-                f"INSERT INTO candidates ({', '.join(columns)}) VALUES ({placeholders})",  # noqa: S608
-                tuple(payload[column] for column in columns),
+                """
+                INSERT INTO candidates (
+                    candidate_id, record_id, idempotency_key, source_kind, scope_json,
+                    signal_summary_json, evidence_refs_json, evidence_bundle_ids_json,
+                    evidence_hashes_json, retention_class, admission_target, allowed_use,
+                    human_review_required, pii_class, redaction_status, score, reason_codes_json,
+                    evidence_requirements_json, state, planner_visible, operational_memory_written,
+                    qlora_dataset_written, created_at, updated_at, last_seen_at, seen_count, reviewer,
+                    disposition, disposition_reason, disposed_at
+                ) VALUES (
+                    :candidate_id, :record_id, :idempotency_key, :source_kind, :scope_json,
+                    :signal_summary_json, :evidence_refs_json, :evidence_bundle_ids_json,
+                    :evidence_hashes_json, :retention_class, :admission_target, :allowed_use,
+                    :human_review_required, :pii_class, :redaction_status, :score, :reason_codes_json,
+                    :evidence_requirements_json, :state, :planner_visible, :operational_memory_written,
+                    :qlora_dataset_written, :created_at, :updated_at, :last_seen_at, :seen_count,
+                    :reviewer, :disposition, :disposition_reason, :disposed_at
+                )
+                """,
+                payload,
             )
 
     def _update_candidate(self, payload: dict[str, Any]) -> None:
-        columns = [column for column in sorted(payload) if column != "candidate_id"]
-        assignments = ", ".join(f"{column} = ?" for column in columns)
+        # Re-imports refresh evidence and counts, never erase a human
+        # review/disposition or write operational/planner-visible state.
         with self._conn:
             self._conn.execute(
-                f"UPDATE candidates SET {assignments} WHERE candidate_id = ?",  # noqa: S608
-                (*[payload[column] for column in columns], payload["candidate_id"]),
+                """
+                UPDATE candidates SET
+                    source_kind = :source_kind,
+                    scope_json = :scope_json,
+                    signal_summary_json = :signal_summary_json,
+                    evidence_refs_json = :evidence_refs_json,
+                    evidence_bundle_ids_json = :evidence_bundle_ids_json,
+                    evidence_hashes_json = :evidence_hashes_json,
+                    retention_class = :retention_class,
+                    admission_target = :admission_target,
+                    allowed_use = :allowed_use,
+                    human_review_required = :human_review_required,
+                    pii_class = :pii_class,
+                    redaction_status = :redaction_status,
+                    score = :score,
+                    reason_codes_json = :reason_codes_json,
+                    evidence_requirements_json = :evidence_requirements_json,
+                    state = :state,
+                    updated_at = :updated_at,
+                    last_seen_at = :last_seen_at,
+                    seen_count = :seen_count
+                WHERE candidate_id = :candidate_id
+                """,
+                payload,
             )
 
 

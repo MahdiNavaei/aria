@@ -29,7 +29,8 @@ async def test_hand_runtime_domain_guard_blocks_out_of_domain_redirect(
                 await route.abort()
 
         # Exercise a real browser with deterministic intercepted documents.
-        # This checks post-navigation policy behavior, not pre-network filtering.
+        # The observed anchor is checked before invoking the browser click.
+        # This is not a general network sandbox or DNS/redirect guarantee.
         await adapter.page.route("**/*", route_fixture)
         context = ExecutionContext(
             session_id="e2e-hand-domain-guard",
@@ -58,6 +59,7 @@ async def test_hand_runtime_domain_guard_blocks_out_of_domain_redirect(
         }
         assert isinstance(click.data.get("current_url"), str)
         assert "https://example.com/" in intercepted
-        assert "https://example.org/forbidden" in intercepted
+        assert "https://example.org/forbidden" not in intercepted
+        assert adapter.page.url == "https://example.com/"
     finally:
         await adapter.cleanup()

@@ -115,12 +115,19 @@ export function connectWebSocket() {
   store.setConnectionState("connecting");
   store.setWsLastError(null);
   const sessionId = getSessionId();
-  resolvedWsBaseUrl = resolveWebSocketBaseUrl({
-    env: process.env as Record<string, string | undefined>,
-    location: typeof window !== "undefined" ? window.location : undefined,
-  });
-  const url = buildSessionWebSocketUrl({ baseUrl: resolvedWsBaseUrl, sessionId });
-  store.setWsResolvedUrl(resolvedWsBaseUrl);
+  let url: string;
+  try {
+    resolvedWsBaseUrl = resolveWebSocketBaseUrl({
+      env: process.env as Record<string, string | undefined>,
+      location: typeof window !== "undefined" ? window.location : undefined,
+    });
+    url = buildSessionWebSocketUrl({ baseUrl: resolvedWsBaseUrl, sessionId });
+    store.setWsResolvedUrl(resolvedWsBaseUrl);
+  } catch (error) {
+    store.setConnectionState("failed");
+    store.setWsLastError(error instanceof Error ? error.message : "Invalid websocket endpoint");
+    return;
+  }
   if (!hasLoggedResolvedWsUrl) {
     hasLoggedResolvedWsUrl = true;
     console.info(`[ARIA][ws] resolved url: ${resolvedWsBaseUrl}`);

@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import importlib
 import json
 from pathlib import Path
 from typing import Any
@@ -17,16 +16,21 @@ def _load_yaml(path: Path) -> dict[str, Any]:
 
 
 def _check_entrypoint(entrypoint: str) -> tuple[bool, str]:
+    # The YAML contract is data, not permission to import arbitrary modules.
+    # Check only the two trusted runtime entrypoints defined by this tool.
     try:
-        module_name, attr = entrypoint.split(":", maxsplit=1)
-    except ValueError:
-        return False, f"invalid entrypoint format: {entrypoint}"
-    try:
-        module = importlib.import_module(module_name)
+        if entrypoint == "aria.cli.main:cli":
+            from aria.cli.main import cli
+            target = cli
+        elif entrypoint == "aria.hitl.timeout_worker:main":
+            from aria.hitl.timeout_worker import main
+            target = main
+        else:
+            return False, "entrypoint is not in the capability smoke allowlist"
     except Exception as exc:  # noqa: BLE001
-        return False, f"import failed for {module_name}: {exc}"
-    if not hasattr(module, attr):
-        return False, f"missing attribute '{attr}' in {module_name}"
+        return False, f"entrypoint import failed: {exc}"
+    if not callable(target):
+        return False, "entrypoint is not callable"
     return True, "ok"
 
 

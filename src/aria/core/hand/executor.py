@@ -758,6 +758,10 @@ class HandExecutor:
                 cap_result=cap_result,
                 runtime_current_url=runtime_current_url,
                 idempotency_key=idempotency_key,
+                effect_may_have_happened=(
+                    effect_reservation is not None
+                    and effect_reservation.action_class != ActionSafetyClass.SAFE_READ
+                ),
             )
             runtime_violation = self._runtime_output_violation(
                 call=call,
@@ -874,13 +878,20 @@ class HandExecutor:
             result.status = "failed"
             capability_payload = dict(cap_result.data or {})
             safety_decision = str(capability_payload.get("safety_decision") or "").strip().lower()
-            if effect_reservation is not None and not effect_finalized and safety_decision in {"require_human", "block"}:
+            outcome_unknown = capability_payload.get("effect_unknown") is True
+            if outcome_unknown:
+                # The adapter may already have applied a side effect. Do not
+                # release the PLANNED reservation, retry or train from it.
+                capability_payload["safety_decision"] = "block"
+                safety_decision = "block"
+                result.learning_eligible = False
+            if effect_reservation is not None and not effect_finalized and not outcome_unknown and safety_decision in {"require_human", "block"}:
                 await self._release_effect_reservation(effect_reservation, reason=f"capability_{safety_decision}")
             result.error = ExecutionError(
-                code="EXECUTION_FAILED",
-                message=cap_result.error or "Capability execution failed",
-                recoverable=True,
-                category=categorize_error(cap_result.error),
+                code="EFFECT_OUTCOME_UNKNOWN" if outcome_unknown else "EXECUTION_FAILED",
+                message="Action outcome unknown; manual verification required before any repeat." if outcome_unknown else (cap_result.error or "Capability execution failed"),
+                recoverable=not outcome_unknown,
+                category=ErrorCategory.PERMISSION if outcome_unknown else categorize_error(cap_result.error),
                 details={
                     "capability_result": capability_payload,
                     # Mirror key guard fields at top-level for compatibility with
@@ -888,11 +899,12 @@ class HandExecutor:
                     "safety_decision": capability_payload.get("safety_decision"),
                     "hitl_request": capability_payload.get("hitl_request"),
                     "error_code": capability_payload.get("error_code"),
+                    "effect_unknown": outcome_unknown,
                     "rollback_applied": rollback_applied,
                 },
                 why_not_response_id=why_not_id,
             )
-            result.result = dict(cap_result.data or {})
+            result.result = capability_payload
             if isinstance(result.result, dict):
                 result.result.setdefault("rollback_applied", rollback_applied)
                 result.result["evidence_pack"] = evidence_pack
@@ -1337,6 +1349,7 @@ class HandExecutor:
         cap_result: CapabilityResult,
         runtime_current_url: str | None,
         idempotency_key: str,
+        effect_may_have_happened: bool = False,
     ) -> CapabilityResult:
         payload = dict(cap_result.data) if isinstance(cap_result.data, dict) else {}
         sanitization = ObservationSanitizer.sanitize(payload=payload, source=call.capability)
@@ -1395,6 +1408,7 @@ class HandExecutor:
                 "current_url": runtime_current_url,
                 "policy_evaluation": runtime_policy.policy.model_dump(mode="json"),
                 "status": "failed",
+                "effect_unknown": (effect_may_have_happened and cap_result.success) or payload.get("effect_unknown") is True,
             }
             await HandTelemetry.emit_security(
                 call=call,
@@ -1435,6 +1449,7 @@ class HandExecutor:
                 "canonical_url": decision.canonical_url,
                 "canonical_host": decision.canonical_host,
                 "status": "failed",
+                "effect_unknown": (effect_may_have_happened and cap_result.success) or payload.get("effect_unknown") is True,
             }
             await HandTelemetry.emit_security(
                 call=call,

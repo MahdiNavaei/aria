@@ -4,6 +4,7 @@
 const fs = require("fs");
 const path = require("path");
 const { spawn } = require("child_process");
+const { pathToFileURL, fileURLToPath } = require("url");
 
 function parseArgs(argv) {
   const options = {
@@ -58,61 +59,68 @@ function normalizeImplName(value, fallback) {
   return normalized || fallback;
 }
 
-function resolveImplEntry(rootDir, implName) {
-  const impl = normalizeImplName(implName, "mcp-playwright");
-  if (impl === "playwright-mcp") {
-    return path.resolve(rootDir, "vendor", "playwright-mcp", "packages", "playwright-mcp", "cli.js");
+const VENDOR_ROOT = path.resolve(__dirname, "..", "vendor");
+const IMPL_ENTRIES = Object.freeze({
+  "playwright-mcp": path.resolve(__dirname, "..", "vendor", "playwright-mcp", "packages", "playwright-mcp", "cli.js"),
+  "mcp-playwright": path.resolve(__dirname, "..", "vendor", "mcp-playwright", "dist", "index.js"),
+});
+
+function requireVendorContainment(candidate) {
+  if (!path.isAbsolute(candidate)) {
+    throw new Error("Managed MCP custom entry must be an absolute path within vendor.");
   }
-  return path.resolve(rootDir, "vendor", "mcp-playwright", "dist", "index.js");
+  const resolved = path.normalize(candidate);
+  const relative = path.relative(VENDOR_ROOT, resolved);
+  if (!relative || relative.startsWith(".." + path.sep) || relative === ".." || path.isAbsolute(relative)) {
+    throw new Error("Managed MCP entry must remain inside the repository vendor directory.");
+  }
+  if (fs.existsSync(resolved)) {
+    const realRoot = fs.realpathSync(VENDOR_ROOT);
+    const realEntry = fs.realpathSync(resolved);
+    const realRelative = path.relative(realRoot, realEntry);
+    if (path.relative(VENDOR_ROOT, realRoot) !== "" || realRelative.startsWith(".." + path.sep) || realRelative === ".." ||
+        path.isAbsolute(realRelative) || !fs.statSync(realEntry).isFile() || !/\.[cm]?js$/i.test(realEntry)) {
+      throw new Error("Managed MCP entry is not a contained JavaScript file.");
+    }
+    return realEntry;
+  }
+  return resolved;
 }
 
-function resolveVendorTarget(rootDir) {
+function resolveImplEntry(implName) {
+  const impl = normalizeImplName(implName, "mcp-playwright");
+  if (!Object.hasOwn(IMPL_ENTRIES, impl)) {
+    throw new Error("Unknown managed MCP implementation.");
+  }
+  return requireVendorContainment(IMPL_ENTRIES[impl]);
+}
+
+function resolveVendorTarget() {
   const envEntry = process.env.ARIA_MCP_VENDOR_ENTRY;
-  if (envEntry && fs.existsSync(envEntry)) {
+  if (envEntry) {
     return {
       configuredImpl: "custom",
       resolvedImpl: "custom",
       fallbackImpl: null,
-      entry: path.resolve(envEntry),
+      entry: requireVendorContainment(envEntry),
       fallbackUsed: false,
     };
   }
-
   const configuredImpl = normalizeImplName(process.env.ARIA_MCP_IMPL, "mcp-playwright");
   const fallbackImpl = process.env.ARIA_MCP_FALLBACK_IMPL
     ? normalizeImplName(process.env.ARIA_MCP_FALLBACK_IMPL, "mcp-playwright")
     : null;
-  const primary = resolveImplEntry(rootDir, configuredImpl);
+  const primary = resolveImplEntry(configuredImpl);
   if (fs.existsSync(primary)) {
-    return {
-      configuredImpl,
-      resolvedImpl: configuredImpl,
-      fallbackImpl,
-      entry: primary,
-      fallbackUsed: false,
-    };
+    return { configuredImpl, resolvedImpl: configuredImpl, fallbackImpl, entry: primary, fallbackUsed: false };
   }
-
   if (fallbackImpl) {
-    const fallback = resolveImplEntry(rootDir, fallbackImpl);
+    const fallback = resolveImplEntry(fallbackImpl);
     if (fs.existsSync(fallback)) {
-      return {
-        configuredImpl,
-        resolvedImpl: fallbackImpl,
-        fallbackImpl,
-        entry: fallback,
-        fallbackUsed: true,
-      };
+      return { configuredImpl, resolvedImpl: fallbackImpl, fallbackImpl, entry: fallback, fallbackUsed: true };
     }
   }
-
-  return {
-    configuredImpl,
-    resolvedImpl: configuredImpl,
-    fallbackImpl,
-    entry: primary,
-    fallbackUsed: false,
-  };
+  return { configuredImpl, resolvedImpl: configuredImpl, fallbackImpl, entry: primary, fallbackUsed: false };
 }
 
 function getPathKey(envMap) {
@@ -124,14 +132,32 @@ function dedupePathEntries(entries) {
   const seen = new Set();
   const result = [];
   for (const entry of entries) {
-    const normalized = process.platform === "win32" ? entry.toLowerCase() : entry;
+    if (!path.isAbsolute(entry)) continue;
+    const absolute = path.normalize(entry);
+    const normalized = process.platform === "win32" ? absolute.toLowerCase() : absolute;
     if (!normalized || seen.has(normalized)) {
       continue;
     }
     seen.add(normalized);
-    result.push(entry);
+    result.push(absolute);
   }
   return result;
+}
+
+function containedChildPath(directory, leaf) {
+  // A PATH entry is an operator-configured absolute directory, not a path
+  // component from a model or website. Accept only one literal basename.
+  if (!path.isAbsolute(directory) || !leaf || leaf === "." || leaf === ".." ||
+      path.basename(leaf) !== leaf || /[\\/]/.test(leaf)) {
+    throw new Error("Invalid executable path component.");
+  }
+  const base = path.normalize(directory);
+  const baseUrl = pathToFileURL(base.endsWith(path.sep) ? base : base + path.sep);
+  const candidate = fileURLToPath(new URL(encodeURIComponent(leaf), baseUrl));
+  if (path.relative(base, path.dirname(candidate)) !== "") {
+    throw new Error("Executable path escaped its directory.");
+  }
+  return candidate;
 }
 
 function resolveNpxExecutable(pathEntries) {
@@ -140,8 +166,8 @@ function resolveNpxExecutable(pathEntries) {
     : ["npx"];
   for (const base of pathEntries) {
     for (const name of names) {
-      const candidate = path.join(base, name);
-      if (fs.existsSync(candidate)) {
+      const candidate = containedChildPath(base, name);
+      if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
         return candidate;
       }
     }
@@ -160,8 +186,8 @@ function buildChildEnv(baseEnv) {
   if (nodeDir) {
     prepended.push(nodeDir);
   }
-  if (process.platform === "win32" && env.APPDATA) {
-    prepended.push(path.join(env.APPDATA, "npm"));
+  if (process.platform === "win32" && env.APPDATA && path.isAbsolute(env.APPDATA)) {
+    prepended.push(containedChildPath(env.APPDATA, "npm"));
   }
 
   const merged = dedupePathEntries([
@@ -233,12 +259,18 @@ function emitProbe(target, options, envInfo) {
 }
 
 function main() {
-  const rootDir = path.resolve(__dirname, "..");
   const options = parseArgs(process.argv.slice(2));
   if (options.diagnosticsFile) {
     process.env.ARIA_MCP_DIAGNOSTICS_FILE = options.diagnosticsFile;
   }
-  const target = resolveVendorTarget(rootDir);
+  let target;
+  try {
+    target = resolveVendorTarget();
+  } catch (error) {
+    process.stderr.write(`[aria-mcp-wrapper] invalid vendor configuration: ${error.message}\n`);
+    process.exitCode = 2;
+    return;
+  }
   const vendorEntry = target.entry;
   const envInfo = buildChildEnv(process.env);
   const npxHint = "Ensure Node installation directory is on PATH; verify npx --version";
@@ -268,7 +300,7 @@ function main() {
     emitWrapperDiagnostic("NPM_NPX_NOT_FOUND", npxHint);
   }
 
-  const child = spawn("node", childArgs, {
+  const child = spawn(process.execPath, childArgs, {
     stdio: ["inherit", "inherit", "pipe"],
     env: envInfo.env,
     windowsHide: true,

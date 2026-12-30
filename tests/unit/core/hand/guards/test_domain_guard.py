@@ -96,3 +96,16 @@ def test_domain_guard_still_blocks_file_scheme() -> None:
     assert decision.allowed is False
     assert decision.error_code == "runtime_destination_blocked"
 
+
+def test_scope_cannot_widen_global_domains_or_override_explicit_block():
+    guard = RuntimeDomainGuard()
+    for target, scope in (
+        ("https://unknown.example", ["unknown.example"]),
+        ("https://paypal.com/", ["paypal.com"]),
+        ("https://linkedin.com/jobs", ["example.com"]),
+    ):
+        result = guard.evaluate(
+            url=target, capability="web.click", domain_context="job_apply",
+            approved_domains=scope, session_id="scope", step_id="step",
+        )
+        assert not result.allowed

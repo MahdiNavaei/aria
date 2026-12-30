@@ -1475,3 +1475,61 @@ async def test_llm_react_fallback_is_disabled() -> None:
     assert result["success"] is False
     assert result["error_code"] == "browser_agent_loop_disabled"
 
+
+
+@pytest.mark.asyncio
+async def test_click_never_retries_when_effect_may_have_happened() -> None:
+    class FakeLocator:
+        def __init__(self):
+            self.first = self
+            self.click_count = 0
+
+        async def count(self):
+            return 1
+
+        async def click(self, **kwargs):
+            self.click_count += 1
+            raise TimeoutError("acknowledgment missing")
+
+    class FakePage:
+        url = "https://example.com/"
+
+        def __init__(self):
+            self.locator = FakeLocator()
+            self.second = FakeLocator()
+
+        def get_by_role(self, role, **kwargs):
+            return self.locator if role == "button" else self.second
+
+        def get_by_text(self, *args, **kwargs):
+            return self.second
+
+    adapter = BrowserAdapter()
+    page = FakePage()
+    adapter._page = page
+    result = await adapter._click({"text": "Submit"})
+    assert not result.success
+    assert result.data["effect_unknown"] is True
+    assert result.data["safety_decision"] == "block"
+    assert page.locator.click_count == 1
+    assert page.second.click_count == 0
+
+
+@pytest.mark.asyncio
+async def test_explicit_out_of_scope_navigation_is_blocked_before_goto() -> None:
+    class FakePage:
+        url = "https://example.com/"
+        async def goto(self, *args, **kwargs):
+            raise AssertionError("out of scope navigation must not reach browser")
+
+    adapter = BrowserAdapter()
+    adapter._page = FakePage()
+    context = ExecutionContext(
+        session_id="scope", domain="test",
+        metadata={"approved_domains": ["example.com"], "domain_scope_source": "user_goal"},
+    )
+    result = await adapter._execute_capability(
+        Capability.WEB_NAVIGATE, {"url": "https://linkedin.com/jobs"}, context,
+    )
+    assert not result.success
+    assert result.data["safety_decision"] in {"block", "require_human"}
