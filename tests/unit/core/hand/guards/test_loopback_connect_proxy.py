@@ -1,8 +1,10 @@
 """Loopback CONNECT proxy tests with only synthetic DNS and local sockets."""
 
 import asyncio
+import base64
 import ipaddress
 import socket
+from typing import Literal
 
 import pytest
 
@@ -58,8 +60,16 @@ async def _close_writer(writer: asyncio.StreamWriter) -> None:
         pass
 
 
+def _basic_header(username: str, password: str) -> str:
+    encoded = base64.b64encode(f"{username}:{password}".encode("ascii")).decode("ascii")
+    return f"Proxy-Authorization: Basic {encoded}"
+
+
 @pytest.mark.asyncio
-async def test_authorized_connect_tunnels_bidirectionally_and_half_closes() -> None:
+@pytest.mark.parametrize("auth_mode", ["bearer", "basic"])
+async def test_authorized_connect_tunnels_bidirectionally_and_half_closes(
+    auth_mode: Literal["bearer", "basic"],
+) -> None:
     received = []
 
     async def backend(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
@@ -89,6 +99,7 @@ async def test_authorized_connect_tunnels_bidirectionally_and_half_closes() -> N
 
     proxy = LoopbackConnectProxy(
         authorize_host=authorize,
+        auth_mode=auth_mode,
         resolver=resolver,
         connector=connector,
         idle_timeout=1,
@@ -97,10 +108,12 @@ async def test_authorized_connect_tunnels_bidirectionally_and_half_closes() -> N
     address = await proxy.start()
     try:
         assert ipaddress.ip_address(address[0]).is_loopback
-        reader, writer, response = await _open_and_send(
-            proxy,
-            _connect_request(proxy.auth_token),
+        connect_request = (
+            _connect_request(None, extra_headers=(_basic_header(*proxy.basic_credentials),))
+            if auth_mode == "basic"
+            else _connect_request(proxy.auth_token)
         )
+        reader, writer, response = await _open_and_send(proxy, connect_request)
         assert _status(response) == 200
         writer.write(b"synthetic payload")
         writer.write_eof()
@@ -452,3 +465,79 @@ async def test_non_boolean_allow_decision_is_denied(decision) -> None:
         assert _status(response) == 403
         assert resolver_calls == []
         await _close_writer(writer)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("variant", ["missing", "wrong", "bearer", "malformed", "duplicate"])
+async def test_basic_proxy_denies_bad_credentials_before_dns(variant: str) -> None:
+    resolver_calls = []
+    policy_calls = []
+
+    async def resolver(hostname: str, port: int):
+        resolver_calls.append((hostname, port))
+        return [_addrinfo("8.8.8.8", port)]
+
+    def authorize(hostname: str) -> bool:
+        policy_calls.append(hostname)
+        return True
+
+    async with LoopbackConnectProxy(
+        auth_mode="basic", authorize_host=authorize, resolver=resolver
+    ) as proxy:
+        username, password = proxy.basic_credentials
+        if variant == "missing":
+            headers = ()
+        elif variant == "wrong":
+            headers = (_basic_header(username, "incorrect-test-value"),)
+        elif variant == "bearer":
+            headers = (f"Proxy-Authorization: Bearer {proxy.auth_token}",)
+        elif variant == "malformed":
+            headers = ("Proxy-Authorization: Basic !!!",)
+        else:
+            headers = (_basic_header(username, password), _basic_header(username, password))
+        _, writer, response = await _open_and_send(proxy, _connect_request(None, extra_headers=headers))
+        try:
+            assert _status(response) == (400 if variant == "duplicate" else 407)
+            assert not resolver_calls
+            assert not policy_calls
+            assert username.encode() not in response
+            assert password.encode() not in response
+            if variant != "duplicate":
+                assert b'Proxy-Authenticate: Basic realm="ARIA scoped CONNECT"' in response
+        finally:
+            await _close_writer(writer)
+
+
+@pytest.mark.asyncio
+async def test_default_bearer_proxy_rejects_basic_before_dns() -> None:
+    resolver_calls = []
+
+    async def resolver(hostname: str, port: int):
+        resolver_calls.append((hostname, port))
+        return [_addrinfo("8.8.8.8", port)]
+
+    async with LoopbackConnectProxy(authorize_host=lambda _: True, resolver=resolver) as proxy:
+        with pytest.raises(RuntimeError, match="basic_proxy_auth_not_enabled"):
+            _ = proxy.basic_credentials
+        _, writer, response = await _open_and_send(
+            proxy,
+            _connect_request(None, extra_headers=(_basic_header("fixture", proxy.auth_token),)),
+        )
+        try:
+            assert _status(response) == 407
+            assert b"Proxy-Authenticate:" not in response
+            assert not resolver_calls
+        finally:
+            await _close_writer(writer)
+
+
+def test_basic_credentials_are_distinct_per_instance() -> None:
+    first = LoopbackConnectProxy(auth_mode="basic")
+    second = LoopbackConnectProxy(auth_mode="basic")
+    assert first.basic_credentials[0] != second.basic_credentials[0]
+    assert first.basic_credentials[1] != second.basic_credentials[1]
+
+
+def test_invalid_proxy_auth_mode_is_rejected() -> None:
+    with pytest.raises(ValueError, match="unsupported_proxy_auth_mode"):
+        LoopbackConnectProxy(auth_mode="none")  # type: ignore[arg-type]

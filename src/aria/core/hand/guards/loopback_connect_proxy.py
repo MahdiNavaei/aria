@@ -8,7 +8,7 @@ to numeric endpoints validated by resolved_destination.
 from __future__ import annotations
 
 import asyncio
-from collections.abc import Awaitable, Callable
+import base64
 import hmac
 import inspect
 import ipaddress
@@ -16,7 +16,8 @@ import math
 import re
 import secrets
 import socket
-from typing import Any
+from collections.abc import Awaitable, Callable
+from typing import Any, Literal
 
 from aria.core.hand.guards.resolved_destination import (
     DestinationResolutionError,
@@ -75,13 +76,15 @@ class LoopbackConnectProxy:
 
     Authorization must return exactly True to allow access. Synchronous policy
     callbacks must be nonblocking; use an async callback for bounded I/O.
-    The bearer protocol is for controlled clients, not native browser proxy auth.
+    Bearer remains the default for controlled clients. Basic is opt-in for
+    native proxy clients; credentials are ephemeral and must not be logged.
     """
 
     def __init__(
         self,
         *,
         authorize_host: _Authorizer | None = None,
+        auth_mode: Literal["bearer", "basic"] = "bearer",
         resolver: _Resolver | None = None,
         connector: _Connector | None = None,
         header_timeout: float = 2.0,
@@ -92,6 +95,8 @@ class LoopbackConnectProxy:
         max_connection_duration: float = 120.0,
         max_connections: int = 16,
     ) -> None:
+        if auth_mode not in ("bearer", "basic"):
+            raise ValueError("unsupported_proxy_auth_mode")
         for name, value in (
             ("header", header_timeout),
             ("authorization", authorization_timeout),
@@ -117,7 +122,17 @@ class LoopbackConnectProxy:
         self._idle_timeout = float(idle_timeout)
         self._max_connection_duration = float(max_connection_duration)
         self._max_connections = max_connections
+        self._auth_mode = auth_mode
         self._auth_token = secrets.token_urlsafe(32)
+        self._basic_credentials: tuple[str, str] | None = None
+        if auth_mode == "basic":
+            username = secrets.token_urlsafe(18)
+            password = secrets.token_urlsafe(32)
+            self._basic_credentials = (username, password)
+            encoded = base64.b64encode(f"{username}:{password}".encode("ascii")).decode("ascii")
+            self._expected_authorization = f"Basic {encoded}"
+        else:
+            self._expected_authorization = f"Bearer {self._auth_token}"
         self._server: asyncio.AbstractServer | None = None
         self._active_connections = 0
         self._tasks: set[asyncio.Task[Any]] = set()
@@ -127,6 +142,13 @@ class LoopbackConnectProxy:
     def auth_token(self) -> str:
         """Return this instance's ephemeral token for local client configuration."""
         return self._auth_token
+
+    @property
+    def basic_credentials(self) -> tuple[str, str]:
+        """Return this instance's Basic username and password for local client setup."""
+        if self._basic_credentials is None:
+            raise RuntimeError("basic_proxy_auth_not_enabled")
+        return self._basic_credentials
 
     @property
     def listen_address(self) -> tuple[str, int]:
@@ -231,8 +253,9 @@ class LoopbackConnectProxy:
                 await self._write_status(client_writer, exc.status, deadline)
                 return
 
-            expected = f"Bearer {self._auth_token}"
-            if authorization is None or not hmac.compare_digest(authorization, expected):
+            if authorization is None or not hmac.compare_digest(
+                authorization, self._expected_authorization
+            ):
                 await self._write_status(client_writer, 407, deadline)
                 return
             if not await self._is_authorized(hostname, deadline):
@@ -441,8 +464,14 @@ class LoopbackConnectProxy:
         deadline: float,
     ) -> None:
         text = _STATUS_TEXT.get(status, "Bad Request")
+        challenge = (
+            'Proxy-Authenticate: Basic realm="ARIA scoped CONNECT"\r\n'
+            if status == 407 and self._auth_mode == "basic"
+            else ""
+        )
         response = (
             f"HTTP/1.1 {status} {text}\r\n"
+            f"{challenge}"
             "Content-Length: 0\r\n"
             "Connection: close\r\n\r\n"
         ).encode("ascii")
