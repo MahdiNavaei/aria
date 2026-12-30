@@ -136,7 +136,8 @@ class ResolvedDestination:
                 raise
             except Exception as exc:  # noqa: BLE001
                 failures.append(exc)
-        raise DestinationConnectionError("validated_endpoints_unavailable") from failures[-1]
+        cause = failures[-1] if failures else TimeoutError("connection_deadline_elapsed")
+        raise DestinationConnectionError("validated_endpoints_unavailable") from cause
 
 
 def _validate_timeout(timeout: float, operation: str) -> None:
