@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from aria.config import get_settings
+from aria.config import ARIASettings, get_settings
 from aria.core.learning_artifacts.models import ArtifactType, LearningArtifact, RiskLevel
 
 
@@ -19,24 +19,29 @@ class GovernanceDecision:
     details: dict[str, Any]
 
 
-def production_auto_apply_guard() -> GovernanceDecision:
-    """Ensure production defaults keep auto-apply disabled."""
+def protected_learning_environment(env: object) -> bool:
+    """Only explicitly local/development/test environments permit unsigned drills."""
+    return str(env or "").strip().lower() not in {"local", "dev", "development", "test", "testing"}
 
-    settings = get_settings()
-    env = str(settings.env or "").strip().lower()
+
+def production_auto_apply_guard(settings_obj: ARIASettings | None = None) -> GovernanceDecision:
+    """Require manual learning application in every protected environment."""
+
+    settings = settings_obj if settings_obj is not None else get_settings()
+    protected = protected_learning_environment(settings.env)
     auto_apply = bool(settings.learning_artifacts.auto_apply_in_production)
-    if env == "production" and auto_apply:
+    if protected and auto_apply:
         return GovernanceDecision(
             allowed=False,
             reason_code="learning_auto_apply_forbidden_in_production",
             message="Production must keep learning.auto_apply disabled by default.",
-            details={"env": env, "auto_apply_in_production": auto_apply},
+            details={"protected_environment": protected, "auto_apply_in_production": auto_apply},
         )
     return GovernanceDecision(
         allowed=True,
         reason_code="learning_auto_apply_guard_pass",
         message="Auto-apply guard satisfied.",
-        details={"env": env, "auto_apply_in_production": auto_apply},
+        details={"protected_environment": protected, "auto_apply_in_production": auto_apply},
     )
 
 

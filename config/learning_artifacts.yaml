@@ -23,12 +23,6 @@ learning_artifacts:
     algorithm: hmac-sha256
     accepted_key_uri_prefixes:
       - env://
-      - file://
-      - awskms://
-      - gcpkms://
-      - azurekms://
-      - hashivault://
-      - k8s://
   break_glass:
     enabled_flag_env: ARIA_LEARNING_BREAK_GLASS
     expires_at_env: ARIA_LEARNING_BREAK_GLASS_EXPIRES_AT

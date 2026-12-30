@@ -2,15 +2,16 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
 import hashlib
 import hmac
 import json
 import os
-from pathlib import Path
 import tempfile
+from datetime import UTC, datetime
+from pathlib import Path
 
 from aria.config import get_settings
+from aria.config.learning_artifacts import LearningSigningConfig
 from aria.core.learning_artifacts.models import ArtifactSignature, LearningArtifact
 
 ARTIFACT_SIGNATURE_FORMAT = "aria.learning-artifact.hmac.v1"
@@ -45,6 +46,17 @@ def resolve_signing_context() -> tuple[bool, str, str]:
     key_ref = os.getenv(cfg.signing_key_ref_env, "").strip()
     secret = os.getenv(cfg.signing_secret_env, "").strip()
     return enabled, key_ref, secret
+
+
+def signing_uri_denial(config: LearningSigningConfig, key_uri: str) -> str | None:
+    """Accept only the implemented env HMAC source; never echo a configured URI."""
+    if not key_uri:
+        return None  # The existing default is the configured signing secret environment.
+    if not key_uri.startswith(tuple(config.accepted_key_uri_prefixes or [])):
+        return "learning_signing_key_uri_invalid_prefix"
+    if key_uri != f"env://{config.signing_secret_env}":
+        return "learning_signing_key_uri_unsupported_or_mismatched"
+    return None
 
 
 def sign_file(path: Path, *, key_ref: str, secret: str) -> str:

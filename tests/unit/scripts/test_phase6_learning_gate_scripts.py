@@ -37,3 +37,19 @@ def test_phase6_gate_orchestrator_preserves_previous_security_gate() -> None:
     assert payload["pass"] is phase5["pass"]
     if not phase5["pass"]:
         assert phase5["payload"]["failed_checks"] == ["openssf_scorecard"]
+
+
+def test_phase6_protected_mode_cannot_waive_missing_signing(monkeypatch):
+    monkeypatch.setenv("ARIA_ENV", "prod")
+    monkeypatch.setenv("ARIA_SIGNING_KEY_REF", "")
+    monkeypatch.setenv("ARIA_LEARNING_SIGNING_SECRET", "")
+    monkeypatch.setenv("ARIA_LEARNING_SIGNING_KEY_URI", "")
+    rc, payload = _run([
+        sys.executable, "scripts/ci/check_phase6_learning_gates.py", "--repo-root", ".",
+        "--allow-missing-signing-config",
+    ])
+    check = next(c for c in payload["checks"] if c["name"] == "learning_signing_config")
+    assert rc == 1
+    assert check["pass"] is False
+    assert check["payload"]["protected_environment"] is True
+    assert check["payload"]["waived"] is False

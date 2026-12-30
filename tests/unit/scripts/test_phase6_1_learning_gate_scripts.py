@@ -48,3 +48,21 @@ def test_phase6_1_learning_hardening_gate_fails_closed_for_prod_allowlist_gap() 
     rc, payload = _run_gate(env=env)
     assert rc == 1
     assert "remote_runner_allowlist_prod_guard" in payload["failed_checks"]
+
+
+def test_phase6_1_gate_rejects_prod_alias_with_disabled_required_flag():
+    env = dict(os.environ)
+    env.update({
+        "ARIA_ENV": "prod",
+        "LEARNING_ARTIFACTS_SIGNING_REQUIRED_IN_PRODUCTION": "0",
+        "ARIA_SIGNING_KEY_REF": "fixture-reference",
+        "ARIA_LEARNING_SIGNING_SECRET": "fixture-material-only",
+        "ARIA_LEARNING_SIGNING_KEY_URI": "",
+    })
+    rc, payload = _run_gate(env=env, rollout_events_glob="outputs/nonexistent_events_*.jsonl")
+    check = next(c for c in payload["checks"] if c["name"] == "strict_signing_keyref_guard")
+    assert rc == 1
+    assert check["pass"] is False
+    assert check["payload"]["protected_environment"] is True
+    assert check["payload"]["required_in_production"] is False
+    assert "fixture-material-only" not in repr(check)

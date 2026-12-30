@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from datetime import UTC, datetime
 import json
 import os
+from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -102,7 +102,14 @@ def evaluate_break_glass(*, now: datetime | None = None) -> BreakGlassDecision:
             details={"max_ttl_minutes": cfg.max_ttl_minutes, "requested_ttl_minutes": ttl_minutes},
         )
 
-    operator = str(os.getenv(cfg.operator_env, "") or "unknown").strip()
+    operator = str(os.getenv(cfg.operator_env, "") or "").strip()
+    if not operator or operator.lower() == "unknown":
+        return BreakGlassDecision(
+            active=False,
+            reason_code="break_glass_operator_missing",
+            message="Break-glass requires an identified operator.",
+            details={},
+        )
     event_payload = {
         "event_id": f"bg_{uuid4().hex[:16]}",
         "event_type": "learning_signing_break_glass_activated",
