@@ -271,8 +271,8 @@ async def _connect_numeric_endpoint(
 ) -> tuple[asyncio.StreamReader, asyncio.StreamWriter]:
     """Open a socket directly to one numeric sockaddr; never invoke DNS."""
     sock = socket.socket(endpoint.family, socket.SOCK_STREAM, socket.IPPROTO_TCP)
-    sock.setblocking(False)
     try:
+        sock.setblocking(False)
         await asyncio.get_running_loop().sock_connect(sock, endpoint.sockaddr)
         if server_name is None:
             return await asyncio.open_connection(sock=sock)
