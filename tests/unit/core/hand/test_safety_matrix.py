@@ -73,3 +73,49 @@ def test_safety_matrix_allows_workspace_file_write_without_human_gate() -> None:
     assert decision.require_human is False
     assert decision.two_phase_required is False
 
+
+
+async def test_scoped_web_metadata_cannot_auto_approve_side_effects() -> None:
+    from aria.core.task_scope import task_runtime_scope
+
+    matrix = CapabilitySafetyMatrix()
+    metadata = {
+        "automation_mode": True,
+        "approved_domains": ["example.com"],
+        "phase2_approved": True,
+        "approval_source": "hitl_response",
+        "recent_human_approval": True,
+    }
+    async with task_runtime_scope("matrix-web-task", "alice"):
+        for capability in ("web.click", "web.fill", "web.select", "web.upload", "web.agent", "web.unknown"):
+            decision = matrix.evaluate(
+                capability=capability, parameters={"text": "View details", "target_verified": True},
+                metadata=metadata, runtime_url="https://example.com/jobs",
+            )
+            assert not decision.allowed and decision.require_human and decision.two_phase_required
+        for capability in ("web.navigate", "web.extract", "web.screenshot", "web.scroll", "web.wait"):
+            assert matrix.evaluate(
+                capability=capability, parameters={}, metadata={}, runtime_url="https://example.com/jobs",
+            ).allowed
+
+
+async def test_scoped_direct_hand_blocks_side_effects_before_adapter_init(monkeypatch) -> None:
+    from unittest.mock import AsyncMock
+
+    from aria.core.hand.hand import Hand
+    from aria.core.task_scope import task_runtime_scope
+
+    hand = Hand()
+    initialize = AsyncMock()
+    monkeypatch.setattr(hand, "initialize", initialize)
+    async with task_runtime_scope("direct-hand-scoped", "alice"):
+        for capability in ("web.click", "web.agent", "web.upload", "web.fill", "web.select"):
+            result = await hand.execute(
+                capability, {"text": "View details"},
+                {"session_id": "direct-hand-scoped", "domain": "jobs", "metadata": {
+                    "automation_mode": True, "phase2_approved": True, "approved_domains": ["example.com"],
+                }},
+            )
+            assert not result.success
+            assert result.data["error_code"] == "HAND_SIDE_EFFECT_REQUIRES_HITL"
+    initialize.assert_not_awaited()

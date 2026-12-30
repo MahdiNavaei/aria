@@ -5,7 +5,6 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from typing import Any
 
-from aria.core.task_scope import current_task_scope
 from aria.adapters.browser import BrowserAdapter
 from aria.adapters.cursor import CursorAdapter
 from aria.adapters.desktop import DesktopAdapter
@@ -20,13 +19,15 @@ from aria.core.hand.capability import (
     ExecutionContext,
 )
 from aria.core.hand.contracts import build_execution_result_from_capability_result
+from aria.core.hand.safety_matrix import CapabilitySafetyMatrix
 from aria.core.hand.sandbox import get_sandbox_enforcer
 from aria.core.hand.trust_score import get_tool_trust_registry
 from aria.core.policy_wall import get_action_firewall
 from aria.core.policy_wall import rules as policy_rules
-from aria.core.security.permissions import ensure_workspace_root_from_metadata
 from aria.core.safety import SafetyDecision, get_safety_gate
 from aria.core.schemas.execution import CapabilityCall, ExecutionResult
+from aria.core.security.permissions import ensure_workspace_root_from_metadata
+from aria.core.task_scope import current_task_scope
 from aria.utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -108,14 +109,21 @@ class Hand:
         context: dict[str, Any] | ExecutionContext | None = None,
     ) -> CapabilityResult:
         """Execute a capability via the appropriate adapter."""
-        if not self._initialized:
-            await self.initialize()
-
         if isinstance(capability, str):
             try:
                 capability = Capability(capability)
             except ValueError:
                 return CapabilityResult.fail(f"Unknown capability: {capability}")
+
+        # Direct Hand calls must not bypass the scoped executor's action gate.
+        if CapabilitySafetyMatrix.requires_scoped_web_review(capability.value):
+            return CapabilityResult.fail(
+                "Scoped web side effect requires verified action-bound human approval",
+                data={"safety_decision": "require_human", "error_code": "HAND_SIDE_EFFECT_REQUIRES_HITL"},
+            )
+
+        if not self._initialized:
+            await self.initialize()
 
         if context is None:
             context_data: dict[str, Any] = {

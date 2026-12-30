@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from typing import Any
 from urllib.parse import urlsplit
 
+from aria.core.task_scope import current_task_scope
+
 
 @dataclass(slots=True, frozen=True)
 class SafetyRule:
@@ -89,6 +91,18 @@ class CapabilitySafetyMatrix:
     }
     _DANGEROUS_ROLES = {"button:submit", "role:submit", "form:submit"}
 
+    @classmethod
+    def requires_scoped_web_review(cls, capability: str) -> bool:
+        """Never infer action authorization from goal text or caller metadata.
+
+        Autonomous browser delegates can perform their own side effects; until
+        a verified, action-bound approval mechanism exists, they are gated too.
+        """
+        if current_task_scope() is None or not capability.startswith("web."):
+            return False
+        rule = cls._RULES.get(capability)
+        return capability == "web.agent" or rule is None or rule.default_requires_human
+
     def rule_for(self, capability: str) -> SafetyRule:
         return self._RULES.get(
             capability,
@@ -105,6 +119,15 @@ class CapabilitySafetyMatrix:
     ) -> SafetyDecision:
         """Evaluate policy-driven safety requirements for one capability."""
         rule = self.rule_for(capability)
+        if self.requires_scoped_web_review(capability):
+            return SafetyDecision(
+                allowed=False,
+                require_human=True,
+                reason="Scoped web side effect requires verified action-bound human approval",
+                reason_code="HAND_SIDE_EFFECT_REQUIRES_HITL",
+                side_effect_level=rule.side_effect_level,
+                two_phase_required=True,
+            )
         risk_flags = metadata.get("risk_flags") if isinstance(metadata.get("risk_flags"), list) else []
         risk_flags = [str(item) for item in risk_flags]
         if "prompt_injection_suspected" in risk_flags and rule.side_effect_level in {"write", "submit"}:

@@ -56,6 +56,15 @@ from model output. In this release-preparation branch:
   Missing observed destinations and inactive scopes fail closed. These checks
   are not pre-DNS network isolation; the proxy lease remains opt-in and not
   wired into the production browser adapter.
+- Authenticated web click/fill/select/upload and autonomous browser-agent
+  dispatch cannot use goal-derived domains, automation flags, or unverified
+  approval metadata to satisfy the side-effect gate, including direct Hand
+  calls. They remain unavailable pending verified action-bound approvals
+  and controlled browser delegation. Scoped network preflight uses only
+  server-configured network rules, preserves exact `www` labels, rejects
+  malformed/local destinations and denies absent or disabled web network
+  policy. Named MCP endpoints are not browser-domain grants. Legacy local
+  CLI policy is unchanged. This is a preflight, not transport isolation.
 - Plaintext websocket transport is limited to loopback; remote endpoints
   require TLS. Deployments must configure valid HTTPS/WSS termination.
 - The controlled Python-downloads read-only demonstration is a named
