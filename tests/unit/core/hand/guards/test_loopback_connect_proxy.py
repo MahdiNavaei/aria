@@ -363,7 +363,7 @@ async def test_connection_limit_and_stop_clean_listener_writers_and_tasks() -> N
         _connect_request(proxy.auth_token),
     )
     assert _status(first_response) == 200
-    second_reader, second_writer, second_response = await _open_and_send(
+    _second_reader, second_writer, second_response = await _open_and_send(
         proxy,
         _connect_request(proxy.auth_token),
     )
