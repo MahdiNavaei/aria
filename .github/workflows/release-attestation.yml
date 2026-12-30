@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: ${{ github.ref }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - id: source
@@ -29,6 +29,9 @@ jobs:
           set -euo pipefail
           [[ "$GITHUB_REF" =~ ^refs/tags/v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]
           sha="$(git rev-parse HEAD)"
+          [[ "$sha" == "$(git rev-parse "${GITHUB_SHA}^{commit}")" ]]
+          [[ "$GITHUB_REF" == "refs/tags/${GITHUB_REF_NAME}" ]]
+          [[ "$(git rev-parse "${GITHUB_REF}^{commit}")" == "$sha" ]]
           git fetch https://github.com/MahdiNavaei/aria.git main --no-tags
           git merge-base --is-ancestor "$sha" FETCH_HEAD
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
@@ -40,6 +43,14 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check build
           python -m build --outdir dist
+          shopt -s nullglob
+          wheels=(dist/*.whl)
+          sources=(dist/*.tar.gz)
+          artifacts=(dist/*)
+          (( ${#wheels[@]} == 1 && ${#sources[@]} == 1 && ${#artifacts[@]} == 2 ))
+          for artifact in "${artifacts[@]}"; do
+            [[ -f "$artifact" && ! -L "$artifact" ]]
+          done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: release-dist
@@ -54,14 +65,22 @@ jobs:
       id-token: write
       attestations: write
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          ref: ${{ needs.build.outputs.source_sha }}
-          persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: release-dist
           path: dist
+      - name: Validate downloaded package subjects
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          wheels=(dist/*.whl)
+          sources=(dist/*.tar.gz)
+          artifacts=(dist/*)
+          (( ${#wheels[@]} == 1 && ${#sources[@]} == 1 && ${#artifacts[@]} == 2 ))
+          for artifact in "${artifacts[@]}"; do
+            [[ -f "$artifact" && ! -L "$artifact" ]]
+          done
       - name: Attest built artifacts
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
@@ -69,6 +88,7 @@ jobs:
           push-to-registry: false
       - name: Verify each artifact against exact source and tag
         env:
+          GH_TOKEN: ${{ github.token }}
           SOURCE_SHA: ${{ needs.build.outputs.source_sha }}
           TAG_REF: ${{ needs.build.outputs.tag_ref }}
         shell: bash
@@ -83,5 +103,6 @@ jobs:
               --signer-workflow MahdiNavaei/aria/.github/workflows/release-attestation.yml \
               --source-digest "$SOURCE_SHA" \
               --source-ref "$TAG_REF" \
-              --predicate-type https://slsa.dev/provenance/v1
+              --predicate-type https://slsa.dev/provenance/v1 \
+              --deny-self-hosted-runners
           done

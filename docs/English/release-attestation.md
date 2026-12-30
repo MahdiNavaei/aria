@@ -8,7 +8,9 @@ distribution from that commit with read-only repository permissions. A separate
 GitHub-hosted job attests only those two files with the pinned official Sigstore
 GitHub attestation action, then verifies each file with `gh attestation verify`
 against the repository, trusted workflow path, exact source commit, tag ref,
-and SLSA provenance predicate.
+SLSA provenance predicate, and GitHub-hosted-runner identity. Both jobs
+verify exactly one regular wheel and one regular source distribution before
+attestation; the signer does not check out or execute project source code.
 
 ## Before enabling a release
 
@@ -27,3 +29,19 @@ provenance. After the owner has reviewed and merged the workflow and configured
 the protections above, a future version-tag run must complete successfully and
 the resulting wheel and source distribution must each pass the workflow's
 real `gh attestation verify` command before describing them as attested.
+
+## Independent candidate checks
+
+The development candidate was built locally using Python 3.12.16 and build
+1.3.0, producing one wheel and one source distribution, both readable archives
+with the source and license. A search of archive members found no recurrence
+of the previously disclosed credential. Official GitHub CLI 2.108.0 was downloaded
+with its published checksum verified, and its actual help confirms all required
+policy flags. An unsigned candidate did not pass the verifier; no authenticated
+trusted attestation was available. These are build and interface checks only,
+not installed-runtime acceptance or cryptographic acceptance.
+
+**Do not create a release tag yet.** The existing Docker Hub build workflow also
+reacts to version tags and can publish independently. Its release publication
+path must be reconciled with the signed-artifact and other required gates before
+any release tag is pushed.
