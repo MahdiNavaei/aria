@@ -8,6 +8,14 @@ from model output. In this release-preparation branch:
   global and persisted denies prevail. Ambiguous numeric/credential-bearing
   destinations and non-HTTP(S) URLs fail closed. Runtime results are also
   checked after the action.
+- Authenticated task-scoped browser contexts block service workers and install
+  context-level request interception before creating the first page. Each
+  HTTP(S) navigation, redirect, frame and subresource request is checked by
+  the existing SSRF guard; private, local, metadata, malformed and non-HTTP(S)
+  destinations are aborted. WebSocket routes are intercepted and closed
+  without an upstream connection. If Playwright cannot install either guard,
+  scoped context creation fails closed. These checks apply only to authenticated
+  task scopes; the unscoped local CLI browser keeps its existing behavior.
 - A click is invoked once. If its result is uncertain, the task is blocked
   for manual verification, not retried. The same effect key retains its
   reservation for the configured ledger lifetime and cannot be automatically
@@ -41,12 +49,15 @@ from model output. In this release-preparation branch:
   bearing endpoints; plaintext is confined to local loopback.
 
 **Important:** these are application-layer checks, not a network sandbox.
-A browser can navigate from scripted interactions, redirects, frames,
-service workers, coordinates or subresources. DNS resolution/rebinding and
-pre-network enforcement for the complete browser request lifecycle require a
-separate verified egress boundary. Do not treat the scoped anchor/navigation
-test as evidence that all outbound requests are prevented. Keep restrictive
-network isolation for deployments processing untrusted web content.
+Authenticated task-scoped contexts block service workers and route browser
+HTTP(S) requests before forwarding; WebSocket routes are closed. Unscoped
+local CLI browsers and other adapters do not receive this task-scope routing.
+Playwright routing cannot itself bind the browser's resolver to the checked
+address or prevent DNS rebinding, operating-system egress, or traffic from
+other processes. A separate verified network egress boundary is still required
+for complete enforcement. Do not treat the scoped request-route tests as proof
+that all outbound traffic is prevented. Keep restrictive network isolation
+for deployments processing untrusted web content.
 
 The current release is not accepted while full CI, dependency and
 supply-chain evidence, platform-specific desktop tests, or other applicable
