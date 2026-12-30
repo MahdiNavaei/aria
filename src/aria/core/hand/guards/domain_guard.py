@@ -9,6 +9,8 @@ from aria.config import get_settings
 from aria.core.hand.guards.ssrf_guard import SSRFGuard
 from aria.core.hand.guards.url_canonicalizer import UrlCanonicalizer
 from aria.core.safety import DomainAction, get_domain_policy
+from aria.core.safety.domain_policy import DomainPolicy
+from aria.core.task_scope import active_task_scope, current_task_scope
 
 
 @dataclass(slots=True, frozen=True)
@@ -27,8 +29,8 @@ class DomainDecision:
 class RuntimeDomainGuard:
     """Enforce SSRF/local rules and domain policy for runtime URLs."""
 
-    def __init__(self) -> None:
-        self._policy = get_domain_policy()
+    def __init__(self, policy: DomainPolicy | None = None) -> None:
+        self._policy = policy if policy is not None else get_domain_policy()
 
     @staticmethod
     def _is_user_approved_domain(url: str, approved_domains: list[str]) -> bool:
@@ -78,8 +80,13 @@ class RuntimeDomainGuard:
         """Evaluate runtime URL after a potentially navigating action."""
         if not str(capability).startswith("web."):
             return DomainDecision(allowed=True)
+        scope = current_task_scope()
+        if scope is not None and (scope.session_id != session_id or active_task_scope(session_id) is not scope):
+            return DomainDecision(allowed=False, reason="Task runtime scope is not active", error_code="runtime_scope_invalid")
         runtime_url = str(url or "").strip()
         if not runtime_url:
+            if scope is not None:
+                return DomainDecision(allowed=False, reason="No verified runtime destination", error_code="runtime_destination_missing")
             return DomainDecision(allowed=True)
         ssrf = SSRFGuard.evaluate(runtime_url)
         if not ssrf.allowed:
@@ -110,8 +117,8 @@ class RuntimeDomainGuard:
                 error_code="runtime_domain_blocked",
                 canonical_url=canonical.canonical_url, canonical_host=canonical.host_normalized,
             )
-        if approved_domains:
-            if not self._is_user_approved_domain(canonical.canonical_url, approved_domains):
+        if approved_domains or scope is not None:
+            if approved_domains and not self._is_user_approved_domain(canonical.canonical_url, approved_domains):
                 return self._review_destination(
                     canonical, "Destination is outside the approved session scope",
                     capability, session_id, step_id,
@@ -122,7 +129,7 @@ class RuntimeDomainGuard:
             global_allowed = self._is_user_approved_domain(canonical.canonical_url, global_domains)
             if not global_allowed and policy.matched_rule != "runtime_allowlist":
                 return self._review_destination(
-                    canonical, "Destination needs a trusted global allowlist decision",
+                    canonical, "Destination needs a trusted server or exact principal allowlist decision",
                     capability, session_id, step_id,
                 )
             if policy.action != DomainAction.REQUIRE_HUMAN:

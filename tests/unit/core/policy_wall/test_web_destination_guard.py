@@ -205,3 +205,30 @@ async def test_exact_scoped_grants_consistent_across_pre_post_and_job_route(monk
         assert _evaluate(_engine([]), "https://sub.blocked.example").decision is PolicyDecision.DENY
         assert policy.check("https://root.example").action is DomainAction.BLOCK
     assert policy.check("https://sub.legacy.example").action is DomainAction.ALLOW
+
+
+@pytest.mark.asyncio
+async def test_authenticated_web_actions_cannot_disable_policy_with_missing_metadata(monkeypatch, tmp_path: Path):
+    from aria.core.policy_wall import domain_override_store as domains
+    from aria.core.task_scope import task_runtime_scope
+
+    legacy = domains.PolicyWallDomainOverrideStore(tmp_path / "domains.json")
+    monkeypatch.setattr(domains, "_STORE", legacy)
+    legacy.add_domain_to_blocklist("blocked.example")
+    engine = _engine(["allowed.example"])
+    def evaluate(url, metadata=None):
+        return engine.evaluate_action(ActionPolicyRequest(
+            capability="web.navigate", parameters={"url": url}, metadata=metadata or {},
+        ))
+    async with task_runtime_scope("web-scope", "alice"):
+        assert evaluate("https://allowed.example").decision is PolicyDecision.ALLOW
+        assert evaluate("https://unlisted.example").decision is PolicyDecision.ASK_USER
+        assert evaluate("https://blocked.example", {"automation_mode": False}).decision is PolicyDecision.DENY
+        assert evaluate("https://unlisted.example", {
+            "enforce_domain_allowlist": False, "approved_domains": ["unlisted.example"],
+            "domain_scope_source": "user_goal",
+        }).decision is PolicyDecision.ASK_USER
+        engine.config.enabled = False
+        assert evaluate("https://allowed.example").decision is PolicyDecision.DENY
+    # Legacy CLI still controls its own configured mode.
+    assert evaluate("https://allowed.example").decision is PolicyDecision.ALLOW

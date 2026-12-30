@@ -11,12 +11,14 @@ from aria.core.brain.capability_specs import (
     SideEffectLevel,
     get_capability_spec_registry,
 )
+from aria.core.hand.guards.domain_guard import RuntimeDomainGuard
 from aria.core.safety import DomainAction, get_domain_policy
 from aria.core.schemas.execution import (
     ErrorCategory,
     ExecutionConfig,
     ExecutionError,
 )
+from aria.core.task_scope import current_task_scope
 
 
 @dataclass(slots=True, frozen=True)
@@ -199,6 +201,26 @@ class ExecutorCore:
             return DomainGuardResult(allowed=True)
 
         runtime_url = str(runtime_url or "").strip() or self.extract_runtime_url(result_payload)
+        scope = current_task_scope()
+        if scope is not None:
+            # Authenticated execution uses the same canonical policy wall as
+            # Hand, not the legacy goal-derived bypass below. The caller's
+            # domains are only a narrowing hint, never a new authority.
+            verdict = RuntimeDomainGuard(self._domain_policy).evaluate(
+                url=runtime_url,
+                capability=capability,
+                domain_context=domain,
+                approved_domains=approved_domains,
+                session_id=scope.session_id,
+                step_id="brain_runtime",
+            )
+            return DomainGuardResult(
+                allowed=verdict.allowed,
+                require_human=verdict.require_human and not automation_mode,
+                reason=verdict.reason,
+                error_code=verdict.error_code or "",
+                url=verdict.canonical_url or runtime_url,
+            )
         if not runtime_url:
             return DomainGuardResult(allowed=True)
 

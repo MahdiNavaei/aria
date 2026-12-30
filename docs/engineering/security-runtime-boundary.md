@@ -50,8 +50,12 @@ from model output. In this release-preparation branch:
   exact reviewed canonical host, including any `www` label. Older principal
   grants (schema 1) cannot establish that host and require a new review; blocks
   are retained. The static server allowlist, legacy CLI and conservative block
-  rules retain their configured matching. The proxy lease remains opt-in and
-  not wired into the production browser adapter.
+  rules retain their configured matching. Authenticated web pre-action checks
+  run even without caller metadata flags; Brain and Hand share the canonical
+  runtime destination check rather than accepting a goal-derived override.
+  Missing observed destinations and inactive scopes fail closed. These checks
+  are not pre-DNS network isolation; the proxy lease remains opt-in and not
+  wired into the production browser adapter.
 - Plaintext websocket transport is limited to loopback; remote endpoints
   require TLS. Deployments must configure valid HTTPS/WSS termination.
 - The controlled Python-downloads read-only demonstration is a named

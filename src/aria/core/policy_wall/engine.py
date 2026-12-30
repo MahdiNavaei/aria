@@ -15,6 +15,7 @@ from aria.core.policy_wall.models import (
     PolicyEvaluation,
 )
 from aria.core.policy_wall.reason_codes import PolicyReasonCode
+from aria.core.task_scope import active_task_scope, current_task_scope
 
 
 @dataclass(slots=True)
@@ -95,10 +96,18 @@ class PolicyWallEngine:
 
         try:
             cfg = self.config or get_settings().policy_wall
+            capability = request.capability
+            scope = current_task_scope()
+            scoped_web = scope is not None and capability.startswith("web.")
+            if scoped_web and (active_task_scope(scope.session_id) is not scope or not cfg.enabled):
+                return PolicyEvaluation(
+                    decision=PolicyDecision.DENY,
+                    reason_code=PolicyReasonCode.POLICY_ENGINE_ERROR,
+                    remediation_hint="Authenticated web actions require an active scope and enabled policy wall.",
+                    evidence_refs=["destination:scope_or_policy_unavailable"],
+                )
             if not cfg.enabled:
                 return self._allow()
-
-            capability = request.capability
             params = dict(request.parameters or {})
             metadata = dict(request.metadata or {})
             runtime_destination = rules.normalize_runtime_destination(params, request.runtime_url)
@@ -136,7 +145,7 @@ class PolicyWallEngine:
                         details={"capability": capability, "blocked_path": blocked_path},
                     )
 
-            enforce_domain_guard = bool(
+            enforce_domain_guard = scoped_web or bool(
                 metadata.get("automation_mode", False)
                 or metadata.get("enforce_domain_allowlist", False),
             )
