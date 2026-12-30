@@ -20,17 +20,18 @@ from cryptography.x509.oid import NameOID
 from playwright.async_api import Error, async_playwright
 
 from aria.adapters.browser.adapter import BrowserAdapter
-from aria.adapters.redis.state_store import InMemoryStateStore
+from aria.adapters.redis.state_store import InMemoryStateStore, StateStore
 from aria.config import get_settings
 from aria.core.brain.nodes.hitl import HITLNode, submit_hitl_response
 from aria.core.brain.state import HITLRequest, TaskStatus, create_initial_state
 from aria.core.hand.capability import Capability, ExecutionContext
+from aria.core.hand.executor import HandExecutor
 from aria.core.hand.guards.domain_guard import RuntimeDomainGuard
 from aria.core.hand.guards.reviewed_fill_readiness import (
     ReviewedFillReadiness,
     get_reviewed_fill_readiness,
 )
-from aria.core.hand.guards.scoped_action_approval import REVIEW_KIND
+from aria.core.hand.guards.scoped_action_approval import REVIEW_KIND, get_scoped_action_approvals
 from aria.core.hand.guards.scoped_proxy_lease import task_scoped_connect_proxy
 from aria.core.hand.guards.scoped_text_fill_preview import get_pending_text_fill_preview
 from aria.core.hand.guards.scoped_text_fill_target import prepare_text_fill
@@ -39,6 +40,7 @@ from aria.core.policy_wall import domain_override_store as domains
 from aria.core.safety.domain_policy import DomainAction, DomainCheckResult, DomainPolicy
 from aria.core.safety.rate_limiter import RateLimitResult
 from aria.core.safety.safety_gate import SafetyDecision, get_safety_gate
+from aria.core.security.permissions import PermissionTier, get_permission_registry
 from aria.core.task_scope import task_runtime_scope
 from aria.core.trust.envelope import TrustLevel, get_trust_envelope
 from aria.core.trust.integration import TrustGate
@@ -65,8 +67,33 @@ def _tls_fixture(tmp_path):
     return ctx, base64.b64encode(hashlib.sha256(public).digest()).decode("ascii")
 
 
+@pytest.fixture(params=["memory", "redis"])
+async def reviewed_state_store(request, monkeypatch):
+    if request.param == "memory":
+        yield InMemoryStateStore()
+        return
+    port = os.getenv("ARIA_REVIEW_TEST_REDIS_PORT")
+    if not port:
+        pytest.skip("Set ARIA_REVIEW_TEST_REDIS_PORT for an isolated loopback Redis fixture")
+    cfg = get_settings().redis
+    monkeypatch.setattr(cfg, "host", "127.0.0.1")
+    monkeypatch.setattr(cfg, "port", int(port))
+    monkeypatch.setattr(cfg, "db", 0)
+    monkeypatch.setattr(cfg, "password", None)
+    # Unique key namespace, no deletion/flush of existing Redis data.
+    from uuid import uuid4
+    prefix = f"reviewed-e2e-{uuid4().hex}"
+    monkeypatch.setattr(cfg, "key_prefixes", {k: f"{prefix}:{v}" for k, v in cfg.key_prefixes.items()})
+    store = StateStore()
+    await store.connect()
+    try:
+        yield store
+    finally:
+        await store.disconnect()
+
+
 @pytest.mark.e2e
-async def test_real_browser_lease_authorizes_connect_and_never_falls_back(skip_if_not_e2e, tmp_path, monkeypatch):
+async def test_real_browser_lease_authorizes_connect_and_never_falls_back(skip_if_not_e2e, tmp_path, monkeypatch, reviewed_state_store):
     tls, pin = _tls_fixture(tmp_path)
     resolved: list[str] = []
     connected = []
@@ -75,7 +102,7 @@ async def test_real_browser_lease_authorizes_connect_and_never_falls_back(skip_i
         try:
             request = await asyncio.wait_for(reader.readuntil(b"\r\n\r\n"), 3)
             requests.append(request)
-            body = b"<html><body>leased synthetic fixture<label for='name'>Name</label><input id='name' value='original'></body></html>"
+            body = b"<html><body>leased synthetic fixture<label for='name'>Name</label><input id='name' value='original'><script>window.inputs=0;document.querySelector('#name').addEventListener('input',()=>window.inputs++);</script></body></html>"
             writer.write(b"HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nConnection: close\r\n"
                          + f"Content-Length: {len(body)}\r\n\r\n".encode() + body)
             await writer.drain()
@@ -122,9 +149,9 @@ async def test_real_browser_lease_authorizes_connect_and_never_falls_back(skip_i
                     assert any(b"GET / HTTP" in request and b"Host: fixture.example" in request for request in requests)
                     assert resolved and set(resolved) == {"fixture.example"}
                     assert connected and set(connected) == {("8.8.8.8", 443)}
-                    proof = await _assert_exact_readiness(adapter, page, monkeypatch, tmp_path)
+                    proof = await _assert_exact_readiness(adapter, page, monkeypatch, tmp_path, reviewed_state_store)
                     assert proof is not None
-                    assert await proof.validate_current()
+                    assert not await proof.validate_current()  # exact review already consumed
                     for denied in ("https://denied.example/", "http://fixture.example/", "https://fixture.example:444/"):
                         with pytest.raises(Error):
                             await page.goto(denied, timeout=3000)
@@ -153,7 +180,7 @@ async def test_real_browser_lease_authorizes_connect_and_never_falls_back(skip_i
         await server.wait_closed()
 
 
-async def _assert_exact_readiness(adapter, page, monkeypatch, tmp_path):
+async def _assert_exact_readiness(adapter, page, monkeypatch, tmp_path, store):
     """Real fixture browser, authenticated approval and three advisory guards."""
     url = "https://fixture.example/"
     monkeypatch.setattr(domains, "_STORE", domains.PolicyWallDomainOverrideStore(tmp_path / "domains.json"))
@@ -163,7 +190,6 @@ async def _assert_exact_readiness(adapter, page, monkeypatch, tmp_path):
     policy = DomainPolicy(allowlist_path=str(allowlist), denylist_path=str(denylist))
     monkeypatch.setattr(get_settings().policy_wall.allowlist, "domains", ["fixture.example"])
     adapter._runtime_domain_guard = RuntimeDomainGuard(policy)
-    store = InMemoryStateStore()
     await store.set_session_state("lease-browser", {"owner_id": "alice"})
     monkeypatch.setattr("aria.core.brain.nodes.hitl.get_state_store", AsyncMock(return_value=store))
     monkeypatch.setattr("aria.core.hand.guards.reviewed_fill_readiness.get_state_store", AsyncMock(return_value=store))
@@ -243,4 +269,107 @@ async def _assert_exact_readiness(adapter, page, monkeypatch, tmp_path):
     # Generic calls remain gated despite a valid exact typed readiness.
     result = await adapter.execute(Capability.WEB_FILL, {"selector": "Name", "value": "private synthetic value"}, ctx)
     assert not result.success and await page.locator("#name").input_value() == "original"
-    return proof
+    # Default-off internal path, and independent permissions/kill switches.
+    executor = HandExecutor()
+    from aria.core.config.feature_flags import FEATURE_FLAGS
+    from aria.core.hand import reviewed_fill_dispatch as dispatch_module
+    assert FEATURE_FLAGS["FEATURE_REVIEWED_FILL_INTERNAL_EXPERIMENT"].enabled is False
+    flags = {"FEATURE_REVIEWED_FILL_INTERNAL_EXPERIMENT": False}
+    monkeypatch.setattr(dispatch_module, "is_feature_enabled", lambda flag, **_: flags.get(flag, False))
+    initial = await executor.execute_reviewed_fill(proof)
+    assert not initial.success and initial.result["code"] == "REVIEW_EXPERIMENT_DISABLED"
+    flags["FEATURE_REVIEWED_FILL_INTERNAL_EXPERIMENT"] = True
+    flags["PHASE9_KILL_SWITCH_DISABLE_HAND_EXECUTION"] = True
+    assert not (await executor.execute_reviewed_fill(proof)).success
+    flags["PHASE9_KILL_SWITCH_DISABLE_HAND_EXECUTION"] = False
+    profile = get_permission_registry().get("alice")
+    original_tier = profile.tier
+    profile.tier = PermissionTier.READ_ONLY
+    assert (await executor.execute_reviewed_fill(proof)).result["code"] == "REVIEW_PERMISSION_DENIED"
+    profile.tier = original_tier
+    cfg = get_settings()
+    monkeypatch.setattr(cfg.tooling_execution.sandbox, "network_allowlist_domains", ["=denied.example"])
+    assert (await executor.execute_reviewed_fill(proof)).result["code"] == "REVIEW_SANDBOX_DENIED"
+    monkeypatch.setattr(cfg.tooling_execution.sandbox, "network_allowlist_domains", ["=fixture.example"])
+    assert await executor._permission_checker.check_reviewed_fill(proof)
+    assert await executor._action_firewall.check_reviewed_fill(proof)
+    assert await executor._sandbox_enforcer.check_reviewed_fill(proof)
+    consume.return_value = RateLimitResult(True, 10, 9, datetime.now(UTC), None)
+
+    # Even a new review generation requested during the atomic consume
+    # cannot replace the retained field while the execution lock is held.
+    replacement = await prepare_text_fill(adapter, context=ctx, label="Name", value="replacement private")
+    approvals = get_scoped_action_approvals()
+    real_consume = approvals.consume
+    reached, proceed = asyncio.Event(), asyncio.Event()
+
+    async def paused_consume(*args, **kwargs):
+        reached.set()
+        await proceed.wait()
+        return await real_consume(*args, **kwargs)
+
+    monkeypatch.setattr(approvals, "consume", paused_consume)
+    first_call = asyncio.create_task(executor.execute_reviewed_fill(proof))
+    await asyncio.wait_for(reached.wait(), 10)
+    replacing = asyncio.create_task(replacement.issue())
+    duplicate = asyncio.create_task(executor.execute_reviewed_fill(proof))
+    await asyncio.sleep(0)
+    assert not replacing.done() and not duplicate.done()
+    proceed.set()
+    results = await asyncio.wait_for(asyncio.gather(first_call, duplicate), 10)
+    with pytest.raises(RuntimeError, match="reviewed_target_changed"):
+        await replacing
+    await replacement.close()
+    monkeypatch.setattr(approvals, "consume", real_consume)
+    assert sorted(result.success for result in results) == [False, True], [r.result for r in results]
+    assert all(not result.learning_eligible and "private synthetic value" not in result.model_dump_json() for result in results)
+    assert await page.locator("#name").input_value() == "private synthetic value"
+    assert await page.evaluate("window.inputs") == 1
+    hitl_record = await store.get_session_state("hitl:lease-browser")
+    assert hitl_record["scoped_action_consumed"] == rid
+    assert "private synthetic value" not in repr(hitl_record)
+    binding = prepared._challenge_binding
+    ledger_key = hashlib.sha256(f"alice:lease-browser:review-step:{rid}:{binding['binding_id']}".encode()).hexdigest()
+    effect = await store.idempotency_get(f"effect:alice:review-fill:{ledger_key}")
+    assert effect["state"] == "APPLIED" and "private synthetic value" not in repr(effect)
+    assert not await proof.validate_current()
+    assert await get_reviewed_fill_readiness(rid, step_id="review-step") is None
+    consume.assert_awaited_once_with("alice", "default")
+
+    # A DOM drift caused immediately after the real CAS must burn the grant
+    # without issuing a second input event.
+    second = await prepare_text_fill(adapter, context=ctx, label="Name", value="second private")
+    second_challenge = await second.issue()
+    second_state = create_initial_state(session_id="lease-browser", user_id="alice", goal="Fixture", domain="jobs")
+    second_state["hitl_request"] = HITLRequest(request_id="old2", reason=REVIEW_KIND,
+                                               context=second_challenge, timeout_seconds=10)
+    second_node = HITLNode(poll_interval=0.01)
+
+    async def second_event(event_type, payload):
+        if event_type == EventType.HUMAN_ACTION_RECEIVED:
+            rid2 = payload["request_id"]
+            raw = await get_pending_text_fill_preview(store, session_id="lease-browser", request_id=rid2,
+                                                       principal_id="alice")
+            assert await submit_hitl_response("lease-browser", {"action": "approve", "request_id": rid2,
+                                              "review_token": raw["review_token"]}, principal_id="alice")
+    monkeypatch.setattr(second_node, "_emit_event", second_event)
+    second_update = await second_node(second_state)
+    rid2 = second_update["resume_directive"]["nonce"]
+    second_proof = await get_reviewed_fill_readiness(rid2, step_id="review-step")
+    approvals = get_scoped_action_approvals()
+    original_consume = approvals.consume
+
+    async def drifting_consume(*args, **kwargs):
+        result = await original_consume(*args, **kwargs)
+        if result:
+            await page.locator("#name").evaluate("e => e.setAttribute('name','drifted')")
+        return result
+
+    monkeypatch.setattr(approvals, "consume", drifting_consume)
+    drift = await executor.execute_reviewed_fill(second_proof)
+    assert not drift.success and drift.result["code"] == "REVIEW_TARGET_CHANGED_AFTER_CAS", drift.result
+    assert await page.locator("#name").input_value() == "private synthetic value"
+    assert await page.evaluate("window.inputs") == 1
+    assert (await store.get_session_state("hitl:lease-browser"))["scoped_action_consumed"] == rid2
+    assert not await second_proof.validate_current()
+    return second_proof

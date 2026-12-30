@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
+import json
+import shutil
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
-import json
 from pathlib import Path
-import shutil
 from typing import Any
 from urllib.parse import urlparse
 
@@ -265,6 +265,9 @@ class PermissionPreflightChecker:
     """Enforce tier and scope constraints before execution."""
 
     def check(self, call: CapabilityCall, profile: PermissionProfile) -> PreflightDecision:
+        return self._check(call, profile)
+
+    def _check(self, call: CapabilityCall, profile: PermissionProfile, *, verified_review: bool = False) -> PreflightDecision:
         capability = str(call.capability or "").strip()
         params = dict(call.parameters or {})
         metadata = dict(call.context.metadata or {})
@@ -288,7 +291,7 @@ class PermissionPreflightChecker:
                 reason="Tier READ_ONLY blocks non-read capability",
                 preview=preview,
             )
-        if requires_confirm and not str(call.confirmation_token or "").strip():
+        if requires_confirm and not verified_review and not str(call.confirmation_token or "").strip():
             return PreflightDecision(
                 allowed=False,
                 code="permission_denied",
@@ -326,6 +329,34 @@ class PermissionPreflightChecker:
             )
 
         return PreflightDecision(allowed=True, preview=preview, requires_confirmation=requires_confirm)
+
+    async def check_reviewed_fill(self, proof: Any) -> bool:
+        """Resolve the authenticated server profile; captured metadata only vetoes."""
+        from aria.core.hand.guards.reviewed_fill_readiness import ReviewedFillReadiness  # noqa: PLC0415
+        from aria.core.schemas.execution import ExecutionContext  # noqa: PLC0415
+
+        if type(proof) is not ReviewedFillReadiness:
+            return False
+        try:
+            boundary = await proof.boundary_context()
+            captured = await proof.inspect_restrictive_metadata()
+            if boundary is None or captured is None or captured.get("ambiguous_action") or captured.get("irreversible_action"):
+                return False
+            owner = boundary["user_id"]
+            # The exact authorization is a boolean only inside this checker;
+            # never create or propagate a synthetic generic token.
+            call = CapabilityCall(capability="web.fill", parameters={"url": boundary["observed_url"]},
+                                  context=ExecutionContext(session_id=boundary["session_id"],
+                                                           step_id=boundary["step_id"], metadata=captured))
+            server_profile = get_permission_registry().get(owner)
+            if server_profile.user_id != owner or not self._check(call, server_profile, verified_review=True).allowed:
+                return False
+            # Preference metadata may add restrictions, not override the
+            # independent owner-bound registry's decision.
+            local_profile = profile_from_metadata({**captured, "user_id": owner})
+            return self._check(call, local_profile, verified_review=True).allowed and await proof.validate_current()
+        except Exception:  # noqa: BLE001
+            return False
 
     @staticmethod
     def _is_read_only(capability: str) -> bool:

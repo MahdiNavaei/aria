@@ -82,6 +82,12 @@ class HandExecutor:
         self._trust_registry = get_tool_trust_registry()
         self._remote_runner_gateway = get_remote_runner_gateway()
 
+    async def execute_reviewed_fill(self, proof: Any) -> ExecutionResult:
+        """Internal default-off fixture experiment. Generic writes stay closed."""
+        from aria.core.hand.reviewed_fill_dispatch import dispatch_reviewed_fill  # noqa: PLC0415
+
+        return await dispatch_reviewed_fill(self, proof)
+
     async def execute(self, call: CapabilityCall) -> ExecutionResult:
         """Execute one CapabilityCall and return normalized ExecutionResult."""
         if not self._scope_matches(call):

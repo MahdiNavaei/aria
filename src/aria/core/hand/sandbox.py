@@ -117,6 +117,21 @@ class SandboxPolicyEnforcer:
             raise SandboxViolation(decision.reason_code)
         return decision
 
+    async def check_reviewed_fill(self, proof: Any) -> bool:
+        """Use actual leased URL and server network rules, not goal metadata."""
+        from aria.core.hand.guards.reviewed_fill_readiness import ReviewedFillReadiness  # noqa: PLC0415
+
+        if type(proof) is not ReviewedFillReadiness:
+            return False
+        try:
+            boundary = await proof.boundary_context()
+            if boundary is None:
+                return False
+            decision = self.evaluate(capability="web.fill", parameters={"url": boundary["observed_url"]}, metadata={})
+            return decision.allowed and await proof.validate_current()
+        except Exception:  # noqa: BLE001
+            return False
+
     def build_container_command(
         self,
         *,

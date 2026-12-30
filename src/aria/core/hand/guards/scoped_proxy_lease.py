@@ -72,6 +72,7 @@ class TaskScopedProxyLease:
         self._session_id = scope.session_id
         self._user_id = scope.user_id
         self._allowed_hosts = _validate_hosts(allowed_hosts)
+        self._uses_injected_test_transport = resolver is not None and connector is not None
         self._open = False
         self._closing = False
         self._lifecycle_lock = asyncio.Lock()
@@ -103,6 +104,10 @@ class TaskScopedProxyLease:
 
     def usable_by_owner(self) -> bool:
         return self._live() and self._owns_current_scope()
+
+    def is_injected_test_transport(self) -> bool:
+        """Internal experiment marker; not proof of OS isolation."""
+        return self._uses_injected_test_transport and self.usable_by_owner()
 
     def permits_browser_url(self, url: str) -> bool:
         """Read-only check for the bound browser routing callback.

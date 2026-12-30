@@ -217,3 +217,27 @@ actual page source locally, returning no raw input; it does not consume
 rate allowance or action approval. Final execution must independently
 account for rate/effects and consume the exact durable grant just before
 a single retained-element action. No external write/OS isolation claim.
+
+### Default-off exact reviewed text-fill experiment
+
+The internal HandExecutor experiment has no planner, HTTP, WebSocket or
+generic Hand route. It additionally requires the explicit default-off
+FEATURE_REVIEWED_FILL_INTERNAL_EXPERIMENT flag and a live injected
+test-transport lease. The fixture connector maps an approved synthetic
+host only to a local TLS server; injected transport is not proof of OS
+egress containment and must not be used to claim production safety.
+
+The trusted readiness proof meets only the exact human-confirmation
+requirement. Independent server owner permission and captured restrictive
+preferences, actual-destination firewall and sandbox allowlists, local
+trust and matrix, current captcha/risk and rate budget remain vetoes.
+External tool or remote delegation is refused. The dispatcher reserves
+a conservative irreversible effect ledger record with opaque identifiers,
+accounts for rate, rechecks guards, and atomically burns the exact durable
+approval before a single retained ElementHandle.fill. A subsequent DOM
+or security drift aborts with the approval consumed. An attempted but
+unverified action is not retried and the ledger reservation is retained.
+Success means only that the exact field value was observed on the same
+node/document/URL, not that any external transaction succeeded. No raw
+value, review token or source is in the result or ledger; learning is
+ineligible. Generic browser writes remain closed even after approval.

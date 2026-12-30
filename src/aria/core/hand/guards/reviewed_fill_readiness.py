@@ -87,6 +87,20 @@ class ReviewedFillReadiness:
         flags = self._prepared._context.metadata.get("risk_flags", [])
         return tuple(str(item) for item in flags) if isinstance(flags, list) else ()
 
+    async def inspect_restrictive_metadata(self) -> dict[str, Any] | None:
+        """Captured context used only for additional vetoes, never authority."""
+        from copy import deepcopy
+
+        if not await self.validate_current():
+            return None
+        captured = self._prepared._context.metadata
+        keys = ("user_preferences", "remaining_tool_calls", "remaining_steps", "remaining_time_seconds", "remaining_tokens",
+                "remaining_cost_usd", "budget_exhausted", "risk_flags", "ambiguous_action",
+                "irreversible_action", "captcha_detected", "captcha", "approved_domains",
+                "domain_scope_source", "redirect_url", "final_url", "mcp_server", "mcp_id",
+                "tool_origin", "external_tool", "adapter")
+        return {key: deepcopy(captured[key]) for key in keys if key in captured}
+
     async def inspect_risk_parameters(self) -> dict[str, str] | None:
         """Worker-local risk assessment only; never events or generic params."""
         if not await self.validate_current():
