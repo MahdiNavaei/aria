@@ -218,7 +218,9 @@ async def test_resolution_cancellation_propagates() -> None:
 
 
 @pytest.mark.asyncio
-async def test_connection_uses_first_numeric_answer_without_a_second_resolution(monkeypatch) -> None:  # noqa: ANN001
+async def test_numeric_connector_uses_answer_without_second_resolution(
+    monkeypatch,
+) -> None:  # noqa: ANN001
     resolver_calls = []
 
     async def resolver(hostname: str, port: int):
